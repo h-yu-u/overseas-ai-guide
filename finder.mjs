@@ -7,6 +7,15 @@ foreign_card:"境外实体银行卡",cn_card:"国内 Visa / Mastercard",paypal:"
 alipay:"支付宝",wechat:"微信",giffgaff:"giffgaff 英国卡",us_sim:"美国 SIM / eSIM",
 hk_sim:"香港手机号",other_sim:"其他海外长期手机号",sms_platform:"接码平台账号"};
 const VERIFY = ["对应账号或支持地区长期手机号（仍需核对验证状态）",["ai_account","giffgaff","us_sim","other_sim"]];
+// 「还缺」的材料去哪篇看：需求名 → 整理帖编号。键必须和路线里的需求名一字不差（测试会核对），
+// 改了需求名而忘了这里，测试会报错，不会悄悄丢链接。没有合适文章的材料（境外实体卡等）不列。
+export const GAP_POSTS = {
+  "美区 Apple ID": "13",
+  "Apple 礼品卡余额": "13",
+  [VERIFY[0]]: "25",
+  "Google 账号（先确认 Play 区）": "06",
+  "Google Play 礼品卡（核对所在地、币种与 Play 区）": "14"
+};
 const GOOGLE = ["Google 账号（先确认 Play 区）",["google_us","google_hk"]];
 export const PLANS = [
 {ai:"claude",aiName:"Claude",board:"claude",post:"claude-register-phone-kyc-before-payment",postLabel:"整理帖 01 / 15",title:"美区 App Store 内购（礼品卡余额订阅）",
@@ -153,6 +162,9 @@ export function matchPlans(ais, have, confirmedFor = "") {
     if (ais.length !== 1) covered.add(item.plan.ai);
   }
   groups.missing = near.concat(ais.length === 1 ? fallback.slice(0, 3) : fallback);
+  // 用上了已勾材料的路线排前面（稳定排序，组内保持原顺序）。只勾「国内 Visa / Mastercard」时，
+  // 原来排第一的是只差「境外实体银行卡」、和你的材料无关的路线，真正用上这张卡的路线排到了第四。
+  groups.missing.sort((a, b) => Number(b.matched.length > 0) - Number(a.matched.length > 0));
 
   for (const plan of CAUTIONS) {
     if (ais.length && !plan.ais.some(ai => ais.includes(ai))) continue;
