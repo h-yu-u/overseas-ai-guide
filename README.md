@@ -24,7 +24,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 - 首页 `index.html` 是板块及文章正文的编辑入口。保留已有文章的 `id` 和 `data-post`，确保旧链接有效。
 - `finder.mjs` 保存匹配规则、风险项和搜索逻辑。`docs/claim-ledger.csv` 中的规则按帖子编号显示在核对记录里。
-- 修改文章或台账后，使用 Node.js 22 运行同步脚本，连同生成的板块页、文章页和站点地图一起提交。不要直接修改派生页面或 `data-generated` 区块。
+- 修改文章或台账后，使用 Node.js 22 运行同步脚本，连同生成的板块页、文章页、404 页和站点地图一起提交。推送和 PR 会由 GitHub Actions 运行同步检查与测试。不要直接修改派生页面或 `data-generated` 区块。
 
 ```bash
 node scripts/sync.mjs

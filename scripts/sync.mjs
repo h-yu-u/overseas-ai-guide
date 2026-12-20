@@ -17,6 +17,7 @@ const pages = new Map();
 let home = read("index.html");
 const style = home.match(/<style>[\s\S]*?<\/style>/)[0];
 const footer = home.match(/<footer .*?<\/footer>/)[0];
+const icon = home.match(/<link rel="icon"[^>]*>/)[0];
 const graph = JSON.parse(home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
 const entity = id => graph["@graph"].find(item => item["@id"] === id);
 const modified = entity("#webpage").dateModified;
@@ -90,16 +91,20 @@ home = home.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/,
 pages.set("index.html", home);
 
 const nav = boards.map(b => `<a href="${b.path}">${b.name}</a>`).join(" · ");
-function page({title, description, path, date, board}, body) {
+// 只有目录页进入站点地图并带规范链接；404 页可能在任意路径下返回，标 noindex。
+function page({title, description, path, date, board, file = path.slice(1)+"index.html"}, body) {
   const url = origin + path;
   const schema = board && {"@context":"https://schema.org", "@type":"Article", headline:title,
     description, inLanguage:"zh-CN", mainEntityOfPage:url, articleSection:board.title,
     dateModified:date.length === 10 ? date : undefined};
   const meta = escape(description), label = escape(title);
-  pages.set(path.slice(1)+"index.html", `<!DOCTYPE html>
+  const indexing = file.endsWith("index.html")
+    ? `<link rel="canonical" href="${url}"><meta property="og:title" content="${label}"><meta property="og:description" content="${meta}"><meta property="og:url" content="${url}"><meta property="og:type" content="${board ? "article" : "website"}">`
+    : `<meta name="robots" content="noindex">`;
+  pages.set(file, `<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${label}｜海外AI注册攻略</title><meta name="description" content="${meta}">
-<link rel="canonical" href="${url}"><meta property="og:title" content="${label}"><meta property="og:description" content="${meta}"><meta property="og:url" content="${url}"><meta property="og:type" content="${board ? "article" : "website"}">
+<title>${label}｜海外AI注册攻略</title><meta name="description" content="${meta}">${icon}
+${indexing}
 ${style}${schema ? `<script type="application/ld+json">${json(schema)}</script>` : ""}</head><body><main class="wrap" style="max-width:880px;margin:0 auto;padding:24px 16px 64px;overflow-wrap:anywhere">
 <nav style="margin-bottom:20px"><a href="/">海外AI注册攻略</a> · ${nav}</nav>
 ${body}
@@ -123,7 +128,11 @@ for (const board of boards) {
 ${article}${more}`);
   }
 }
-const urls = [...pages.keys()].map(file => `  <url><loc>${origin}/${file.slice(0, -10)}</loc><lastmod>${modified}</lastmod><changefreq>daily</changefreq></url>`);
+page({title:"页面不存在", description:"没有找到这个页面，可从板块导航或首页的筛选与搜索重新进入。",
+  path:"/404.html", file:"404.html"}, `<h1>没有找到这个页面</h1>
+<p>链接可能已调整或输入有误。可以从上方板块进入，或回到首页<a href="/#finder">按材料筛选</a>、<a href="/#lookup">搜索报错</a>。</p>
+<p>站内链接失效请<a href="${repo}/issues/new?template=correction.yml" rel="noreferrer">提交纠错 ↗</a>。</p>`);
+const urls = [...pages.keys()].filter(file => file.endsWith("index.html")).map(file => `  <url><loc>${origin}/${file.slice(0, -10)}</loc><lastmod>${modified}</lastmod><changefreq>daily</changefreq></url>`);
 pages.set("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.join("\n")}

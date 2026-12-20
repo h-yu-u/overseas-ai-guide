@@ -100,3 +100,23 @@ test("站点地图、文章与板块一致，内链有效，纠错地址不带�
   assert.match(home, /至少等.{0,1} 90 天/);
   assert.match(home, /12 个月仅能换组一次/);
 });
+
+test("404 页不进站点地图、不被收录，站内链接有效", () => {
+  const html = read("404.html");
+  assert(!pages.includes("/404.html"));
+  assert.match(html, /<meta name="robots" content="noindex">/);
+  assert.doesNotMatch(html, /rel="canonical"/);
+  assert.equal(html.match(/<h1\b/g)?.length, 1);
+  for (const [,url] of html.matchAll(/<a href="(\/[^"]*)"/g)) {
+    const [path, id] = url.split("#");
+    assert(pages.includes(path), url);
+    if (id) assert(home.includes(`id="${id}"`), url);
+  }
+});
+
+test("部署时不发布仓库元数据、文档、脚本和测试", () => {
+  const ignored = read(".assetsignore").split("\n").map(line => line.trim());
+  for (const entry of [".git", ".github", "docs", "scripts", "tests", "wrangler.jsonc", "*.md"]) {
+    assert(ignored.includes(entry), entry);
+  }
+});
