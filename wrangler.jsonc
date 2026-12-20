@@ -1,6 +1,7 @@
 {
   "name": "overseas-ai-guide",
   "compatibility_date": "2026-12-20",
+  "previews": {},
   "assets": {
     "directory": ".",
     "html_handling": "auto-trailing-slash",

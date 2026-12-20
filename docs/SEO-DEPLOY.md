@@ -1,12 +1,12 @@
 # 海外AI注册攻略 SEO / AI 检索与 Cloudflare 部署清单
 
-域名未定前，把下文 `useoverseas.com` 全部替换为正式域名。
+当前域名为 `useoverseas.com`。部署步骤见 [DEPLOY.md](../DEPLOY.md)。
 
 ## 核心判断
-现在单页版适合验证产品；正式吃搜索流量，要拆成静态多页：
+首页和独立页面由同一份正文同步维护。
 - 首页 `/`：八板块入口 + 按已有材料筛选
 - 板块页 `/claude/` `/gpt/` `/gemini/` `/grok/` `/muse/` `/u-card/` `/gift-card/` `/sim-card/`
-- 帖子页 `/u-card/bybit-card/` `/claude/claude-pro-apple-gift-card/` 等，一篇一个 URL、一个搜索意图
+- 帖子页 `/u-card/bybit-card-china-registration-subscription/` `/gift-card/claude-pro-apple-gift-card-in-app-purchase/` 等，一篇一个 URL、一个搜索意图
 - 筛选结果不做索引页（参数页 canonical 回首页，避免重复页）
 
 每个帖子页固定结构：醒目标题（结论先行）→ 一句话结论 → 适用条件/已有材料 → 步骤 → 费用 → 失败点与评论反馈 → 风险 → 核对日期 → 来源核对 → 接着读（同板块 2 篇 + 相关板块 1 篇）。
@@ -37,7 +37,7 @@
 - 失败词：报错原文 + 平台名，往往是最高转化入口，案例帖标题尽量带报错关键词
 
 ## 上线检查
-- [ ] 域名替换 canonical / sitemap / robots / llms.txt 中的 useoverseas.com
+- [ ] 核对 canonical / sitemap / robots / llms.txt 域名
 - [ ] 每页 title/description 不重复，H1 唯一
 - [ ] sitemap 只含可索引页，参数筛选页不进 sitemap
 - [ ] 移动端 LCP、CLS 合格，筛选表单可用

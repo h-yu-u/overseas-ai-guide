@@ -15,6 +15,7 @@ body:
         - Muse
         - U卡
         - 礼品卡
+        - 手机卡
         - 其他
     validations:
       required: true
@@ -29,7 +30,7 @@ body:
     id: evidence
     attributes:
       label: 证据
-      description: 官方链接、截图说明，或你的实测日期与结果
+      description: 提供官方链接或核对日期与结果。请遮盖截图中的姓名、手机号、卡号、证件、订单号、验证码和登录链接。
     validations:
       required: true
   - type: dropdown

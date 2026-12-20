@@ -1,6 +1,6 @@
 # 检索与维护手册（RESEARCH.md）
 
-> 用途：本站七个板块（Claude / GPT / Gemini / Grok / Muse / U卡 / 礼品卡）的内容不是转载链接，
+> 用途：本站八个板块（Claude / GPT / Gemini / Grok / Muse / U卡 / 礼品卡 / 手机卡）的内容不是转载链接，
 > 而是自己检索、去重、核对后写成的站内帖子。这份手册把「怎么查、怎么判、怎么写、怎么更新」
 > 固定成可复用的流程，放进 GitHub 仓库 `docs/RESEARCH.md` 即可。页面本身不展示本手册。
 
@@ -34,6 +34,8 @@ refund, shutdown, price increase, invite code, supported countries。
 - Muse：`Muse 邀请码 48小时` / `Muse 港台 注册` / `Muse invite code region`
 - U卡：`U卡 关户 盗刷` / `虚拟卡 停服` / `prepaid card BIN blocked Stripe`
 - 礼品卡：`Apple 礼品卡 黑卡 封号` / `礼品卡 跨区 兑换失败` / `Google Play gift card region lock`
+
+- 手机卡：`giffgaff 漫游` / `Tello 保号` / `SMS verification not received`
 
 平台限定语法（示例，按平台调整）：
 `site:x.com`、`site:reddit.com`、`site:v2ex.com`、`site:linux.do`、`site:bilibili.com`、
@@ -94,9 +96,13 @@ X / Reddit / 小红书等需登录才能看全的评论，只用公开索引可�
 
 ## 7. 主张台账（claim ledger）
 
-随附 `claim-ledger.csv` 为模板，一行一条主张。维护时先更新台账、再改帖子，避免帖子和证据脱节。
+随附 `claim-ledger.csv` 记录已核对的部分规则，一行一条主张。维护时先更新台账、再改帖子，避免帖子和证据脱节。
 关键列：`section, claim, status, first_seen, last_verified, support_count, oppose_count,
-evidence_score, conflict_note, source_urls, post_title`。
+evidence_score, conflict_note, source_urls, source_label, post_ids`。
+
+每行一条规则，字段中使用中文逗号，不使用英文逗号、双引号或换行。`source_urls` 填主要依据的 HTTPS 地址，`source_label` 写明来源，`post_ids` 用空格分隔编号（例如 `06 14`）。`first_seen` 记录首次入账日期。未核实的样本数或未评分的字段留空。官方规则按原文核对，支持数只计算该条已核对来源，不能解释为成功案例数。社区经验按上文评分。
+
+运行 `node scripts/sync.mjs` 将记录关联到首页与独立文章。改动状态时同步检查正文和 `finder.mjs`，避免把有争议或已失效的方案列为推荐。
 
 ## 8. 更新节奏与触发器
 

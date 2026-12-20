@@ -1,30 +1,21 @@
-# 部署到 GitHub Pages
+# 部署静态站
 
-本站是单文件静态页面（`index.html`），无需构建、无需后端。
+仓库包含首页、八个板块目录、每篇文章的独立目录以及 `finder.mjs`。直接使用已提交的静态文件。内容改动后先按 [README](README.md) 同步派生页面并验证。
 
-## 一次性准备
+## Cloudflare
 
-1. 在 GitHub 新建仓库（例如 `overseas-ai-guide`），设为 Public。
-2. 把本目录全部文件推到仓库根目录，并把站点导出的 `index.html` 也放在根目录。
-   - 根目录应至少有：`index.html`、`README.md`、`.nojekyll`、`.github/workflows/pages.yml`
-3. 仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。
-4. 推一次代码（或在 Actions 页手动运行 `Deploy to GitHub Pages`），等 workflow 跑完。
-5. 访问 `https://<你的用户名>.github.io/<仓库名>/`。
+- [wrangler.jsonc](wrangler.jsonc) 将仓库根目录设为静态资源目录，按目录返回对应的 `index.html`。部署使用仓库现有配置，不需要应用服务器。
+- Cloudflare Workers Builds 在 PR 分支使用 `npx wrangler preview`。保留 [`previews` 配置块](https://developers.cloudflare.com/workers/previews/configuration/)，纯静态预览无需额外绑定。
+- 若使用 Cloudflare Pages 的 Git 集成，发布目录指向仓库根目录。静态产物已入库，无需安装依赖。生产分支和自动部署触发条件以 Cloudflare 项目设置为准。
+- 站点依赖根路径，独立页面的导航链接从 `/` 开始。若改用带仓库名前缀的子路径，需要一起修改生成脚本和站内链接。仓库未附带 GitHub Pages Actions 工作流。
+- 根目录中的文件可能直接公开。只在此放置公开内容。更换域名时同步检查 `scripts/sync.mjs`、首页、robots.txt、llms.txt 和 sitemap.xml。
 
-## 上线前检查清单
+## 上线检查
 
-- [ ] `index.html` 里纠错入口已换成真实仓库 Issues 链接（搜索 `github.com` 占位处）
-- [ ] 页面标题、描述、分享图（OG meta）已确认，分享到微信/社群时预览正常
-- [ ] 七个板块（Claude / GPT / Gemini / Grok / Muse / U卡 / 礼品卡）逐个点开，面板切换正常
-- [ ] 手机端打开无横向溢出，板块网格可点
-- [ ] 外链逐个抽查可打开；带推广/代充的已标注利益相关
-- [ ] 每条价格旁有核对日期；已停服平台已明确标注
-- [ ] README 里的仓库名、站点链接已替换为实际地址
+- [ ] 首页、`/gpt/`、`/gpt/chatgpt-plus-api-insufficient-quota/` 能直接打开，刷新后仍然是对应内容。
+- [ ] `/finder.mjs` 返回正确的 JavaScript MIME 类型。搜索和筛选可用，深链能定位到文章。
+- [ ] 手机首屏有筛选和浏览入口，八个板块可切换，清空后刷新不恢复旧材料。
+- [ ] 核对记录与正文一致。文章纠错链接只带文章编号和标识，不带筛选项。
+- [ ] 检查站点地图、规范链接与已部署域名，确认旧路由和不存在的路径不会错误返回首页。
 
-## 日常更新
-
-改 `index.html` 后 push 到 `main`，GitHub Actions 会自动重新部署。内容更新时同步：
-
-1. 更新页面内的「更新日志 / 核对日期」
-2. 按 `docs/维护清单.md` 复查受影响板块的外链与价格
-3. 失效方案不要直接删，标注「已失效 + 日期 + 原因」，方便老用户对照
+更多收录检查见 [SEO 部署清单](docs/SEO-DEPLOY.md)。

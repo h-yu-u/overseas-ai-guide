@@ -1,44 +1,41 @@
-# 海外AI注册攻略
+# 海外 AI 注册攻略
 
-面向国内用户的海外 AI 注册与充值攻略站。直接按板块查，不做选型向导。
+[打开 useoverseas.com](https://useoverseas.com/) · [按材料筛选](https://useoverseas.com/#finder) · [搜索报错](https://useoverseas.com/#lookup) · [提交纠错](https://github.com/h-yu-u/overseas-ai-guide/issues/new?template=correction.yml)
 
-## 板块
+面向中文用户的海外 AI 注册、订阅与报错指南。先核对平台的地区和账号要求，再判断手头材料是否匹配，避免为不适用的方案提前付款。
 
-- **Claude** — 注册、验证、订阅与充值方式
-- **GPT** — ChatGPT 注册、Plus / Pro 订阅与充值方式
-- **Gemini** — Google 账号、Gemini Advanced / Google One 路线
-- **Grok** — 注册、SuperGrok 等档位与充值方式
-- **Muse** — 注册入口、地区与邀请码说明
-- **U卡** — 虚拟卡平台现状、开卡充值流程、费用与资金风险
-- **礼品卡** — Apple / Google Play 礼品卡购买、区服匹配与兑换
+- **按材料查缺口**　例如[只选 Claude](https://useoverseas.com/?ai=claude#finder)查看各方案缺什么。资格由读者自行核对，风险项单独展示。
+- **按报错查原因**　在首页搜索 `insufficient_quota` 或“收不到码”，可跨板块查找相关文章。
+- **按板块浏览**　[Claude](https://useoverseas.com/claude/) · [GPT](https://useoverseas.com/gpt/) · [Gemini](https://useoverseas.com/gemini/) · [Grok](https://useoverseas.com/grok/) · [Muse](https://useoverseas.com/muse/) · [U卡](https://useoverseas.com/u-card/) · [礼品卡](https://useoverseas.com/gift-card/) · [手机卡](https://useoverseas.com/sim-card/)
 
-每个板块包含：具体注册方式指南、充值支付方式、注意事项，以及筛选后的攻略站点（标注更新日期与利益相关）。
+筛选和搜索在浏览器内完成。选中的平台和材料类型会写入地址，分享前可点“清空重选”。搜索词和资格确认不写入网址。请勿在搜索框或公开 Issue 中输入密码、验证码、证件或完整账号信息。
 
-## 编辑原则
+## 如何核对
 
-1. **先检索、去重、过滤，再收录。** 网上同类教程大量重复，本站只保留去重后的方案类型和少数值得看的攻略站。
-2. **标注时效。** 每条方案和每个外链站点都标注更新/核对日期；已停服的平台（如部分 U 卡）和过时说法明确划掉，不悄悄删除。
-3. **标注利益相关。** 带代充、推广、邀请码的来源必须标明，推荐结论与商业关系分开写。
-4. **不收录高风险渠道。** 合租、共享号、成品号不作为推荐方案。
-5. **价格以标注日期为准。** 未亲自下单实测的价格会注明来源与日期，不冒充实测。
+本站整理公开信息，未亲自下单实测，不提供代充。产品条款以官方页面为准，价格以结账页为准。保留失效案例和来源利益关系，社区反馈不能用来推断普遍成功率。已整理的部分规则见[核对台账](docs/claim-ledger.csv)，查证方法见[研究手册](docs/RESEARCH.md)。
 
-## 本地预览
+## 本地预览与更新
 
-纯静态站点，无构建步骤。把 `index.html` 放在仓库根目录后，任意静态服务器即可预览：
+静态文件已提交，预览无需安装项目依赖。在仓库根目录运行以下命令，访问 http://127.0.0.1:8000/ 。
 
 ```bash
-python3 -m http.server 8000
-# 打开 http://localhost:8000
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-## 部署
+- 首页 `index.html` 是板块及文章正文的编辑入口。保留已有文章的 `id` 和 `data-post`，确保旧链接有效。
+- `finder.mjs` 保存匹配规则、风险项和搜索逻辑。`docs/claim-ledger.csv` 中的规则按帖子编号显示在核对记录里。
+- 修改文章或台账后，使用 Node.js 22 运行同步脚本，连同生成的板块页、文章页和站点地图一起提交。不要直接修改派生页面或 `data-generated` 区块。
 
-见 [DEPLOY.md](DEPLOY.md)（GitHub Pages）。
+```bash
+node scripts/sync.mjs
+node scripts/sync.mjs --check
+node --test tests/guide.test.mjs
+```
 
-## 纠错与贡献
+详情见[贡献指南](CONTRIBUTING.md)、[维护清单](docs/维护清单.md)与[部署说明](DEPLOY.md)。
 
-发现方案失效、价格变化、平台停服，请提 Issue，见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+## 授权
 
-## 免责声明
+© 2026 h-yu-u。站点代码（含 HTML 模板、CSS、JavaScript、同步脚本和测试）采用 [MIT](LICENSE)。站内原创文章及板块原创文字采用 [CC BY 4.0](LICENSE-CONTENT.txt)，包括嵌入 HTML 的原文。转载请署名、链接原文和许可，并注明所作修改。
 
-本站为信息整理，不构成购买建议。各平台的地区支持、价格与风控政策随时变化，请以官方页面为准；使用第三方充值、虚拟卡等渠道前请自行评估账号与资金风险。
+署名示例：[海外 AI 注册攻略](https://useoverseas.com/) · h-yu-u · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。转载具体文章时请链接该文章。第三方引用、商标、截图及外链内容依各自权利人的授权使用。
