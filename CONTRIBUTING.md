@@ -85,4 +85,8 @@ node scripts/indexnow.mjs --before origin/main --dry-run  # 和 main 相比哪�
 
 首次接入或怀疑漏推时，在 GitHub 的 Actions 页面手动运行「通知搜索引擎重新抓取（IndexNow）」并勾选「推送全部地址」。平时不要全量推送，重复推送没变的页面没有用。
 
+### 访问统计
+
+访问统计用 Cloudflare Web Analytics 的自动设置：Cloudflare 在返回页面时注入统计脚本，仓库里没有这段脚本，数据在 Cloudflare 后台的 Web Analytics 里看。它不用 cookie，不上报网址里 `?` 和 `#` 后面的筛选选项和搜索词。不要给 HTML 加 `Cache-Control: no-transform`，否则 Cloudflare 不再注入，统计会悄悄中断。装了广告拦截器、或连不上 `static.cloudflareinsights.com` 的访问不会被统计，数字偏低是正常的。
+
 请确认有权提交相关内容，代码按 MIT、原创文章按 CC BY 4.0 提供。第三方材料只引用必要信息并附来源。
