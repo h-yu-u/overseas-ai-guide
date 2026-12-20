@@ -1,17 +1,17 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light dark">
-<title>Grok 绑卡被拒先停手：重复尝试的风险｜UseOverseas</title><meta name="description" content="Stripe 拒付是 Grok 社区最高频问题：IP、卡发卡国、账单地址不一致是主因，连续换卡重试会触发账号级锁定。部分用户反馈网页结账时可见支付宝，尚缺直接官方依据，详见整理帖 43。"><link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="canonical" href="https://useoverseas.com/grok/grok-card-declined-cooldown-alipay/"><meta property="og:title" content="Grok 绑卡被拒先停手：重复尝试风险与支付宝入口反馈"><meta property="og:description" content="Stripe 拒付是 Grok 社区最高频问题：IP、卡发卡国、账单地址不一致是主因，连续换卡重试会触发账号级锁定。部分用户反馈网页结账时可见支付宝，尚缺直接官方依据，详见整理帖 43。"><meta property="og:url" content="https://useoverseas.com/grok/grok-card-declined-cooldown-alipay/"><meta property="og:type" content="article">
+<title>Grok 绑卡被拒先停手：重复尝试的风险｜UseOverseas</title><meta name="description" content="付款被 Stripe 拒绝是 Grok 社区最常见的问题，主因是出口 IP、卡的发卡国、账单地址三者不一致；连续换卡重试会触发账号级锁定。有用户反馈网页结账时能看到支付宝，目前缺少直接的官方依据，见整理帖 43。"><link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="canonical" href="https://useoverseas.com/grok/grok-card-declined-cooldown-alipay/"><meta property="og:title" content="Grok 绑卡被拒：先停手冷却，再查 IP、发卡国和账单地址"><meta property="og:description" content="付款被 Stripe 拒绝是 Grok 社区最常见的问题，主因是出口 IP、卡的发卡国、账单地址三者不一致；连续换卡重试会触发账号级锁定。有用户反馈网页结账时能看到支付宝，目前缺少直接的官方依据，见整理帖 43。"><meta property="og:url" content="https://useoverseas.com/grok/grok-card-declined-cooldown-alipay/"><meta property="og:type" content="article">
 <meta property="og:image" content="https://useoverseas.com/assets/og/grok.png?v=3f3f0b7f3f">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Grok 注册与订阅 · UseOverseas">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5f6">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1215">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link rel="stylesheet" href="/assets/site.css?v=eabae415e2">
+<link rel="stylesheet" href="/assets/site.css?v=f30aad8fa2">
 <script src="/assets/site.js?v=1f796fbc41" defer></script>
 <link rel="alternate" type="application/rss+xml" title="UseOverseas 更新" href="/feed.xml">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Grok 绑卡被拒先停手：重复尝试风险与支付宝入口反馈","description":"Stripe 拒付是 Grok 社区最高频问题：IP、卡发卡国、账单地址不一致是主因，连续换卡重试会触发账号级锁定。部分用户反馈网页结账时可见支付宝，尚缺直接官方依据，详见整理帖 43。","inLanguage":"zh-CN","mainEntityOfPage":"https://useoverseas.com/grok/grok-card-declined-cooldown-alipay/","articleSection":"Grok 注册与订阅","dateModified":"2026-12-20"}</script></head><body>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Grok 绑卡被拒：先停手冷却，再查 IP、发卡国和账单地址","description":"付款被 Stripe 拒绝是 Grok 社区最常见的问题，主因是出口 IP、卡的发卡国、账单地址三者不一致；连续换卡重试会触发账号级锁定。有用户反馈网页结账时能看到支付宝，目前缺少直接的官方依据，见整理帖 43。","inLanguage":"zh-CN","mainEntityOfPage":"https://useoverseas.com/grok/grok-card-declined-cooldown-alipay/","articleSection":"Grok 注册与订阅","dateModified":"2026-12-20"}</script></head><body>
 <header class="top"><div class="top-inner">
 <a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="16" stroke="currentColor" stroke-width="7"/><circle cx="32" cy="32" r="5" fill="currentColor"/></svg></span><span class="brand-name">UseOverseas<small>海外 AI 开通指南</small></span></a>
 <nav class="nav" aria-label="板块"><a href="/claude/">Claude</a><a href="/gpt/">GPT</a><a href="/gemini/">Gemini</a><a href="/grok/" aria-current="true">Grok</a><a href="/muse/">Muse</a><a href="/u-card/">U卡</a><a href="/gift-card/">礼品卡</a><a href="/sim-card/">手机卡</a></nav>
@@ -20,18 +20,22 @@
 <main class="read" id="main">
 <nav class="crumbs" aria-label="位置"><a href="/">首页</a><span aria-hidden="true">/</span><a href="/grok/">Grok 注册与订阅</a><span aria-hidden="true">/</span><span>整理帖 19</span></nav>
 <article class="post" id="grok-card-declined-cooldown-alipay" aria-labelledby="grok-card-declined-cooldown-alipay-title">
-<h1 id="grok-card-declined-cooldown-alipay-title">Grok 绑卡被拒先停手：重复尝试风险与支付宝入口反馈</h1>
+<h1 id="grok-card-declined-cooldown-alipay-title">Grok 绑卡被拒：先停手冷却，再查 IP、发卡国和账单地址</h1>
 <p class="byline"><span>整理帖 19</span><span><time datetime="2026-12-20">2026-12-20</time> 核对 · 社区反馈截至 11-27</span><span>公开资料整理，本站未下单实测</span></p>
-<div class="verdict"><span class="verdict-label">先说结论</span>Stripe 拒付是 Grok 社区最高频问题：IP、卡发卡国、账单地址不一致是主因，连续换卡重试会触发账号级锁定。部分用户反馈网页结账时可见支付宝，尚缺直接官方依据，详见整理帖 <a href="/grok/grok-alipay-payment-availability/" aria-label="整理帖 43 · Grok 网页结账有支付宝吗：官方清单已列">43</a>。</div>
+<p class="for-whom"><b>写给：</b>Grok 绑卡被拒，或在等支付宝通道的人</p>
+<div class="verdict"><span class="verdict-label">先说结论</span>付款被 Stripe 拒绝是 Grok 社区最常见的问题，主因是出口 IP、卡的发卡国、账单地址三者不一致；连续换卡重试会触发账号级锁定。有用户反馈网页结账时能看到支付宝，目前缺少直接的官方依据，见整理帖 <a href="/grok/grok-alipay-payment-availability/" aria-label="整理帖 43 · Grok 网页结账有支付宝吗：官方清单已列">43</a>。</div>
 <a href="/?ai=grok#finder" class="finder-link">按我的材料查 Grok 开通条件 →</a>
-<h2>关键步骤与条件</h2>
-<ul><li>被拒后<b>停手冷却</b>：5 分钟内连续换卡尝试超过 3 次可能触发反欺诈锁定，之后真卡也付不过；冷却 24 小时再试是卖家帖给的经验值。</li><li>自查三一致：出口 IP 地区、卡发卡国、账单地址地区尽量对齐；免 KYC 虚拟卡 BIN 段多已被拉黑。</li><li>国内卡套 Google Play 订阅有成功个例（农行 Visa），也有 OR-FGEMF-86 等报错个例，结果因账号而异。</li><li>新版联合订阅代办可能要交 SSO 登录凭据，与旧版 userId 不是一回事，交凭据前按交密码同级风险评估。</li></ul>
-<h2>避坑与边界</h2>
-<ul><li>低价区（印区等）价格已上调，旧帖里的印区低价多是存量续费价，新用户别按此预算。</li><li>支付宝入口只在 grok.com 网页订阅，App 内购与 API 充值都不走支付宝；结账页没显示就说明当前账号/地区不在开放范围，刷新换浏览器不一定有用。</li><li>卖家帖的地区价格洼地结论带自家代充利益，只取拒付排查逻辑。</li></ul>
+<h2>先看是哪种失败</h2>
+<div class="tbl"><table><thead><tr><th>你看到的</th><th>多半是</th><th>怎么做</th></tr></thead><tbody><tr><td data-label="你看到的">一付款就被拒</td><td data-label="多半是">出口 IP 地区、卡的发卡国、账单地址地区不一致</td><td data-label="怎么做">三者尽量对齐后再试</td></tr><tr><td data-label="你看到的">连续换卡后，真卡也付不过</td><td data-label="多半是">触发了反欺诈锁定：5 分钟内连续换卡尝试超过 3 次就可能触发</td><td data-label="怎么做">停手，冷却 24 小时再试（卖家帖给的经验值）</td></tr><tr><td data-label="你看到的">用免 KYC 虚拟卡被拒</td><td data-label="多半是">这类卡的 BIN 段多已被拉黑</td><td data-label="怎么做">换卡，别在这类卡上反复试</td></tr><tr><td data-label="你看到的">国内卡套 Google Play 订阅报 OR-FGEMF-86 等错误</td><td data-label="多半是">结果因账号而异：有成功个例（农行 Visa），也有报错个例</td><td data-label="怎么做">别反复试，换别的付款方式</td></tr><tr><td data-label="你看到的">结账页看不到支付宝</td><td data-label="多半是">当前账号或地区不在开放范围</td><td data-label="怎么做">刷新、换浏览器不一定有用；支付宝只在 grok.com 网页订阅时出现</td></tr></tbody></table></div>
+<h2>按顺序排查</h2>
+<ol><li>被拒后先停手，不要马上换卡重试。</li><li>自查三项是否一致：出口 IP 地区、卡的发卡国、账单地址地区。</li><li>冷却 24 小时后再试一次。<span class="stuck">这是卖家帖给的经验值，不是官方规则。</span></li><li>想用支付宝，只在 grok.com 网页结账时找。<span class="stuck">App 内购和 API 充值都不走支付宝。</span></li></ol>
+<h2>别做这些</h2>
+<ul><li><b>别连续换卡重试</b>：会触发账号级锁定，之后真卡也付不过。</li><li><b>别按旧帖的低价区价格做预算</b>：印区等低价区价格已上调，旧帖里的印区低价多是存量续费价。</li><li><b>别轻易交登录凭据</b>：新版联合订阅代办可能要交 SSO 登录凭据，和旧版只交 userId 不是一回事，按交密码同级的风险看待。</li><li><b>别信卖家帖里的「地区价格洼地」</b>：这类结论带自家代充利益，只参考它的排查思路。</li></ul>
+<h2>还是不行</h2>
+<ul><li><b>换付款方式</b>：国内卡套 Google Play 订阅有成功个例，但结果因账号而异。</li><li><b>等支付宝通道</b>：开放情况见整理帖 <a href="/grok/grok-alipay-payment-availability/" aria-label="整理帖 43 · Grok 网页结账有支付宝吗：官方清单已列">43</a>。</li></ul>
 <h2>评论反馈</h2>
-<p>Grok 风控被普遍认为比 Claude 松，争议主要在支付通道而非封号；试用优惠（7 天/3 个月）触发条件因设备与账号而异。（Linux.do / V2EX，2026-10 至 11 月）</p>
-<h2>适合谁</h2>
-<p>绑卡被拒、或在等支付宝通道的人；先冷却自查，别连环重试。</p>
+<p>Grok 的风控普遍被认为比 Claude 松，争议主要在支付通道，而不是封号；试用优惠（7 天 / 3 个月）的触发条件因设备和账号而异。（Linux.do / V2EX，2026-10 至 11 月）</p>
+
 <section class="sources" aria-labelledby="grok-card-declined-cooldown-alipay-sources">
 <h2 id="grok-card-declined-cooldown-alipay-sources">来源与核对</h2>
 <p>付款前请核对平台支持地区与账号资格；用户反馈只代表对应日期与条件。</p>
@@ -43,7 +47,7 @@
 </article>
 <section class="more" aria-labelledby="grok-card-declined-cooldown-alipay-more">
 <h2 id="grok-card-declined-cooldown-alipay-more">接着读</h2>
-<ol class="post-rows"><li><a href="/grok/grok-x-premium-subscription-api/"><span class="pr-no">32</span><span><span class="pr-title">Grok 与 X Premium 已合并成 The X Subscription：旧 SuperGrok、商店内购、API 别混账</span><span class="pr-verdict">2026-10-12 起新用户只有 The X Subscription：Free / Plus $8 / Premium $30 / Super $100 / Ultra $200（年付 $80/$300/$1,000/$2,000），一个周额度池覆盖 Grok、Grok Bot、Grok Build 与 X Premium 权益。旧 SuperGrok/X Premium 存量继续用，切换不可逆；xAI API 单独按 token 计费。</span></span><span class="pr-date">2026-12-20 核对</span></a></li><li><a href="/grok/grok-alipay-payment-availability/"><span class="pr-no">43</span><span><span class="pr-title">Grok 网页结账有支付宝吗？用户反馈不一，适用范围待核实</span><span class="pr-verdict">两篇第三方教程提到支付宝，尚缺可复核的官方原文。不同账号反馈不一，以自己的网页结账页为准，不要提前付费给第三方。</span></span><span class="pr-date">2026-12-20 核对</span></a></li><li><a href="/grok/grok-card-declined-insufficient-balance-tax/"><span class="pr-no">44</span><span><span class="pr-title">Grok 绑卡被拒最大原因不是风控是余额不足：标价不含税，按含税价加缓冲留钱</span><span class="pr-verdict">第三方卡商交易数据显示，Grok 结账被拒的最大单一原因是卡内余额不够这一笔，远超风控拦截。Plus $8 至少留 $9，Premium $30 首月半价 $15、次月起按 $30+税+$1 留钱。</span></span><span class="pr-date">2026-12-20 核对</span></a></li></ol>
+<ol class="post-rows"><li><a href="/grok/grok-x-premium-subscription-api/"><span class="pr-no">32</span><span><span class="pr-title">Grok 与 X Premium 已合并成 The X Subscription：旧 SuperGrok、商店内购、API 别混账</span><span class="pr-verdict">2026-10-12 起新用户只有 The X Subscription：Free / Plus $8 / Premium $30 / Super $100 / Ultra $200（年付 $80/$300/$1,000/$2,000），一个周额度池覆盖 Grok、Grok Bot、Grok Build 与 X Premium 权益。旧 SuperGrok/X Premium 存量继续用，切换不可逆；xAI API 单独按 token 计费。</span></span><span class="pr-date">2026-12-20 核对</span></a></li><li><a href="/grok/grok-alipay-payment-availability/"><span class="pr-no">43</span><span><span class="pr-title">Grok 网页结账有支付宝吗？用户反馈不一，适用范围待核实</span><span class="pr-verdict">两篇第三方教程提到支付宝，尚缺可复核的官方原文。不同账号反馈不一，以自己的网页结账页为准，不要提前付费给第三方。</span></span><span class="pr-date">2026-12-20 核对</span></a></li><li><a href="/grok/grok-card-declined-insufficient-balance-tax/"><span class="pr-no">44</span><span><span class="pr-title">Grok 绑卡被拒，最常见是余额不够：标价不含税，按含税价留钱</span><span class="pr-verdict">据一家虚拟卡商的交易数据（2026-08 至 11 月样本），Grok 结账被拒最常见的原因是卡里余额不够付这一笔，远多于风控拦截。Plus $8 至少留 $9；Premium $30 首月半价 $15，次月起按 $30 + 税 + $1 留钱。</span></span><span class="pr-date">2026-12-20 核对</span></a></li></ol>
 </section>
 </main>
 <footer class="site-footer">© 2026 h-yu-u · 原创文章按 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 授权，第三方材料另计 · <a href="https://github.com/h-yu-u/overseas-ai-guide">GitHub / MIT 代码</a> · <a href="/feed.xml">RSS 订阅</a> · 访问统计用 Cloudflare Web Analytics，不用 cookie，不记录筛选和搜索内容</footer>

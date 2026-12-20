@@ -76,6 +76,25 @@ function linkPostNumbers(html) {
 // U卡、礼品卡、手机卡板块的文章：短标题只提到一个平台时预选它（如整理帖 50 讲 Claude 被封后的礼品卡余额）。
 // 用短标题不用完整标题：完整标题会顺带提平台（整理帖 25「港卡……过不了 Claude」），文章本身并不只讲它。
 const PLATFORM_NAMES = {claude:/claude/i, gpt:/chatgpt|gpt|codex/i, gemini:/gemini/i, grok:/grok/i, muse:/muse/i};
+// 正文表格：外面包一层可横向滚动的容器，单元格带上所在列的表头，窄屏时 CSS 把每行排成一张小卡片。
+// 作者只写普通的 <table><thead>…</thead><tbody>…</tbody></table>。
+function enhanceTables(html) {
+  return html.replace(/<table>([\s\S]*?)<\/table>/g, (whole, inner) => {
+    const head = inner.match(/<thead>\s*<tr>([\s\S]*?)<\/tr>\s*<\/thead>/);
+    assert(head, "正文表格需要 <thead> 表头");
+    const labels = [...head[1].matchAll(/<th>([\s\S]*?)<\/th>/g)].map(match => plainText(match[1]));
+    const body = inner.replace(/<tr>([\s\S]*?)<\/tr>/g, (row, cells) => {
+      if (cells.includes("<th>")) return row;
+      let i = 0;
+      const out = cells.replace(/<td>/g, () => `<td data-label="${escape(labels[i++] ?? "")}">`);
+      assert.equal(i, labels.length, `表格「${labels.join(" / ")}」有一行的列数和表头不一致`);
+      return `<tr>${out}</tr>`;
+    });
+    return `<div class="tbl"><table>${body}</table></div>`;
+  });
+}
+const plainText = html => html.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+
 // 多个来源逐条列出；原来几个链接首尾相连，看起来像一条长链接。
 function sourceList(post) {
   const links = post.sourceLinks.match(/<a\b[^>]*>.*?<\/a>/g) || [];
@@ -216,18 +235,17 @@ ${rest}
       assert(posts.has(id), `接着读引用未知文章 ${id}`);
       return posts.get(id);
     }) : [...items.slice(i + 1), ...items.slice(0, i)].slice(0, 3);
-    const sections = post.sections.map(([heading, list]) => `<h2>${heading}</h2>\n${list}`).join("\n");
+    const sections = post.sections.map(([heading, content]) => `<h2>${heading}</h2>\n${enhanceTables(content)}`).join("\n");
     page({...post, current:key, inBoard:true}, linkify(`<nav class="crumbs" aria-label="位置"><a href="/">首页</a><span aria-hidden="true">/</span><a href="${board.path}">${board.title}</a><span aria-hidden="true">/</span><span>整理帖 ${post.number}</span></nav>
 <article class="post" id="${post.id}" aria-labelledby="${post.id}-title">
 <h1 id="${post.id}-title">${post.titleHtml}</h1>
 <p class="byline"><span>整理帖 ${post.number}</span><span>${post.meta}</span><span>公开资料整理，本站未下单实测</span></p>
-<div class="verdict"><span class="verdict-label">先说结论</span>${linkPostNumbers(post.verdict)}</div>
+${post.forWhom ? `<p class="for-whom"><b>写给：</b>${linkPostNumbers(post.forWhom)}</p>\n` : ""}<div class="verdict"><span class="verdict-label">先说结论</span>${linkPostNumbers(post.verdict)}</div>
 ${finderLink(board, post)}
 ${linkPostNumbers(sections)}
 <h2>评论反馈</h2>
 <p>${linkPostNumbers(post.feedback)}</p>
-<h2>适合谁</h2>
-<p>${linkPostNumbers(post.fit)}</p>
+${post.fit ? `<h2>适合谁</h2>\n<p>${linkPostNumbers(post.fit)}</p>` : ""}
 <section class="sources" aria-labelledby="${post.id}-sources">
 <h2 id="${post.id}-sources">来源与核对</h2>
 <p>付款前请核对平台支持地区与账号资格；用户反馈只代表对应日期与条件。</p>
