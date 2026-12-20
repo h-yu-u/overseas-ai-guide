@@ -29,4 +29,23 @@
 
 ## 提交修改
 
-从首页正文、筛选规则或[台账](docs/claim-ledger.csv)改起，按 [README](README.md) 重新生成并检查页面。请确认有权提交相关内容，代码按 MIT、原创文章按 CC BY 4.0 提供。第三方材料只引用必要信息并附来源。
+页面由源文件生成，改完要重新生成。需要 Node.js 22，不用安装其他依赖。
+
+| 要改什么 | 改哪里 |
+| --- | --- |
+| 板块要点、文章正文 | `src/index.html`。保留已有文章的 `id` 和 `data-post`，旧链接 `/#文章id`、`/#post-NN` 靠它们跳转 |
+| 筛选规则、风险提示 | `finder.mjs` |
+| 已核对的规则与来源 | [`docs/claim-ledger.csv`](docs/claim-ledger.csv)，按文章编号显示在文末「核对记录」 |
+| 样式、明暗切换 | `assets/site.css`、`assets/site.js` |
+
+改完后重新生成并检查：
+
+```bash
+node scripts/sync.mjs
+node scripts/sync.mjs --check
+node --test tests/guide.test.mjs
+```
+
+首页、板块页、文章页、404、`search.json` 和 `sitemap.xml` 都由 `scripts/sync.mjs` 生成，和源文件一起提交，不要手改。本地预览：在仓库根目录运行 `python3 -m http.server 8000 --bind 127.0.0.1`，打开 http://127.0.0.1:8000/ 。PR 会由 GitHub Actions 运行同样的检查。
+
+请确认有权提交相关内容，代码按 MIT、原创文章按 CC BY 4.0 提供。第三方材料只引用必要信息并附来源。

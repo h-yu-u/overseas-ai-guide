@@ -102,7 +102,7 @@ evidence_score, conflict_note, source_urls, source_label, post_ids`。
 
 每行一条规则，字段中使用中文逗号，不使用英文逗号、双引号或换行。`source_urls` 填主要依据的 HTTPS 地址，`source_label` 写明来源，`post_ids` 用空格分隔编号（例如 `06 14`）。`first_seen` 记录首次入账日期。未核实的样本数或未评分的字段留空。官方规则按原文核对，支持数只计算该条已核对来源，不能解释为成功案例数。社区经验按上文评分。
 
-运行 `node scripts/sync.mjs` 将记录关联到首页与独立文章。改动状态时同步检查正文和 `finder.mjs`，避免把有争议或已失效的方案列为推荐。
+运行 `node scripts/sync.mjs` 将记录关联到对应的独立文章页。改动状态时同步检查正文和 `finder.mjs`，避免把有争议或已失效的方案列为推荐。
 
 ## 8. 更新节奏与触发器
 

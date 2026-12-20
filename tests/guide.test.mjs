@@ -1,13 +1,18 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { PLANS, CAUTIONS, LABELS, matchPlans, searchArticles, selectionURL } from "../finder.mjs";
+import { PLANS, CAUTIONS, LABELS, BOARD_PATHS, boardPath, matchPlans, searchArticles, selectionURL } from "../finder.mjs";
 
 const read = path => readFileSync(new URL("../" + path, import.meta.url), "utf8");
+// src/index.html 是正文来源；index.html 等页面由 scripts/sync.mjs 生成。
+const source = read("src/index.html");
 const home = read("index.html");
+const index = JSON.parse(read("search.json"));
 const pages = [...read("sitemap.xml").matchAll(/<loc>https:\/\/useoverseas.com(\/[^<]*)<\/loc>/g)]
   .map(match => match[1]);
-const articles = [...home.matchAll(/<article class="mini" id="([^"]+)" data-post="post-(\d+)"(.*?)<\/article>/gs)];
+const file = path => path === "/404.html" ? "404.html" : path.slice(1) + "index.html";
+const articles = [...source.matchAll(/<article class="mini" id="([^"]+)" data-post="post-(\d+)"(.*?)<\/article>/gs)];
 
 test("未勾选时不推送路线，只选 Claude 时按真实缺口展示", () => {
   assert(Object.values(matchPlans([], [])).every(items => !items.length));
@@ -62,43 +67,86 @@ test("每个材料都有匹配用途，所有筛选目标都属于对应板块",
   assert.deepEqual(new Set(values), new Set(used));
   assert.deepEqual(new Set(values), new Set(Object.keys(LABELS)));
   for (const plan of [...PLANS,...CAUTIONS]) {
-    const panel = home.split('id="panel-' + plan.board + '"')[1].split("</section>")[0];
+    const panel = source.split('id="panel-' + plan.board + '"')[1].split("</section>")[0];
     assert(panel.includes('id="' + plan.post + '"'), plan.post);
   }
 });
 
 test("报错全文搜索不区分大小写，多个关键词须全部命中", () => {
-  const data = articles.map(([,id,,html]) => ({
-    id, title:html.match(/<h3.*?>(.*?)<\/h3>/)[1], text:html.replace(/<[^>]*>/g,"").toLowerCase()
-  }));
-  assert.equal(searchArticles(data, "  PLUS   insufficient_QUOTA ")[0].id, "chatgpt-plus-api-insufficient-quota");
-  assert.deepEqual(searchArticles(data, " "), []);
-  assert.deepEqual(searchArticles(data, "不存在的报错000000"), []);
+  assert.equal(searchArticles(index, "  PLUS   insufficient_QUOTA ")[0].id, "chatgpt-plus-api-insufficient-quota");
+  assert.deepEqual(searchArticles(index, " "), []);
+  assert.deepEqual(searchArticles(index, "不存在的报错000000"), []);
+});
+
+test("首页只放摘要，全文在板块页和文章页，搜索索引覆盖全部文章", () => {
+  assert(!home.includes("<article ") && !home.includes('class="digest-grid"'));
+  assert.equal(index.length, articles.length);
+  for (const [, id, n] of articles) {
+    const entry = index.find(item => item.id === id);
+    assert(entry && entry.n === n && pages.includes(entry.path), id);
+  }
+  for (const key of Object.keys(BOARD_PATHS)) {
+    const panel = home.split(`id="panel-${key}"`)[1].split("</section>")[0];
+    const rows = panel.match(/<li><a href="\/[^"]+\/"/g)?.length ?? 0;
+    assert(rows >= 1 && rows <= 4, key);
+    assert(panel.includes(`href="${boardPath(key)}"`), key);
+  }
+  const text = home.replace(/<head>[\s\S]*?<\/head>|<script[\s\S]*?<\/script>/g, "")
+    .replace(/<[^>]+>/g, "").replace(/\s+/g, "");
+  assert(text.length < 10000, `首页可见文字 ${text.length} 字`);
+});
+
+test("每页首屏绘制前应用外观选择，带三态切换，样式地址随内容变化", () => {
+  const hash = path => createHash("sha256").update(readFileSync(new URL("../" + path, import.meta.url))).digest("hex").slice(0, 10);
+  for (const path of [...pages, "/404.html"]) {
+    const html = read(file(path));
+    const head = html.split("</head>")[0];
+    const init = head.indexOf('localStorage.getItem("theme")');
+    assert(init > 0 && init < head.indexOf("/assets/site.css"), path);
+    assert(head.includes(`/assets/site.css?v=${hash("assets/site.css")}"`), path);
+    assert(head.includes(`/assets/site.js?v=${hash("assets/site.js")}"`), path);
+    assert.equal(html.match(/data-theme-set="(system|light|dark)"/g)?.length, 3, path);
+    assert(html.includes("data-theme-cycle"), path);
+    // 只允许 <noscript> 里的兜底样式，其余样式统一走 site.css。
+    assert.doesNotMatch(html.replace(/<noscript>[\s\S]*?<\/noscript>/g, ""), /fonts\.googleapis|<style>/, path);
+  }
+  // 跟随系统的深色与手动选择的深色必须是同一套变量。
+  const css = read("assets/site.css");
+  const vars = pattern => css.match(pattern)[1].replace(/\s+/g, "");
+  assert.equal(vars(/:root:not\(\[data-theme="light"\]\)\{([^}]*)\}/), vars(/:root\[data-theme="dark"\]\{([^}]*)\}/));
 });
 
 test("站点地图、文章与板块一致，内链有效，纠错地址不带筛选状态", () => {
   assert.equal(new Set(pages).size, pages.length);
   assert.equal(pages.length, 1 + 8 + articles.length);
-  assert.equal((home.match(/issues\/new\?template=correction/g) || []).length, articles.length);
+  let articlePages = 0;
   for (const path of pages) {
-    const html = read(path.slice(1)+"index.html");
+    const html = read(file(path));
     assert.equal(html.match(/<h1\b/g)?.length, 1, path);
     assert(html.includes(`rel="canonical" href="https://useoverseas.com${path}"`), path);
     assert.doesNotMatch(html, /(?:改区|改 Play 区).{0,5}12 个月|12 个月冷却期/);
-    for (const [,url] of html.matchAll(/<a href="(\/[^"]+)"/g)) assert(pages.includes(url), url);
+    for (const [,url] of html.matchAll(/<a href="(\/[^"]*)"/g)) {
+      const [target, id] = url.split("#");
+      assert(pages.includes(target), url);
+      if (id) assert(read(file(target)).includes(`id="${id}"`), url);
+    }
     for (const [,id] of html.matchAll(/<a href="#([^"]+)"/g)) assert(html.includes('id="'+id+'"'), id);
     for (const [,data] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(data);
     if (path === "/") continue;
     assert(!html.includes('class="site-mini"'));
     assert(!html.includes('<h3 class="post-title"'));
+    assert.match(html, new RegExp(`<a href="/${path.split("/")[1]}/" aria-current="(page|true)">`), path);
     if (!html.includes("<article ")) continue;
-    const issue = html.match(/href="(https:\/\/github.com\/[^"]+\/issues\/new[^"]+)"/)[1];
-    const params = new URL(issue.replaceAll("&amp;", "&")).searchParams;
+    articlePages++;
+    const issues = [...html.matchAll(/href="(https:\/\/github.com\/[^"]+\/issues\/new[^"]+)"/g)];
+    assert.equal(issues.length, 1, path);
+    const params = new URL(issues[0][1].replaceAll("&amp;", "&")).searchParams;
     assert.deepEqual([...params.keys()], ["template","title"]);
     assert(params.get("title").includes(path.split("/")[2]));
   }
-  assert.match(home, /至少等.{0,1} 90 天/);
-  assert.match(home, /12 个月仅能换组一次/);
+  assert.equal(articlePages, articles.length);
+  assert.match(source, /至少等.{0,1} 90 天/);
+  assert.match(source, /12 个月仅能换组一次/);
 });
 
 test("404 页不进站点地图、不被收录，站内链接有效", () => {
@@ -110,13 +158,13 @@ test("404 页不进站点地图、不被收录，站内链接有效", () => {
   for (const [,url] of html.matchAll(/<a href="(\/[^"]*)"/g)) {
     const [path, id] = url.split("#");
     assert(pages.includes(path), url);
-    if (id) assert(home.includes(`id="${id}"`), url);
+    if (id) assert(read(file(path)).includes(`id="${id}"`), url);
   }
 });
 
 test("部署时不发布仓库元数据、文档、脚本和测试", () => {
   const ignored = read(".assetsignore").split("\n").map(line => line.trim());
-  for (const entry of [".git", ".github", "docs", "scripts", "tests", "wrangler.jsonc", "*.md"]) {
+  for (const entry of [".git", ".github", "docs", "scripts", "src", "tests", "wrangler.jsonc", "*.md"]) {
     assert(ignored.includes(entry), entry);
   }
 });
