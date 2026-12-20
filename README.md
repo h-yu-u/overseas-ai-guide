@@ -1,6 +1,6 @@
 # UseOverseas · 海外 AI 开通指南
 
-**[useoverseas.com](https://useoverseas.com/)**
+**[useoverseas.com](https://useoverseas.com/)** · [RSS 订阅](https://useoverseas.com/feed.xml)
 
 面向中文用户的海外 AI 注册、订阅与报错指南。付款前先核对平台的地区与账号要求，再判断手头材料能走哪条路，避免为不适用的方案提前花钱。
 

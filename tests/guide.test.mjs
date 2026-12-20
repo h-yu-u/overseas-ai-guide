@@ -12,6 +12,8 @@ const index = JSON.parse(read("search.json"));
 const pages = [...read("sitemap.xml").matchAll(/<loc>https:\/\/useoverseas.com(\/[^<]*)<\/loc>/g)]
   .map(match => match[1]);
 const file = path => path === "/404.html" ? "404.html" : path.slice(1) + "index.html";
+// 站内链接只能指向站点地图里的页面，或页脚的 RSS 订阅地址。
+const linkable = path => pages.includes(path) || path === "/feed.xml";
 const articles = [...source.matchAll(/<article class="mini" id="([^"]+)" data-post="post-(\d+)"(.*?)<\/article>/gs)];
 
 test("未勾选时不推送路线，只选 Claude 时按真实缺口展示", () => {
@@ -134,6 +136,29 @@ test("标题不超过约 32 个汉字宽，分享卡片用所属板块的 1200×
   }
 });
 
+test("RSS 按核对日期列出全部文章，地址有效、编号不重复，每页声明订阅地址", () => {
+  const feed = read("feed.xml");
+  assert.doesNotMatch(feed, /&(?!amp;|lt;|gt;)/);
+  const items = [...feed.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(match => match[1]);
+  assert.equal(items.length, articles.length);
+  const field = (item, tag) => item.match(new RegExp(`<${tag}[^>]*>([^<]*)</${tag}>`))[1];
+  const guids = items.map(item => field(item, "guid"));
+  assert.equal(new Set(guids).size, guids.length);
+  const times = items.map(item => Date.parse(field(item, "pubDate")));
+  assert(times.every(Number.isFinite));
+  assert.deepEqual(times, [...times].sort((a, b) => b - a));
+  for (const item of items) {
+    const link = field(item, "link");
+    assert(pages.includes(link.replace("https://useoverseas.com", "")), link);
+    assert.match(field(item, "guid"), new RegExp(`^${link}#\\d{4}-\\d{2}-\\d{2}$`));
+  }
+  assert(feed.includes(`<lastBuildDate>${field(items[0], "pubDate")}</lastBuildDate>`));
+  for (const path of [...pages, "/404.html"]) {
+    const html = read(file(path));
+    assert(html.includes('<link rel="alternate" type="application/rss+xml"') && html.includes('<a href="/feed.xml">'), path);
+  }
+});
+
 test("站点地图、文章与板块一致，内链有效，纠错地址不带筛选状态", () => {
   assert.equal(new Set(pages).size, pages.length);
   assert.equal(pages.length, 1 + 8 + articles.length);
@@ -145,7 +170,7 @@ test("站点地图、文章与板块一致，内链有效，纠错地址不带�
     assert.doesNotMatch(html, /(?:改区|改 Play 区).{0,5}12 个月|12 个月冷却期/);
     for (const [,url] of html.matchAll(/<a href="(\/[^"]*)"/g)) {
       const [target, id] = url.split("#");
-      assert(pages.includes(target), url);
+      assert(linkable(target), url);
       if (id) assert(read(file(target)).includes(`id="${id}"`), url);
     }
     for (const [,id] of html.matchAll(/<a href="#([^"]+)"/g)) assert(html.includes('id="'+id+'"'), id);
@@ -175,7 +200,7 @@ test("404 页不进站点地图、不被收录，站内链接有效", () => {
   assert.equal(html.match(/<h1\b/g)?.length, 1);
   for (const [,url] of html.matchAll(/<a href="(\/[^"]*)"/g)) {
     const [path, id] = url.split("#");
-    assert(pages.includes(path), url);
+    assert(linkable(path), url);
     if (id) assert(read(file(path)).includes(`id="${id}"`), url);
   }
 });
