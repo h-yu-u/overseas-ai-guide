@@ -46,9 +46,31 @@
 ```bash
 node scripts/sync.mjs
 node scripts/sync.mjs --check
-node --test tests/guide.test.mjs
+node --test tests/guide.test.mjs tests/source-check.test.mjs
 ```
 
 首页、板块页、文章页、404、`search.json` 和 `sitemap.xml` 都由 `scripts/sync.mjs` 生成，和源文件一起提交，不要手改。本地预览：在仓库根目录运行 `python3 -m http.server 8000 --bind 127.0.0.1`，打开 http://127.0.0.1:8000/ 。PR 会由 GitHub Actions 运行同样的检查。
+
+### 来源核对
+
+改了价格、日期、天数这类数字，或者每月维护时，运行：
+
+```bash
+node scripts/check-sources.mjs            # 全站
+node scripts/check-sources.mjs --post 06  # 只查一篇；--board gemini 只查一个板块
+```
+
+脚本会抓取每篇文章引用的来源，加上台账里关联到这篇的来源，检查正文、板块要点和「帮我选」里带单位的数字（价格、百分比、天数、容量、倍数、日期）能不能在来源里找到。来源里换一种写法也认，比如 `$19.99` 对 `US$19.99/month`、`90 天` 对 `90 days`、`约 ¥134` 对 `¥134.44`。新文章按现有结构写就会自动纳入，不用另外登记。
+
+报告打印在终端，同时保存到 `.cache/source-report.md`；`.cache/source-report.json` 里还记录了每个数字是在哪个来源找到的。来源页缓存 24 小时，`--refresh` 全部重新抓取，`--offline` 只用缓存。`.cache/` 不提交也不部署。这个脚本要联网，不进 CI。
+
+| 报告分类 | 怎么处理 |
+| --- | --- |
+| 找不到出处的数字 | 打开来源核对。来源换了说法就改正文；数字来自别处就补上那个来源；核实不了就删掉具体数字，改成「以结算页为准」这类说法。人工核对过、但脚本读不到的（截图、要登录的页面），写进 `docs/claim-ledger.csv`，状态为「有效」的台账记录脚本也认 |
+| 读不了的来源 | 有人机验证（如 Linux.do）或靠脚本加载的页面，脚本不会绕过，请人工打开核对；失效的来源换掉或删掉 |
+| 来源跳转到其他网站 | 原文可能已下线或被换成广告页，打开确认 |
+| 超过 30 天未核对 | 安排重新核对，核对完再改核对日期（`--stale-days` 可改天数） |
+
+「找到」只说明来源里出现了同样的数字和单位，不保证说的是同一件事。重要的价格请对照 JSON 里记录的来源点开确认。
 
 请确认有权提交相关内容，代码按 MIT、原创文章按 CC BY 4.0 提供。第三方材料只引用必要信息并附来源。

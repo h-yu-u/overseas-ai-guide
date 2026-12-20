@@ -17,6 +17,7 @@
 | L5 卖家页 | 代充、发卡、U卡推广页 | 在售状态、标价、档位变化 | 任何「推荐」结论（利益相关） |
 
 原则：L5 只当价格探针；L4 只当骨架，必须用 L2/L3 的近期反馈校准后才能写进帖子。
+来源核对脚本（§8）只判断数字在不在来源里，不区分层级：只在 L5 卖家页找到的价格，正文写成「某平台标价（日期）」，不写成市场价。
 
 ## 2. 查询矩阵（每板块 × 意图，中英文各查一轮）
 
@@ -29,13 +30,14 @@ refund, shutdown, price increase, invite code, supported countries。
 
 - Claude：`Claude 封号 申诉` / `Claude subscription card declined` / `Claude KYC 验证`
 - GPT：`ChatGPT Plus 绑卡被拒` / `ChatGPT 代充 暗改区` / `ChatGPT 续费失败`
-- Gemini：`Gemini Advanced 礼品卡 风控` / `Google Play 换区 订阅` / `Gemini 家庭组 封`
-- Grok：`Grok SuperGrok 绑卡` / `Grok 支付宝 订阅` / `xAI card declined`
+- Gemini：`Google AI Pro 礼品卡 风控` / `Google Play 换区 订阅` / `Gemini 家庭组 封`
+- Grok：`X Subscription Grok 绑卡` / `Grok 支付宝 订阅` / `xAI card declined`
 - Muse：`Muse 邀请码 48小时` / `Muse 港台 注册` / `Muse invite code region`
 - U卡：`U卡 关户 盗刷` / `虚拟卡 停服` / `prepaid card BIN blocked Stripe`
 - 礼品卡：`Apple 礼品卡 黑卡 封号` / `礼品卡 跨区 兑换失败` / `Google Play gift card region lock`
-
 - 手机卡：`giffgaff 漫游` / `Tello 保号` / `SMS verification not received`
+
+产品改名后哨兵查询用现名；旧名（`Gemini Advanced`、`SuperGrok`）只用来找需要标注过期的旧教程。
 
 平台限定语法（示例，按平台调整）：
 `site:x.com`、`site:reddit.com`、`site:v2ex.com`、`site:linux.do`、`site:bilibili.com`、
@@ -106,23 +108,26 @@ evidence_score, conflict_note, source_urls, source_label, post_ids`。
 
 ## 8. 更新节奏与触发器
 
-- **每月**：重跑 §2 哨兵查询；复核价格/档位/停服状态；台账中 `last_verified` 超过 90 天的主张降级为「存疑」。
+- **每月**：重跑 §2 哨兵查询；运行 `node scripts/check-sources.mjs --refresh`，按报告复核价格、档位、停服状态和来源链接，再按 `docs/维护清单.md` 逐项勾选。
+  两个期限：帖子核对日期超过 30 天的重新核对；台账 `last_verified` 超过 90 天、复核不了的主张降级为「存疑」。两者都会列在核对报告里。
 - **事件触发**（不等月度）：官方宣布地区开放/涨价/新档位、某支付平台停服或关户潮、
   社区出现集中封号反馈（48 小时内 ≥3 个独立来源）——当天核对并更新对应帖子。
-- **每次更新**：改帖子正文 + 台账 `last_verified` + 在帖子内标注「更新于 YYYY-MM-DD」，
-  不另设更新日志模块（已按产品决定移除尾部模块）。
+- **每次更新**：改帖子正文 + 台账 `last_verified` + 帖子的核对日期（`<time datetime>`）。
+  改错字不动核对日期：RSS 按核对日期推送更新。不另设更新日志模块（已按产品决定移除尾部模块）。
 
 ---
 
-## 7. 当前执行规则（2026-12-20 起，与每日任务指令同步）
+## 9. 当前执行规则（2026-12-20 起，与每日任务指令同步）
 
 ### 数据与代码边界
 - 数据源：`src/index.html`（保留文章 id / data-post / data-short-title）、`docs/claim-ledger.csv`、`finder.mjs` 方案映射数据。
-- 禁止改 UI/构建代码：`assets/site.css`、`assets/site.js`、`assets/og/`、`scripts/sync.mjs`、`scripts/og-images.mjs`、`wrangler.jsonc`、`_headers`、`.assetsignore`。
+- 禁止改 UI、构建与检查代码：`assets/site.css`、`assets/site.js`、`assets/og/`、`scripts/`（含 `sync.mjs`、`og-images.mjs`、`check-sources.mjs` 和 `lib/`）、`tests/`、`.github/`、`wrangler.jsonc`、`_headers`、`.assetsignore`、`.gitignore`。
 - 首页、板块页、文章页、404、search.json、sitemap.xml、feed.xml 由 `node scripts/sync.mjs` 生成，不手改派生页。
 - 新增/改标题文章必须写 `data-short-title`（只用原标题已有事实）；分享图按所属板块自动引用。
 - 核对日期只在实质更新或重新核对时更新，改错字不更新日期，避免 RSS 重复推送。
 - 已删的无出处 Gemini 价格（¥138/¥58/¥69）无新来源不得写回；所有价格必须有出处与日期。
+- 核对报告列为「找不到出处」的数字，修正前不得复制到其他文章、板块要点或 `finder.mjs`：同一个数字常被抄到多处，¥138 就曾出现在 6 处。
+- 有人机验证的来源（如 Linux.do）脚本不绕过，需人工打开核对。核对后，官方规则或证据评分 ≥5（§5）的主张写进台账，状态为「有效」的台账记录脚本会认；不足 5 分的只写「有反馈称」。
 
 ### 核心实体清单（每次检索先对照，停服/暂停保留状态，不得默默删除）
 - Claude：支持地区、Free/Pro/Max/Ultra、Claude Code、API Console、Apple/Google 内购、Stripe 拒付、手机号/KYC、封号申诉。
@@ -140,7 +145,10 @@ evidence_score, conflict_note, source_urls, source_label, post_ids`。
 - 只进观察名单：单一案例、卖家宣传、无日期转载、评论冲突未决。
 
 ### PR 交叉验证流程（禁止直接推 main）
-1. 同步最新 main，只改数据，跑 `node scripts/sync.mjs`、`--check`、`node --test tests/guide.test.mjs`。
-2. 推 `daily/YYYY-MM-DD` 分支开 PR，描述写清改动篇目、每条新主张的证据链接与核对日期。
+1. 同步最新 main，只改数据，跑 `node scripts/sync.mjs`、`--check`、`node --test tests/guide.test.mjs tests/source-check.test.mjs`，
+   再跑 `node scripts/check-sources.mjs --post <改动编号>`；改了板块要点或 `finder.mjs` 时改用 `--board <板块>`。
+2. 推 `daily/YYYY-MM-DD` 分支开 PR，描述写清改动篇目、每条新主张的证据链接与核对日期，并贴核对报告的摘要。
+   改动篇目不得新增「找不到出处」的数字；存量问题另外列出，不混进当天的数据改动。
 3. 独立审查逐条核：来源支撑、日期、单一案例/卖家宣传误写、核心实体遗漏、生成页一致性、误改 UI、短标题与 feed 条目。
+   脚本只检查「数字 + 单位」有没有出现在来源里，审查重点放在它查不到的地方：数字说的是不是同一件事、没有数字的结论、被拦截来源里的说法。
 4. 站点维护者确认后才合并；合并后验证首页、改动文章页与 feed.xml。
