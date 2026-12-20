@@ -1,10 +1,10 @@
-# 海外AI注册攻略 SEO / AI 检索与 Cloudflare 部署清单
+# UseOverseas SEO / AI 检索与 Cloudflare 部署清单
 
 当前域名为 `useoverseas.com`。部署步骤见 [DEPLOY.md](../DEPLOY.md)。
 
 ## 核心判断
-首页和独立页面由同一份正文同步维护。
-- 首页 `/`：八板块入口 + 按已有材料筛选
+首页和独立页面由同一份正文（`src/index.html`）同步生成。
+- 首页 `/`：八板块要点与摘要 + 按已有材料筛选 + 站内搜索（全文在板块页和文章页）
 - 板块页 `/claude/` `/gpt/` `/gemini/` `/grok/` `/muse/` `/u-card/` `/gift-card/` `/sim-card/`
 - 帖子页 `/u-card/bybit-card-china-registration-subscription/` `/gift-card/claude-pro-apple-gift-card-in-app-purchase/` 等，一篇一个 URL、一个搜索意图
 - 筛选结果不做索引页（参数页 canonical 回首页，避免重复页）

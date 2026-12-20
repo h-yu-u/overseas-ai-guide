@@ -114,6 +114,11 @@ export const CAUTIONS = [
 ];
 
 
+// 板块目录与文章地址；生成脚本和首页脚本共用，保证筛选结果、搜索结果与静态页一致。
+export const BOARD_PATHS = {claude:"claude",gpt:"gpt",gemini:"gemini",grok:"grok",muse:"muse",ucard:"u-card",gift:"gift-card",sim:"sim-card"};
+export const boardPath = board => `/${BOARD_PATHS[board]}/`;
+export const postPath = (board, id) => boardPath(board) + id + "/";
+
 export function matchPlans(ais, have, confirmedFor = "") {
   const selected = new Set(have);
   const groups = { confirmed: [], pending: [], missing: [], risks: [] };

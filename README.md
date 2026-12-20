@@ -1,41 +1,60 @@
-# 海外 AI 注册攻略
+# UseOverseas · 海外 AI 开通指南
 
-[打开 useoverseas.com](https://useoverseas.com/) · [按材料筛选](https://useoverseas.com/#finder) · [搜索报错](https://useoverseas.com/#lookup) · [提交纠错](https://github.com/h-yu-u/overseas-ai-guide/issues/new?template=correction.yml)
+**[useoverseas.com](https://useoverseas.com/)**
 
-面向中文用户的海外 AI 注册、订阅与报错指南。先核对平台的地区和账号要求，再判断手头材料是否匹配，避免为不适用的方案提前付款。
+面向中文用户的海外 AI 注册、订阅与报错指南。付款前先核对平台的地区与账号要求，再判断手头材料能走哪条路，避免为不适用的方案提前花钱。
 
-- **按材料查缺口**　例如[只选 Claude](https://useoverseas.com/?ai=claude#finder)查看各方案缺什么。资格由读者自行核对，风险项单独展示。
-- **按报错查原因**　在首页搜索 `insufficient_quota` 或“收不到码”，可跨板块查找相关文章。
-- **按板块浏览**　[Claude](https://useoverseas.com/claude/) · [GPT](https://useoverseas.com/gpt/) · [Gemini](https://useoverseas.com/gemini/) · [Grok](https://useoverseas.com/grok/) · [Muse](https://useoverseas.com/muse/) · [U卡](https://useoverseas.com/u-card/) · [礼品卡](https://useoverseas.com/gift-card/) · [手机卡](https://useoverseas.com/sim-card/)
+![UseOverseas 首页](docs/images/home.png)
 
-筛选和搜索在浏览器内完成。选中的平台和材料类型会写入地址，分享前可点“清空重选”。搜索词和资格确认不写入网址。请勿在搜索框或公开 Issue 中输入密码、验证码、证件或完整账号信息。
+## 按材料查缺口
 
-## 如何核对
+勾选手头已有的账号、支付方式和手机卡，右侧实时列出能走的路线、还缺哪几样、付款前要核对什么，不推荐的做法单独列为风险提示。只勾选「有没有」，不需要填写任何账号信息。[试试只选 Claude →](https://useoverseas.com/?ai=claude#finder)
 
-本站整理公开信息，未亲自下单实测，不提供代充。产品条款以官方页面为准，价格以结账页为准。保留失效案例和来源利益关系，社区反馈不能用来推断普遍成功率。已整理的部分规则见[核对台账](docs/claim-ledger.csv)，查证方法见[研究手册](docs/RESEARCH.md)。
+![按材料筛选](docs/images/finder.png)
 
-## 本地预览与更新
+## 结论先行的文章
 
-静态文件已提交，预览无需安装项目依赖。在仓库根目录运行以下命令，访问 http://127.0.0.1:8000/ 。
+每篇整理帖先给结论，再写关键步骤、避坑边界和评论反馈，文末附来源与核对日期。遇到报错可以直接在首页搜索原文，例如 `insufficient_quota`、「收不到码」。浅色、深色和手机上都好读。
 
-```bash
-python3 -m http.server 8000 --bind 127.0.0.1
-```
+![文章页 · 深色](docs/images/article-dark.png)
 
-- 首页 `index.html` 是板块及文章正文的编辑入口。保留已有文章的 `id` 和 `data-post`，确保旧链接有效。
-- `finder.mjs` 保存匹配规则、风险项和搜索逻辑。`docs/claim-ledger.csv` 中的规则按帖子编号显示在核对记录里。
-- 修改文章或台账后，使用 Node.js 22 运行同步脚本，连同生成的板块页、文章页、404 页和站点地图一起提交。推送和 PR 会由 GitHub Actions 运行同步检查与测试。不要直接修改派生页面或 `data-generated` 区块。
+<p align="center">
+  <img src="docs/images/mobile-home.png" width="280" alt="手机首页">
+  &nbsp;&nbsp;
+  <img src="docs/images/mobile-article-dark.png" width="280" alt="手机文章页 · 深色">
+</p>
 
-```bash
-node scripts/sync.mjs
-node scripts/sync.mjs --check
-node --test tests/guide.test.mjs
-```
+## 八个板块
 
-详情见[贡献指南](CONTRIBUTING.md)、[维护清单](docs/维护清单.md)与[部署说明](DEPLOY.md)。
+| 板块 | 覆盖内容 |
+| --- | --- |
+| [Claude](https://useoverseas.com/claude/) | Pro / Max、Claude Code、API Console、商店内购、KYC 与封号申诉 |
+| [GPT](https://useoverseas.com/gpt/) | ChatGPT Go / Plus / Pro、Codex、API、手机号验证、代充风险 |
+| [Gemini](https://useoverseas.com/gemini/) | Google AI Plus / Pro / Ultra、Google One、Play 区与礼品卡、家庭组 |
+| [Grok](https://useoverseas.com/grok/) | X Premium、The X Subscription、旧 SuperGrok 存量、API |
+| [Muse](https://useoverseas.com/muse/) | Meta Muse 开放地区、年龄验证、邀请码兑换 |
+| [U卡](https://useoverseas.com/u-card/) | Bybit、Bitget Wallet、Gate、OKX、Binance、RedotPay 等加密卡的大陆新户状态与订阅适用性 |
+| [礼品卡](https://useoverseas.com/gift-card/) | Apple / Google Play 礼品卡各区购买、兑换与黑卡风险 |
+| [手机卡](https://useoverseas.com/sim-card/) | 接码平台与海外手机卡（giffgaff、Tello、Ultra、港卡）注册验证 |
+
+## 我们怎么核对
+
+- 整理公开资料，未亲自下单实测。不卖代充，不索取任何登录凭据。
+- 条款以官方页面为准，价格以结账页为准，每篇文章标注核对日期。
+- 用户反馈只代表对应日期与条件，不据此推断成功率。失效案例和来源的利益关系照实保留。
+- 已核对的规则记录在[核对台账](docs/claim-ledger.csv)，查证方法见[研究手册](docs/RESEARCH.md)。
+
+## 纠错与补充来源
+
+价格变了、方案失效、链接打不开，或者你有更可靠的来源，欢迎提交：
+
+- **[纠错 / 补充来源](https://github.com/h-yu-u/overseas-ai-guide/issues/new?template=correction.yml)**：指出哪篇文章、哪句话过时了
+- **[推荐新方案](https://github.com/h-yu-u/overseas-ai-guide/issues/new?template=new-method.yml)**：本站还没收录的开通方式或攻略站
+
+请附上官方链接、脱敏截图或带日期的实测结果；推荐的渠道和你有利益关系（代充、推广、邀请码）要说明。不要公开验证码、账号、证件或订单号。想直接改正文提 PR，见[贡献指南](CONTRIBUTING.md)。
 
 ## 授权
 
-© 2026 h-yu-u。站点代码（含 HTML 模板、CSS、JavaScript、同步脚本和测试）采用 [MIT](LICENSE)。站内原创文章及板块原创文字采用 [CC BY 4.0](LICENSE-CONTENT.txt)，包括嵌入 HTML 的原文。转载请署名、链接原文和许可，并注明所作修改。
+站点代码采用 [MIT](LICENSE)，站内原创文章采用 [CC BY 4.0](LICENSE-CONTENT.txt)，第三方引用、商标、截图及外链内容归各自权利人所有。转载请署名并链接原文，例如：[UseOverseas](https://useoverseas.com/) · h-yu-u · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
 
-署名示例：[海外 AI 注册攻略](https://useoverseas.com/) · h-yu-u · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。转载具体文章时请链接该文章。第三方引用、商标、截图及外链内容依各自权利人的授权使用。
+© 2026 h-yu-u
