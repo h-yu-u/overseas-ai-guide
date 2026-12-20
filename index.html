@@ -26,7 +26,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5f6">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1215">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link rel="stylesheet" href="/assets/site.css?v=3a4d18ae9b">
+<link rel="stylesheet" href="/assets/site.css?v=cce975357f">
 <script src="/assets/site.js?v=1f796fbc41" defer></script>
 <link rel="alternate" type="application/rss+xml" title="UseOverseas 更新" href="/feed.xml">
 <meta property="og:image" content="https://useoverseas.com/assets/og/site.png?v=94861204e1">
@@ -286,6 +286,7 @@ for (const tab of tabs) panels[tab.dataset.board] = document.getElementById("pan
 const BOARD_TITLES = {claude:"Claude 注册充值",gpt:"GPT（ChatGPT）注册充值",gemini:"Gemini 注册充值",grok:"Grok 注册充值",muse:"Muse 注册充值",ucard:"U卡（虚拟卡 / 交易所卡）",gift:"礼品卡（Apple / Google Play）",sim:"手机卡（接码平台 / 海外手机卡）"};
 const BOARD_ALIAS = {"u-card":"ucard","chatgpt":"gpt","gift-card":"gift","phone-card":"sim","sim-card":"sim"};
 const SITE_TITLE = document.title;
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)");
 
 function selectBoard(name, focus) {
   if (!panels[name]) name = "claude";
@@ -296,9 +297,9 @@ function selectBoard(name, focus) {
     panels[tab.dataset.board].hidden = !on;
     if (!on) continue;
     if (focus) tab.focus();
-    // 窄屏标签横向滚动，选中项滚到可见处。
+    // 窄屏标签横向滚动，选中项平滑滚到可见处；系统要求减少动态效果时直接定位。
     const list = tab.parentElement;
-    list.scrollLeft += tab.getBoundingClientRect().left - list.getBoundingClientRect().left - 16;
+    list.scrollBy({left: tab.getBoundingClientRect().left - list.getBoundingClientRect().left - 16, behavior: REDUCED.matches ? "auto" : "smooth"});
   }
   document.title = BOARD_TITLES[name] + "｜" + SITE_TITLE;
   history.replaceState(null, "", location.pathname + location.search + "#" + name);

@@ -32,7 +32,7 @@
 
 /* 基础 */
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--header-h) + 12px)}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-padding-top:calc(var(--header-h) + 12px)}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.8}
 a{color:var(--accent);text-underline-offset:3px}
@@ -40,6 +40,8 @@ b,strong{font-weight:600}
 h1,h2,h3,h4{margin:0;font-weight:700;line-height:1.4}
 p{margin:0}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+/* 触屏点按：不出系统灰色高亮（见 html），不等双击缩放判定；悬停样式都包在 (hover:hover) 里，点完不会停在悬停态 */
+a,button,label,summary,input{touch-action:manipulation}
 .mono,code{font-family:var(--mono)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 main{overflow-wrap:anywhere}
@@ -58,17 +60,17 @@ body>.wrap,body>.read{flex:1 0 auto;width:100%}
 .brand-name small{font-size:12px;font-weight:400;line-height:1.3;letter-spacing:0;color:var(--ink3)}
 .nav{display:flex;gap:2px;flex:1 1 auto;min-width:0}
 .nav a{padding:8px 10px;border-radius:8px;color:var(--ink2);text-decoration:none;font-size:14px;line-height:1.4;white-space:nowrap}
-.nav a:hover{color:var(--ink);background:var(--s2)}
+@media (hover:hover){.nav a:hover{color:var(--ink);background:var(--s2)}}
 .nav a[aria-current]{color:var(--accent);background:var(--asoft);font-weight:600}
 .tools{display:flex;align-items:center;gap:10px;margin-left:auto;flex:none}
 .search-link{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid var(--line);
   border-radius:999px;color:var(--ink2);text-decoration:none;font-size:14px;line-height:1}
-.search-link:hover{color:var(--ink);border-color:var(--ink3)}
+@media (hover:hover){.search-link:hover{color:var(--ink);border-color:var(--ink3)}}
 .search-link svg,.theme-cycle svg{width:16px;height:16px;flex:none}
 .theme{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--chip)}
 .theme button{min-height:34px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:var(--ink2);
   font:inherit;font-size:13px;line-height:1;cursor:pointer}
-.theme button:hover{color:var(--ink)}
+@media (hover:hover){.theme button:hover{color:var(--ink)}}
 .theme button[aria-pressed="true"]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgb(0 0 0 / .12)}
 .theme-cycle{display:none;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:999px;
   background:var(--surface);color:var(--ink2);font:inherit;font-size:13px;line-height:1;cursor:pointer}
@@ -102,7 +104,7 @@ body>.wrap,body>.read{flex:1 0 auto;width:100%}
 /* 面包屑与正文 */
 .crumbs{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:14px;line-height:1.6;color:var(--ink3)}
 .crumbs a{color:var(--ink3)}
-.crumbs a:hover{color:var(--accent)}
+@media (hover:hover){.crumbs a:hover{color:var(--accent)}}
 .read h1{margin:16px 0 12px;font-size:32px;line-height:1.35;letter-spacing:-.01em}
 .read h2{margin:40px 0 12px;font-size:22px}
 .read ul,.read ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px}
@@ -134,7 +136,7 @@ body>.wrap,body>.read{flex:1 0 auto;width:100%}
   font-size:15px;line-height:1.7;color:var(--ink2)}
 .pr-board{display:block;margin-top:2px;font-size:13px;color:var(--ink3)}
 .post-rows .pr-date{padding-top:3px;font-size:13px;line-height:1.6;color:var(--ink3);white-space:nowrap}
-.post-rows a:hover .pr-title{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+@media (hover:hover){.post-rows a:hover .pr-title{color:var(--accent);text-decoration:underline;text-underline-offset:3px}}
 .more .post-rows a{grid-template-columns:minmax(0,1fr)}
 .more .pr-no,.more .pr-date{display:none}
 @media (max-width:640px){
@@ -191,7 +193,7 @@ body>.wrap,body>.read{flex:1 0 auto;width:100%}
   font-size:14px;color:var(--ink2)}
 #hits a{display:block;padding:10px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px;line-height:1.6}
 #hits a:first-of-type{margin-top:8px}
-#hits a:hover{color:var(--accent)}
+@media (hover:hover){#hits a:hover{color:var(--accent)}}
 #hits small{display:block;font-size:13px;color:var(--ink3)}
 .notice{margin-top:12px;font-size:14px;line-height:1.7;color:var(--ink2)}
 .method{margin-top:6px;font-size:14px;line-height:1.7;color:var(--ink2)}
@@ -214,11 +216,10 @@ body>.wrap,body>.read{flex:1 0 auto;width:100%}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid var(--line);
   border-radius:999px;background:var(--surface);color:var(--ink);font-size:15px;line-height:1.4;cursor:pointer;
-  user-select:none;-webkit-tap-highlight-color:transparent}
+  user-select:none}
 .chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.chip:hover{border-color:var(--ink3)}
+@media (hover:hover){.chip:hover{border-color:var(--ink3)}}
 .chip.on,.chip:has(input:checked){background:var(--accent);border-color:var(--accent);color:var(--on)}
-.chip.on::before,.chip:has(input:checked)::before{content:"✓";font-weight:700}
 .chip:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
 #confirmation{font-size:14px;color:var(--ink2)}
 #confirmation input{accent-color:var(--accent)}
@@ -226,7 +227,7 @@ body>.wrap,body>.read{flex:1 0 auto;width:100%}
 .f-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .btn{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:999px;
   background:var(--surface);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;text-decoration:none}
-.btn:hover{border-color:var(--ink3)}
+@media (hover:hover){.btn:hover{border-color:var(--ink3)}}
 .f-privacy{font-size:13px;line-height:1.7;color:var(--ink3)}
 .f-privacy b{color:var(--warn)}
 .f-side{padding:24px 28px 28px;background:var(--s2);border-left:1px solid var(--line)}
@@ -248,7 +249,7 @@ body>.wrap,body>.read{flex:1 0 auto;width:100%}
 .r-card dt{margin-top:6px;font-size:13px;color:var(--ink3)}
 .r-card dd{margin:0}
 .r-go a{display:inline-flex;align-items:center;min-height:40px;margin-top:4px;font-size:15px;font-weight:600;text-decoration:none}
-.r-go a:hover{text-decoration:underline}
+@media (hover:hover){.r-go a:hover{text-decoration:underline}}
 .f-jump{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;gap:12px;
   padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line);
   box-shadow:0 -4px 16px rgb(0 0 0 / .08)}
@@ -271,10 +272,12 @@ body>.wrap,body>.read{flex:1 0 auto;width:100%}
 /* 首页：八大板块 */
 #boards{margin-top:48px}
 #boards>h2{font-size:22px}
-.boards{display:flex;gap:8px;margin-top:16px;padding-bottom:4px;overflow-x:auto;scrollbar-width:thin}
+/* 标签栏横向滑动：隐藏滚动条（手机上滑动时会冒出深色横线），滑到头不带动整页 */
+.boards{display:flex;gap:8px;margin-top:16px;padding-bottom:4px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+.boards::-webkit-scrollbar{display:none}
 .board-btn{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);
   border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
-.board-btn:hover{border-color:var(--ink3)}
+@media (hover:hover){.board-btn:hover{border-color:var(--ink3)}}
 .b-dot{width:10px;height:10px}
 .board-btn[aria-selected="true"]{background:var(--asoft);border-color:var(--accent);color:var(--accent);font-weight:600}
 .guide-panel{margin-top:16px;padding:28px 32px;border:1px solid var(--line);border-radius:16px;background:var(--surface);
@@ -282,7 +285,7 @@ body>.wrap,body>.read{flex:1 0 auto;width:100%}
 .guide-panel[hidden]{display:none}
 .guide-panel .post-rows{max-width:880px}
 .panel-more a{font-size:15px;font-weight:600;text-decoration:none}
-.panel-more a:hover{text-decoration:underline}
+@media (hover:hover){.panel-more a:hover{text-decoration:underline}}
 @media (max-width:640px){
   #boards{margin-top:40px}
   .guide-panel{padding:20px 16px;border-radius:14px}
