@@ -1,0 +1,43 @@
+name: 通知搜索引擎重新抓取（IndexNow）
+
+# 站点地图的日期变了（新文章或核对日期更新）才运行：等 Cloudflare 部署完成，再把变化的页面推给 Bing 等搜索引擎。
+on:
+  push:
+    branches: [main]
+    paths: [sitemap.xml]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: 推送站点地图里的全部地址（只在首次接入时用一次）
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: 等部署完成后推送有变化的页面
+        env:
+          BEFORE: ${{ github.event.before }}
+          ALL: ${{ inputs.all }}
+        run: |
+          if [ "$ALL" = "true" ]; then
+            node scripts/indexnow.mjs --all --wait
+          else
+            if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then BEFORE="HEAD^"; fi
+            node scripts/indexnow.mjs --before "$BEFORE" --wait
+          fi

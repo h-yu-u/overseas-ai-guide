@@ -224,7 +224,17 @@ ${feed.map(post => `<item>
 </rss>
 `);
 
-const urls = [...pages.keys()].filter(file => file.endsWith("index.html")).map(file => `  <url><loc>${origin}/${file.slice(0, -10)}</loc><lastmod>${modified}</lastmod><changefreq>daily</changefreq></url>`);
+// 站点地图日期：文章用核对日期，板块页取板块内最新一篇，首页取全站最新。日期不准搜索引擎会整体忽略它，
+// IndexNow 推送也靠它判断哪些页面变了。changefreq 搜索引擎不采用，不再输出。
+const latest = dates => dates.reduce((a, b) => (a > b ? a : b));
+const lastmod = new Map([["/", latest([modified, ...[...posts.values()].map(post => post.date)])]]);
+for (const board of boards) lastmod.set(board.path, latest(board.posts.map(post => post.date)));
+for (const post of posts.values()) lastmod.set(post.path, post.date);
+const urls = [...pages.keys()].filter(file => file.endsWith("index.html")).map(file => {
+  const path = "/" + file.slice(0, -10);
+  assert(/^\d{4}-\d{2}-\d{2}$/.test(lastmod.get(path)), `站点地图缺少日期 ${path}`);
+  return `  <url><loc>${origin}${path}</loc><lastmod>${lastmod.get(path)}</lastmod></url>`;
+});
 pages.set("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.join("\n")}
