@@ -43,7 +43,7 @@ const postItem = post => {
   const ledger = ledgerFor([post.number]);
   return {kind: "post", short: `整理帖 ${post.number}`, label: `整理帖 ${post.number} · ${post.shortTitle}`, path: post.path,
     board: post.board.key, number: post.number,
-    clauses: [post.titleHtml, post.verdict, ...post.sections.map(([, list]) => list), post.fit ?? post.forWhom].flatMap(htmlToClauses),
+    clauses: [post.titleHtml, post.verdict, ...post.sections.map(([, list]) => list), post.forWhom].flatMap(htmlToClauses),
     urls: unique([...links(post.sourceLinks), ...ledger.map(record => record.source_urls)]), ledger: ledger.map(record => record.claim)};
 };
 const postItems = [...posts.values()].map(postItem);

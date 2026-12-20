@@ -161,7 +161,7 @@ test("文章类型模板：小标题按顺序检查，按类型写的文章有�
   for (const [type, {doc}] of Object.entries(TEMPLATES)) assert(read(doc).includes("## 正文结构"), `${type} 的文档 ${doc}`);
 
   const typed = [...source.matchAll(/<article class="mini" id="([\w-]+)" data-post="post-(\d+)"[^>]* data-type="(\w+)"/g)];
-  assert(typed.length >= 1, "至少有一篇按类型写的文章");
+  assert.equal(typed.length, articles.length, "每篇文章都要写 data-type");
   for (const [, id, n, type] of typed) {
     const html = read(file(index.find(p => p.n === n).path));
     const article = html.split('<article class="post"')[1].split('<section class="sources"')[0];
@@ -174,7 +174,6 @@ test("文章类型模板：小标题按顺序检查，按类型写的文章有�
       assert.doesNotMatch(table.replace(/<thead>[\s\S]*?<\/thead>/, ""), /<td>/, `整理帖 ${n} 每个单元格都要有列名`);
     }
   }
-  assert(typed.some(([, , n]) => n === "38"), "整理帖 38 已按报错排查模板写");
 });
 
 test("文章有多个来源时逐条列出，不再首尾相连", () => {

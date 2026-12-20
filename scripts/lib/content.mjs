@@ -8,7 +8,7 @@ export const panelPattern = /<section class="guide-panel" id="panel-(\w+)"[^>]*>
 const postPattern = /<article class="mini" id="([\w-]+)" data-post="post-(\d+)"([^>]*)>([\s\S]*?)<\/article>/g;
 
 // 文章类型与正文小标题，对应 docs/writing/ 里的五份类型文档。文章写 data-type 后按这里检查：
-// 必需的小标题都要有，顺序一致，不能出现表外的小标题。没写 data-type 的旧文章仍按两组要点 + 适合谁解析。
+// 必需的小标题都要有，顺序一致，不能出现表外的小标题。每篇都必须写 data-type。
 export const TEMPLATES = {
   howto:   {name: "开通流程", doc: "docs/writing/howto.md", sections: [["开始前确认", true], ["步骤", true], ["费用和退款", false], ["别做这些", true]]},
   fix:     {name: "报错排查", doc: "docs/writing/fix.md", sections: [["先看是哪种失败", true], ["按顺序排查", true], ["别做这些", true], ["还是不行", true]]},
@@ -61,22 +61,16 @@ export function parseContent(source, ledgerCsv) {
     const [, titleHtml] = field(/<h3 class="post-title" id="[\w-]+-title"><a href="#[\w-]+">(.*?)<\/a><\/h3>/, "标题");
     const [, verdict] = field(/<p class="digest-verdict"><b>先说结论：<\/b>(.*?)<\/p>/, "结论");
     const type = attrs.match(/ data-type="(\w+)"/)?.[1];
-    let sections, fit, forWhom;
-    if (type) {
-      // 按类型写的文章：「写给」放在结论前，正文是若干 <div class="part"><h4>小标题</h4>内容</div>。
-      // 不用 <section>：板块容器本身是 <section>，嵌套会让板块解析提前结束。
-      [, forWhom] = field(/<p class="digest-for"><b>写给：<\/b>(.*?)<\/p>/, "写给");
-      const [, body] = field(/<div class="digest-body">([\s\S]*?)<\/div>\s*<p class="feedback">/, "正文");
-      sections = [...body.matchAll(/<div class="part"><h4>(.*?)<\/h4>([\s\S]*?)<\/div>/g)].map(match => [match[1], match[2].trim()]);
-      assert.equal(body.replace(/<div class="part"><h4>.*?<\/h4>[\s\S]*?<\/div>/g, "").trim(), "", `整理帖 ${number} 正文里有小标题之外的内容`);
-      const problem = checkSections(type, sections.map(([heading]) => heading));
-      assert(!problem, `整理帖 ${number}（${TEMPLATES[type]?.name ?? type}）：${problem}，见 ${TEMPLATES[type]?.doc ?? "docs/writing/README.md"}`);
-      assert(!html.includes("<section") && !html.includes('class="digest-fit"'), `整理帖 ${number} 按类型写时用「写给」，不再写「适合谁」`);
-    } else {
-      const grid = field(/<div class="digest-grid">\s*<div><h4>(.*?)<\/h4>(<ul>[\s\S]*?<\/ul>)<\/div>\s*<div><h4>(.*?)<\/h4>(<ul>[\s\S]*?<\/ul>)<\/div>\s*<\/div>/, "要点");
-      sections = [[grid[1], grid[2]], [grid[3], grid[4]]];
-      [, fit] = field(/<p class="digest-fit"><b>适合谁：<\/b>(.*?)<\/p>/, "适合谁");
-    }
+    assert(type, `整理帖 ${number} 缺少 data-type（文章类型），见 docs/writing/README.md`);
+    // 「写给」放在结论前，正文是若干 <div class="part"><h4>小标题</h4>内容</div>。
+    // 不用 <section>：板块容器本身是 <section>，嵌套会让板块解析提前结束。
+    const [, forWhom] = field(/<p class="digest-for"><b>写给：<\/b>(.*?)<\/p>/, "写给");
+    const [, body] = field(/<div class="digest-body">([\s\S]*?)<\/div>\s*<p class="feedback">/, "正文");
+    const sections = [...body.matchAll(/<div class="part"><h4>(.*?)<\/h4>([\s\S]*?)<\/div>/g)].map(match => [match[1], match[2].trim()]);
+    assert.equal(body.replace(/<div class="part"><h4>.*?<\/h4>[\s\S]*?<\/div>/g, "").trim(), "", `整理帖 ${number} 正文里有小标题之外的内容`);
+    const problem = checkSections(type, sections.map(([heading]) => heading));
+    assert(!problem, `整理帖 ${number}（${TEMPLATES[type]?.name ?? type}）：${problem}，见 ${TEMPLATES[type]?.doc ?? "docs/writing/README.md"}`);
+    assert(!html.includes("<section"), `整理帖 ${number} 正文分段用 <div class="part">，不要用 <section>`);
     const [, feedback] = field(/<p class="feedback"><b>评论反馈汇总：<\/b>(.*?)<\/p>/, "评论反馈");
     const interest = field(/<p class="interest"><b>来源提醒：<\/b>(.*?)<\/p>/, "来源提醒", true)?.[1];
     const [, sourceLabel, sourceLinks] = field(/<div class="source-row"><span class="src-label">(.*?)：?<\/span>(.*?)<\/div>/, "来源");
@@ -87,7 +81,7 @@ export function parseContent(source, ledgerCsv) {
     // 浏览器标签和搜索结果只显示约 30 个汉字：优先用 data-short-title，没写就取标题冒号前半句。
     const shortTitle = plain(attrs.match(/ data-short-title="([^"]+)"/)?.[1] ?? title.split("：")[0]);
     return {id, number, board, type, title, shortTitle, titleHtml, meta, date, verdict, description: plain(verdict),
-      sections, feedback, fit, forWhom, interest, sourceLabel, sourceLinks,
+      sections, feedback, forWhom, interest, sourceLabel, sourceLinks,
       related, path: postPath(board.key, id), text: plain(html).toLowerCase()};
   }
 
