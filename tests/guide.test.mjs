@@ -136,6 +136,16 @@ test("标题不超过约 32 个汉字宽，分享卡片用所属板块的 1200×
   }
 });
 
+test("访问统计由 Cloudflare 自动注入：页面不自带第三方脚本，HTML 不禁止改写，页脚有说明", () => {
+  for (const path of [...pages, "/404.html"]) {
+    const html = read(file(path));
+    assert.doesNotMatch(html, /<script[^>]* src="https?:/, path);
+    assert.match(html.match(/<footer class="site-footer">.*?<\/footer>/)[0], /访问统计用 Cloudflare Web Analytics，不用 cookie/, path);
+  }
+  // Cache-Control 带 no-transform 时 Cloudflare 不再注入统计脚本，统计会静默中断。
+  assert.doesNotMatch(read("_headers"), /no-transform/);
+});
+
 test("RSS 按核对日期列出全部文章，地址有效、编号不重复，每页声明订阅地址", () => {
   const feed = read("feed.xml");
   assert.doesNotMatch(feed, /&(?!amp;|lt;|gt;)/);
