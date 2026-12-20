@@ -52,7 +52,7 @@ export const CAUTIONS = [
 {ais:["gpt"],aiName:"GPT",board:"gpt",post:"chatgpt-shared-account-price-breakdown",postLabel:"整理帖 05",title:"第三方代充到自己账号",trigger:["alipay","wechat"],
  cost:"约 ¥168–189/月",risk:"售后很窄：封号无售后、大规模掉会员无售后、退款只退平台余额；不要预付或共享登录凭据"},
 {ais:["gemini"],aiName:"Gemini",board:"gemini",post:"gemini-google-play-region-gift-card",postLabel:"整理帖 06 / 07",title:"第三方代充",trigger:["alipay","wechat"],
- cost:"Pro ¥49/月起（活动号）到官充 ¥138/月；Plus 低价档约 ¥58/月",risk:"低价档多为活动号、有封号概率；人工登录可能要求你交出凭据，请勿提供"},
+ cost:"Pro ¥49/月起（活动号），官充与 Plus 档以结算页为准",risk:"低价档多为活动号，可能被成批清退；人工登录可能要求你交出凭据，请勿提供"},
 {ais:["gemini"],aiName:"Gemini",board:"gift",post:"google-play-gift-card-gemini-region",postLabel:"整理帖 14 / 18",title:"Google Play 礼品卡自充（已降为备选）",trigger:["play_gift"],
  cost:"Plus $4.99 / Pro $19.99，扣 Play 余额",risk:"须在购卡地所属国家或地区兑换并核对币种，Play 礼品卡余额支付限制多、失败案例集中（「只能在本地使用」报错、不能叠加凑额）；不要在核对兑换和订阅条件之前买卡"},
 {ais:["grok"],aiName:"Grok",board:"grok",post:"grok-payment-overseas-card-userid",postLabel:"整理帖 09",title:"第三方自助开通的账号风险",trigger:["alipay","wechat"],

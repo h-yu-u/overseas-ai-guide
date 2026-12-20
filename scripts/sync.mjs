@@ -35,7 +35,8 @@ const siteHead = `${themeColor("light")}
 ${themeColor("dark")}
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="/assets/site.css?v=${version("assets/site.css")}">
-<script src="/assets/site.js?v=${version("assets/site.js")}" defer></script>`;
+<script src="/assets/site.js?v=${version("assets/site.js")}" defer></script>
+<link rel="alternate" type="application/rss+xml" title="${SITE} 更新" href="/feed.xml">`;
 // 分享卡片图由 scripts/og-images.mjs 生成：全站一张，每个板块一张，文章用所属板块的图。
 const shareTags = (key, alt) => `<meta property="og:image" content="${origin}/assets/og/${key}.png?v=${version(`assets/og/${key}.png`)}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${escape(alt)}">
@@ -255,6 +256,34 @@ page({title:"页面不存在", description:"没有找到这个页面，可从板
 pages.set("search.json", JSON.stringify([...posts.values()].map(post => ({
   id:post.id, n:post.number, board:post.board.name, path:post.path, title:post.title, text:post.text
 }))) + "\n");
+
+// RSS：新文章和重新核对都算一条更新。guid 带核对日期，日期变了才会再推一次，只改错字不会重复推送。
+// 列出全部文章：一次集中复核几十篇时也不会有文章被挤出订阅。日期只到月份的按当月 1 日计；
+// 时间统一取北京时间零点，保证每次生成结果一致。
+const feedDate = date => date.length === 10 ? date : `${date}-01`;
+const rfc822 = date => new Date(`${feedDate(date)}T00:00:00+08:00`).toUTCString();
+const xml = s => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+const feed = [...posts.values()].sort((a, b) => feedDate(b.date).localeCompare(feedDate(a.date)) || b.number - a.number);
+pages.set("feed.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>${SITE} · ${TAGLINE}</title>
+<link>${origin}/</link>
+<atom:link href="${origin}/feed.xml" rel="self" type="application/rss+xml"/>
+<description>海外 AI 注册、订阅与报错整理：新文章与重新核对，按核对日期排列。</description>
+<language>zh-CN</language>
+<lastBuildDate>${rfc822(feed[0].date)}</lastBuildDate>
+${feed.map(post => `<item>
+<title>${xml(post.title)}</title>
+<link>${origin}${post.path}</link>
+<guid isPermaLink="false">${origin}${post.path}#${feedDate(post.date)}</guid>
+<pubDate>${rfc822(post.date)}</pubDate>
+<category>${xml(post.board.title)}</category>
+<description>${xml(post.description)}</description>
+</item>`).join("\n")}
+</channel>
+</rss>
+`);
 
 const urls = [...pages.keys()].filter(file => file.endsWith("index.html")).map(file => `  <url><loc>${origin}/${file.slice(0, -10)}</loc><lastmod>${modified}</lastmod><changefreq>daily</changefreq></url>`);
 pages.set("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
