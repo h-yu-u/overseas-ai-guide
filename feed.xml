@@ -24,12 +24,12 @@
 <description>2026-11-17 至 21 日多位用户实测：Tello 号码长期在中国漫游使用（或 eSIM 转给美国他人激活后再转回），触发系统自动封禁，客服答复退款、号码直接删除、不给转出，有人因此丢失绑定的美区 PayPal 手机号。</description>
 </item>
 <item>
-<title>Claude 被封后礼品卡余额困在 Apple ID：180 天才能解绑，PayPal 付款退款更灵活</title>
+<title>Claude 被封后，Apple 余额和订阅怎么处理？</title>
 <link>https://useoverseas.com/gift-card/claude-ban-apple-gift-card-balance-refund/</link>
 <guid isPermaLink="false">https://useoverseas.com/gift-card/claude-ban-apple-gift-card-balance-refund/#2026-12-20</guid>
 <pubDate>Sat, 19 Dec 2026 16:00:00 GMT</pubDate>
 <category>礼品卡</category>
-<description>用礼品卡余额订阅被封，退款退回 Apple ID 余额、留在这个账号里；给被封号订阅过的 Apple ID 要等 180 天才能解绑，这期间不能用它订阅别的 Claude 号。用美区 PayPal 付的，退款直接退回 PayPal——有美区 PayPal 的优先用 PayPal。</description>
+<description>先到 Apple 订阅设置检查续费状态，退款需另行申请。社区提到的 180 天解绑等待期尚未得到官方确认，别据此提前购买礼品卡。</description>
 </item>
 <item>
 <title>礼品卡断货期买法：Pockyt/SEAGM 集中断货是 B2B 审查，官网 Guest 直购两条路说法冲突</title>
@@ -104,12 +104,12 @@
 <description>2026-10 月下旬起，经印度运营商、学生优惠、0 元 12 个月活动、Pixel/小米赠送与低价漏洞开的 Pro/Ultra 持续被成批取消或强制退款，11 月 24–28 日及 12 月初清退仍未停。明显低于官价的成品号/代充，默认按「随时清退」定价。</description>
 </item>
 <item>
-<title>开了 Plus 调 API 还是 insufficient_quota：订阅与 API 是两本账，提前续费不叠加天数</title>
+<title>开了 ChatGPT Plus，为什么 API 还报 insufficient_quota？</title>
 <link>https://useoverseas.com/gpt/chatgpt-plus-api-insufficient-quota/</link>
 <guid isPermaLink="false">https://useoverseas.com/gpt/chatgpt-plus-api-insufficient-quota/#2026-12-20</guid>
 <pubDate>Sat, 19 Dec 2026 16:00:00 GMT</pubDate>
 <category>GPT 注册与订阅</category>
-<description>ChatGPT 订阅只服务网页/客户端对话与订阅内 Codex 额度；代码里用 OPENAI_API_KEY 调接口，扣的是开发者后台预付 Credit Balance。报 429 insufficient_quota 先查三处，别先怀疑订阅没到账。</description>
+<description>ChatGPT 订阅与 API 分开计费。遇到 429 insufficient_quota，先检查 API 密钥所属项目、组织余额和支出限制。续订 Plus 不会给 API 账户充值。</description>
 </item>
 <item>
 <title>Codex 手机验证三报错案例：无法发短信、不支持 VoIP、请求次数过多，越死磕冷却越长</title>

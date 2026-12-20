@@ -8,7 +8,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5f6">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1215">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link rel="stylesheet" href="/assets/site.css?v=cce975357f">
+<link rel="stylesheet" href="/assets/site.css?v=dc4f3143b8">
 <script src="/assets/site.js?v=1f796fbc41" defer></script>
 <link rel="alternate" type="application/rss+xml" title="UseOverseas 更新" href="/feed.xml">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claude 付款失败先归因再重试：Stripe 拦截与发卡行拒绝，看银行 App 有没有记录","description":"网页直付被拒最多试 2 次。判断归因只看一件事：发卡行 App 有没有扣款失败记录——完全无记录多为 Stripe Radar 直接拦截，原地硬刷没用；有拒付记录是发卡行侧问题，查 3DS 与境外循环扣款开关。","inLanguage":"zh-CN","mainEntityOfPage":"https://useoverseas.com/claude/claude-payment-failed-stripe-declined/","articleSection":"Claude 注册与订阅","dateModified":"2026-12-20"}</script></head><body>
@@ -23,10 +23,11 @@
 <h1 id="claude-payment-failed-stripe-declined-title">Claude 付款失败先归因再重试：Stripe 拦截与发卡行拒绝，看银行 App 有没有记录</h1>
 <p class="byline"><span>整理帖 38</span><span><time datetime="2026-12-20">2026-12-20</time> 案例拆条（社区经验至 12-12）</span><span>公开资料整理，本站未下单实测</span></p>
 <div class="verdict"><span class="verdict-label">先说结论</span>网页直付被拒最多试 2 次。判断归因只看一件事：发卡行 App 有没有扣款失败记录——完全无记录多为 Stripe Radar 直接拦截，原地硬刷没用；有拒付记录是发卡行侧问题，查 3DS 与境外循环扣款开关。</div>
+<a href="/?ai=claude#finder" class="finder-link">按我的材料查 Claude 开通条件 →</a>
 <h2>关键步骤与条件</h2>
-<ul><li><b>结账前</b>：关掉广告拦截插件避免拦 3DS 弹窗报 Unable to authenticate；退出 Stripe Link 防止静默复用旧卡旧资料。</li><li><b>网页 Apple Pay/Google Pay 仍走 Stripe</b>并受 Radar 评估，令牌化钱包仍关联卡指纹；只有 App Store/Google Play 内购由商店收款、隔离卡片信息——这就是内购排序靠前的原因。</li><li><b>iOS 内购报 purchase could not be completed</b>：刚充大额礼品卡就订阅最常见，先冷处理 48–72 小时，期间别反复付款（帖 22）。</li><li>借别人的卡/账单地址、频繁换卡换区反复订退、复用被封号用过的卡，都是社区连坐反馈高频项。</li></ul>
+<ul><li><b>结账前</b>：关掉广告拦截插件避免拦 3DS 弹窗报 Unable to authenticate；退出 Stripe Link 防止静默复用旧卡旧资料。</li><li><b>网页 Apple Pay/Google Pay 仍走 Stripe</b>并受 Radar 评估，令牌化钱包仍关联卡指纹；只有 App Store/Google Play 内购由商店收款、隔离卡片信息——这就是内购排序靠前的原因。</li><li><b>iOS 内购报 purchase could not be completed</b>：刚充大额礼品卡就订阅最常见，先冷处理 48–72 小时，期间别反复付款（帖 <a href="/gift-card/apple-gift-card-black-card-apple-id-ban/" aria-label="整理帖 22 · Apple 礼品卡最大的雷：黑卡封 Apple ID">22</a>）。</li><li>借别人的卡/账单地址、频繁换卡换区反复订退、复用被封号用过的卡，都是社区连坐反馈高频项。</li></ul>
 <h2>避坑与边界</h2>
-<ul><li><b>不要主动拒付（chargeback）</b>：有问题走正常退款，找银行强行拒付有连带封禁支付身份的社区反馈；预付卡余额不足只是续费中断，不等于拒付。</li><li>网页订阅被封按条款通常不退款，内购退款由商店决定（帖 16/50）。</li></ul>
+<ul><li><b>不要主动拒付（chargeback）</b>：有问题走正常退款，找银行强行拒付有连带封禁支付身份的社区反馈；预付卡余额不足只是续费中断，不等于拒付。</li><li>网页订阅被封按条款通常不退款，内购退款由商店决定（帖 <a href="/claude/claude-account-ban-appeal-refund/" aria-label="整理帖 16 · Claude 被封怎么办：先申诉，订阅记得手动取消">16</a>/<a href="/gift-card/claude-ban-apple-gift-card-balance-refund/" aria-label="整理帖 50 · Claude 被封后怎样处理 Apple 余额与订阅">50</a>）。</li></ul>
 <h2>评论反馈</h2>
 <p>评论反馈显示（社区整理，2026-12 月）：拒付归因法是目前最可操作的排查顺序；连试触发 card_velocity_exceeded 后，真卡也会被频率拦截。</p>
 <h2>适合谁</h2>

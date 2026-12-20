@@ -18,6 +18,7 @@ export function parseContent(source, ledgerCsv) {
     const record = Object.fromEntries(columns.map((key, j) => [key, values[j]]));
     assert(/^https:\/\/\S+$/.test(record.source_urls) && /^\d{4}-\d{2}-\d{2}$/.test(record.last_verified));
     assert(["有效", "存疑", "已失效"].includes(record.status));
+    assert(record.source_type?.trim(), `台账第 ${i+2} 行缺少来源类型`);
     return {...record, ids: record.post_ids.split(" ")};
   });
 

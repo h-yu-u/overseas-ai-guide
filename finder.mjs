@@ -3,7 +3,7 @@ export const LABELS = {iphone:"iPhone / iPad",android:"安卓手机",
 apple_us:"美区 Apple ID",apple_hk_jp:"港区 / 日区 Apple ID",google_us:"美区 Google 账号",
 google_hk:"港区 Google 账号",email_overseas:"海外邮箱",ai_account:"已有对应 AI 账号",
 apple_gift:"Apple 礼品卡余额",play_gift:"Google Play 礼品卡",bybit_card:"Bybit 卡",bitget_wallet_card:"Bitget Wallet 卡",gate_card:"Gate 蓝卡",ucard:"其他 U卡",passport:"护照",
-foreign_card:"境外实体银行卡",cn_card:"国内 Visa / Mastercard",paypal:"PayPal",
+foreign_card:"境外实体银行卡",cn_card:"国内 Visa / Mastercard",paypal:"PayPal（其他地区或不确定）",paypal_us:"美区 PayPal",
 alipay:"支付宝",wechat:"微信",giffgaff:"giffgaff 英国卡",us_sim:"美国 SIM / eSIM",
 hk_sim:"香港手机号",other_sim:"其他海外长期手机号",sms_platform:"接码平台账号"};
 const VERIFY = ["对应账号或支持地区长期手机号（仍需核对验证状态）",["ai_account","giffgaff","us_sim","other_sim"]];
@@ -40,8 +40,8 @@ export const PLANS = [
  needs:[["支付宝",["alipay"]],["已有对应 AI 账号",["ai_account"]]],
  cost:"Plus $8 / Premium $30 起，标价不含税，首月半价以结账页为准",risk:"仅有部分用户反馈网页结账时可见支付宝；App 内购与 API 充值不走支付宝。结账页没有就走银行卡，别为此预付第三方"},
 {ai:"claude",aiName:"Claude",board:"gift",post:"claude-ban-apple-gift-card-balance-refund",postLabel:"整理帖 50 / 15",title:"美区 App Store 内购（美区 PayPal 付款）",
- needs:[["iPhone / iPad",["iphone"]],["美区 Apple ID",["apple_us"]],["PayPal（美区）",["paypal"]],VERIFY],
- cost:"内购价高于网页价，如 Max 约 $125、Ultra 约 $250",risk:"退款资格和去向以商店审核结果为准，比礼品卡余额困在 Apple ID 里灵活；给被封号订阅过的 Apple ID 需等 180 天才能解绑订阅别的 Claude 号"},
+ needs:[["iPhone / iPad",["iphone"]],["美区 Apple ID",["apple_us"]],["美区 PayPal（请核对账户地区）",["paypal_us"]],VERIFY],
+ cost:"内购价高于网页价，如 Max 约 $125、Ultra 约 $250",risk:"先确认 Apple 账户可使用该付款方式。退款以商店审核为准。社区提到的 180 天解绑等待期尚未确认适用于所有账号。"},
 {ai:"muse",aiName:"Muse",board:"muse",post:"muse-invite-code-48-hours",postLabel:"整理帖 20 / 10",title:"官方注册订阅（先确认人在开放地区）",
  needs:[["注册账号（海外邮箱 / Google / Apple / 已有账号）",["email_overseas","google_us","google_hk","apple_us","apple_hk_jp","ai_account"]]],
  cost:"Power $20 / Maximum $100，订阅跟随购买平台",risk:"材料筛不出地区资格：大陆仍未开放，港台已开放（2026-12-10 起），以 muse.ai 实时提示为准；邀请码只换新人奖励、注册后 48 小时内在设置兑换，不给使用资格"}
@@ -99,7 +99,7 @@ export const CAUTIONS = [
  title:"港区 Google 账号订 Gemini：先确认付款币种与权益",
  why:"你有港区 Google 账号，Play 区决定能在哪区订阅",
  cost:"Pro $19.99 档，港币支付的权益与美区不同",risk:"社区反馈港币支付买到的 Pro 部分功能用不了、退款经历被拒后人工申诉；权益认付款地区，改区须核对所在地和当地支付方式，改区条件见整理帖 06"},
-{ais:["grok"],aiName:"Grok",board:"grok",post:"grok-x-subscription-pricing-plans",postLabel:"整理帖 08",trigger:["paypal"],
+{ais:["grok"],aiName:"Grok",board:"grok",post:"grok-x-subscription-pricing-plans",postLabel:"整理帖 08",trigger:["paypal","paypal_us"],
  title:"PayPal 是否可用需查看结账页",
  why:"你勾选了 PayPal，需核对实际结账选项",
  cost:"—",risk:"整理帖 08 / 09 均记录 Grok 没有 PayPal 通道，以你结账页为准；结账页没有就别在 PayPal 上耗时间，更不要为此预付第三方"},
@@ -143,10 +143,16 @@ export function matchPlans(ais, have, confirmedFor = "") {
   }
 
   groups.missing.sort((a, b) => a.missing.length - b.missing.length || b.matched.length - a.matched.length);
-  // 没有接近匹配的路线时，保留最接近的几条，卡片上标明实际缺口。
+  // 各平台独立保底，避免某个平台只差一项时挤掉其他平台的全部路线。
   const near = groups.missing.filter(item => item.missing.length === 1);
-  groups.missing = near.length || groups.confirmed.length || groups.pending.length
-    ? near : groups.missing.slice(0, 3);
+  const covered = new Set([...groups.confirmed, ...groups.pending, ...near].map(item => item.plan.ai));
+  const fallback = [];
+  for (const item of groups.missing) {
+    if (covered.has(item.plan.ai)) continue;
+    fallback.push(item);
+    if (ais.length !== 1) covered.add(item.plan.ai);
+  }
+  groups.missing = near.concat(ais.length === 1 ? fallback.slice(0, 3) : fallback);
 
   for (const plan of CAUTIONS) {
     if (ais.length && !plan.ais.some(ai => ais.includes(ai))) continue;
@@ -166,10 +172,35 @@ export function selectionURL(href, ais, have) {
   return url.href;
 }
 
+// 同一报错的常见说法。只扩展完整关键词，保留未知错误码和附加条件。
+const SYNONYMS = [
+  ["收不到码", "收不到验证码", "验证码收不到", "手机收不到验证码", "短信收不到", "收不到短信", "收不到验证短信", "收不到短信验证码"],
+  ["银行卡被拒", "银行卡被拒绝", "绑卡被拒", "发卡行拒绝", "卡被拒", "拒付", "card_declined"],
+  ["付款失败", "支付失败", "绑卡失败", "扣款失败"],
+  ["注册失败", "注册报错", "注册成功与失败", "注册错误"],
+  ["封号", "被封", "封禁"]
+];
+
 export function searchArticles(posts, query) {
-  const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const text = query.normalize("NFKC").toLowerCase().trim().replace(/[?!.。]+$/u, "");
+  const words = text.replace(/\b(?:your\s+)?card\s+(?:was\s+)?declined\b/g, "card_declined")
+    .replace(/(?:[您你]的)?银行卡被拒绝了?/g, "银行卡被拒")
+    .replace(/(\p{Script=Han})(?=chatgpt|claude|gemini|grok|muse|codex|gpt)/gu, "$1 ")
+    .replace(/(chatgpt|claude|gemini|grok|muse|codex|gpt)(?=\p{Script=Han})/gu, "$1 ")
+    .replace(/(^|\s)(?:如何|怎么|怎样|请问)\s*/g, "$1")
+    .split(/\s+/).filter(Boolean);
   if (!words.length) return [];
-  return posts.filter(post => words.every(word => post.text.includes(word)))
-    .sort((a, b) => Number(b.title.toLowerCase().includes(words[0])) -
-                    Number(a.title.toLowerCase().includes(words[0])));
+  const terms = words.map(word => word === "开通" ? ["开通", "订阅", "充值"] :
+    SYNONYMS.find(group => group.includes(word)) || [word]);
+  const matches = [];
+  for (const post of posts) {
+    if (!terms.every(group => group.some(term => post.text.includes(term)))) continue;
+    const title = post.title.toLowerCase();
+    const exact = words.filter(word => title.includes(word)).length;
+    const related = terms.filter(group => group.some(term => title.includes(term))).length;
+    // 完整短语优先，其次看标题覆盖了多少个查询条件，同分保留站内顺序。
+    matches.push({post, phrase: Number(title.includes(text)), related, exact});
+  }
+  return matches.sort((a, b) => b.phrase - a.phrase || b.related - a.related || b.exact - a.exact)
+    .map(item => item.post);
 }
