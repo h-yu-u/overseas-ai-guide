@@ -116,6 +116,24 @@ test("每页首屏绘制前应用外观选择，带三态切换，样式地址�
   assert.equal(vars(/:root:not\(\[data-theme="light"\]\)\{([^}]*)\}/), vars(/:root\[data-theme="dark"\]\{([^}]*)\}/));
 });
 
+test("标题不超过约 32 个汉字宽，分享卡片用所属板块的 1200×630 图", () => {
+  const hash = path => createHash("sha256").update(readFileSync(new URL("../" + path, import.meta.url))).digest("hex").slice(0, 10);
+  const width = text => [...text].reduce((sum, ch) => sum + (/[\u2E80-\u9FFF\u3000-\u303F\uFF00-\uFFEF]/.test(ch) ? 2 : 1), 0);
+  for (const path of pages) {
+    const html = read(file(path));
+    const title = html.match(/<title>(.*?)<\/title>/)[1].replaceAll("&amp;", "&");
+    assert(title.endsWith("｜UseOverseas") && width(title) <= 64, `${path} 标题过长（${width(title)}），给文章加 data-short-title`);
+    const key = path === "/" ? "site" : Object.keys(BOARD_PATHS).find(board => path.startsWith(boardPath(board)));
+    assert(html.includes(`<meta property="og:image" content="https://useoverseas.com/assets/og/${key}.png?v=${hash(`assets/og/${key}.png`)}">`), path);
+    assert.equal(html.match(/<meta name="twitter:card" content="summary_large_image">/g)?.length, 1, path);
+  }
+  for (const key of ["site", ...Object.keys(BOARD_PATHS)]) {
+    const png = readFileSync(new URL(`../assets/og/${key}.png`, import.meta.url));
+    assert.equal(png.toString("latin1", 1, 4), "PNG", key);
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630], key);
+  }
+});
+
 test("站点地图、文章与板块一致，内链有效，纠错地址不带筛选状态", () => {
   assert.equal(new Set(pages).size, pages.length);
   assert.equal(pages.length, 1 + 8 + articles.length);
