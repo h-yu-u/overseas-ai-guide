@@ -100,7 +100,9 @@ X / Reddit / 小红书等需登录才能看全的评论，只用公开索引可�
 
 随附 `claim-ledger.csv` 记录已核对的部分规则，一行一条主张。维护时先更新台账、再改帖子，避免帖子和证据脱节。
 关键列：`section, claim, status, first_seen, last_verified, support_count, oppose_count,
-evidence_score, conflict_note, source_urls, source_label, post_ids`。
+evidence_score, conflict_note, source_urls, source_label, post_ids, source_type`。
+
+`source_type` 标明依据的类型，如官方说明、社区汇总、商家转述。类型与核对状态分开记录。遇到存疑的天数、价格或条件，在 `conflict_note` 中说明局限，标题、结论和筛选卡也要保留相同的限定。
 
 每行一条规则，字段中使用中文逗号，不使用英文逗号、双引号或换行。`source_urls` 填主要依据的 HTTPS 地址，`source_label` 写明来源，`post_ids` 用空格分隔编号（例如 `06 14`）。`first_seen` 记录首次入账日期。未核实的样本数或未评分的字段留空。官方规则按原文核对，支持数只计算该条已核对来源，不能解释为成功案例数。社区经验按上文评分。
 

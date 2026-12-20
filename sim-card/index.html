@@ -8,7 +8,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5f6">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1215">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link rel="stylesheet" href="/assets/site.css?v=cce975357f">
+<link rel="stylesheet" href="/assets/site.css?v=dc4f3143b8">
 <script src="/assets/site.js?v=1f796fbc41" defer></script>
 <link rel="alternate" type="application/rss+xml" title="UseOverseas 更新" href="/feed.xml"></head><body>
 <header class="top"><div class="top-inner">
@@ -21,6 +21,7 @@
 <h1>手机卡</h1>
 <p class="board-sub">分两类看：接码平台（租一次） vs 海外手机卡注册（长期自持）</p>
 <div class="g-facts"><span class="fact">接码 <b>只解决一次性验证</b></span><span class="fact">自持卡 <b>要保号、防清退</b></span><span class="fact">港号 +852 <b>过不了 Claude / GPT</b></span></div>
+<a href="/#finder" class="finder-link">按已有材料比较开通方案 →</a>
 <div class="g-block">
       <h2><span class="mono">A</span>接码平台：租一个号码收一次码，所有权不在你手里</h2>
       <div class="status-rows">
@@ -46,7 +47,7 @@
           <h2><span class="mono">A2</span>风险清单（为什么不写成推荐）</h2>
           <ul class="plain-list">
             <li><b>号码复用/黑名单</b>：池子里的号被无数人用过。Claude 同一号码最多验证 3 个账号，OpenAI 一号最多验证 3 次且回收号会直接报错——你买到的号可能早就「烧」完了。</li>
-            <li><b>收不到码是常态不是意外</b>：平台先查号段类型（VoIP/虚拟段直接拒），再谈发码；社区反馈同一平台不同月份、不同国家段结果完全相反（见整理帖 24 的冲突标注）。</li>
+            <li><b>收不到码是常态不是意外</b>：平台先查号段类型（VoIP/虚拟段直接拒），再谈发码；社区反馈同一平台不同月份、不同国家段结果完全相反（见整理帖 <a href="/sim-card/sms-code-not-received-troubleshooting/" aria-label="整理帖 24 · 接码收不到码：号段拉黑、号码用满、平台关停">24</a> 的冲突标注）。</li>
             <li><b>账号找回无门</b>：换设备、改安全设置、二次核验再发短信时，一次性号早已回池，验证码可能发给下一个租到该号的陌生人。</li>
             <li><b>隐私</b>：验证码短信经平台服务器中转，免费公共站更是全网可见；不要用接码号收银行、支付、主邮箱的验证码。</li>
             <li><b>封号与售后</b>：接码平台条款普遍写明「账号被目标平台封了不退款」；接码只过收码一步，解决不了 Claude 的地区资格（人在不支持地区仍违规）。</li>
@@ -82,7 +83,7 @@
           <ul class="plain-list">
             <li><b>年成本量级</b>：港卡约 HK$10–15/年最便宜但不对口 AI 注册；giffgaff 首充 £10 后每年约 £0.6 保号（两次发短信）但有清退风险；美卡 $3–5/月（年 $36–60）最贵但号段最「真」。</li>
             <li><b>适用平台</b>：英/美自持号是 Claude、OpenAI（Codex/API）手机验证的正解形态——真实移动号段、长期可找回；仍解决不了「人须在支持地区」的地区资格问题。</li>
-            <li><b>长期漫游清退</b>：giffgaff 条款写明境外仅限短期出行，2026 年 1 月与 7 月两波集中停号，余额退款要走投诉拉锯、号码保不住（见整理帖 26）。</li>
+            <li><b>长期漫游清退</b>：giffgaff 条款写明境外仅限短期出行，2026 年 1 月与 7 月两波集中停号，余额退款要走投诉拉锯、号码保不住（见整理帖 <a href="/sim-card/giffgaff-roaming-crackdown-keep-number/" aria-label="整理帖 26 · giffgaff 不是一劳永逸：停寄大陆与漫游清退">26</a>）。</li>
             <li><b>渠道风险</b>：giffgaff 停寄大陆后只能买二手白卡/成品卡，价格被炒到一百多至两百多元；买成品号等于实名与账户控制权在别人手里，按接码的风险等级看待。</li>
             <li><b>单点故障</b>：重要账号不要只绑一个海外号；号码被清退、过期收回后，绑定的账号找回会连环出问题，提前备验证器/Passkey 与备用邮箱。</li>
           </ul>

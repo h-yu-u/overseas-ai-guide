@@ -8,7 +8,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5f6">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1215">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link rel="stylesheet" href="/assets/site.css?v=cce975357f">
+<link rel="stylesheet" href="/assets/site.css?v=dc4f3143b8">
 <script src="/assets/site.js?v=1f796fbc41" defer></script>
 <link rel="alternate" type="application/rss+xml" title="UseOverseas 更新" href="/feed.xml">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claude 核心实体一次分清：Free/Pro/Max/Ultra、Claude Code 与 API Console 是三本账","description":"2026-10-30 起原 Max 20x 改名 Ultra：Free $0 / Pro $20（年付 $200）/ Max $100 / Ultra $200。Claude Code 含在付费订阅里、与聊天共用额度；API Console 是单独的开发者账本，Max/Ultra 每月送的 $100/$200 API credits 只能付 API 调用、不能抵 Claude Code。Anthropic 支持地区不含大陆、香港、澳门。","inLanguage":"zh-CN","mainEntityOfPage":"https://useoverseas.com/claude/claude-plans-pro-max-ultra-code-api/","articleSection":"Claude 注册与订阅","dateModified":"2026-12-20"}</script></head><body>
@@ -23,10 +23,11 @@
 <h1 id="claude-plans-pro-max-ultra-code-api-title">Claude 核心实体一次分清：Free/Pro/Max/Ultra、Claude Code 与 API Console 是三本账</h1>
 <p class="byline"><span>整理帖 29</span><span><time datetime="2026-12-20">2026-12-20</time> 核心实体审计（官方口径至 11-18）</span><span>公开资料整理，本站未下单实测</span></p>
 <div class="verdict"><span class="verdict-label">先说结论</span>2026-10-30 起原 Max 20x 改名 <b>Ultra</b>：Free $0 / Pro $20（年付 $200）/ Max $100 / Ultra $200。Claude Code 含在付费订阅里、与聊天共用额度；API Console 是单独的开发者账本，Max/Ultra 每月送的 $100/$200 API credits 只能付 API 调用、<b>不能抵 Claude Code</b>。Anthropic 支持地区不含大陆、香港、澳门。</div>
+<a href="/?ai=claude#finder" class="finder-link">按我的材料查 Claude 开通条件 →</a>
 <h2>关键步骤与条件</h2>
 <ul><li><b>档位怎么选</b>：只聊天写作选 Pro；Claude Code 每天用、常撞 5 小时限额选 Max；周限额也不够再上 Ultra（已验证账号无 5 小时限额）。Free 不含 Claude Code。</li><li><b>Claude Code 两条付费路</b>：订阅登录（Pro 起）或 Console API key 按 token 付；环境里设了 ANTHROPIC_API_KEY 时会悄悄改走 API 计费，账单不对先查这个。</li><li><b>API Console</b>（platform.claude.com）：单独组织、单独充值 credits、单独绑卡；订阅和 Console 余额互不通用，赠送的 API credits 要手动领取到 Console 组织。</li><li><b>Apple/Google 内购</b>：美区 iOS Max 约 $125、Ultra 约 $250，比网页价贵约 25%；内购订阅在商店取消，网页订阅在官网取消，别混。</li><li><b>Stripe 拒付</b>：官网结账走 Stripe，预付 BIN、发卡国与账单地址不一致、3DS 没过是最常见拒付原因，银行 App 里可能连失败记录都没有——先查卡类型，别连环换卡重试。</li></ul>
 <h2>避坑与边界</h2>
-<ul><li>支持地区政策 2026-11-12 生效：不在名单即不支持，且覆盖人在不支持地区使用、以及总部/控股在不支持地区的实体；港澳不在名单，港号港卡解决不了资格。</li><li>手机号/KYC/封号申诉见整理帖 01/02/16；付款成功不等于账号安全。</li><li>usage credits 2026-12-07 后购买的一般 12 个月过期，囤额度前先看有效期。</li></ul>
+<ul><li>支持地区政策 2026-11-12 生效：不在名单即不支持，且覆盖人在不支持地区使用、以及总部/控股在不支持地区的实体；港澳不在名单，港号港卡解决不了资格。</li><li>手机号/KYC/封号申诉见整理帖 <a href="/claude/claude-register-phone-kyc-before-payment/" aria-label="整理帖 01 · Claude 注册顺序：先过手机号和 KYC，付款排最后">01</a>/<a href="/claude/claude-phone-verification-sms-vs-overseas-sim/" aria-label="整理帖 02 · Claude 手机号验证：接码只适合体验，长期用真号">02</a>/<a href="/claude/claude-account-ban-appeal-refund/" aria-label="整理帖 16 · Claude 被封怎么办：先申诉，订阅记得手动取消">16</a>；付款成功不等于账号安全。</li><li>usage credits 2026-12-07 后购买的一般 12 个月过期，囤额度前先看有效期。</li></ul>
 <h2>评论反馈</h2>
 <p>社区反馈显示（2026-11 至 12 月）：Max/Ultra 改名后旧教程的「Max 20x」说法大量残留，比价时先对齐新档名；API credits 不能用于 Claude Code 是高频误解，冲 Max 前先分清你要的是订阅额度还是 API 额度。</p>
 <h2>适合谁</h2>
@@ -35,7 +36,7 @@
 <h2 id="claude-plans-pro-max-ultra-code-api-sources">来源与核对</h2>
 <p>付款前请核对平台支持地区与账号资格；用户反馈只代表对应日期与条件。</p>
 <p><span class="k">来源核对</span><a href="https://00011000.com/en/articles/claude-codex-payment-guide" target="_blank" rel="noopener">Claude/Codex 官方支付渠道与地区整理（2026-11-18） ↗</a><a href="https://trendarium.com/claude/" target="_blank" rel="noopener">Claude 档位与价格核对（2026-12-01） ↗</a></p>
-<details><summary>核对记录 · 1 条</summary><ul><li>Anthropic 支持地区政策包含对实际使用地点的限制（有效 · 2026-12-20） · <a href="https://www.anthropic.com/legal/supported-regions" target="_blank" rel="noopener">Anthropic 支持地区 ↗</a></li></ul></details>
+<details><summary>核对记录 · 1 条</summary><ul><li><b>官方说明 · 有效</b>　Anthropic 支持地区政策包含对实际使用地点的限制（2026-12-20） · 持有手机号不能证明资格 · <a href="https://www.anthropic.com/legal/supported-regions" target="_blank" rel="noopener">Anthropic 支持地区 ↗</a></li></ul></details>
 <p><a href="https://github.com/h-yu-u/overseas-ai-guide/issues/new?template=correction.yml&amp;title=%5B%E7%BA%A0%E9%94%99%5D%20%E6%95%B4%E7%90%86%E5%B8%96%2029%20%C2%B7%20claude-plans-pro-max-ultra-code-api" rel="noreferrer">纠错 / 补充来源 ↗</a></p>
 </section>
 </article>

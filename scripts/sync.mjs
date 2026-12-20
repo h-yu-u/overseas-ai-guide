@@ -6,6 +6,7 @@ import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 import { panelPattern, parseContent } from "./lib/content.mjs";
+import { PLANS, CAUTIONS } from "../finder.mjs";
 
 process.chdir(fileURLToPath(new URL("../", import.meta.url)));
 const check = process.argv.includes("--check");
@@ -40,6 +41,39 @@ const shareTags = (key, alt) => `<meta property="og:image" content="${origin}/as
 
 const {boards, posts, claims} = parseContent(source, read("docs/claim-ledger.csv"));
 assert.equal(boards.length, 8);
+const byNumber = new Map([...posts.values()].map(post => [post.number, post]));
+
+// 只导出卡片实际引用的文章。筛选不依赖搜索索引，请求失败也能打开文章。
+const finderPosts = {};
+for (const plan of [...PLANS, ...CAUTIONS]) {
+  const numbers = plan.postLabel.match(/\d+/g);
+  assert.equal(byNumber.get(numbers[0])?.id, plan.post, plan.postLabel);
+  for (const n of numbers) {
+    const post = byNumber.get(n);
+    assert(post, `筛选卡片引用未知文章 ${n}`);
+    finderPosts[n] = {path:post.path, title:post.shortTitle};
+  }
+}
+
+// 跳过已有链接及 HTML 标签，只改正文中的「帖 01」「整理帖 01/02」等引用。
+function linkPostNumbers(html) {
+  return html.replace(/<a\b[^>]*>[\s\S]*?<\/a>|<[^>]+>|((?:整理)?帖\s*)(\d{2,}(?:\s*[/、]\s*\d{2,})*)/g,
+    (whole, prefix, numbers) => {
+      if (!numbers) return whole;
+      return prefix + numbers.replace(/\d+/g, n => {
+        const post = byNumber.get(n);
+        assert(post, `正文引用未知文章 ${n}`);
+        return `<a href="${post.path}" aria-label="整理帖 ${n} · ${escape(post.shortTitle)}">${n}</a>`;
+      });
+    });
+}
+
+function finderLink(board) {
+  const platform = PLANS.some(plan => plan.ai === board.key);
+  const query = platform ? `?ai=${board.key}` : "";
+  const label = platform ? `按我的材料查 ${board.key === "gpt" ? "ChatGPT" : board.name} 开通条件` : "按已有材料比较开通方案";
+  return `<a href="/${query}#finder" class="finder-link">${label} →</a>`;
+}
 
 // 正文里的 #文章 / #板块 锚点改成独立页面地址；首页自身的锚点（筛选、搜索）指回首页。
 const BOARD_ALIAS = {"u-card":"ucard", "gift-card":"gift", "sim-card":"sim"};
@@ -106,6 +140,7 @@ for (const item of entity("#boards-list").itemListElement) {
   item.url = origin + board.path;
 }
 home = linkify(home, true)
+  .replace("<!--finder-posts-->", () => `<script type="application/json" id="finder-posts">${json(finderPosts)}</script>`)
   .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => `<script type="application/ld+json">\n${json(graph)}\n</script>`)
   .replace("<!--site-head-->", () => `${siteHead}\n${shareTags("site", `${SITE} · ${TAGLINE}`)}`)
   .replace("<!--site-header-->", () => siteHeader("home"))
@@ -141,11 +176,12 @@ for (const board of boards) {
   const {title, key, posts:items} = board;
   const description = `${title}：注册、充值、费用、失败案例与评论反馈整理，共${items.length}篇。`;
   // 板块页单栏阅读：原小标题升为 h2，保留 A/B 序号（正文里有「按 A/B 两栏走」的说法）。
-  const rest = linkify(board.rest, false).replace(/<(\/?)h3>/g, "<$1h2>");
+  const rest = linkPostNumbers(linkify(board.rest, false)).replace(/<(\/?)h3>/g, "<$1h2>");
   page({...board, description, current:key}, `<nav class="crumbs" aria-label="位置"><a href="/">首页</a><span aria-hidden="true">/</span><span>${board.name}</span></nav>
 <h1>${title}</h1>
 <p class="board-sub">${escape(board.sub)}</p>
 <div class="g-facts">${board.facts}</div>
+${finderLink(board)}
 ${rest}
 <h2>本板块整理帖（${items.length} 篇）</h2>
 <ol class="post-rows">${items.map(post => postRow(post)).join("")}</ol>`);
@@ -153,7 +189,7 @@ ${rest}
   items.forEach((post, i) => {
     const refs = claims.filter(record => record.ids.includes(post.number));
     const evidence = refs.length ? `<details><summary>核对记录 · ${refs.length} 条</summary><ul>${refs.map(r =>
-      `<li>${escape(r.claim)}（${r.status} · ${r.last_verified}） · <a href="${escape(r.source_urls)}" target="_blank" rel="noopener">${escape(r.source_label)} ↗</a></li>`).join("")}</ul></details>` : "";
+      `<li><b>${escape(r.source_type)} · ${r.status}</b>　${escape(r.claim)}（${r.last_verified}）${r.conflict_note ? " · " + escape(r.conflict_note) : ""} · <a href="${escape(r.source_urls)}" target="_blank" rel="noopener">${escape(r.source_label)} ↗</a></li>`).join("")}</ul></details>` : "";
     const issue = `${repo}/issues/new?template=correction.yml&amp;title=${encodeURIComponent(`[纠错] 整理帖 ${post.number} · ${post.id}`)}`;
     // 接着读：优先用文章指定的相关帖，否则取本板块后面三篇。
     const next = post.related.length ? post.related.map(id => {
@@ -165,12 +201,13 @@ ${rest}
 <article class="post" id="${post.id}" aria-labelledby="${post.id}-title">
 <h1 id="${post.id}-title">${post.titleHtml}</h1>
 <p class="byline"><span>整理帖 ${post.number}</span><span>${post.meta}</span><span>公开资料整理，本站未下单实测</span></p>
-<div class="verdict"><span class="verdict-label">先说结论</span>${post.verdict}</div>
-${sections}
+<div class="verdict"><span class="verdict-label">先说结论</span>${linkPostNumbers(post.verdict)}</div>
+${finderLink(board)}
+${linkPostNumbers(sections)}
 <h2>评论反馈</h2>
-<p>${post.feedback}</p>
+<p>${linkPostNumbers(post.feedback)}</p>
 <h2>适合谁</h2>
-<p>${post.fit}</p>
+<p>${linkPostNumbers(post.fit)}</p>
 <section class="sources" aria-labelledby="${post.id}-sources">
 <h2 id="${post.id}-sources">来源与核对</h2>
 <p>付款前请核对平台支持地区与账号资格；用户反馈只代表对应日期与条件。</p>

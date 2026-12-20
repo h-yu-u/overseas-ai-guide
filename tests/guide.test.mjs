@@ -52,6 +52,35 @@ test("微信和旧合并值不能匹配仅支持支付宝的路线", () => {
   assert(!hasAlipay("wechat") && !hasAlipay("alipay_wechat"));
 });
 
+test("只选平台时每家都有方案，其他平台材料齐全也不会挤掉已选平台", () => {
+  const platforms = [...new Set(PLANS.map(plan => plan.ai))];
+  for (let mask = 1; mask < 2 ** platforms.length; mask++) {
+    const selected = platforms.filter((_, i) => mask & (1 << i));
+    for (const have of [[], ["foreign_card"], ["iphone", "apple_us", "apple_gift"]]) {
+      const {pending, missing} = matchPlans(selected, have);
+      const shown = [...pending, ...missing].map(item => item.plan.ai);
+      assert.deepEqual(new Set(shown), new Set(selected), selected.join(","));
+    }
+  }
+  const {missing} = matchPlans(["claude", "gpt"], []);
+  assert.deepEqual(missing.map(item => [item.plan.ai, item.missing.length]), [["gpt", 1], ["claude", 2]]);
+  const all = matchPlans([], ["foreign_card"]);
+  assert.deepEqual(new Set([...all.pending, ...all.missing].map(item => item.plan.ai)), new Set(platforms));
+});
+
+test("旧 PayPal 选项不推断地区，只有明确选择美区才能匹配 Claude 的 PayPal 路线", () => {
+  const have = ["iphone", "apple_us", "ai_account"];
+  const paypal = item => item.plan.title.includes("PayPal");
+  for (const confirmed of ["", "claude"]) {
+    const legacy = matchPlans(["claude"], [...have, "paypal"], confirmed);
+    assert(![...legacy.pending, ...legacy.confirmed].some(paypal));
+    assert.match(legacy.missing.find(paypal).missing[0], /美区 PayPal/);
+    const explicit = matchPlans(["claude"], [...have, "paypal_us"], confirmed);
+    assert(explicit[confirmed ? "confirmed" : "pending"].some(paypal));
+  }
+  for (const key of ["paypal", "paypal_us"]) assert(matchPlans(["grok"], [key]).risks.some(paypal));
+});
+
 test("清空地址参数保留路径、其他参数与锚点，分享不写入资格", () => {
   for (const suffix of ["", "#boards", "#gpt"]) {
     const base = "https://example.org/guide/?lang=zh" + suffix;
@@ -78,6 +107,59 @@ test("报错全文搜索不区分大小写，多个关键词须全部命中", ()
   assert.equal(searchArticles(index, "  PLUS   insufficient_QUOTA ")[0].id, "chatgpt-plus-api-insufficient-quota");
   assert.deepEqual(searchArticles(index, " "), []);
   assert.deepEqual(searchArticles(index, "不存在的报错000000"), []);
+});
+
+test("中文问句、换序与拒付报错能找到专文，完整错误码和其他条件不能丢", () => {
+  for (const [n, queries] of [
+    ["24", ["收不到码", "验证码收不到", "收不到验证码", "手机收不到验证码", "收不到短信"]],
+    ["38", ["Claude 付款失败", "Claude 绑卡失败", "Claude支付失败", "银行卡被拒", "Your card was declined."]],
+    ["37", ["Claude 注册失败"]], ["16", ["Claude 封号"]],
+    ["03", ["如何开通 ChatGPT Plus？", "如何开通ChatGPT Plus", "ChatGPT Plus"]], ["04", ["ChatGPT 怎么充值"]],
+    ["40", ["insufficient_quota", "429", "api 余额不足"]], ["42", ["Gemini 家庭组"]]
+  ]) {
+    for (const q of queries) assert.equal(searchArticles(index, q)[0]?.n, n, q);
+  }
+  for (const q of ["?", "如何", "收不到码 不存在的报错000000", "insufficient_quota_extra"]) {
+    assert.deepEqual(searchArticles(index, q), [], q);
+  }
+});
+
+test("每张卡的全部帖号都能独立跳转，每个平台都有官方核对入口", () => {
+  const links = JSON.parse(home.match(/<script type="application\/json" id="finder-posts">(.+?)<\/script>/)[1]);
+  for (const plan of [...PLANS, ...CAUTIONS]) {
+    const numbers = plan.postLabel.match(/\d+/g);
+    assert.equal(index.find(p => p.id === plan.post).n, numbers[0]);
+    for (const n of numbers) {
+      assert.equal(links[n].path, index.find(p => p.n === n).path);
+      assert(links[n].title);
+    }
+  }
+  for (const ai of new Set(PLANS.map(plan => plan.ai))) {
+    assert(home.includes('<a data-ai="' + ai + '" href="https://'), ai);
+  }
+});
+
+test("文章与板块按平台预选，正文引用逐个链接，社区等待期保留证据边界", () => {
+  const platforms = new Set(PLANS.map(plan => plan.ai));
+  for (const path of pages.filter(path => path !== "/")) {
+    const board = path.split("/")[1];
+    const query = platforms.has(board) ? "?ai=" + board : "";
+    const main = read(file(path)).split('<main class="read"')[1].split("</main>")[0];
+    assert(main.includes('href="/' + query + '#finder"'), path);
+    assert.doesNotMatch(main, /<a\b[^>]*>(?:(?!<\/a>)[\s\S])*?<a\b/, path);
+    for (const [, url, n] of main.matchAll(/<a href="([^"]+)" aria-label="整理帖 (\d+) · /g)) {
+      assert.equal(url, index.find(p => p.n === n).path);
+    }
+  }
+  const article = n => read(file(index.find(p => p.n === n).path));
+  assert.match(article("29"), /帖 <a [^>]+>01<\/a>\/<a [^>]+>02<\/a>\/<a [^>]+>16<\/a>/);
+  assert.match(article("12"), /帖 <a [^>]+>27<\/a>、<a [^>]+>28<\/a>/);
+  const refund = article("50");
+  assert.doesNotMatch(refund.match(/<h1.*?<\/h1>/)[0], /180 天/);
+  assert.match(refund, /社区汇总 · 存疑/);
+  assert.match(refund, /官方说明 · 有效/);
+  assert.match(refund, /社区提到的 180 天解绑等待期尚未得到官方确认/);
+  assert.match(PLANS.find(plan => plan.postLabel.includes("50")).risk, /社区.*180 天.*尚未确认/);
 });
 
 test("首页只放摘要，全文在板块页和文章页，搜索索引覆盖全部文章", () => {
@@ -179,7 +261,13 @@ test("站点地图、文章与板块一致，内链有效，纠错地址不带�
     assert(html.includes(`rel="canonical" href="https://useoverseas.com${path}"`), path);
     assert.doesNotMatch(html, /(?:改区|改 Play 区).{0,5}12 个月|12 个月冷却期/);
     for (const [,url] of html.matchAll(/<a href="(\/[^"]*)"/g)) {
-      const [target, id] = url.split("#");
+      const {pathname: target, hash, search} = new URL(url, "https://useoverseas.com");
+      const id = hash.slice(1);
+      if (search) {
+        assert.equal(target, "/");
+        assert.equal(id, "finder");
+        assert(PLANS.some(plan => search === "?ai=" + plan.ai), url);
+      }
       assert(linkable(target), url);
       if (id) assert(read(file(target)).includes(`id="${id}"`), url);
     }
