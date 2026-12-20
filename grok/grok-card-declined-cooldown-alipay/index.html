@@ -22,7 +22,7 @@
 <article class="post" id="grok-card-declined-cooldown-alipay" aria-labelledby="grok-card-declined-cooldown-alipay-title">
 <h1 id="grok-card-declined-cooldown-alipay-title">Grok 绑卡被拒先停手：重复尝试风险与支付宝入口反馈</h1>
 <p class="byline"><span>整理帖 19</span><span><time datetime="2026-12-20">2026-12-20</time> 核对（社区反馈至 11-27）</span><span>公开资料整理，本站未下单实测</span></p>
-<div class="verdict"><span class="verdict-label">先说结论</span>Stripe 拒付是 Grok 社区最高频问题：IP、卡发卡国、账单地址不一致是主因，连续换卡重试会触发账号级锁定。部分用户反馈网页结账时可见支付宝，尚缺直接官方依据，详见整理帖 <a href="/grok/grok-alipay-payment-availability/" aria-label="整理帖 43 · Grok 网页结账有支付宝吗：用户反馈不一">43</a>。</div>
+<div class="verdict"><span class="verdict-label">先说结论</span>Stripe 拒付是 Grok 社区最高频问题：IP、卡发卡国、账单地址不一致是主因，连续换卡重试会触发账号级锁定。部分用户反馈网页结账时可见支付宝，尚缺直接官方依据，详见整理帖 <a href="/grok/grok-alipay-payment-availability/" aria-label="整理帖 43 · Grok 网页结账有支付宝吗：官方清单已列">43</a>。</div>
 <a href="/?ai=grok#finder" class="finder-link">按我的材料查 Grok 开通条件 →</a>
 <h2>关键步骤与条件</h2>
 <ul><li>被拒后<b>停手冷却</b>：5 分钟内连续换卡尝试超过 3 次可能触发反欺诈锁定，之后真卡也付不过；冷却 24 小时再试是卖家帖给的经验值。</li><li>自查三一致：出口 IP 地区、卡发卡国、账单地址地区尽量对齐；免 KYC 虚拟卡 BIN 段多已被拉黑。</li><li>国内卡套 Google Play 订阅有成功个例（农行 Visa），也有 OR-FGEMF-86 等报错个例，结果因账号而异。</li><li>新版联合订阅代办可能要交 SSO 登录凭据，与旧版 userId 不是一回事，交凭据前按交密码同级风险评估。</li></ul>
@@ -36,7 +36,7 @@
 <h2 id="grok-card-declined-cooldown-alipay-sources">来源与核对</h2>
 <p>付款前请核对平台支持地区与账号资格；用户反馈只代表对应日期与条件。</p>
 <p><span class="k">来源核对</span><a href="https://www.v2ex.com/amp/t/1252511" target="_blank" rel="noopener">V2EX 改版与 Stripe 拒付排查（卖家帖） ↗</a><a href="https://linux.do/t/topic/3159821" target="_blank" rel="noopener">Linux.do 支付宝选项讨论 ↗</a></p>
-<details><summary>核对记录 · 1 条</summary><ul><li><b>商家转述 · 存疑</b>　部分用户称网页结账页可选择支付宝（2026-12-20） · 未取得官方适用范围原文，账号之间反馈不一 · <a href="https://www.pinkcard.cc/ai-tips/grok-supergrok-payment/" target="_blank" rel="noopener">卡商转述，待核实 ↗</a></li></ul></details>
+<details><summary>核对记录 · 1 条</summary><ul><li><b>官方说明 · 有效</b>　The X Subscription 网页结账官方支付方式清单包含 Alipay 且未列 PayPal（2026-12-20） · 部分方式仅在特定国家可用，以结账页实际显示为准 · <a href="https://docs.grok.com/x-subscription/payment-methods" target="_blank" rel="noopener">Grok 官方支付方式清单 ↗</a></li></ul></details>
 <p><a href="https://github.com/h-yu-u/overseas-ai-guide/issues/new?template=correction.yml&amp;title=%5B%E7%BA%A0%E9%94%99%5D%20%E6%95%B4%E7%90%86%E5%B8%96%2019%20%C2%B7%20grok-card-declined-cooldown-alipay" rel="noreferrer">纠错 / 补充来源 ↗</a></p>
 </section>
 </article>

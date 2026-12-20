@@ -9,10 +9,11 @@ GPT,OpenAI 个人账号限创建者本人使用,有效,2026-12-20,2026-12-20,1,,
 GPT,ChatGPT 订阅和 API 平台分开计费,有效,2026-12-20,2026-12-20,1,,,API 额度归相应 API 组织,https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform,OpenAI 订阅与 API 计费,30 40,官方说明
 Claude,Anthropic 支持地区政策包含对实际使用地点的限制,有效,2026-12-20,2026-12-20,1,,,持有手机号不能证明资格,https://www.anthropic.com/legal/supported-regions,Anthropic 支持地区,01 02 29,官方说明
 Gemini,更换 Play 地区后旧地区余额不能在新地区使用,有效,2026-12-20,2026-12-20,1,,,切回原地区后余额可再使用,https://support.google.com/googleplay/answer/7431675?hl=zh-Hans,Google Play 改区条件,06 14,官方说明
-Grok,部分用户称网页结账页可选择支付宝,存疑,2026-12-20,2026-12-20,,,,未取得官方适用范围原文，账号之间反馈不一,https://www.pinkcard.cc/ai-tips/grok-supergrok-payment/,卡商转述，待核实,19 43,商家转述
+Grok,The X Subscription 网页结账官方支付方式清单包含 Alipay 且未列 PayPal,有效,2026-12-20,2026-12-20,1,,,部分方式仅在特定国家可用，以结账页实际显示为准,https://docs.grok.com/x-subscription/payment-methods,Grok 官方支付方式清单,08 09 19 32 43,官方说明
 Gemini,Google AI Plus 美国标价 $4.99/月、Google AI Pro $19.99/月,有效,2026-12-20,2026-12-20,1,,,其他地区价格以结算页为准,https://gemini.google/subscriptions/,Google AI 订阅方案,06 18 31,官方说明
 Gemini,免费 Google AI Pro 学生优惠面向美国 18 岁以上大学生,有效,2026-12-20,2026-12-20,1,,,大陆与香港在读不在适用范围,https://gemini.google/students/,Google AI 学生优惠,06,官方说明
 Gemini,订阅了 Google 付费服务的成员每 12 个月只能更换一次家人群组,有效,2026-12-20,2026-12-20,1,,,加入时还须与管理员同一国家或地区,https://support.google.com/families/answer/6317858?hl=zh-Hans,Google 家人群组规则,06,官方说明
 Gemini,管理员取消 Google One 后家庭成员失去共享的额外存储与会员福利,有效,2026-12-20,2026-12-20,1,,,成员保留各自 15 GB 免费空间,https://support.google.com/googleone/answer/9056360?hl=zh-Hans,取消 Google One,06,官方说明
 U卡,Bybit 卡非 VIP 用户月消费满 $3500 进入 Tier 3（返现 4%）；积分交易后 4 天转为可用,有效,2026-12-20,2026-12-20,1,,,帮助页靠脚本加载，需用浏览器打开核对,https://www.bybit.com/en/help-center/article/Introduction-to-Bybit-Card-Rewards,Bybit 卡返现档位,27,官方说明
 礼品卡,社区提到 Claude 被封后 Apple 账户解绑可能需等 180 天,存疑,2026-12-20,2026-12-20,,,,未确认有统一期限，退款与取消订阅说明不能证明解绑时长,https://claudeasy.com/gift-card,礼品卡退款与解绑案例,50,社区汇总
+手机卡,giffgaff 停用后 30 天内可申请 PAC 且签发后有效 30 天；剩余 credit 90 天内经客服申请可退，超期作废，不允许使用被停用者不退,有效,2026-12-20,2026-12-20,1,,,退款需账户有付款卡,https://help.giffgaff.com/en/articles/242797-understanding-why-your-number-has-been-deactivated,giffgaff 官方停用与退款说明,52,官方说明
