@@ -68,11 +68,17 @@ function linkPostNumbers(html) {
     });
 }
 
-function finderLink(board) {
-  const platform = PLANS.some(plan => plan.ai === board.key);
-  const query = platform ? `?ai=${board.key}` : "";
-  const label = platform ? `按我的材料查 ${board.key === "gpt" ? "ChatGPT" : board.name} 开通条件` : "按已有材料比较开通方案";
-  return `<a href="/${query}#finder" class="finder-link">${label} →</a>`;
+// U卡、礼品卡、手机卡板块的文章：短标题只提到一个平台时预选它（如整理帖 50 讲 Claude 被封后的礼品卡余额）。
+// 用短标题不用完整标题：完整标题会顺带提平台（整理帖 25「港卡……过不了 Claude」），文章本身并不只讲它。
+const PLATFORM_NAMES = {claude:/claude/i, gpt:/chatgpt|gpt|codex/i, gemini:/gemini/i, grok:/grok/i, muse:/muse/i};
+function finderLink(board, post) {
+  const platforms = new Set(PLANS.map(plan => plan.ai));
+  const mentioned = post ? Object.keys(PLATFORM_NAMES).filter(ai => PLATFORM_NAMES[ai].test(post.shortTitle)) : [];
+  const ai = platforms.has(board.key) ? board.key : mentioned.length === 1 ? mentioned[0] : "";
+  assert(!ai || platforms.has(ai), `筛选没有平台 ${ai}`);
+  const name = ai === "gpt" ? "ChatGPT" : PLANS.find(plan => plan.ai === ai)?.aiName;
+  const label = ai ? `按我的材料查 ${name} 开通条件` : "按已有材料比较开通方案";
+  return `<a href="/${ai ? `?ai=${ai}` : ""}#finder" class="finder-link">${label} →</a>`;
 }
 
 // 正文里的 #文章 / #板块 锚点改成独立页面地址；首页自身的锚点（筛选、搜索）指回首页。
@@ -202,7 +208,7 @@ ${rest}
 <h1 id="${post.id}-title">${post.titleHtml}</h1>
 <p class="byline"><span>整理帖 ${post.number}</span><span>${post.meta}</span><span>公开资料整理，本站未下单实测</span></p>
 <div class="verdict"><span class="verdict-label">先说结论</span>${linkPostNumbers(post.verdict)}</div>
-${finderLink(board)}
+${finderLink(board, post)}
 ${linkPostNumbers(sections)}
 <h2>评论反馈</h2>
 <p>${linkPostNumbers(post.feedback)}</p>
