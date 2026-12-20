@@ -1,6 +1,6 @@
 # 海外AI注册攻略 SEO / AI 检索与 Cloudflare 部署清单
 
-域名未定前，把下文 `example.com` 全部替换为正式域名。
+域名未定前，把下文 `useoverseas.com` 全部替换为正式域名。
 
 ## 核心判断
 现在单页版适合验证产品；正式吃搜索流量，要拆成静态多页：
@@ -37,7 +37,7 @@
 - 失败词：报错原文 + 平台名，往往是最高转化入口，案例帖标题尽量带报错关键词
 
 ## 上线检查
-- [ ] 域名替换 canonical / sitemap / robots / llms.txt 中的 example.com
+- [ ] 域名替换 canonical / sitemap / robots / llms.txt 中的 useoverseas.com
 - [ ] 每页 title/description 不重复，H1 唯一
 - [ ] sitemap 只含可索引页，参数筛选页不进 sitemap
 - [ ] 移动端 LCP、CLS 合格，筛选表单可用
