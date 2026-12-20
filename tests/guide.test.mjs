@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { PLANS, CAUTIONS, LABELS, BOARD_PATHS, GAP_POSTS, boardPath, matchPlans, searchArticles, selectionURL } from "../finder.mjs";
+import { TEMPLATES, checkSections } from "../scripts/lib/content.mjs";
 
 const read = path => readFileSync(new URL("../" + path, import.meta.url), "utf8");
 // src/index.html 是正文来源；index.html 等页面由 scripts/sync.mjs 生成。
@@ -144,6 +145,34 @@ test("日期说明统一为「核对日期 · 资料截至」，正文用词统�
     assert.doesNotMatch(article, /Visa\/Master(?!card)/, `${post.path} 写全「Mastercard」`);
     assert.doesNotMatch(article, /反馈显示（/, `${post.path} 评论反馈不要以「评论反馈显示（…）：」开头，来源放段尾`);
   }
+});
+
+test("文章类型模板：小标题按顺序检查，按类型写的文章有「写给」、表格带列名", () => {
+  // 模板检查本身：必需小标题缺失、顺序颠倒、表外小标题都要报错，可选小标题可省略。
+  assert.equal(checkSections("fix", ["先看是哪种失败", "按顺序排查", "别做这些", "还是不行"]), "");
+  assert.match(checkSections("fix", ["先看是哪种失败", "别做这些", "还是不行"]), /按顺序排查/);
+  assert.match(checkSections("fix", ["按顺序排查", "先看是哪种失败", "别做这些", "还是不行"]), /先看是哪种失败/);
+  assert.match(checkSections("fix", ["先看是哪种失败", "按顺序排查", "别做这些", "还是不行", "适合谁"]), /不在/);
+  assert.equal(checkSections("howto", ["开始前确认", "步骤", "别做这些"]), "");
+  assert.equal(checkSections("compare", ["三种号码对比", "怎么选", "各自的坑"]), "");
+  assert.match(checkSections("nope", []), /未知/);
+  for (const [type, {doc}] of Object.entries(TEMPLATES)) assert(read(doc).includes("## 正文结构"), `${type} 的文档 ${doc}`);
+
+  const typed = [...source.matchAll(/<article class="mini" id="([\w-]+)" data-post="post-(\d+)"[^>]* data-type="(\w+)"/g)];
+  assert(typed.length >= 1, "至少有一篇按类型写的文章");
+  for (const [, id, n, type] of typed) {
+    const html = read(file(index.find(p => p.n === n).path));
+    const article = html.split('<article class="post"')[1].split('<section class="sources"')[0];
+    const headings = [...article.matchAll(/<h2>(.*?)<\/h2>/g)].map(m => m[1]).filter(h => h !== "评论反馈");
+    assert.equal(checkSections(type, headings), "", `整理帖 ${n}`);
+    assert.match(article, /<p class="for-whom"><b>写给：<\/b>/, `整理帖 ${n}`);
+    assert.doesNotMatch(article, /<h2>适合谁<\/h2>/, `整理帖 ${n}`);
+    for (const table of article.match(/<table>[\s\S]*?<\/table>/g) || []) {
+      assert(/^<table>/.test(table) && article.includes(`<div class="tbl">${table}`), `整理帖 ${n} 表格要包在 .tbl 里`);
+      assert.doesNotMatch(table.replace(/<thead>[\s\S]*?<\/thead>/, ""), /<td>/, `整理帖 ${n} 每个单元格都要有列名`);
+    }
+  }
+  assert(typed.some(([, , n]) => n === "38"), "整理帖 38 已按报错排查模板写");
 });
 
 test("文章有多个来源时逐条列出，不再首尾相连", () => {

@@ -16,7 +16,7 @@
 
 每篇按这个顺序，中间的「类型正文」看对应文档：
 
-1. **标题**：写成「对象 + 判断」，30 字以内，只留一个最关键的数字。例：「Claude 付款失败：先看银行 App 有没有记录，再决定换卡还是等」。不用「一次分清」「一次说清」这类套话，不拿外部站名当标题，不写「攻略站」式的表述。
+1. **标题**：写成「对象 + 判断」，30 字以内，只留一个最关键的数字。例：「Claude 付款失败、卡被拒：先看银行 App 有没有记录」。标题里要有读者会搜的说法（报错原文、「失败」「被拒」这类词），站内搜索按标题排序。不用「一次分清」「一次说清」这类套话，不拿外部站名当标题，不写「攻略站」式的表述。
 2. **日期说明**：标题下方一行，格式见第 4 节。
 3. **写给**：一句话说这篇写给谁，读者据此判断要不要往下读。写具体处境，不要重复标题。例：「Claude 绑卡或订阅被拒、不知道该换卡还是等的人」。
 4. **先说结论**：2–3 句，80 字以内。先给答案，再给前提条件。读者只看这一段，也能知道该怎么做。
@@ -58,18 +58,37 @@
 | Visa/Mastercard | Visa/Master |
 | 核对（日期说明与来源日期） | 核实、复核、核查、核价 |
 
-## 5. 过渡期：现有源码怎么套用新结构
+## 5. 源码写法（src/index.html）
 
-生成脚本目前只认一种源码结构：每篇两组「小标题 + 列表」，外加「适合谁」，还不支持表格和编号步骤。在脚本升级之前，新文章这样落到 `src/index.html`：
+按类型写的文章在 `<article class="mini">` 上加 `data-type`（`howto` / `fix` / `price` / `compare` / `alert`），结构如下（以报错排查为例）：
 
-| 新结构 | 现在写在哪里 |
-| --- | --- |
-| 写给 | `<p class="digest-fit"><b>适合谁：</b>…</p>`，写成「……的人」 |
-| 先说结论 | `<p class="digest-verdict"><b>先说结论：</b>…</p>` |
-| 类型正文 | 两组 `<h4>` + `<ul>`：从类型文档里挑最重要的两个小标题，照搬小标题名；表格的每一行写成一条要点，如「**银行 App 里没有记录**：多半是 Stripe 风控拦截，别原地重试，改走内购」 |
-| 评论反馈 | `<p class="feedback"><b>评论反馈汇总：</b>…</p>` |
+```html
+<article class="mini" id="文章-slug" data-post="post-NN" data-short-title="短标题" data-type="fix" aria-labelledby="文章-slug-title">
+  <div class="post-head"><span class="post-no">整理帖 NN</span><span class="post-meta"><time datetime="2026-12-20">2026-12-20</time> 核对</span></div>
+  <h3 class="post-title" id="文章-slug-title"><a href="#文章-slug">标题</a></h3>
+  <p class="digest-for"><b>写给：</b>……的人</p>
+  <p class="digest-verdict"><b>先说结论：</b>……</p>
+  <div class="digest-body">
+    <div class="part"><h4>先看是哪种失败</h4><table><thead><tr><th>你看到的</th><th>多半是</th><th>怎么做</th></tr></thead><tbody><tr><td>…</td><td>…</td><td>…</td></tr></tbody></table></div>
+    <div class="part"><h4>按顺序排查</h4><ol><li>做法。<span class="stuck">补充说明，或卡住时怎么办</span></li></ol></div>
+    <div class="part"><h4>别做这些</h4><ul><li><b>别……</b>：原因。</li></ul></div>
+    <div class="part"><h4>还是不行</h4><ul><li><b>……</b>：……</li></ul></div>
+  </div>
+  <p class="feedback"><b>评论反馈汇总：</b>……（来源，时间）</p>
+  <!-- 可选：<p class="interest">来源提醒、<div class="related">接着读 -->
+  <div class="source-row"><span class="src-label">来源核对：</span><a href="…">…</a></div>
+</article>
+```
 
-不要再新写「关键步骤与条件」「避坑与边界」这两个通用小标题。脚本支持按类型生成后，本节删除，旧文章按类型分批迁移。
+- **小标题**必须和类型文档一致、顺序一致，可选的可以省略。生成脚本会检查，不符就报错，并指出该看哪份文档（规则在 `scripts/lib/content.mjs` 的 `TEMPLATES`）。
+- **表格**只写 `<thead>` 和 `<tbody>`。生成脚本会补上每个单元格的列名，宽屏是表格，手机上每行排成一张小卡片；每行的列数要和表头一致。
+- **编号步骤**用 `<ol>`，补充说明放在 `<span class="stuck">` 里，会显示成一行小字。
+- 每段用 `<div class="part">`，不要用 `<section>`：板块容器本身是 `<section>`，嵌套会让解析出错。
+- 引用别的文章写「整理帖 NN」或「帖 NN」，生成页面时会自动变成链接。
+
+**旧文章**（没有 `data-type`）仍是两组「小标题 + 列表」加「适合谁」，生成脚本照常支持。改旧文章时，顺手按类型迁移；迁移只调整结构和说法，不改事实和数字，也不动核对日期。迁移后对比一遍来源核对的数字（`node scripts/check-sources.mjs --post NN`），并确认站内搜索还能找到这篇：标题和正文里要保留读者会搜的说法。
+
+已迁移：报错排查 9 篇（19 24 37 38 39 40 44 45 46）。
 
 ## 6. 发布前自查
 
@@ -77,4 +96,4 @@
 - [ ] 只看「先说结论」就知道该怎么做
 - [ ] 小标题和类型文档一致，没有空话段落，比如「社区经验与官方规则要分开看」这类每篇都能写的话
 - [ ] 每个数字都有日期或「截至」，来源里能找到（`node scripts/check-sources.mjs --post 编号`）
-- [ ] 用词表和日期说明格式通过测试（`node --test tests/guide.test.mjs`）
+- [ ] `node scripts/sync.mjs` 不报错（类型和小标题对得上），用词表和日期说明格式通过测试（`node --test tests/guide.test.mjs`）

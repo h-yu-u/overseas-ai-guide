@@ -75,7 +75,7 @@ export const pageTitle = html => decodeEntities(html.match(/<title[^>]*>([\s\S]*
 
 // 正文片段 → 一句一条，报告里引用原句方便定位。
 export const htmlToClauses = html => decodeEntities(html
-  .replace(/<(?:br|\/li|\/p|\/h\d|\/span|\/div|\/ol|\/ul|\/small)\b[^>]*>/gi, "\n")
+  .replace(/<(?:br|\/li|\/p|\/h\d|\/span|\/div|\/ol|\/ul|\/small|\/t[dhr]|\/table)\b[^>]*>/gi, "\n")
   .replace(/<[^>]+>/g, ""))
   .split(/[\n。；;！？!?]+/).map(s => s.replace(/\s+/g, " ").trim()).filter(Boolean);
 

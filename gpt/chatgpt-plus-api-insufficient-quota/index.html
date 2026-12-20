@@ -1,17 +1,17 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light dark">
-<title>ChatGPT Plus 调 API 报 insufficient_quota｜UseOverseas</title><meta name="description" content="ChatGPT 订阅与 API 分开计费。遇到 429 insufficient_quota，先检查 API 密钥所属项目、组织余额和支出限制。续订 Plus 不会给 API 账户充值。"><link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="canonical" href="https://useoverseas.com/gpt/chatgpt-plus-api-insufficient-quota/"><meta property="og:title" content="开了 ChatGPT Plus，为什么 API 还报 insufficient_quota？"><meta property="og:description" content="ChatGPT 订阅与 API 分开计费。遇到 429 insufficient_quota，先检查 API 密钥所属项目、组织余额和支出限制。续订 Plus 不会给 API 账户充值。"><meta property="og:url" content="https://useoverseas.com/gpt/chatgpt-plus-api-insufficient-quota/"><meta property="og:type" content="article">
+<title>ChatGPT Plus 调 API 报 insufficient_quota｜UseOverseas</title><meta name="description" content="ChatGPT 订阅和 API 分开计费，续订 Plus 不会给 API 账户充值。遇到 429 insufficient_quota，先查 API 密钥属于哪个项目，再查对应组织的余额和支出上限。"><link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="canonical" href="https://useoverseas.com/gpt/chatgpt-plus-api-insufficient-quota/"><meta property="og:title" content="ChatGPT API 报 insufficient_quota：Plus 订阅不会给 API 充值"><meta property="og:description" content="ChatGPT 订阅和 API 分开计费，续订 Plus 不会给 API 账户充值。遇到 429 insufficient_quota，先查 API 密钥属于哪个项目，再查对应组织的余额和支出上限。"><meta property="og:url" content="https://useoverseas.com/gpt/chatgpt-plus-api-insufficient-quota/"><meta property="og:type" content="article">
 <meta property="og:image" content="https://useoverseas.com/assets/og/gpt.png?v=e3cbd82280">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="GPT 注册与订阅 · UseOverseas">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5f6">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1215">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link rel="stylesheet" href="/assets/site.css?v=eabae415e2">
+<link rel="stylesheet" href="/assets/site.css?v=f30aad8fa2">
 <script src="/assets/site.js?v=1f796fbc41" defer></script>
 <link rel="alternate" type="application/rss+xml" title="UseOverseas 更新" href="/feed.xml">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"开了 ChatGPT Plus，为什么 API 还报 insufficient_quota？","description":"ChatGPT 订阅与 API 分开计费。遇到 429 insufficient_quota，先检查 API 密钥所属项目、组织余额和支出限制。续订 Plus 不会给 API 账户充值。","inLanguage":"zh-CN","mainEntityOfPage":"https://useoverseas.com/gpt/chatgpt-plus-api-insufficient-quota/","articleSection":"GPT 注册与订阅","dateModified":"2026-12-20"}</script></head><body>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ChatGPT API 报 insufficient_quota：Plus 订阅不会给 API 充值","description":"ChatGPT 订阅和 API 分开计费，续订 Plus 不会给 API 账户充值。遇到 429 insufficient_quota，先查 API 密钥属于哪个项目，再查对应组织的余额和支出上限。","inLanguage":"zh-CN","mainEntityOfPage":"https://useoverseas.com/gpt/chatgpt-plus-api-insufficient-quota/","articleSection":"GPT 注册与订阅","dateModified":"2026-12-20"}</script></head><body>
 <header class="top"><div class="top-inner">
 <a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="16" stroke="currentColor" stroke-width="7"/><circle cx="32" cy="32" r="5" fill="currentColor"/></svg></span><span class="brand-name">UseOverseas<small>海外 AI 开通指南</small></span></a>
 <nav class="nav" aria-label="板块"><a href="/claude/">Claude</a><a href="/gpt/" aria-current="true">GPT</a><a href="/gemini/">Gemini</a><a href="/grok/">Grok</a><a href="/muse/">Muse</a><a href="/u-card/">U卡</a><a href="/gift-card/">礼品卡</a><a href="/sim-card/">手机卡</a></nav>
@@ -20,18 +20,22 @@
 <main class="read" id="main">
 <nav class="crumbs" aria-label="位置"><a href="/">首页</a><span aria-hidden="true">/</span><a href="/gpt/">GPT 注册与订阅</a><span aria-hidden="true">/</span><span>整理帖 40</span></nav>
 <article class="post" id="chatgpt-plus-api-insufficient-quota" aria-labelledby="chatgpt-plus-api-insufficient-quota-title">
-<h1 id="chatgpt-plus-api-insufficient-quota-title">开了 ChatGPT Plus，为什么 API 还报 insufficient_quota？</h1>
+<h1 id="chatgpt-plus-api-insufficient-quota-title">ChatGPT API 报 insufficient_quota：Plus 订阅不会给 API 充值</h1>
 <p class="byline"><span>整理帖 40</span><span><time datetime="2026-12-20">2026-12-20</time> 核对 · 用户案例截至 12-07</span><span>公开资料整理，本站未下单实测</span></p>
-<div class="verdict"><span class="verdict-label">先说结论</span>ChatGPT 订阅与 API 分开计费。遇到 429 insufficient_quota，先检查 API 密钥所属项目、组织余额和支出限制。续订 Plus 不会给 API 账户充值。</div>
+<p class="for-whom"><b>写给：</b>开了 ChatGPT 订阅却调不通 API，或续费天数对不上的人</p>
+<div class="verdict"><span class="verdict-label">先说结论</span>ChatGPT 订阅和 API 分开计费，续订 Plus 不会给 API 账户充值。遇到 429 insufficient_quota，先查 API 密钥属于哪个项目，再查对应组织的余额和支出上限。</div>
 <a href="/?ai=gpt#finder" class="finder-link">按我的材料查 ChatGPT 开通条件 →</a>
-<h2>关键步骤与条件</h2>
-<ul><li><b>排查顺序</b>：确认应用读取的是预期项目的密钥，再检查对应的 API 组织是否余额不足，或已达到支出上限。</li><li>共享 Plus 额度池全车共用、对话不隔离，公司代码/密钥/客户数据不要进共享号（帖 <a href="/gpt/chatgpt-shared-account-price-breakdown/" aria-label="整理帖 05 · ChatGPT 共享号、拼车、代充价格不是一回事">05</a>）。</li><li>如果套餐提供 API 赠送额度，请核对额度关联的 API 组织。各档位对照见帖 <a href="/gpt/chatgpt-go-plus-pro-codex-api-plans/" aria-label="整理帖 30 · ChatGPT Go/Plus/Pro 价格，Codex 与 API 另算">30</a>。</li></ul>
-<h2>避坑与边界</h2>
-<ul><li><b>续费案例</b>：有第三方卖家要求接近到期再续，以免覆盖旧周期。该说法只涉及对应卖家的服务，不能据此判断 API 余额。</li><li>国内双币卡带 Visa/Mastercard 标志也可能因发卡行与地区风控被 Stripe 拒，见帖 <a href="/gpt/chatgpt-plus-google-play-china-mastercard/" aria-label="整理帖 17 · ChatGPT 长期订阅：Google Play 绑卡与代充风险">17</a> 的 Play 路线。</li></ul>
+<h2>先看是哪种失败</h2>
+<div class="tbl"><table><thead><tr><th>你看到的</th><th>多半是</th><th>怎么做</th></tr></thead><tbody><tr><td data-label="你看到的">刚续了 Plus，API 还报 429 insufficient_quota</td><td data-label="多半是">订阅和 API 分开计费，Plus 不给 API 充值</td><td data-label="怎么做">给 API 组织单独充值</td></tr><tr><td data-label="你看到的">API 组织里明明有余额，还是报错</td><td data-label="多半是">应用读的是别的项目的密钥，或充值的组织和密钥所属组织不一致</td><td data-label="怎么做">核对密钥所属的项目和组织</td></tr><tr><td data-label="你看到的">余额够、密钥也对，还是报错</td><td data-label="多半是">达到了支出上限</td><td data-label="怎么做">检查组织的支出限制</td></tr><tr><td data-label="你看到的">套餐送的 API 额度用不上</td><td data-label="多半是">额度关联在另一个 API 组织</td><td data-label="怎么做">核对额度关联的组织；各档位送多少见整理帖 <a href="/gpt/chatgpt-go-plus-pro-codex-api-plans/" aria-label="整理帖 30 · ChatGPT Go/Plus/Pro 价格，Codex 与 API 另算">30</a></td></tr></tbody></table></div>
+<h2>按顺序排查</h2>
+<ol><li>确认应用读取的是预期项目的 API 密钥。</li><li>检查这个密钥所属的 API 组织是否余额不足。</li><li>检查这个组织是否已达到支出上限。</li><li>套餐带 API 赠送额度的，核对额度关联的是不是同一个组织。</li></ol>
+<h2>别做这些</h2>
+<ul><li><b>别把公司代码、密钥、客户数据放进共享号</b>：共享 Plus 的额度池所有人共用，对话也不隔离（见整理帖 <a href="/gpt/chatgpt-shared-account-price-breakdown/" aria-label="整理帖 05 · ChatGPT 共享号、拼车、代充价格不是一回事">05</a>）。</li><li><b>别拿卖家的续费说法判断 API 余额</b>：有第三方卖家要求接近到期再续，以免覆盖旧周期；这只涉及该卖家的服务，和 API 余额无关。</li></ul>
+<h2>还是不行</h2>
+<ul><li><b>给 API 充值时付款被拒</b>：国内双币卡即使带 Visa/Mastercard 标志，也可能因发卡行和地区风控被 Stripe 拒绝，可以看整理帖 <a href="/gpt/chatgpt-plus-google-play-china-mastercard/" aria-label="整理帖 17 · ChatGPT 长期订阅：Google Play 绑卡与代充风险">17</a> 的 Google Play 路线。</li></ul>
 <h2>评论反馈</h2>
-<p>开发者社区（2026-12 月）有把订阅和 API 账单混在一起、或充值组织与密钥所属组织不一致的反馈。</p>
-<h2>适合谁</h2>
-<p>开了订阅却调不通 API、或续费天数对不上的人。</p>
+<p>开发者社区里常见两种情况：把订阅和 API 账单混在一起，或者充值的组织和密钥所属的组织不一致。（开发者社区，2026-12 月）</p>
+
 <section class="sources" aria-labelledby="chatgpt-plus-api-insufficient-quota-sources">
 <h2 id="chatgpt-plus-api-insufficient-quota-sources">来源与核对</h2>
 <p>付款前请核对平台支持地区与账号资格；用户反馈只代表对应日期与条件。</p>

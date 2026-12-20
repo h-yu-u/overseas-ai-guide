@@ -115,6 +115,24 @@ body>.wrap,body>.read{flex:1 0 auto;width:100%}
 .verdict{margin:28px 0 8px;padding:18px 20px;border-radius:12px;background:var(--asoft);font-size:17px;line-height:1.8}
 .verdict-label{display:block;margin-bottom:4px;font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--accent)}
 .finder-link{display:inline-block;padding:8px 0;font-size:15px;font-weight:600}
+.for-whom{margin:10px 0 0;font-size:15px;line-height:1.7;color:var(--ink2)}
+.for-whom b{color:var(--ink)}
+/* 正文表格：宽屏是表格，窄屏每行排成一张小卡片（列名取自 data-label） */
+.tbl{overflow-x:auto}
+.read table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.65}
+.read th,.read td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.read th{font-size:13px;font-weight:600;color:var(--ink3);background:var(--s2)}
+.read td:first-child{font-weight:600}
+.read ol li .stuck{display:block;margin-top:2px;font-size:14px;color:var(--ink3)}
+@media (max-width:640px){
+  .read table,.read thead,.read tbody,.read tr,.read td{display:block;width:auto}
+  .read thead{display:none}
+  .read tr{padding:12px 0;border-bottom:1px solid var(--line)}
+  .read td{padding:2px 0;border:0}
+  .read td:first-child{margin-bottom:4px}
+  .read td:not(:first-child)::before{content:attr(data-label) "：";color:var(--ink3);font-size:13px}
+  .read td[data-label=""]::before{content:none}
+}
 .sources{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px;
   font-size:14px;line-height:1.7;color:var(--ink2)}
 .read .sources h2{margin:0 0 4px;font-size:16px;color:var(--ink)}
