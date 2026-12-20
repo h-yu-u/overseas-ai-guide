@@ -245,7 +245,6 @@ ${finderLink(board, post)}
 ${linkPostNumbers(sections)}
 <h2>评论反馈</h2>
 <p>${linkPostNumbers(post.feedback)}</p>
-${post.fit ? `<h2>适合谁</h2>\n<p>${linkPostNumbers(post.fit)}</p>` : ""}
 <section class="sources" aria-labelledby="${post.id}-sources">
 <h2 id="${post.id}-sources">来源与核对</h2>
 <p>付款前请核对平台支持地区与账号资格；用户反馈只代表对应日期与条件。</p>
