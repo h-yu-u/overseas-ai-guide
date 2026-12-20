@@ -1,0 +1,51 @@
+name: 推荐新方案 / 新攻略站
+description: 推荐一个本站还没收录的注册充值方案或攻略站点
+title: "[推荐] "
+labels: ["suggestion"]
+body:
+  - type: dropdown
+    id: section
+    attributes:
+      label: 哪个板块
+      options:
+        - Claude
+        - GPT
+        - Gemini
+        - Grok
+        - Muse
+        - U卡
+        - 礼品卡
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: 链接
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: 为什么值得收录
+      description: 它和现有方案有什么本质不同？步骤、价格口径、更新日期是否清楚？
+    validations:
+      required: true
+  - type: textarea
+    id: risk
+    attributes:
+      label: 风险
+      description: 账号风控、资金、溢价、退款等方面有什么坑？
+  - type: dropdown
+    id: interest
+    attributes:
+      label: 利益相关
+      options:
+        - 无
+        - 有（代充 / 推广 / 邀请码等，请在下方说明）
+    validations:
+      required: true
+  - type: textarea
+    id: interest-detail
+    attributes:
+      label: 利益相关说明（如有）
