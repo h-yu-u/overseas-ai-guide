@@ -37,6 +37,8 @@
 | 筛选规则、风险提示 | `finder.mjs` |
 | 已核对的规则与来源 | [`docs/claim-ledger.csv`](docs/claim-ledger.csv)，按文章编号显示在文末「核对记录」 |
 | 样式、明暗切换 | `assets/site.css`、`assets/site.js` |
+| 浏览器标签和搜索结果里的标题 | 文章标签上的 `data-short-title`，约 25 个汉字以内。不写就取标题冒号前半句，过长时测试会报错 |
+| 分享卡片图 | 改了板块名称、`llms.txt` 的板块说明或配色后，运行 `node scripts/og-images.mjs`（需要本机 Chrome）重新生成 `assets/og/` |
 
 改完后重新生成并检查：
 

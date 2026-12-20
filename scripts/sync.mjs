@@ -25,7 +25,7 @@ const entity = id => graph["@graph"].find(item => item["@id"] === id);
 const modified = entity("#webpage").dateModified;
 const posts = new Map(), boards = [];
 const panelPattern = /<section class="guide-panel" id="panel-(\w+)"[^>]*>([\s\S]*?)<\/section>/g;
-const postPattern = /<article class="mini" id="([\w-]+)" data-post="post-(\d+)"[^>]*>([\s\S]*?)<\/article>/g;
+const postPattern = /<article class="mini" id="([\w-]+)" data-post="post-(\d+)"([^>]*)>([\s\S]*?)<\/article>/g;
 
 // 样式和脚本放在 /assets/（_headers 设为长期缓存），地址带内容哈希，改了文件地址就变。
 const version = path => createHash("sha256").update(readFileSync(path)).digest("hex").slice(0, 10);
@@ -36,6 +36,10 @@ ${themeColor("dark")}
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="/assets/site.css?v=${version("assets/site.css")}">
 <script src="/assets/site.js?v=${version("assets/site.js")}" defer></script>`;
+// 分享卡片图由 scripts/og-images.mjs 生成：全站一张，每个板块一张，文章用所属板块的图。
+const shareTags = (key, alt) => `<meta property="og:image" content="${origin}/assets/og/${key}.png?v=${version(`assets/og/${key}.png`)}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${escape(alt)}">
+<meta name="twitter:card" content="summary_large_image">`;
 
 // 台账约定单行、无英文逗号和双引号的字段，避免误读错列的数据。
 const [header, ...rows] = read("docs/claim-ledger.csv").trim().split(/\r?\n/);
@@ -50,7 +54,7 @@ const claims = rows.map((row, i) => {
 });
 
 // 文章源码按固定结构拆成字段；结构不符直接报错，避免生成残缺页面。
-function parsePost(id, number, html, board) {
+function parsePost(id, number, html, board, attrs) {
   const field = (pattern, name, optional) => {
     const match = html.match(pattern);
     assert(match || optional, `整理帖 ${number} 缺少${name}`);
@@ -68,7 +72,9 @@ function parsePost(id, number, html, board) {
     .matchAll(/data-goto-post="([\w-]+)"/g)].map(match => match[1]);
   const date = meta.match(/<time datetime="([^"]+)"/)[1];
   const title = plain(titleHtml);
-  return {id, number, board, title, titleHtml, meta, date, verdict, description: plain(verdict),
+  // 浏览器标签和搜索结果只显示约 30 个汉字：优先用 data-short-title，没写就取标题冒号前半句。
+  const shortTitle = plain(attrs.match(/ data-short-title="([^"]+)"/)?.[1] ?? title.split("：")[0]);
+  return {id, number, board, title, shortTitle, titleHtml, meta, date, verdict, description: plain(verdict),
     sections: [[grid[1], grid[2]], [grid[3], grid[4]]], feedback, fit, interest, sourceLabel, sourceLinks,
     related, path: postPath(board.key, id), text: plain(html).toLowerCase()};
 }
@@ -83,9 +89,9 @@ for (const [, key, body] of source.matchAll(panelPattern)) {
   const board = {key, name, title, path: boardPath(key), head, sub: plain(head.match(/<small>(.*?)<\/small>/)[1]),
     facts: head.match(/<div class="g-facts">([\s\S]*?)<\/div>/)[1], rest: summary.split(head)[1].trim(), posts: []};
   boards.push(board);
-  for (const [, id, number, html] of articles.matchAll(postPattern)) {
+  for (const [, id, number, attrs, html] of articles.matchAll(postPattern)) {
     assert(!posts.has(id) && ![...posts.values()].some(post => post.number === number), `文章锚点或编号重复 ${id}`);
-    const post = parsePost(id, number, html, board);
+    const post = parsePost(id, number, html, board, attrs);
     posts.set(id, post);
     board.posts.push(post);
   }
@@ -161,24 +167,25 @@ for (const item of entity("#boards-list").itemListElement) {
 }
 home = linkify(home, true)
   .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => `<script type="application/ld+json">\n${json(graph)}\n</script>`)
-  .replace("<!--site-head-->", () => siteHead)
+  .replace("<!--site-head-->", () => `${siteHead}\n${shareTags("site", `${SITE} · ${TAGLINE}`)}`)
   .replace("<!--site-header-->", () => siteHeader("home"))
   .replace(/\d+ 篇(站内)?整理帖/g, (_, suffix) => `${posts.size} 篇${suffix || ""}整理帖`);
 pages.set("index.html", home);
 
 // 只有目录页进入站点地图并带规范链接；404 页可能在任意路径下返回，标 noindex。
-function page({title, description, path, date, board, current, inBoard, file = path.slice(1)+"index.html"}, body) {
+function page({title, shortTitle = title, description, path, date, board, current, inBoard, file = path.slice(1)+"index.html"}, body) {
   const url = origin + path;
   const schema = board && {"@context":"https://schema.org", "@type":"Article", headline:title,
     description, inLanguage:"zh-CN", mainEntityOfPage:url, articleSection:board.title,
     dateModified:date.length === 10 ? date : undefined};
   const meta = escape(description), label = escape(title);
   const indexing = file.endsWith("index.html")
-    ? `<link rel="canonical" href="${url}"><meta property="og:title" content="${label}"><meta property="og:description" content="${meta}"><meta property="og:url" content="${url}"><meta property="og:type" content="${board ? "article" : "website"}">`
+    ? `<link rel="canonical" href="${url}"><meta property="og:title" content="${label}"><meta property="og:description" content="${meta}"><meta property="og:url" content="${url}"><meta property="og:type" content="${board ? "article" : "website"}">
+${current ? shareTags(current, `${boards.find(b => b.key === current).title} · ${SITE}`) : shareTags("site", `${SITE} · ${TAGLINE}`)}`
     : `<meta name="robots" content="noindex">`;
   pages.set(file, `<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light dark">
-<title>${label}｜${SITE}</title><meta name="description" content="${meta}">${icon}
+<title>${escape(shortTitle)}｜${SITE}</title><meta name="description" content="${meta}">${icon}
 ${indexing}
 ${siteHead}${schema ? `\n<script type="application/ld+json">${json(schema)}</script>` : ""}</head><body>
 ${siteHeader(current, inBoard)}
