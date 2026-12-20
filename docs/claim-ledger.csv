@@ -1,3 +1,12 @@
-section,claim,status,first_seen,last_verified,support_count,oppose_count,evidence_score,conflict_note,source_urls,post_title
-Claude,示例：付款成功不等于地区合规；手机号与KYC先于付款,有效,2026-12-20,2026-12-20,0,0,,示例行，正式维护时替换为真实计数,,
-U卡,示例：野卡/OneKey/Dupay/NobePay已停服或受限,已失效,2026-12-20,2026-12-20,0,0,,示例行，保留作打假条目并标注失效日期,,
+section,claim,status,first_seen,last_verified,support_count,oppose_count,evidence_score,conflict_note,source_urls,source_label,post_ids
+Gemini,首次设置和每次改区后至少等待 90 天，需身处新地区并有当地支付方式,有效,2026-12-20,2026-12-20,1,,,家庭群组成员不能改区，可能另有限制,https://support.google.com/googleplay/answer/7431675?hl=zh-Hans,Google Play 改区条件,06 14 18 31 35
+礼品卡,Google Play 礼品卡须在购卡国家或地区兑换，币种须匹配支付资料,有效,2026-12-20,2026-12-20,1,,,兑换不保证订阅可用,https://support.google.com/googleplay/answer/11564359?hl=zh-Hans,Google Play 礼品卡兑换与余额,01 06 14 15 18 31 35
+礼品卡,Apple 充值卡不可跨购买国家或地区兑换,有效,2026-12-20,2026-12-20,1,,,不保证可用于指定订阅,https://support.apple.com/zh-cn/108285,Apple 充值卡兑换地区,03 13 35
+礼品卡,部分 Apple 购买项目可申请退款，资格因地区而异,有效,2026-12-20,2026-12-20,1,,,不保证审核通过,https://support.apple.com/zh-cn/118223,Apple 退款条件,03 15 16 50
+礼品卡,由 Apple 计费的订阅可在 Apple 订阅设置中取消,有效,2026-12-20,2026-12-20,1,,,其他渠道需联系相应收费方,https://support.apple.com/zh-cn/118428,Apple 取消订阅,16 50
+GPT,从支持地区以外访问 ChatGPT 或 API 可能导致账号受限,有效,2026-12-20,2026-12-20,1,,,付款成功不能证明地区资格,https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories,OpenAI 支持地区,03 04 17
+GPT,OpenAI 个人账号限创建者本人使用,有效,2026-12-20,2026-12-20,1,,,同一用户多设备与多人共用不同,https://help.openai.com/en/articles/10471989-openai-account-sharing-policy,OpenAI 账号使用规则,04 05
+GPT,ChatGPT 订阅和 API 平台分开计费,有效,2026-12-20,2026-12-20,1,,,API 额度归相应 API 组织,https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform,OpenAI 订阅与 API 计费,30 40
+Claude,Anthropic 支持地区政策包含对实际使用地点的限制,有效,2026-12-20,2026-12-20,1,,,持有手机号不能证明资格,https://www.anthropic.com/legal/supported-regions,Anthropic 支持地区,01 02 29
+Gemini,更换 Play 地区后旧地区余额不能在新地区使用,有效,2026-12-20,2026-12-20,1,,,切回原地区后余额可再使用,https://support.google.com/googleplay/answer/7431675?hl=zh-Hans,Google Play 改区条件,06 14
+Grok,部分用户称网页结账页可选择支付宝,存疑,2026-12-20,2026-12-20,,,,未取得官方适用范围原文，账号之间反馈不一,https://www.pinkcard.cc/ai-tips/grok-supergrok-payment/,卡商转述，待核实,19 43
