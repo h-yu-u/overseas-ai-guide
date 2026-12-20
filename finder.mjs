@@ -190,14 +190,17 @@ export function searchArticles(posts, query) {
     .replace(/(^|\s)(?:如何|怎么|怎样|请问)\s*/g, "$1")
     .split(/\s+/).filter(Boolean);
   if (!words.length) return [];
+  // 「开通」放宽到订阅、充值，但只有标题里写着「开通」才加分：否则标题带「订阅」的被封、续费类文章
+  // 会排到注册付款前面（「怎么开通 Claude」第一条曾是被封申诉）。
   const terms = words.map(word => word === "开通" ? ["开通", "订阅", "充值"] :
     SYNONYMS.find(group => group.includes(word)) || [word]);
+  const ranked = terms.map((group, i) => words[i] === "开通" ? ["开通"] : group);
   const matches = [];
   for (const post of posts) {
     if (!terms.every(group => group.some(term => post.text.includes(term)))) continue;
     const title = post.title.toLowerCase();
     const exact = words.filter(word => title.includes(word)).length;
-    const related = terms.filter(group => group.some(term => title.includes(term))).length;
+    const related = ranked.filter(group => group.some(term => title.includes(term))).length;
     // 完整短语优先，其次看标题覆盖了多少个查询条件，同分保留站内顺序。
     matches.push({post, phrase: Number(title.includes(text)), related, exact});
   }

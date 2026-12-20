@@ -115,6 +115,7 @@ test("中文问句、换序与拒付报错能找到专文，完整错误码和�
     ["38", ["Claude 付款失败", "Claude 绑卡失败", "Claude支付失败", "银行卡被拒", "Your card was declined."]],
     ["37", ["Claude 注册失败"]], ["16", ["Claude 封号"]],
     ["03", ["如何开通 ChatGPT Plus？", "如何开通ChatGPT Plus", "ChatGPT Plus"]], ["04", ["ChatGPT 怎么充值"]],
+    ["01", ["怎么开通claude", "如何开通 Claude"]], ["06", ["开通 Gemini"]],
     ["40", ["insufficient_quota", "429", "api 余额不足"]], ["42", ["Gemini 家庭组"]]
   ]) {
     for (const q of queries) assert.equal(searchArticles(index, q)[0]?.n, n, q);
@@ -141,9 +142,13 @@ test("每张卡的全部帖号都能独立跳转，每个平台都有官方核�
 
 test("文章与板块按平台预选，正文引用逐个链接，社区等待期保留证据边界", () => {
   const platforms = new Set(PLANS.map(plan => plan.ai));
+  const names = {claude:/claude/i, gpt:/chatgpt|gpt|codex/i, gemini:/gemini/i, grok:/grok/i, muse:/muse/i};
   for (const path of pages.filter(path => path !== "/")) {
     const board = path.split("/")[1];
-    const query = platforms.has(board) ? "?ai=" + board : "";
+    const short = index.some(p => p.path === path) && read(file(path)).match(/<title>(.*?)｜/)[1];
+    const mentioned = short ? Object.keys(names).filter(ai => names[ai].test(short)) : [];
+    const ai = platforms.has(board) ? board : mentioned.length === 1 ? mentioned[0] : "";
+    const query = ai ? "?ai=" + ai : "";
     const main = read(file(path)).split('<main class="read"')[1].split("</main>")[0];
     assert(main.includes('href="/' + query + '#finder"'), path);
     assert.doesNotMatch(main, /<a\b[^>]*>(?:(?!<\/a>)[\s\S])*?<a\b/, path);
@@ -154,6 +159,9 @@ test("文章与板块按平台预选，正文引用逐个链接，社区等待�
   const article = n => read(file(index.find(p => p.n === n).path));
   assert.match(article("29"), /帖 <a [^>]+>01<\/a>\/<a [^>]+>02<\/a>\/<a [^>]+>16<\/a>/);
   assert.match(article("12"), /帖 <a [^>]+>27<\/a>、<a [^>]+>28<\/a>/);
+  // 礼品卡板块讲 Claude 的文章预选 Claude；完整标题顺带提到 Claude 的手机卡对比文不预选。
+  assert.match(article("50"), /<a href="\/\?ai=claude#finder" class="finder-link">按我的材料查 Claude 开通条件 →<\/a>/);
+  assert.match(article("25"), /<a href="\/#finder" class="finder-link">按已有材料比较开通方案 →<\/a>/);
   const refund = article("50");
   assert.doesNotMatch(refund.match(/<h1.*?<\/h1>/)[0], /180 天/);
   assert.match(refund, /社区汇总 · 存疑/);
