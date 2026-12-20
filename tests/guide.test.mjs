@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { PLANS, CAUTIONS, LABELS, BOARD_PATHS, boardPath, matchPlans, searchArticles, selectionURL } from "../finder.mjs";
+import { PLANS, CAUTIONS, LABELS, BOARD_PATHS, GAP_POSTS, boardPath, matchPlans, searchArticles, selectionURL } from "../finder.mjs";
 
 const read = path => readFileSync(new URL("../" + path, import.meta.url), "utf8");
 // src/index.html 是正文来源；index.html 等页面由 scripts/sync.mjs 生成。
@@ -107,6 +107,41 @@ test("报错全文搜索不区分大小写，多个关键词须全部命中", ()
   assert.equal(searchArticles(index, "  PLUS   insufficient_QUOTA ")[0].id, "chatgpt-plus-api-insufficient-quota");
   assert.deepEqual(searchArticles(index, " "), []);
   assert.deepEqual(searchArticles(index, "不存在的报错000000"), []);
+});
+
+test("用上已勾材料的路线排前面，缺口链到相关文章", () => {
+  // 只勾国内卡：用上这张卡的 Gemini 路线排第一，而不是只差「境外实体银行卡」的路线。
+  assert.equal(matchPlans([], ["cn_card"]).missing[0].plan.ai, "gemini");
+  for (const [ais, have] of [[[], ["cn_card"]], [[], ["iphone", "apple_us"]], [["claude", "gpt"], ["cn_card"]],
+    [["gemini"], ["cn_card"]], [[], ["android", "play_gift"]], [["claude"], ["iphone"]]]) {
+    const used = matchPlans(ais, have).missing.map(item => item.matched.length > 0);
+    assert.deepEqual(used, [...used].sort((a, b) => b - a), JSON.stringify([ais, have]));
+  }
+  const labels = new Set(PLANS.flatMap(plan => plan.needs.map(([label]) => label)));
+  const links = JSON.parse(home.match(/<script type="application\/json" id="finder-posts">(.+?)<\/script>/)[1]);
+  for (const [label, n] of Object.entries(GAP_POSTS)) {
+    assert(labels.has(label), `GAP_POSTS 的需求名不存在：${label}`);
+    assert.equal(links[n]?.path, index.find(p => p.n === n).path, label);
+  }
+  // 窄屏结果区有「修改筛选」回跳，宽屏两栏并排时隐藏；搜索索引没到时先给出加载提示。
+  assert.match(home, /<button type="button" class="f-back" id="finder-back" hidden>修改筛选 ↑<\/button>/);
+  assert.match(read("assets/site.css"), /@media \(min-width:901px\)\{[^}]*\.f-back[^}]*display:none/);
+  assert.match(home, /if \(!indexData\) hits\.textContent = "正在加载搜索…";\s*let index;\s*try \{\s*index = await loadIndex\(\)/);
+});
+
+test("文章有多个来源时逐条列出，不再首尾相连", () => {
+  let lists = 0;
+  for (const post of index) {
+    const sources = read(file(post.path)).split('<section class="sources"')[1].split("</section>")[0];
+    assert.doesNotMatch(sources, /<\/a><a\b/, post.path);
+    const list = sources.match(/<ul class="src-list">(.*?)<\/ul>/);
+    if (!list) continue;
+    lists++;
+    const items = list[1].match(/<li><a\b[^>]*>.*?<\/a><\/li>/g);
+    assert.equal(items.join(""), list[1], post.path);
+    assert(items.length >= 2 && sources.includes(`· ${items.length} 个</span>`), post.path);
+  }
+  assert(lists >= 30, `多来源文章只有 ${lists} 篇`);
 });
 
 test("中文问句、换序与拒付报错能找到专文，完整错误码和其他条件不能丢", () => {

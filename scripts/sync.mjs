@@ -6,7 +6,7 @@ import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 import { panelPattern, parseContent } from "./lib/content.mjs";
-import { PLANS, CAUTIONS } from "../finder.mjs";
+import { PLANS, CAUTIONS, GAP_POSTS } from "../finder.mjs";
 
 process.chdir(fileURLToPath(new URL("../", import.meta.url)));
 const check = process.argv.includes("--check");
@@ -54,6 +54,11 @@ for (const plan of [...PLANS, ...CAUTIONS]) {
     finderPosts[n] = {path:post.path, title:post.shortTitle};
   }
 }
+for (const n of Object.values(GAP_POSTS)) {
+  const post = byNumber.get(n);
+  assert(post, `「还缺」链接引用未知文章 ${n}`);
+  finderPosts[n] = {path:post.path, title:post.shortTitle};
+}
 
 // 跳过已有链接及 HTML 标签，只改正文中的「帖 01」「整理帖 01/02」等引用。
 function linkPostNumbers(html) {
@@ -71,6 +76,15 @@ function linkPostNumbers(html) {
 // U卡、礼品卡、手机卡板块的文章：短标题只提到一个平台时预选它（如整理帖 50 讲 Claude 被封后的礼品卡余额）。
 // 用短标题不用完整标题：完整标题会顺带提平台（整理帖 25「港卡……过不了 Claude」），文章本身并不只讲它。
 const PLATFORM_NAMES = {claude:/claude/i, gpt:/chatgpt|gpt|codex/i, gemini:/gemini/i, grok:/grok/i, muse:/muse/i};
+// 多个来源逐条列出；原来几个链接首尾相连，看起来像一条长链接。
+function sourceList(post) {
+  const links = post.sourceLinks.match(/<a\b[^>]*>.*?<\/a>/g) || [];
+  assert.equal(links.join(""), post.sourceLinks, `整理帖 ${post.number} 的来源之间不能夹文字`);
+  return links.length === 1
+    ? `<p><span class="k">${post.sourceLabel}</span>${links[0]}</p>`
+    : `<p class="src-head"><span class="k">${post.sourceLabel} · ${links.length} 个</span></p>\n<ul class="src-list">${links.map(link => `<li>${link}</li>`).join("")}</ul>`;
+}
+
 function finderLink(board, post) {
   const platforms = new Set(PLANS.map(plan => plan.ai));
   const mentioned = post ? Object.keys(PLATFORM_NAMES).filter(ai => PLATFORM_NAMES[ai].test(post.shortTitle)) : [];
@@ -217,7 +231,7 @@ ${linkPostNumbers(sections)}
 <section class="sources" aria-labelledby="${post.id}-sources">
 <h2 id="${post.id}-sources">来源与核对</h2>
 <p>付款前请核对平台支持地区与账号资格；用户反馈只代表对应日期与条件。</p>
-<p><span class="k">${post.sourceLabel}</span>${post.sourceLinks}</p>
+${sourceList(post)}
 ${post.interest ? `<p><span class="k">来源提醒</span>${post.interest}</p>\n` : ""}${evidence}
 <p><a href="${issue}" rel="noreferrer">纠错 / 补充来源 ↗</a></p>
 </section>

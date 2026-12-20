@@ -26,7 +26,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5f6">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1215">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link rel="stylesheet" href="/assets/site.css?v=dc4f3143b8">
+<link rel="stylesheet" href="/assets/site.css?v=eabae415e2">
 <script src="/assets/site.js?v=1f796fbc41" defer></script>
 <link rel="alternate" type="application/rss+xml" title="UseOverseas 更新" href="/feed.xml">
 <meta property="og:image" content="https://useoverseas.com/assets/og/site.png?v=94861204e1">
@@ -157,7 +157,7 @@
       <p class="f-privacy"><b>不用填、也不要填</b>卡号、手机号、密码、验证码——这里只勾选「有没有」，筛选在你自己的浏览器里完成，平台与材料选项会出现在网址中，分享前可清空。资格确认不会写入网址。</p>
     </form>
     <div class="f-side" id="finder-side">
-      <div class="f-side-head"><p class="f-side-title">筛选结果</p><span class="f-count" id="finder-count"></span></div>
+      <div class="f-side-head"><p class="f-side-title">筛选结果</p><span class="f-count" id="finder-count"></span><button type="button" class="f-back" id="finder-back" hidden>修改筛选 ↑</button></div>
       <div class="f-results" id="finder-results" aria-live="polite" tabindex="-1"></div>
     </div>
   </div>
@@ -287,7 +287,7 @@
 <footer class="site-footer">© 2026 h-yu-u · 原创文章按 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 授权，第三方材料另计 · <a href="https://github.com/h-yu-u/overseas-ai-guide">GitHub / MIT 代码</a> · <a href="/feed.xml">RSS 订阅</a> · 访问统计用 Cloudflare Web Analytics，不用 cookie，不记录筛选和搜索内容</footer>
 <script type="application/json" id="finder-posts">{"10":{"path":"/muse/muse-registration-meta-account-regions/","title":"Muse 注册条件：Meta 账号、18 岁、开放地区"},"11":{"path":"/u-card/virtual-card-shutdown-list-yeka-onekey-dupay/","title":"已停服虚拟卡清单：野卡、OneKey、Dupay、NobePay"},"13":{"path":"/gift-card/apple-gift-card-us-region-redeem/","title":"Apple 礼品卡买卡兑换全流程：区服三一致"},"14":{"path":"/gift-card/google-play-gift-card-gemini-region/","title":"Google Play 礼品卡开 Gemini：先查兑换地点"},"15":{"path":"/gift-card/claude-pro-apple-gift-card-in-app-purchase/","title":"Claude 用 Apple 礼品卡内购划算吗"},"17":{"path":"/gpt/chatgpt-plus-google-play-china-mastercard/","title":"ChatGPT 长期订阅：Google Play 绑卡与代充风险"},"18":{"path":"/gemini/gemini-google-play-china-mastercard/","title":"Gemini 付款案例：先核对 Play 所在地与付款资料"},"19":{"path":"/grok/grok-card-declined-cooldown-alipay/","title":"Grok 绑卡被拒先停手：重复尝试的风险"},"20":{"path":"/muse/muse-invite-code-48-hours/","title":"Muse 邀请码怎么用：48 小时内兑换，大陆未开放"},"21":{"path":"/u-card/u-card-account-closure-unauthorized-charges/","title":"U 卡新风险：开卡被关户、盗刷与连扣费"},"22":{"path":"/gift-card/apple-gift-card-black-card-apple-id-ban/","title":"Apple 礼品卡最大的雷：黑卡封 Apple ID"},"23":{"path":"/sim-card/sms-activation-platform-herosms-risks/","title":"接码平台只租一次码：HeroSMS 美国号 $0.165 起"},"24":{"path":"/sim-card/sms-code-not-received-troubleshooting/","title":"接码收不到码：号段拉黑、号码用满、平台关停"},"25":{"path":"/sim-card/overseas-sim-giffgaff-tello-hong-kong-card/","title":"海外自持手机卡怎么选：港卡、美卡、英卡"},"26":{"path":"/sim-card/giffgaff-roaming-crackdown-keep-number/","title":"giffgaff 不是一劳永逸：停寄大陆与漫游清退"},"27":{"path":"/u-card/bybit-card-china-registration-subscription/","title":"Bybit 卡大陆能开吗：社群可开，官方条款排除"},"28":{"path":"/u-card/bitget-card-wallet-card-status/","title":"Bitget 两张卡：交易所卡停新申请，Wallet 卡暂停"},"34":{"path":"/u-card/u-card-comparison-gate-okx-binance-redotpay/","title":"U 卡大陆新户全表：Gate 可开，OKX/Binance 不可开"},"43":{"path":"/grok/grok-alipay-payment-availability/","title":"Grok 网页结账有支付宝吗：官方清单已列"},"50":{"path":"/gift-card/claude-ban-apple-gift-card-balance-refund/","title":"Claude 被封后怎样处理 Apple 余额与订阅"},"01":{"path":"/claude/claude-register-phone-kyc-before-payment/","title":"Claude 注册顺序：先过手机号和 KYC，付款排最后"},"03":{"path":"/gpt/chatgpt-plus-apple-gift-card-top-up/","title":"ChatGPT Plus 用美区 Apple 礼品卡：先查地区条件"},"04":{"path":"/gpt/chatgpt-top-up-methods-compared/","title":"ChatGPT 充值四种方法：礼品卡、代充、共享号、虚拟卡"},"06":{"path":"/gemini/gemini-google-play-region-gift-card/","title":"Gemini 开通先查 Play 区：礼品卡自充还是代充"},"09":{"path":"/grok/grok-payment-overseas-card-userid/","title":"Grok 国内怎么付：海外卡直付最稳"},"08":{"path":"/grok/grok-x-subscription-pricing-plans/","title":"Grok 定价全表：Plus $8 到 Ultra $200"},"05":{"path":"/gpt/chatgpt-shared-account-price-breakdown/","title":"ChatGPT 共享号、拼车、代充价格不是一回事"},"07":{"path":"/gemini/gemini-top-up-price-activity-vs-official/","title":"Gemini 代充报价怎么核对：活动号与官充差在哪"}}</script>
 <script type="module">
-import { matchPlans, selectionURL, searchArticles } from "./finder.mjs";
+import { matchPlans, selectionURL, searchArticles, GAP_POSTS } from "./finder.mjs";
 
 /* ---------- 八大板块：标签切换 ---------- */
 const tabs = [...document.querySelectorAll(".board-btn")];
@@ -326,12 +326,12 @@ tabs.forEach((tab, i) => {
 });
 
 /* ---------- 站内索引：搜索与旧锚点跳转共用，首次需要时才加载 ---------- */
-let indexRequest = null;
+let indexRequest = null, indexData = null;
 function loadIndex() {
   indexRequest ||= fetch("/search.json").then(response => {
     if (!response.ok) throw new Error("search.json " + response.status);
     return response.json();
-  }).catch(error => {
+  }).then(data => (indexData = data)).catch(error => {
     indexRequest = null;
     throw error;
   });
@@ -385,13 +385,33 @@ function card({ plan, matched, missing }, risk) {
     dt.textContent = label;
     dd.textContent = text;
     el.querySelector("dl").append(dt, dd);
+    return dd;
   }
   if (risk) {
     if (plan.why) row("与所选材料的关系", plan.why);
     row("风险说明", plan.risk);
   } else {
     if (matched.length) row("已匹配", matched.join("、"));
-    if (missing.length) row("还缺 " + missing.length + " 项", missing.join("；"));
+    if (missing.length) {
+      // 每项缺口单独一行，有对应文章的附上链接，告诉用户去哪看怎么准备。
+      const dd = row("还缺 " + missing.length + " 项", "");
+      const linked = new Set();
+      for (const label of missing) {
+        const line = document.createElement("span");
+        line.className = "gap";
+        line.textContent = label;
+        const n = GAP_POSTS[label];
+        // 同一篇只在第一处出现（美区 Apple ID 和 Apple 礼品卡余额都指向整理帖 13）。
+        if (n && !linked.has(n)) {
+          linked.add(n);
+          const link = document.createElement("a");
+          link.href = finderPosts[n].path;
+          link.textContent = "见 " + n + " · " + finderPosts[n].title;
+          line.append(" ", link);
+        }
+        dd.append(line);
+      }
+    }
     row("付款前核对", plan.risk);
   }
   for (const n of plan.postLabel.match(/\d+/g)) {
@@ -419,6 +439,7 @@ function renderFinder() {
     ? "已选 " + ais.length + " 个平台 · " + have.length + " 项材料" : "还没勾选";
   document.getElementById("finder-count").textContent = count;
   document.getElementById("finder-jump-count").textContent = count;
+  document.getElementById("finder-back").hidden = !(ais.length || have.length);
   const next = selectionURL(location.href, ais, have);
   if (next !== location.href) history.replaceState(null, "", next);
   results.replaceChildren();
@@ -468,6 +489,11 @@ document.getElementById("finder-clear").addEventListener("click", () => {
   document.getElementById("legacy-note").hidden = true;
   renderFinder();
 });
+// 窄屏时材料列表很长，看完结果想改选项不用一路滚回去。
+document.getElementById("finder-back").addEventListener("click", () => {
+  document.getElementById("finder").scrollIntoView({block: "start"});
+  form.querySelector("input").focus({preventScroll: true});
+});
 document.getElementById("finder-jump-btn").addEventListener("click", () => {
   side.scrollIntoView({block: "start"});
   results.focus({preventScroll: true});
@@ -503,6 +529,8 @@ query.addEventListener("input", async () => {
     hits.replaceChildren();
     return;
   }
+  // 索引首次下载要几秒（网络慢时更久），期间给出提示，免得结果区空着像没反应。
+  if (!indexData) hits.textContent = "正在加载搜索…";
   let index;
   try {
     index = await loadIndex();
