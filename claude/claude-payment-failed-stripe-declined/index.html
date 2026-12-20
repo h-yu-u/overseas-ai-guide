@@ -21,7 +21,7 @@
 <nav class="crumbs" aria-label="位置"><a href="/">首页</a><span aria-hidden="true">/</span><a href="/claude/">Claude 注册与订阅</a><span aria-hidden="true">/</span><span>整理帖 38</span></nav>
 <article class="post" id="claude-payment-failed-stripe-declined" aria-labelledby="claude-payment-failed-stripe-declined-title">
 <h1 id="claude-payment-failed-stripe-declined-title">Claude 付款失败先归因再重试：Stripe 拦截与发卡行拒绝，看银行 App 有没有记录</h1>
-<p class="byline"><span>整理帖 38</span><span><time datetime="2026-12-20">2026-12-20</time> 案例拆条（社区经验至 12-12）</span><span>公开资料整理，本站未下单实测</span></p>
+<p class="byline"><span>整理帖 38</span><span><time datetime="2026-12-20">2026-12-20</time> 核对 · 社区反馈截至 12-12</span><span>公开资料整理，本站未下单实测</span></p>
 <div class="verdict"><span class="verdict-label">先说结论</span>网页直付被拒最多试 2 次。判断归因只看一件事：发卡行 App 有没有扣款失败记录——完全无记录多为 Stripe Radar 直接拦截，原地硬刷没用；有拒付记录是发卡行侧问题，查 3DS 与境外循环扣款开关。</div>
 <a href="/?ai=claude#finder" class="finder-link">按我的材料查 Claude 开通条件 →</a>
 <h2>关键步骤与条件</h2>
@@ -29,7 +29,7 @@
 <h2>避坑与边界</h2>
 <ul><li><b>不要主动拒付（chargeback）</b>：有问题走正常退款，找银行强行拒付有连带封禁支付身份的社区反馈；预付卡余额不足只是续费中断，不等于拒付。</li><li>网页订阅被封按条款通常不退款，内购退款由商店决定（帖 <a href="/claude/claude-account-ban-appeal-refund/" aria-label="整理帖 16 · Claude 被封怎么办：先申诉，订阅记得手动取消">16</a>/<a href="/gift-card/claude-ban-apple-gift-card-balance-refund/" aria-label="整理帖 50 · Claude 被封后怎样处理 Apple 余额与订阅">50</a>）。</li></ul>
 <h2>评论反馈</h2>
-<p>评论反馈显示（社区整理，2026-12 月）：拒付归因法是目前最可操作的排查顺序；连试触发 card_velocity_exceeded 后，真卡也会被频率拦截。</p>
+<p>拒付归因法是目前最可操作的排查顺序；连试触发 card_velocity_exceeded 后，真卡也会被频率拦截。（社区整理，2026-12 月）</p>
 <h2>适合谁</h2>
 <p>Claude 绑卡/订阅被拒、不知道该换卡还是等冷却的人。</p>
 <section class="sources" aria-labelledby="claude-payment-failed-stripe-declined-sources">
@@ -42,7 +42,7 @@
 </article>
 <section class="more" aria-labelledby="claude-payment-failed-stripe-declined-more">
 <h2 id="claude-payment-failed-stripe-declined-more">接着读</h2>
-<ol class="post-rows"><li><a href="/claude/claude-plans-pro-max-ultra-code-api/"><span class="pr-no">29</span><span><span class="pr-title">Claude 核心实体一次分清：Free/Pro/Max/Ultra、Claude Code 与 API Console 是三本账</span><span class="pr-verdict">2026-10-30 起原 Max 20x 改名 Ultra：Free $0 / Pro $20（年付 $200）/ Max $100 / Ultra $200。Claude Code 含在付费订阅里、与聊天共用额度；API Console 是单独的开发者账本，Max/Ultra 每月送的 $100/$200 API credits 只能付 API 调用、不能抵 Claude Code。Anthropic 支持地区不含大陆、香港、澳门。</span></span><span class="pr-date">2026-12-20 核对</span></a></li><li><a href="/u-card/u-card-comparison-gate-okx-binance-redotpay/"><span class="pr-no">34</span><span><span class="pr-title">U 卡核心卡全表：Gate 蓝卡社群可开，OKX/Binance/Plasma/Kast/ether.fi/Avici 大陆新户均不可开</span><span class="pr-verdict">把核心卡逐张对齐大陆新户状态：社群有回报但条款受限的是 Bybit（帖 27）、Gate 蓝卡；存量可用、新户暂停的是 Bitget Wallet（帖 28）；官方排除大陆新户的是 OKX、Binance、RedotPay、Plasma One、Kast、ether.fi、Avici；PokePay 旧攻略称身份证可办但官方限制名单列中国、近 90 天无新回报。没有任何一张官方写明大陆居民可申请。</span><span class="pr-board">U卡 · 整理帖 34</span></span><span class="pr-date">2026-12-20 核对</span></a></li><li><a href="/gift-card/gift-card-out-of-stock-pockyt-seagm/"><span class="pr-no">49</span><span><span class="pr-title">礼品卡断货期买法：Pockyt/SEAGM 集中断货是 B2B 审查，官网 Guest 直购两条路说法冲突</span><span class="pr-verdict">2026-12-04 起 Apple 审查全球 B2B 礼品卡分销，Pockyt Shop、SEAGM、币安礼品卡、Nediya 等依赖批发的第三方集中断货，二手卡涨价、黑卡风险升高；已发行卡照常能用，C 端官网直购未砍。断货期不要买闲鱼/淘宝低价卡与溢价卡。</span><span class="pr-board">礼品卡 · 整理帖 49</span></span><span class="pr-date">2026-12-20 核对</span></a></li></ol>
+<ol class="post-rows"><li><a href="/claude/claude-plans-pro-max-ultra-code-api/"><span class="pr-no">29</span><span><span class="pr-title">Claude 核心实体一次分清：Free/Pro/Max/Ultra、Claude Code 与 API Console 是三本账</span><span class="pr-verdict">2026-10-30 起原 Max 20x 改名 Ultra：Free $0 / Pro $20（年付 $200）/ Max $100 / Ultra $200。Claude Code 含在付费订阅里、与聊天共用额度；API Console 是单独的开发者账本，Max/Ultra 每月送的 $100/$200 API credits 只能付 API 调用、不能抵 Claude Code。Anthropic 支持地区不含大陆、香港、澳门。</span></span><span class="pr-date">2026-12-20 核对</span></a></li><li><a href="/u-card/u-card-comparison-gate-okx-binance-redotpay/"><span class="pr-no">34</span><span><span class="pr-title">U卡核心卡全表：Gate 蓝卡社群可开，OKX/Binance/Plasma/Kast/ether.fi/Avici 大陆新户均不可开</span><span class="pr-verdict">把核心卡逐张对齐大陆新户状态：社群有回报但条款受限的是 Bybit（帖 27）、Gate 蓝卡；存量可用、新户暂停的是 Bitget Wallet（帖 28）；官方排除大陆新户的是 OKX、Binance、RedotPay、Plasma One、Kast、ether.fi、Avici；PokePay 旧攻略称身份证可办但官方限制名单列中国、近 90 天无新回报。没有任何一张官方写明大陆居民可申请。</span><span class="pr-board">U卡 · 整理帖 34</span></span><span class="pr-date">2026-12-20 核对</span></a></li><li><a href="/gift-card/gift-card-out-of-stock-pockyt-seagm/"><span class="pr-no">49</span><span><span class="pr-title">礼品卡断货期买法：Pockyt/SEAGM 集中断货是 B2B 审查，官网 Guest 直购两条路说法冲突</span><span class="pr-verdict">2026-12-04 起 Apple 审查全球 B2B 礼品卡分销，Pockyt Shop、SEAGM、币安礼品卡、Nediya 等依赖批发的第三方集中断货，二手卡涨价、黑卡风险升高；已发行卡照常能用，C 端官网直购未砍。断货期不要买闲鱼/淘宝低价卡与溢价卡。</span><span class="pr-board">礼品卡 · 整理帖 49</span></span><span class="pr-date">2026-12-20 核对</span></a></li></ol>
 </section>
 </main>
 <footer class="site-footer">© 2026 h-yu-u · 原创文章按 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 授权，第三方材料另计 · <a href="https://github.com/h-yu-u/overseas-ai-guide">GitHub / MIT 代码</a> · <a href="/feed.xml">RSS 订阅</a> · 访问统计用 Cloudflare Web Analytics，不用 cookie，不记录筛选和搜索内容</footer>

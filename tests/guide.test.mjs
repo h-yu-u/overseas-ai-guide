@@ -129,6 +129,23 @@ test("用上已勾材料的路线排前面，缺口链到相关文章", () => {
   assert.match(home, /if \(!indexData\) hits\.textContent = "正在加载搜索…";\s*let index;\s*try \{\s*index = await loadIndex\(\)/);
 });
 
+// 用词与日期说明的约定见 CONTRIBUTING.md「用词与日期说明」。
+test("日期说明统一为「核对日期 · 资料截至」，正文用词统一，评论反馈不重复小标题", () => {
+  const internal = /案例拆条|核心实体审计|算账拆条|核至|核价|核实|复核|核查|反馈至/;
+  for (const post of index) {
+    const html = read(file(post.path));
+    const meta = html.match(/<p class="byline"><span>整理帖 \d+<\/span><span>(.*?)<\/span>/)[1];
+    assert.match(meta, /^<time datetime="(\d{4}-\d{2}-\d{2})">\1<\/time> 核对(?: · [^·<]+)*$/, `${post.path} 日期说明：${meta}`);
+    assert.doesNotMatch(meta, internal, post.path);
+    const article = html.split('<article class="post"')[1].split('<section class="sources"')[0].replace(/<[^>]+>/g, "");
+    assert.doesNotMatch(article, /U 卡/, `${post.path} 写成「U卡」`);
+    assert.doesNotMatch(article, /(?<![A-Za-z.])\d+(?:\.\d+)?U(?![A-Za-z0-9])/, `${post.path} 金额写全「USDT」`);
+    assert.doesNotMatch(article, /(?<![A-Za-z])GPT(?![-A-Za-z0-9（(])/, `${post.path} 产品名写「ChatGPT」`);
+    assert.doesNotMatch(article, /Visa\/Master(?!card)/, `${post.path} 写全「Mastercard」`);
+    assert.doesNotMatch(article, /反馈显示（/, `${post.path} 评论反馈不要以「评论反馈显示（…）：」开头，来源放段尾`);
+  }
+});
+
 test("文章有多个来源时逐条列出，不再首尾相连", () => {
   let lists = 0;
   for (const post of index) {
