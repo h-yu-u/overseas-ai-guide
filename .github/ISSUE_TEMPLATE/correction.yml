@@ -1,0 +1,48 @@
+name: 纠错 / 方案失效
+description: 某个方案失效、价格变了、平台停服或外链打不开
+title: "[纠错] "
+labels: ["correction"]
+body:
+  - type: dropdown
+    id: section
+    attributes:
+      label: 哪个板块
+      options:
+        - Claude
+        - GPT
+        - Gemini
+        - Grok
+        - Muse
+        - U卡
+        - 礼品卡
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: what-changed
+    attributes:
+      label: 什么变了
+      description: 写清原说法和现在的实际情况
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 证据
+      description: 官方链接、截图说明，或你的实测日期与结果
+    validations:
+      required: true
+  - type: dropdown
+    id: interest
+    attributes:
+      label: 利益相关
+      description: 你推荐的站点或渠道是否与你有关（代充、推广、邀请码）
+      options:
+        - 无
+        - 有（请在下方说明）
+    validations:
+      required: true
+  - type: textarea
+    id: interest-detail
+    attributes:
+      label: 利益相关说明（如有）
