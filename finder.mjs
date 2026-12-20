@@ -48,9 +48,9 @@ export const PLANS = [
 ];
 export const CAUTIONS = [
 {ais:["claude"],aiName:"Claude",board:"claude",post:"claude-register-phone-kyc-before-payment",postLabel:"整理帖 01",title:"第三方代充（支付宝 / 微信付款）",trigger:["alipay","wechat"],
- cost:"约 ¥169–188/月（11–12 月标注价）",risk:"多家明说无质保；登录链接、验证码、sessionKey 谁要都不给，要求交密码的直接拉黑"},
+ cost:"价格以结算页为准",risk:"多家明说无质保；登录链接、验证码、sessionKey 谁要都不给，要求交密码的直接拉黑"},
 {ais:["gpt"],aiName:"GPT",board:"gpt",post:"chatgpt-shared-account-price-breakdown",postLabel:"整理帖 05",title:"第三方代充到自己账号",trigger:["alipay","wechat"],
- cost:"约 ¥168–189/月",risk:"售后很窄：封号无售后、大规模掉会员无售后、退款只退平台余额；不要预付或共享登录凭据"},
+ cost:"约 ¥189–218.88/月",risk:"售后很窄：封号无售后、大规模掉会员无售后、退款只退平台余额；不要预付或共享登录凭据"},
 {ais:["gemini"],aiName:"Gemini",board:"gemini",post:"gemini-google-play-region-gift-card",postLabel:"整理帖 06 / 07",title:"第三方代充",trigger:["alipay","wechat"],
  cost:"Pro ¥49/月起（活动号），官充与 Plus 档以结算页为准",risk:"低价档多为活动号，可能被成批清退；人工登录可能要求你交出凭据，请勿提供"},
 {ais:["gemini"],aiName:"Gemini",board:"gift",post:"google-play-gift-card-gemini-region",postLabel:"整理帖 14 / 18",title:"Google Play 礼品卡自充（已降为备选）",trigger:["play_gift"],
@@ -105,8 +105,8 @@ export const CAUTIONS = [
  cost:"—",risk:"整理帖 08 / 09 均记录 Grok 没有 PayPal 通道，以你结账页为准；结账页没有就别在 PayPal 上耗时间，更不要为此预付第三方"},
 {ais:["gpt"],aiName:"GPT",board:"gpt",post:"chatgpt-shared-account-price-breakdown",postLabel:"整理帖 05",trigger:["alipay","wechat"],
  title:"共享号 / 拼车 / 镜像便宜，但不建议使用",
- why:"你勾选了支付宝或微信，市场上共享号 ¥29/月起、拼车 ¥49.99、镜像 ¥28.88",
- cost:"¥29–49.99/月量级",risk:"聊天可能互见、额度无保证、封号通常仅售后 1 次；重要对话不要放共享号；「Plus 年付代充」是第三方包装，官方无消费者年付"},
+ why:"你勾选了支付宝或微信，市场上共享号 ¥29/月起、拼车 ¥69.88、镜像 ¥28.88",
+ cost:"¥28.88–69.88/月",risk:"聊天可能互见、额度无保证、封号通常仅售后 1 次；重要对话不要放共享号；「Plus 年付代充」是第三方包装，官方无消费者年付"},
 {ais:["muse"],aiName:"Muse",board:"muse",post:"muse-registration-meta-account-regions",postLabel:"整理帖 10 / 20",trigger:["__always"],
  title:"卖 Muse 邀请码 / 代开通的，先按骗局处理",
  why:"本站没有核实可信的 Muse 代充或合租方案",
