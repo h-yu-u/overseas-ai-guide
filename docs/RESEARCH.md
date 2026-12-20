@@ -111,3 +111,36 @@ evidence_score, conflict_note, source_urls, source_label, post_ids`。
   社区出现集中封号反馈（48 小时内 ≥3 个独立来源）——当天核对并更新对应帖子。
 - **每次更新**：改帖子正文 + 台账 `last_verified` + 在帖子内标注「更新于 YYYY-MM-DD」，
   不另设更新日志模块（已按产品决定移除尾部模块）。
+
+---
+
+## 7. 当前执行规则（2026-12-20 起，与每日任务指令同步）
+
+### 数据与代码边界
+- 数据源：`src/index.html`（保留文章 id / data-post / data-short-title）、`docs/claim-ledger.csv`、`finder.mjs` 方案映射数据。
+- 禁止改 UI/构建代码：`assets/site.css`、`assets/site.js`、`assets/og/`、`scripts/sync.mjs`、`scripts/og-images.mjs`、`wrangler.jsonc`、`_headers`、`.assetsignore`。
+- 首页、板块页、文章页、404、search.json、sitemap.xml、feed.xml 由 `node scripts/sync.mjs` 生成，不手改派生页。
+- 新增/改标题文章必须写 `data-short-title`（只用原标题已有事实）；分享图按所属板块自动引用。
+- 核对日期只在实质更新或重新核对时更新，改错字不更新日期，避免 RSS 重复推送。
+- 已删的无出处 Gemini 价格（¥138/¥58/¥69）无新来源不得写回；所有价格必须有出处与日期。
+
+### 核心实体清单（每次检索先对照，停服/暂停保留状态，不得默默删除）
+- Claude：支持地区、Free/Pro/Max/Ultra、Claude Code、API Console、Apple/Google 内购、Stripe 拒付、手机号/KYC、封号申诉。
+- GPT：支持地区、Go/Plus/Pro、Codex、API、Apple/Google 内购、Stripe、手机号/WhatsApp 验证、代充暗改区。
+- Gemini：Google AI Plus/Pro/Ultra、Google One、Play 区/礼品卡区、Workspace、NotebookLM、Veo/Flow、家庭组。
+- Grok：X Premium、The X Subscription 各档、旧 SuperGrok、API、Apple/Google 内购、支付宝信号。
+- Muse：开放地区（含港台）、年龄验证、邀请码 48 小时、用量/订阅、连接器差异。
+- U卡：Bybit、Bitget Wallet、Bitget 交易所卡、Gate、OKX、Binance、RedotPay、PokePay、Plasma One、Kast、ether.fi、Avici，及 WildCard/OneKey/DuPay/NobePay 等已停服卡；发卡行 Fiat24/DCS/Rain。
+- 礼品卡：Apple 美/港/日区、Google Play 各区、官方与支付宝第三方渠道、黑卡封号、区服与税。
+- 手机卡：SMS-Activate/5sim/SMS-Man/Hero-SMS 等接码平台；giffgaff/Tello/Ultra/ClubSIM/hahaSIM/港卡/Google Voice。
+
+### 更新门槛
+- 当天准备更新：官方变更、核心实体遗漏/状态变化，或 ≥3 个独立一手反馈跨平台互证的重大变化。
+- 批量准备更新：新方法 ≥2 个独立验证、价格/成功率明显变化、新常见报错与解法。
+- 只进观察名单：单一案例、卖家宣传、无日期转载、评论冲突未决。
+
+### PR 交叉验证流程（禁止直接推 main）
+1. 同步最新 main，只改数据，跑 `node scripts/sync.mjs`、`--check`、`node --test tests/guide.test.mjs`。
+2. 推 `daily/YYYY-MM-DD` 分支开 PR，描述写清改动篇目、每条新主张的证据链接与核对日期。
+3. 独立审查逐条核：来源支撑、日期、单一案例/卖家宣传误写、核心实体遗漏、生成页一致性、误改 UI、短标题与 feed 条目。
+4. 站点维护者确认后才合并；合并后验证首页、改动文章页与 feed.xml。
