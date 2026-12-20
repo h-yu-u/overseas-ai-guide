@@ -102,7 +102,7 @@ export const CAUTIONS = [
 {ais:["grok"],aiName:"Grok",board:"grok",post:"grok-x-subscription-pricing-plans",postLabel:"整理帖 08",trigger:["paypal"],
  title:"PayPal 是否可用需查看结账页",
  why:"你勾选了 PayPal，需核对实际结账选项",
- cost:"—",risk:"仅有部分用户反馈网页结账时可见支付宝，以你结账页为准（整理帖 43），更不要为此预付第三方"},
+ cost:"—",risk:"整理帖 08 / 09 均记录 Grok 没有 PayPal 通道，以你结账页为准；结账页没有就别在 PayPal 上耗时间，更不要为此预付第三方"},
 {ais:["gpt"],aiName:"GPT",board:"gpt",post:"chatgpt-shared-account-price-breakdown",postLabel:"整理帖 05",trigger:["alipay","wechat"],
  title:"共享号 / 拼车 / 镜像便宜，但不建议使用",
  why:"你勾选了支付宝或微信，市场上共享号 ¥29/月起、拼车 ¥49.99、镜像 ¥28.88",
