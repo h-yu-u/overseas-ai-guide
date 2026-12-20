@@ -5,6 +5,7 @@
 ## Cloudflare
 
 - [wrangler.jsonc](wrangler.jsonc) 将仓库根目录设为静态资源目录，按目录返回对应的 `index.html`。部署使用仓库现有配置，不需要应用服务器。
+- Cloudflare Workers Builds 在 PR 分支使用 `npx wrangler preview`。保留 [`previews` 配置块](https://developers.cloudflare.com/workers/previews/configuration/)，纯静态预览无需额外绑定。
 - 若使用 Cloudflare Pages 的 Git 集成，发布目录指向仓库根目录。静态产物已入库，无需安装依赖。生产分支和自动部署触发条件以 Cloudflare 项目设置为准。
 - 站点依赖根路径，独立页面的导航链接从 `/` 开始。若改用带仓库名前缀的子路径，需要一起修改生成脚本和站内链接。仓库未附带 GitHub Pages Actions 工作流。
 - 根目录中的文件可能直接公开。只在此放置公开内容。更换域名时同步检查 `scripts/sync.mjs`、首页、robots.txt、llms.txt 和 sitemap.xml。
