@@ -12,7 +12,7 @@ const postPattern = /<article class="mini" id="([\w-]+)" data-post="post-(\d+)"(
 export const TEMPLATES = {
   howto:   {name: "开通流程", doc: "docs/writing/howto.md", sections: [["开始前确认", true], ["步骤", true], ["费用和退款", false], ["别做这些", true]]},
   fix:     {name: "报错排查", doc: "docs/writing/fix.md", sections: [["先看是哪种失败", true], ["按顺序排查", true], ["别做这些", true], ["还是不行", true]]},
-  price:   {name: "价格档位", doc: "docs/writing/price.md", sections: [["各档对比", true], ["容易混的地方", true], ["价格以哪里为准", true]]},
+  price:   {name: "价格档位", doc: "docs/writing/price.md", sections: [[/^.{1,8}对比$/, true], ["容易混的地方", true], ["价格以哪里为准", true]]},
   compare: {name: "方案对比", doc: "docs/writing/compare.md", sections: [["按什么假设算", false], [/^.{1,12}对比$/, true], ["怎么选", true], ["各自的坑", true]]},
   alert:   {name: "风险与应急", doc: "docs/writing/alert.md", sections: [["发生了什么", true], ["影响谁", true], ["现在该做什么", true], ["还没确定的", false]]}
 };
