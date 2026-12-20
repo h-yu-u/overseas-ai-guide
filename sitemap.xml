@@ -1,13 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 模板：上线时把 useoverseas.com 换成正式域名，并补齐每篇帖子的 URL 与 lastmod；参数筛选页不要进 sitemap。 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://useoverseas.com/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
-  <url><loc>https://useoverseas.com/claude/</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://useoverseas.com/gpt/</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://useoverseas.com/gemini/</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://useoverseas.com/grok/</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://useoverseas.com/muse/</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://useoverseas.com/u-card/</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://useoverseas.com/gift-card/</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://useoverseas.com/sim-card/</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url>
+    <loc>https://useoverseas.com/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
 </urlset>
