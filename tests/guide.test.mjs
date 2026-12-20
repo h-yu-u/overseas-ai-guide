@@ -198,7 +198,9 @@ test("中文问句、换序与拒付报错能找到专文，完整错误码和�
     ["37", ["Claude 注册失败"]], ["16", ["Claude 封号"]],
     ["03", ["如何开通 ChatGPT Plus？", "如何开通ChatGPT Plus", "ChatGPT Plus"]], ["04", ["ChatGPT 怎么充值"]],
     ["01", ["怎么开通claude", "如何开通 Claude"]], ["06", ["开通 Gemini"]],
-    ["40", ["insufficient_quota", "429", "api 余额不足"]], ["42", ["Gemini 家庭组"]]
+    ["40", ["insufficient_quota", "429", "api 余额不足"]], ["42", ["Gemini 家庭组"]],
+    ["53", ["not eligible", "Antigravity 登录", "反重力 登录不上"]], ["54", ["Antigravity 403", "antigravity 封号"]],
+    ["55", ["Agent terminated", "MODEL_CAPACITY_EXHAUSTED"]], ["56", ["Antigravity 额度", "反重力 额度"]]
   ]) {
     for (const q of queries) assert.equal(searchArticles(index, q)[0]?.n, n, q);
   }
