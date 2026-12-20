@@ -38,7 +38,7 @@
 | 已核对的规则与来源 | [`docs/claim-ledger.csv`](docs/claim-ledger.csv)，按文章编号显示在文末「核对记录」 |
 | 样式、明暗切换 | `assets/site.css`、`assets/site.js` |
 | 浏览器标签和搜索结果里的标题 | 文章标签上的 `data-short-title`，约 25 个汉字以内。不写就取标题冒号前半句，过长时测试会报错 |
-| RSS 订阅 | 不用手动改。`feed.xml` 由同步脚本生成，按核对日期列出全部文章：新文章或核对日期变化都会推送给订阅者，所以只在真正重新核对后才改核对日期 |
+| RSS 订阅、站点地图日期、搜索引擎推送 | 不用手动改。`feed.xml` 和 `sitemap.xml` 由同步脚本生成，都按核对日期：新文章或核对日期变化会推送给 RSS 订阅者，合并后也会自动通知 Bing 重新抓取（见下方「搜索引擎推送」），所以只在真正重新核对后才改核对日期 |
 | 分享卡片图 | 改了板块名称、`llms.txt` 的板块说明或配色后，运行 `node scripts/og-images.mjs`（需要本机 Chrome）重新生成 `assets/og/` |
 
 改完后重新生成并检查：
@@ -46,7 +46,7 @@
 ```bash
 node scripts/sync.mjs
 node scripts/sync.mjs --check
-node --test tests/guide.test.mjs tests/source-check.test.mjs
+node --test tests/guide.test.mjs tests/source-check.test.mjs tests/indexnow.test.mjs
 ```
 
 首页、板块页、文章页、404、`search.json` 和 `sitemap.xml` 都由 `scripts/sync.mjs` 生成，和源文件一起提交，不要手改。本地预览：在仓库根目录运行 `python3 -m http.server 8000 --bind 127.0.0.1`，打开 http://127.0.0.1:8000/ 。PR 会由 GitHub Actions 运行同样的检查。
@@ -72,5 +72,17 @@ node scripts/check-sources.mjs --post 06  # 只查一篇；--board gemini 只查
 | 超过 30 天未核对 | 安排重新核对，核对完再改核对日期（`--stale-days` 可改天数） |
 
 「找到」只说明来源里出现了同样的数字和单位，不保证说的是同一件事。重要的价格请对照 JSON 里记录的来源点开确认。
+
+### 搜索引擎推送（IndexNow）
+
+`sitemap.xml` 里每个页面的日期取自核对日期：文章用自己的，板块页取板块内最新一篇，首页取全站最新。合并到 main 后，如果站点地图的日期有变化，GitHub Actions 会运行 `scripts/indexnow.mjs`：等 Cloudflare 部署完成，再把新增、日期变化或已删除的页面推给 IndexNow（Bing 等搜索引擎共用），请它们尽快重新抓取。Google 不参与 IndexNow，仍靠站点地图和 Search Console。
+
+根目录的 `<一串十六进制>.txt` 是 IndexNow 的 key 文件，公开文件、不是密钥，不要删除或改名。本地可以先预览要推送的地址：
+
+```bash
+node scripts/indexnow.mjs --before origin/main --dry-run  # 和 main 相比哪些页面会被推送
+```
+
+首次接入或怀疑漏推时，在 GitHub 的 Actions 页面手动运行「通知搜索引擎重新抓取（IndexNow）」并勾选「推送全部地址」。平时不要全量推送，重复推送没变的页面没有用。
 
 请确认有权提交相关内容，代码按 MIT、原创文章按 CC BY 4.0 提供。第三方材料只引用必要信息并附来源。
