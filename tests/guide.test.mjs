@@ -155,6 +155,8 @@ test("文章类型模板：小标题按顺序检查，按类型写的文章有�
   assert.match(checkSections("fix", ["先看是哪种失败", "按顺序排查", "别做这些", "还是不行", "适合谁"]), /不在/);
   assert.equal(checkSections("howto", ["开始前确认", "步骤", "别做这些"]), "");
   assert.equal(checkSections("compare", ["三种号码对比", "怎么选", "各自的坑"]), "");
+  assert.equal(checkSections("price", ["各卡对比", "容易混的地方", "价格以哪里为准"]), "");
+  assert.match(checkSections("price", ["各档说明", "容易混的地方", "价格以哪里为准"]), /对比/);
   assert.match(checkSections("nope", []), /未知/);
   for (const [type, {doc}] of Object.entries(TEMPLATES)) assert(read(doc).includes("## 正文结构"), `${type} 的文档 ${doc}`);
 

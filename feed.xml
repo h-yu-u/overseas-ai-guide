@@ -136,68 +136,68 @@
 <description>注册不一定要手机号：网络环境干净、用常用的 Google 账号登录时，有时不弹手机号验证；弹了再办支持地区的自持号也来得及。报错时先分清是人机验证、登录二次确认、证件验证（KYC），还是账号已被停用，四类处理方法完全不同，混着修只会越试越乱。</description>
 </item>
 <item>
-<title>手机卡核心实体全表：SMS-Man/5sim/HeroSMS 现状，CMHK/3HK 港卡，与五家验证适用性</title>
+<title>接码平台与港卡全表：现存平台、港卡保号，五家 AI 验证要什么号</title>
 <link>https://useoverseas.com/sim-card/sms-platforms-and-overseas-sim-comparison/</link>
 <guid isPermaLink="false">https://useoverseas.com/sim-card/sms-platforms-and-overseas-sim-comparison/#2026-12-20</guid>
 <pubDate>Sat, 19 Dec 2026 16:00:00 GMT</pubDate>
 <category>手机卡</category>
-<description>接码侧现存主流是 HeroSMS、5sim、SMS-Man、SMSPool，SMS-Activate 已于 2025 年 12 月关停；海外自持侧英卡 giffgaff、美卡 Tello/Ultra、港卡 ClubSIM/hahaSIM/CMHK/3HK 各有收紧点。先分清你要过的是哪一家的哪一步验证，再选号码形态。</description>
+<description>接码侧现存主流是 HeroSMS、5sim、SMS-Man、SMSPool，SMS-Activate 已于 2025 年 12 月关停；自持号侧英卡 giffgaff、美卡 Tello/Ultra、港卡 ClubSIM/hahaSIM/CMHK/3HK 各有收紧点。先分清你要过哪一家的哪一步验证，再选号码形态。</description>
 </item>
 <item>
-<title>礼品卡渠道与区服全表：Pockyt 缺货、由我付是第三方代售，美/港/日区税与退款一次分清</title>
+<title>礼品卡渠道与区服全表：美、港、日区税费与退款，Pockyt 缺货怎么办</title>
 <link>https://useoverseas.com/gift-card/gift-card-channels-pockyt-regions-tax-refund/</link>
 <guid isPermaLink="false">https://useoverseas.com/gift-card/gift-card-channels-pockyt-regions-tax-refund/#2026-12-20</guid>
 <pubDate>Sat, 19 Dec 2026 16:00:00 GMT</pubDate>
 <category>礼品卡</category>
-<description>Apple 礼品卡只有两条相对正规的路：Apple 官网 Email 直购与支付宝 PockytShop（2026-12-05 前后起美区卡缺货）；支付宝境外版「由我付」是第三方经销商代售、非 Apple 官方、不支持退款。区服铁律不变：卡区=商店账号区，余额不可跨区、不可退款。</description>
+<description>Apple 礼品卡相对正规的只有两条路：Apple 官网 Email 直购，和支付宝 PockytShop（2026-12-05 前后起美区卡缺货）。支付宝境外版的「由我付」是第三方经销商代售，不是 Apple 官方，不支持退款。卡区必须等于商店账号区，余额不可跨区、不可退款。</description>
 </item>
 <item>
-<title>U卡核心卡全表：Gate 蓝卡社群可开，OKX/Binance/Plasma/Kast/ether.fi/Avici 大陆新户均不可开</title>
+<title>U卡核心卡全表：大陆新户能开哪张，Gate 蓝卡可开、OKX 等不可开</title>
 <link>https://useoverseas.com/u-card/u-card-comparison-gate-okx-binance-redotpay/</link>
 <guid isPermaLink="false">https://useoverseas.com/u-card/u-card-comparison-gate-okx-binance-redotpay/#2026-12-20</guid>
 <pubDate>Sat, 19 Dec 2026 16:00:00 GMT</pubDate>
 <category>U卡</category>
-<description>把核心卡逐张对齐大陆新户状态：社群有回报但条款受限的是 Bybit（帖 27）、Gate 蓝卡；存量可用、新户暂停的是 Bitget Wallet（帖 28）；官方排除大陆新户的是 OKX、Binance、RedotPay、Plasma One、Kast、ether.fi、Avici；PokePay 旧攻略称身份证可办但官方限制名单列中国、近 90 天无新回报。没有任何一张官方写明大陆居民可申请。</description>
+<description>没有任何一张卡官方写明大陆居民可申请。社群有回报但条款受限的是 Bybit（帖 27）、Gate 蓝卡；存量可用、新户暂停的是 Bitget Wallet（帖 28）；官方排除大陆新户的是 OKX、Binance、RedotPay、Plasma One、Kast、ether.fi、Avici。</description>
 </item>
 <item>
-<title>Muse 核心实体：50 个开放地区含港台、连接器按市场差异、成品号别买</title>
+<title>Muse 开放地区与付费档：约 50 个地区已开放，付费只买用量</title>
 <link>https://useoverseas.com/muse/muse-supported-regions-connectors/</link>
 <guid isPermaLink="false">https://useoverseas.com/muse/muse-supported-regions-connectors/#2026-12-20</guid>
 <pubDate>Sat, 19 Dec 2026 16:00:00 GMT</pubDate>
 <category>Muse 注册</category>
-<description>截至 2026-12-15 Muse 已在约 50 个国家和地区开放，香港、台湾 12-10 开放，印度 12-15 开放（iPhone 先行），大陆仍未开放。入口是 muse.ai 网页与 iOS/Android App（另有 Windows App、Facebook/Messenger 内入口）。付费只买用量不买功能：Power $20=500M tokens/周，Maximum $100=3B/周，免费档限额官方未公布数字。</description>
+<description>截至 2026-12-15，Muse 已在约 50 个国家和地区开放：香港、台湾 12-10 开放，印度 12-15 开放（iPhone 先行），大陆仍未开放。所有档位功能相同，付费只买周用量、不买功能。</description>
 </item>
 <item>
-<title>Grok 与 X Premium 已合并成 The X Subscription：旧 SuperGrok、商店内购、API 别混账</title>
+<title>Grok 与 X Premium 合并成 The X Subscription：五档怎么选</title>
 <link>https://useoverseas.com/grok/grok-x-premium-subscription-api/</link>
 <guid isPermaLink="false">https://useoverseas.com/grok/grok-x-premium-subscription-api/#2026-12-20</guid>
 <pubDate>Sat, 19 Dec 2026 16:00:00 GMT</pubDate>
 <category>Grok 注册与订阅</category>
-<description>2026-10-12 起新用户只有 The X Subscription：Free / Plus $8 / Premium $30 / Super $100 / Ultra $200（年付 $80/$300/$1,000/$2,000），一个周额度池覆盖 Grok、Grok Bot、Grok Build 与 X Premium 权益。旧 SuperGrok/X Premium 存量继续用，切换不可逆；xAI API 单独按 token 计费。</description>
+<description>2026-10-12 起新用户只有 The X Subscription：一个周额度池覆盖 Grok、Grok Bot、Grok Build 和 X Premium 权益。要 Grok Bot 和视频生成，至少选 Premium。旧 SuperGrok、X Premium 存量可以继续用，切换不可逆；xAI API 单独按 token 计费。</description>
 </item>
 <item>
-<title>Gemini 买的是 Google One 捆绑包：Plus/Pro/Ultra、NotebookLM、Veo/Flow 与 Workspace 例外</title>
+<title>Gemini 选哪档：Plus、Pro、Ultra 其实是 Google One 会员</title>
 <link>https://useoverseas.com/gemini/gemini-google-one-plus-pro-ultra-notebooklm-veo/</link>
 <guid isPermaLink="false">https://useoverseas.com/gemini/gemini-google-one-plus-pro-ultra-notebooklm-veo/#2026-12-20</guid>
 <pubDate>Sat, 19 Dec 2026 16:00:00 GMT</pubDate>
 <category>Gemini 注册与订阅</category>
-<description>个人档是 Google AI Plus $4.99 / Pro $19.99 / Ultra $99.99（5x）·$199.99（20x），本质是 Google One 会员：存储、Gemini、NotebookLM（现名 Gemini Notebook）、Veo/Flow credits 一起卖。Workspace 账号买不了个人档，企业权益走 Workspace 档位，两套商店不互通。</description>
+<description>多数人选 Pro（$19.99/月）。Gemini 个人档本质是 Google One 会员：存储、Gemini、NotebookLM（现名 Gemini Notebook）、Veo/Flow credits 一起卖。公司 Workspace 账号买不了个人档。</description>
 </item>
 <item>
-<title>ChatGPT 不只有 Plus：Go $8、Pro 分 $100/$200/$500，Codex 与 API 是另外两本账</title>
+<title>ChatGPT 选哪档：Go $8、Plus $20、Pro 三档，Codex 与 API 另算</title>
 <link>https://useoverseas.com/gpt/chatgpt-go-plus-pro-codex-api-plans/</link>
 <guid isPermaLink="false">https://useoverseas.com/gpt/chatgpt-go-plus-pro-codex-api-plans/#2026-12-20</guid>
 <pubDate>Sat, 19 Dec 2026 16:00:00 GMT</pubDate>
 <category>GPT 注册与订阅</category>
-<description>个人档现为 Go $8 / Plus $20 / Pro 100·200·500。Go 额度约为 Free 的十倍但可能带广告、Codex 只有受限版；Plus 才是完整 Codex 的起点；Pro 三档按用量与速度分级并送等额月 API credits。API 平台单独计费，订阅额度不抵 API。</description>
+<description>个人档现在是 Go $8 / Plus $20 / Pro 100·200·500。写代码至少选 Plus：Go 可能带广告，Codex 只有受限版。API 平台单独计费，订阅额度不抵 API。</description>
 </item>
 <item>
-<title>Claude 核心实体一次分清：Free/Pro/Max/Ultra、Claude Code 与 API Console 是三本账</title>
+<title>Claude 选哪档：Pro、Max、Ultra，Claude Code 与 API 是三本账</title>
 <link>https://useoverseas.com/claude/claude-plans-pro-max-ultra-code-api/</link>
 <guid isPermaLink="false">https://useoverseas.com/claude/claude-plans-pro-max-ultra-code-api/#2026-12-20</guid>
 <pubDate>Sat, 19 Dec 2026 16:00:00 GMT</pubDate>
 <category>Claude 注册与订阅</category>
-<description>2026-10-30 起原 Max 20x 改名 Ultra：Free $0 / Pro $20（年付 $200）/ Max $100 / Ultra $200。Claude Code 含在付费订阅里、与聊天共用额度；API Console 是单独的开发者账本，Max/Ultra 每月送的 $100/$200 API credits 只能付 API 调用、不能抵 Claude Code。Anthropic 支持地区不含大陆、香港、澳门。</description>
+<description>只聊天写作选 Pro；每天用 Claude Code、常撞 5 小时限额选 Max；周限额也不够再上 Ultra。2026-10-30 起原 Max 20x 改名 Ultra。Max/Ultra 每月送的 API credits 只能付 API 调用，不能抵 Claude Code。</description>
 </item>
 <item>
 <title>Bitget 是两张卡别混：交易所卡已停新申请，Wallet 卡大陆新户暂停、存量卡照常用</title>
@@ -408,12 +408,12 @@
 <description>长期自持没有免费午餐：港卡保号最便宜但 +852 不在 Claude/ChatGPT 支持地区；美国 Tello 约 $5/月起、Ultra PayGo 低月租以官网为准，换号段稳定；英国 giffgaff 首充 £10、半年动一次，但渠道与清退都在收紧。</description>
 </item>
 <item>
-<title>Grok 新五档定价全表：Plus $8 到 Ultra $200，旧 SuperGrok 教程已过期</title>
+<title>Grok 定价：新五档 Plus $8 到 Ultra $200，旧 SuperGrok 教程已过期</title>
 <link>https://useoverseas.com/grok/grok-x-subscription-pricing-plans/</link>
 <guid isPermaLink="false">https://useoverseas.com/grok/grok-x-subscription-pricing-plans/#2026-11-16</guid>
 <pubDate>Sun, 15 Nov 2026 16:00:00 GMT</pubDate>
 <category>Grok 注册与订阅</category>
-<description>官方口径最干净的一篇：2026-10-12 起新用户只有 The X Subscription，含免费档共五档，付费四档 Plus $8 / Premium $30 / Super $100 / Ultra $200，先搞清官方规则再看任何代充报价。</description>
+<description>2026-10-12 起，新用户只能订 The X Subscription：含免费档共五档，付费四档 Plus $8 / Premium $30 / Super $100 / Ultra $200。先搞清官方规则，再看任何代充报价。</description>
 </item>
 <item>
 <title>Claude 手机号验证三条路：接码只适合体验，长期用换海外真号</title>
