@@ -606,3 +606,7 @@ html:has(#site-info[open]){overflow:hidden;scrollbar-gutter:stable}
 @media (max-width:855px){.agent{grid-template-columns:minmax(0,1fr);padding:18px}}
 @media (max-width:680px){.agent{gap:12px;padding:16px;border-radius:14px}.agent p{font-size:13px}.agent-command code{white-space:normal;line-height:1.6}.agent-command code span{white-space:nowrap}.agent-install a{display:inline-flex;align-items:center;min-height:32px;margin:0 14px 0 0}}
 @media (max-width:359px){.agent{padding:14px 12px}.agent-command{gap:4px;padding-left:10px}.agent-command button{min-width:50px;padding:0 8px}}
+/* 主题页和文章页末尾的一行说明 */
+.agent-hint{margin-top:32px;font-size:13px;line-height:1.9;color:var(--ink3)}
+.agent-hint code{padding:3px 7px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink2);font-size:12px;white-space:nowrap}
+.agent-hint a{color:var(--accent);white-space:nowrap}

@@ -669,9 +669,14 @@ test("各主题的指南列表把新写的排在前面，首页显示最新 4 �
   }
 });
 
-test("首页正文写明 Skill 安装命令，每页页脚都能到达", () => {
+test("首页、主题页和文章页正文都写明 Skill 安装命令，每页页脚都能到达用法", () => {
+  const command = "npx skills add https://useoverseas.com";
   const section = home.match(/<section class="agent" id="agent"[\s\S]*?<\/section>/)[0];
-  assert.match(section.replace(/<[^>]+>/g, ""), /npx skills add h-yu-u\/overseas-ai-guide/);
+  assert(section.replace(/<[^>]+>/g, "").includes(command));
   assert.match(home, /<a href="#agent">Agent Skill<\/a>/);
-  for (const path of pages.filter(path => path !== "/")) assert.match(read(file(path)), /<a href="\/#agent">Agent Skill<\/a>/, path);
+  for (const path of pages.filter(path => path !== "/")) {
+    const html = read(file(path));
+    assert.match(html, /<a href="\/#agent">Agent Skill<\/a>/, path);
+    assert(html.match(/<main[\s\S]*<\/main>/)[0].includes(`<code>${command}</code>`), path);
+  }
 });
