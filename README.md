@@ -42,7 +42,7 @@
 - 整理公开资料，未亲自下单实测。不卖代充，不索取任何登录凭据。
 - 条款以官方页面为准，价格以结账页为准，每篇文章标注核对日期。
 - 用户反馈只代表对应日期与条件，不据此推断成功率。失效案例和来源的利益关系照实保留。
-- 已核对的规则记录在[核对台账](docs/claim-ledger.csv)，查证方法见[研究手册](docs/RESEARCH.md)，写法见[写作规范](docs/writing/README.md)。
+- 已核对的规则记录在[核对台账](docs/claim-ledger.csv)，查证方法见[检索与维护手册](docs/RESEARCH.md)，写法见[写作规范](docs/writing/README.md)。
 
 ## 纠错与补充来源
 
@@ -51,7 +51,7 @@
 - **[纠错 / 补充来源](https://github.com/h-yu-u/overseas-ai-guide/issues/new?template=correction.yml)**：指出哪篇文章、哪句话过时了
 - **[推荐新方案](https://github.com/h-yu-u/overseas-ai-guide/issues/new?template=new-method.yml)**：本站还没收录的开通方式或攻略站
 
-请附上官方链接、脱敏截图或带日期的实测结果；推荐的渠道和你有利益关系（代充、推广、邀请码）要说明。不要公开验证码、账号、证件或订单号。想直接改正文提 PR，见[贡献指南](CONTRIBUTING.md)。
+请附上官方链接、脱敏截图或带日期的实测结果；推荐的渠道和你有利益关系（代充、推广、邀请码）要说明。不要公开验证码、账号、证件或订单号。想直接改正文提 PR，见[贡献指南](CONTRIBUTING.md)；部署说明见[部署与收录](docs/DEPLOY.md)。
 
 ## 授权
 
