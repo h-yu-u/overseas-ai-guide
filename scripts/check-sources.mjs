@@ -1,5 +1,5 @@
 // 来源核对：抓取文章引用的来源和关联台账的来源，检查正文里带单位的数字（价格、天数、百分比、日期等）能不能在来源里找到。
-// 范围按 src/index.html 和 finder.mjs 自动生成：每篇文章、每个主题的要点、「帮我选」的每个条目。新增内容不用另外登记。
+// 范围按 src/guides/ 和 src/finder.mjs 自动生成：每篇文章、每个主题的要点、「帮我选」的每个条目。新增内容不用另外登记。
 //
 // 用法：node scripts/check-sources.mjs [选项]
 //   --post 06,12      只查这几篇（文章编号）
@@ -17,6 +17,7 @@ import { fileURLToPath } from "node:url";
 import { gunzipSync, gzipSync } from "node:zlib";
 import { CAUTIONS, PLANS, planGuides } from "../src/finder.mjs";
 import { parseContent } from "./lib/content.mjs";
+import { readSource } from "./lib/guide-files.mjs";
 import { checkItem, classifyPage, decodeEntities, htmlToClauses, renderReport, staleClaims, staleItems } from "./lib/source-check.mjs";
 
 process.chdir(fileURLToPath(new URL("../", import.meta.url)));
@@ -34,7 +35,7 @@ if (!Number.isInteger(staleDays) || staleDays < 1) { console.error(`--stale-days
 
 const read = path => readFileSync(path, "utf8");
 const unique = list => [...new Set(list)];
-const {boards, posts, claims} = parseContent(read("src/index.html"), read("docs/claim-ledger.csv"));
+const {boards, posts, claims} = parseContent(readSource(), read("docs/claim-ledger.csv"));
 const links = html => [...html.matchAll(/href="(https?:\/\/[^"]+)"/g)].map(match => decodeEntities(match[1]));
 const ledgerFor = numbers => claims.filter(record => record.status === "有效" && record.ids.some(id => numbers.includes(id)));
 

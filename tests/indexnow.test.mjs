@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
+import { readSource } from "../scripts/lib/guide-files.mjs";
 import { KEY_PATTERN, changedUrls, isDeployed, parseSitemap, requestBody } from "../scripts/lib/indexnow.mjs";
 
 const root = new URL("../", import.meta.url);
@@ -53,7 +54,7 @@ test("网站根目录有且只有一个 key 文件，内容就是 key，并且�
 });
 
 test("站点地图日期：文章用核对日期，主题页和首页取其中最新", () => {
-  const source = read("src/index.html");
+  const source = readSource();
   const dates = parseSitemap(read("public/sitemap.xml"));
   const boardLatest = new Map();
   for (const [, html] of source.matchAll(/<article class="mini"(.*?)<\/article>/gs)) {
