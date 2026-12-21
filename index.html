@@ -26,8 +26,8 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5f6">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1215">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link rel="stylesheet" href="/assets/site.css?v=e24c73792f">
-<script src="/assets/site.js?v=3c2fa5ab51" defer></script>
+<link rel="stylesheet" href="/assets/site.css?v=5dfa75ea01">
+<script src="/assets/site.js?v=8a93480ee4" defer></script>
 <link rel="alternate" type="application/rss+xml" title="UseOverseas 更新" href="/feed.xml">
 <meta property="og:image" content="https://useoverseas.com/assets/og/site.png?v=79f522382e">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="UseOverseas · 海外 AI 开通指南">
@@ -193,6 +193,17 @@
   </div>
 </dialog>
 
+<section class="agent" id="agent" aria-labelledby="agent-heading">
+  <div>
+    <h2 id="agent-heading">让 AI Agent 帮你查</h2>
+    <p>在 Claude Code、Codex 等工具里装上 UseOverseas Skill，就能直接问：「我有美区 Apple ID 和礼品卡，怎么开通 Claude？」它按本站的筛选规则和指南回答。</p>
+  </div>
+  <div class="agent-install">
+    <div class="agent-command"><code id="agent-command">npx skills add <span>h-yu-u/overseas-ai-guide</span></code><button type="button" data-copy="agent-command" hidden>复制</button></div>
+    <p>免费，不需要 API key，需要 Node.js 18+。<a href="https://github.com/h-yu-u/overseas-ai-guide/tree/main/skills/useoverseas">查看源码</a></p>
+  </div>
+</section>
+
 <section id="boards" aria-labelledby="boards-heading">
   <h2 id="boards-heading">按主题浏览</h2>
   <div class="boards" role="tablist" aria-labelledby="boards-heading">
@@ -319,7 +330,7 @@
 </div>
 <footer class="site-footer"><div class="footer-inner">
 <span class="footer-brand"><span class="brand-mark"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="16" stroke="currentColor" stroke-width="7"/><circle cx="32" cy="32" r="5" fill="currentColor"/></svg></span>© 2026 h-yu-u</span>
-<nav aria-label="页尾导航"><a class="footer-finder" href="#finder">查材料</a><a href="https://github.com/h-yu-u/overseas-ai-guide">GitHub</a><a href="/feed.xml">RSS 订阅</a>
+<nav aria-label="页尾导航"><a class="footer-finder" href="#finder">查材料</a><a href="#agent">Agent Skill</a><a href="https://github.com/h-yu-u/overseas-ai-guide">GitHub</a><a href="/feed.xml">RSS 订阅</a>
 <button type="button" aria-haspopup="dialog" aria-controls="site-info" hidden>授权与隐私</button></nav>
 <a class="footer-feedback" href="https://github.com/h-yu-u/overseas-ai-guide/issues/new?template=correction.yml" rel="noreferrer">纠错反馈 <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l8-8M4 4h8v8"/></svg></a>
 </div>

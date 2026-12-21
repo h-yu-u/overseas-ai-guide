@@ -85,6 +85,26 @@
   if (media && media.addEventListener) media.addEventListener("change", render);
   render();
 
+  // 复制安装命令。浏览器不允许写剪贴板时选中命令，让用户自己复制。
+  document.querySelectorAll("[data-copy]").forEach(function (button) {
+    var target = document.getElementById(button.getAttribute("data-copy"));
+    var timer;
+    function show(text) {
+      button.textContent = text;
+      clearTimeout(timer);
+      timer = setTimeout(function () { button.textContent = "复制"; }, 1800);
+    }
+    function select() {
+      getSelection().selectAllChildren(target);
+      show("已选中");
+    }
+    button.hidden = false;
+    button.addEventListener("click", function () {
+      if (!navigator.clipboard) return select();
+      navigator.clipboard.writeText(target.textContent).then(function () { show("已复制"); }, select);
+    });
+  });
+
   // 原生对话框管理焦点、Esc 和关闭后的焦点恢复。内容区由 form 完整包裹。
   var info = document.getElementById("site-info");
   var trigger = document.querySelector('[aria-controls="site-info"]');

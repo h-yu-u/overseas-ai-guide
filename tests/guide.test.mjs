@@ -668,3 +668,10 @@ test("各主题的指南列表把新写的排在前面，首页显示最新 4 �
     assert.deepEqual(numbers(panel), listed.slice(0, 4), `首页 ${path}`);
   }
 });
+
+test("首页正文写明 Skill 安装命令，每页页脚都能到达", () => {
+  const section = home.match(/<section class="agent" id="agent"[\s\S]*?<\/section>/)[0];
+  assert.match(section.replace(/<[^>]+>/g, ""), /npx skills add h-yu-u\/overseas-ai-guide/);
+  assert.match(home, /<a href="#agent">Agent Skill<\/a>/);
+  for (const path of pages.filter(path => path !== "/")) assert.match(read(file(path)), /<a href="\/#agent">Agent Skill<\/a>/, path);
+});

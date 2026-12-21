@@ -4,6 +4,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -288,4 +289,38 @@ test("线上站点提供的数据可用", { skip: process.env.USEOVERSEAS_LIVE ?
   assert.equal(r.status, 0, r.stdout + r.stderr);
   assert.equal(r.json().source.type, "cdn");
   assert.equal(r.json().matched.length > 0, true);
+});
+
+test("网站发布的 Skill 目录与仓库一致：摘要对得上，压缩包里是完整的 Skill", () => {
+  const dir = join(root, ".well-known/agent-skills");
+  const { $schema, skills } = JSON.parse(readFileSync(join(dir, "index.json"), "utf8"));
+  assert.equal($schema, "https://schemas.agentskills.io/discovery/0.2.0/schema.json");
+  assert.equal(skills.length, 1);
+  const [skill] = skills;
+  const skillMd = readFileSync(join(skillDir, "SKILL.md"), "utf8");
+  assert.equal(skill.type, "archive");
+  assert.match(skillMd, new RegExp(`^name: ${skill.name}$`, "m"));
+  assert(skillMd.includes(`\ndescription: ${skill.description}\n`));
+  assert(skill.description.length <= 1024, "规范限制说明最长 1024 个字符");
+
+  const zip = readFileSync(join(root, skill.url));
+  assert.equal(skill.digest, `sha256:${createHash("sha256").update(zip).digest("hex")}`);
+
+  // 按 zip 末尾的中央目录逐个取出文件。压缩包不压缩，数据就是原文件的字节。
+  const end = zip.length - 22, packed = new Map();
+  assert.equal(zip.readUInt32LE(end), 0x06054b50);
+  let at = zip.readUInt32LE(end + 16);
+  for (let i = 0; i < zip.readUInt16LE(end + 10); i++) {
+    assert.equal(zip.readUInt32LE(at), 0x02014b50);
+    const size = zip.readUInt32LE(at + 24), nameLength = zip.readUInt16LE(at + 28), local = zip.readUInt32LE(at + 42);
+    const name = zip.toString("utf8", at + 46, at + 46 + nameLength);
+    const start = local + 30 + zip.readUInt16LE(local + 26) + zip.readUInt16LE(local + 28);
+    packed.set(name, zip.subarray(start, start + size));
+    at += 46 + nameLength;
+  }
+  const files = readdirSync(skillDir, { recursive: true, withFileTypes: true })
+    .filter(entry => entry.isFile() && !entry.name.startsWith("."))
+    .map(entry => join(entry.parentPath, entry.name).slice(skillDir.length + 1).replaceAll("\\", "/"));
+  assert.deepEqual([...packed.keys()].sort(), files.sort(), "Skill 新增文件后，要加进 scripts/sync.mjs 的打包清单");
+  for (const [name, data] of packed) assert(data.equals(readFileSync(join(skillDir, name))), name);
 });
