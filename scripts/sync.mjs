@@ -6,6 +6,7 @@ import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 import { panelPattern, parseContent } from "./lib/content.mjs";
+import { storedZip } from "./lib/zip.mjs";
 import { PLANS, CAUTIONS, GAP_POSTS, BRIDGE_TEXTS, RULES, materialTags, planGuides } from "../finder.mjs";
 import { guideReferenceParts } from "../finder-decision.mjs";
 
@@ -218,7 +219,7 @@ function siteFooter(onHome, feedback) {
 </dl>`;
   return `<footer class="site-footer"><div class="footer-inner">
 <span class="footer-brand"><span class="brand-mark">${icons.mark}</span>© 2026 h-yu-u</span>
-<nav aria-label="页尾导航"><a class="footer-finder" href="${home}#finder">查材料</a><a href="${repo}">GitHub</a><a href="/feed.xml">RSS 订阅</a>
+<nav aria-label="页尾导航"><a class="footer-finder" href="${home}#finder">查材料</a><a href="${home}#agent">Agent Skill</a><a href="${repo}">GitHub</a><a href="/feed.xml">RSS 订阅</a>
 <button type="button" aria-haspopup="dialog" aria-controls="site-info" hidden>授权与隐私</button></nav>
 <a class="footer-feedback" href="${report}" rel="noreferrer">纠错反馈 <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l8-8M4 4h8v8"/></svg></a>
 </div>
@@ -376,6 +377,22 @@ pages.set("search.json", JSON.stringify([...posts.values()].map(post => ({
 pages.set("finder-rules.json", JSON.stringify(RULES) + "\n");
 for (const file of ["finder.mjs", "finder-decision.mjs"]) pages.set(`skills/useoverseas/scripts/${file}`, read(file));
 
+// Skill 目录：安装工具和 Agent 按约定读 /.well-known/agent-skills/index.json，发现并下载 Skill。
+// 规范：https://github.com/cloudflare/agent-skills-discovery-rfc （0.2.0）。digest 是压缩包的 SHA-256。
+const skillFile = path => pages.get(`skills/useoverseas/${path}`) ?? read(`skills/useoverseas/${path}`);
+const skillField = key => skillFile("SKILL.md").match(new RegExp(`^${key}: (.+)$`, "m"))[1];
+const skillZip = storedZip(["SKILL.md", "scripts/cli.mjs", "scripts/finder-decision.mjs", "scripts/finder.mjs"]
+  .map(path => [path, skillFile(path)]));
+pages.set(".well-known/agent-skills/useoverseas.zip", skillZip);
+pages.set(".well-known/agent-skills/index.json", JSON.stringify({
+  $schema: "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  skills: [{
+    name: skillField("name"), type: "archive", description: skillField("description"),
+    url: "/.well-known/agent-skills/useoverseas.zip",
+    digest: `sha256:${createHash("sha256").update(skillZip).digest("hex")}`
+  }]
+}, null, 2) + "\n");
+
 // RSS：新文章和重新核对都算一条更新。guid 带核对日期，日期变了才会再推一次，只改错字不会重复推送。
 // 列出全部文章：一次集中复核几十篇时也不会有文章被挤出订阅。日期只到月份的按当月 1 日计；
 // 时间统一取北京时间零点，保证每次生成结果一致。
@@ -420,14 +437,14 @@ ${urls.join("\n")}
 </urlset>
 `);
 
-for (const [path, html] of pages) {
-  if (existsSync(path) && read(path) === html) continue;
+for (const [path, content] of pages) {
+  if (existsSync(path) && readFileSync(path).equals(Buffer.from(content))) continue;
   if (check) {
     console.error(`需要同步 ${path}`);
     process.exitCode = 1;
   } else {
     mkdirSync(dirname(path), {recursive:true});
-    writeFileSync(path, html);
+    writeFileSync(path, content);
   }
 }
 console.log(`${boards.length} 个主题，${posts.size} 篇文章，${claims.length} 条核对记录`);

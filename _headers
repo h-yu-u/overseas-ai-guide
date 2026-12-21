@@ -18,5 +18,9 @@
 /robots.txt
   Cache-Control: public, max-age=3600
 
+/.well-known/agent-skills/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+
 /llms.txt
   Cache-Control: public, max-age=3600
