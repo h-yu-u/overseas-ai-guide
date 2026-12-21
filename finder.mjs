@@ -71,15 +71,29 @@ const webPay = s => {
 };
 const museAccount = s => ["apple_id", "google_account"].filter(k => s.has(k));
 
+// 材料之间的关系（issue #37）：通道离不开卡、材料分苹果 / 安卓生态、材料可以转换。
+// 生态信号：勾了这些材料，说明用户在对应生态里，同等条件下对应路线排前。PayPal 不分生态，不算信号。
+const ECO_SIGNALS = { apple: ["apple_id", "apple_pay", "apple_gift"], google: ["google_account", "google_pay"] };
+// 可补齐：直接付款来源不满足，但已勾材料能转换成它。只提示、不计入「已满足」，#32 的规则不变：
+// 国内卡仍不算 App Store 的直接付款来源，Apple Pay 绑国内卡可以先在 Apple Store App 买礼品卡再兑换。
+const BRIDGES = {
+  [APPLE_FUND]: s => s.has("apple_pay") && s.has("cn_card") && !s.has("apple_gift")
+    ? "可补齐：用 Apple Pay（国内卡）先在 Apple Store App 买同区礼品卡，再兑换到 Apple ID（指南 49）" : ""
+};
+// 生成脚本据此导出「可补齐」里引用的文章链接。
+export const BRIDGE_TEXTS = [BRIDGES[APPLE_FUND](new Set(["apple_pay", "cn_card"]))];
+// 付款类需求：已勾了卡却满足不了、也补不齐，说明这条路线被卡住，不再按生态信号提前。
+const PAY_NEEDS = new Set([APPLE_FUND, PLAY_PAY, WEB_PAY]);
+
 const APPLE_NOTE = "需 iPhone / iPad；Apple ID 须为海外区，礼品卡地区要和 Apple ID 一致（美区优先），港区 / 日区 Apple ID 充不了美区卡（指南 13 / 22）";
 const PHONE_NOTE = "先过手机号 / KYC 再付款；香港号过不了验证，接码平台号码可能被回收，长期用请自持海外号（指南 02 / 25）";
 
 export const PLANS = [
-{ai:"claude",aiName:"Claude",board:"claude",post:"claude-register-phone-kyc-before-payment",postLabel:"指南 01 / 15",title:"海外 App Store 内购（Apple 礼品卡 / Apple Pay / PayPal）",
+{ai:"claude",aiName:"Claude",board:"claude",post:"claude-register-phone-kyc-before-payment",postLabel:"指南 01 / 15",eco:"apple",title:"海外 App Store 内购（Apple 礼品卡 / Apple Pay / PayPal）",
  needs:[[APPLE_ID,["apple_id"]],[APPLE_FUND,appleFund],[PHONE,["overseas_phone"]]],
  cost:"内购价高于网页价，如 Max 网页 $100、iOS 内购约 $125",
  risk:APPLE_NOTE + "。" + PHONE_NOTE + "；2026-11 月起纯余额无备用付款方式的首订频繁被风控拦截，续费相对顺畅；被封可向 Apple 申请退款（是否获批由商店定）；社区提到的 180 天解绑等待期尚未确认适用于所有账号"},
-{ai:"claude",aiName:"Claude",board:"gift",post:"claude-pro-apple-gift-card-in-app-purchase",postLabel:"指南 15 / 14",title:"Google Play 内购（安卓）",
+{ai:"claude",aiName:"Claude",board:"gift",post:"claude-pro-apple-gift-card-in-app-purchase",postLabel:"指南 15 / 14",eco:"google",title:"Google Play 内购（安卓）",
  needs:[[GOOGLE,["google_account"]],[PLAY_PAY,playPay],[PHONE,["overseas_phone"]]],
  cost:"按 Play 内购价扣款，面额按内购价算、别按网页价",
  risk:"需安卓手机；用 Google Play 礼品卡时须在购卡国家或地区兑换，并核对 Play 区和币种（指南 14）；Claude 的 Play 绑卡成功记录少于 ChatGPT / Gemini，先小额验证。" + PHONE_NOTE},
@@ -87,11 +101,11 @@ export const PLANS = [
  needs:[[WEB_PAY,webPay],[PHONE,["overseas_phone"]]],
  cost:"官网价、无内购溢价",
  risk:"U 卡有停卡与地区条款风险，见下方提示；网页上的 Apple Pay / Google Pay 仍走 Stripe 并受风控评估，不算内购。被封通常不退款；付款解决不了地区资格，KYC 通过也不等于不会被封。" + PHONE_NOTE},
-{ai:"gpt",aiName:"ChatGPT",board:"gpt",post:"chatgpt-plus-apple-gift-card-top-up",postLabel:"指南 03 / 13",title:"海外 App Store 内购开 Plus（Apple 礼品卡 / Apple Pay / PayPal）",
+{ai:"gpt",aiName:"ChatGPT",board:"gpt",post:"chatgpt-plus-apple-gift-card-top-up",postLabel:"指南 03 / 13",eco:"apple",title:"海外 App Store 内购开 Plus（Apple 礼品卡 / Apple Pay / PayPal）",
  needs:[[APPLE_ID,["apple_id"]],[APPLE_FUND,appleFund]],
  cost:"Plus $20/月；第三方教程记录 $20 美区卡约 ¥134–136",
  risk:"需 iPhone / iPad；区服三一致（商店区 = 卡区 = App 下载区）；余额不可跨区、不可退款，低价黑卡会连坐封 Apple ID"},
-{ai:"gpt",aiName:"ChatGPT",board:"gpt",post:"chatgpt-plus-google-play-china-mastercard",postLabel:"指南 17",title:"Google Play 绑卡 / Google Pay 内购",
+{ai:"gpt",aiName:"ChatGPT",board:"gpt",post:"chatgpt-plus-google-play-china-mastercard",postLabel:"指南 17",eco:"google",title:"Google Play 绑卡 / Google Pay 内购",
  needs:[[GOOGLE,["google_account"]],[PLAY_PAY,playPay]],
  cost:"Plus $20/月，Play 内自动续费",
  risk:"需安卓手机；国内 Visa / 万事达绑 Play 有社区续费成功记录，未验证普遍适用性；先核对地区、账号和结算条件"},
@@ -99,11 +113,11 @@ export const PLANS = [
  needs:[[WEB_PAY,webPay]],
  cost:"Plus $20/月，官网价无溢价",
  risk:"U 卡有停卡与地区条款风险，见下方提示；官网订阅退款被拒的反馈在增加；商店内购退款相对顺畅"},
-{ai:"gemini",aiName:"Gemini",board:"gemini",post:"gemini-google-play-china-mastercard",postLabel:"指南 18",title:"Google Play 绑卡 / Google Pay 订阅",
+{ai:"gemini",aiName:"Gemini",board:"gemini",post:"gemini-google-play-china-mastercard",postLabel:"指南 18",eco:"google",title:"Google Play 绑卡 / Google Pay 订阅",
  needs:[[GOOGLE,["google_account"]],[PLAY_PAY,playPay]],
  cost:"Plus $4.99 / Pro $19.99（现名 Google AI Pro）",
  risk:"需安卓手机（手机端 Play 商店内订阅，网页端绑卡失败的反馈多）；社区有招行万事达成功案例，样本有限；权益认付款地区不认账号地区，港币支付买到的 Pro 部分功能用不了"},
-{ai:"gemini",aiName:"Gemini",board:"gemini",post:"gemini-google-play-region-gift-card",postLabel:"指南 06",title:"海外实体卡 / U 卡官网 / Play 直付",
+{ai:"gemini",aiName:"Gemini",board:"gemini",post:"gemini-google-play-region-gift-card",postLabel:"指南 06",eco:"google",title:"海外实体卡 / U 卡官网 / Play 直付",
  needs:[[GOOGLE,["google_account"]],[WEB_PAY,webPay]],
  cost:"Plus $4.99 / Pro $19.99",
  risk:"付款区与账号 Play 区须一致；改区条件见指南 06"},
@@ -136,18 +150,10 @@ export const CAUTIONS = [
  why:"礼品卡只能在同一地区的 Apple ID 兑换",
  cost:"美区 $20 卡约 ¥134–136",
  risk:"区服三一致是铁律：商店区、礼品卡区、App 下载区不一致，余额充不进去且不可跨区退款；港区 / 日区 Apple ID 充不了美区卡；低价黑卡会连坐封 Apple ID"},
-{kind:"note",ais:APPLE_AIS,aiName:"Apple ID",board:"gift",post:"apple-gift-card-us-region-redeem",postLabel:"指南 13 / 50",title:"用 Apple Pay / PayPal 付 App Store 内购：先看 Apple 账户能添加哪种付款方式",trigger:{any:["apple_pay","paypal"],none:["apple_gift"]},
- why:"你没有勾选礼品卡，可以用 Apple Pay / PayPal 作为 Apple 账户的付款方式",
- cost:"按内购价",
- risk:"先确认该 Apple 账户能添加这种付款方式；Apple Pay / PayPal 实际扣的是里面绑定的卡，见下方组合提示"},
 {kind:"note",ais:AI4,aiName:"Google Pay",board:"gemini",post:"gemini-google-play-china-mastercard",postLabel:"指南 18 / 17",title:"Google Pay 本身不是资金来源，关键看里面绑的卡",trigger:{any:["google_pay"]},
  why:"Google Pay 只是把已绑定的卡用于付款",
  cost:"按订阅价",
  risk:"Google Play 内购由 Google 收款，卡片不经过官网的 Stripe 风控；网页结账里的 Google Pay 仍走 Stripe 并受风控评估"},
-{kind:"note",ais:["claude","gpt","gemini"],aiName:"PayPal",board:"gift",post:"claude-ban-apple-gift-card-balance-refund",postLabel:"指南 50",title:"PayPal：账户地区和绑定的卡决定能否使用",trigger:{any:["paypal"]},
- why:"你勾选了 PayPal",
- cost:"—",
- risk:"原路线按美区 PayPal 记录，美区 PayPal 本身注册门槛高，不要为此买来路不明的 PayPal 号；PayPal 仍需绑定可用的卡"},
 
 // ---------- 手机号 ----------
 {kind:"risk",ais:["claude","gpt"],aiName:"手机卡",board:"claude",post:"claude-phone-verification-sms-vs-overseas-sim",postLabel:"指南 02 / 25",title:"只有国内手机号：Claude / ChatGPT 注册验证需要海外号",trigger:{any:["cn_phone"],none:["overseas_phone"]},
@@ -195,15 +201,15 @@ export const CAUTIONS = [
 {kind:"risk",ais:["claude","gpt","gemini"],aiName:"PayPal",board:"gift",post:"claude-ban-apple-gift-card-balance-refund",postLabel:"指南 50",title:"PayPal 绑国内卡：能否扣款取决于 PayPal 账户地区与发卡行",trigger:{all:["paypal","cn_card"],none:OVERSEAS_CARDS},
  why:"PayPal 需要可用的资金来源",
  cost:"—",
- risk:"国内卡能否绑定并扣外币以 PayPal 账户实际提示为准；Apple 账户能否使用该 PayPal 也要先确认。失败别反复重试"},
+ risk:"国内卡能否绑定并扣外币以 PayPal 账户实际提示为准；Apple 账户能否使用该 PayPal 也要先确认。失败别反复重试；美区 PayPal 本身注册门槛高，不要为此买来路不明的 PayPal 号"},
 {kind:"note",ais:["claude","gpt","gemini"],aiName:"PayPal",board:"gift",post:"claude-ban-apple-gift-card-balance-refund",postLabel:"指南 50 / 15",title:"PayPal 绑海外卡 / U 卡：可作为 Apple 账户的付款方式",trigger:{all:["paypal"],any:OVERSEAS_CARDS},
  why:"PayPal 绑定了海外卡或 U 卡",
  cost:"按内购价",
- risk:"先确认 Apple 账户可使用该 PayPal；绑 U 卡时 U 卡的停卡风险同样适用"},
+ risk:"先确认 Apple 账户可使用该 PayPal；绑 U 卡时 U 卡的停卡风险同样适用；美区 PayPal 本身注册门槛高，不要为此买来路不明的 PayPal 号"},
 {kind:"note",ais:["claude","gpt","gemini"],aiName:"PayPal",board:"gift",post:"claude-ban-apple-gift-card-balance-refund",postLabel:"指南 50",title:"只勾了 PayPal：请再勾选它绑定的银行卡类型",trigger:{any:["paypal"],none:CARDS},
  why:"PayPal 能否付款取决于账户地区和绑定的卡",
  cost:"—",
- risk:"在「银行卡类型」里勾选海外实体银行卡、U 卡或国内 Visa / Mastercard，结果会按组合给出对应提醒"},
+ risk:"在「银行卡类型」里勾选海外实体银行卡、U 卡或国内 Visa / Mastercard，结果会按组合给出对应提醒；美区 PayPal 本身注册门槛高，不要为此买来路不明的 PayPal 号"},
 
 // ---------- 原有风险提示（按新键触发） ----------
 {kind:"risk",ais:["grok"],aiName:"Grok",board:"grok",post:"grok-x-subscription-pricing-plans",postLabel:"指南 08",title:"PayPal 是否可用需查看结账页",trigger:{any:["paypal"]},
@@ -216,6 +222,10 @@ export const CAUTIONS = [
  why:"U 卡在本站的定位是降级方案",
  cost:"开卡 / 入金 / 汇兑费用各平台不同，下单前逐项看费率表",
  risk:"Bybit：官方条款排除大陆、卡随时可能被停，官网直付才计返还，不建议预存或绑年付（指南 27）。Bitget：交易所卡停新申请，Wallet 存量卡政策变过，大陆新户暂停（指南 28）。Gate 蓝卡：条款仍列大陆受限，2026-11-20 起须冻结 50 USDT 保证金（指南 34）。其他 U 卡：野卡、OneKey、Dupay、NobePay 已停服；OKX、Binance、Plasma One、Kast、ether.fi、Avici 大陆新户均不可开，别为开卡填假居住地（指南 11 / 21）"},
+{kind:"note",ais:["muse"],aiName:"Muse",board:"muse",post:"muse-registration-meta-account-regions",postLabel:"指南 10 / 20",
+ trigger:{museOnly:true,any:["apple_pay","google_pay","paypal","apple_gift","overseas_card","ucard","cn_card"]},
+ title:"Muse 主要看开放地区和邀请码，支付组合提示暂不适用",why:"你只选了 Muse，并勾选了支付通道或银行卡",
+ cost:"—",risk:"Muse 能否开通先看人是否在开放地区，以 muse.ai 实时提示为准；订阅跟随注册所在平台，勾选的通道和卡只在那个平台结账时才相关，本站暂不为 Muse 做支付组合判断"},
 {kind:"risk",ais:["muse"],aiName:"Muse",board:"muse",post:"muse-registration-meta-account-regions",postLabel:"指南 10 / 20",trigger:{alwaysMuse:true},
  title:"卖 Muse 邀请码 / 代开通的，先按骗局处理",why:"本站没有核实可信的 Muse 代充或合租方案",
  cost:"邀请码本身是免费互助奖励，不该付费买",risk:"邀请码不给使用资格、地区不对填什么码都没用；不要为「代开通」交出 Meta 账号密码或验证码"}
@@ -224,6 +234,7 @@ export const CAUTIONS = [
 function triggered(c, selected, ais) {
   const t = c.trigger;
   if (t.alwaysMuse) return ais.includes("muse");
+  if (t.museOnly && !(ais.length === 1 && ais[0] === "muse")) return false;
   if (t.all && !t.all.every(k => selected.has(k))) return false;
   if (t.any && !t.any.some(k => selected.has(k))) return false;
   if (t.none && t.none.some(k => selected.has(k))) return false;
@@ -242,16 +253,28 @@ export function matchPlans(ais, have, confirmedFor = "") {
   const selected = new Set((have || []).filter(key => Object.hasOwn(LABELS, key)));
   const groups = { confirmed: [], pending: [], missing: [], risks: [], notes: [] };
   if (!ais.length && !selected.size) return groups;
+  const hasCard = CARDS.some(key => selected.has(key));
+  const signal = eco => Boolean(eco) && ECO_SIGNALS[eco].some(key => selected.has(key));
 
   for (const plan of PLANS) {
     if (ais.length && !ais.includes(plan.ai)) continue;
-    const matched = [], missing = [];
+    const matched = [], missing = [], bridges = {};
+    let blocked = false, usesChannel = false;
     for (const [label, alternatives] of plan.needs) {
       const hits = typeof alternatives === "function" ? alternatives(selected) : alternatives.filter(key => selected.has(key));
-      if (hits.length) matched.push(hitLabels(hits));
-      else missing.push(label);
+      if (hits.length) {
+        matched.push(hitLabels(hits));
+        if (PAY_NEEDS.has(label) && hits.some(key => !CARDS.includes(key))) usesChannel = true;
+        continue;
+      }
+      missing.push(label);
+      const bridge = BRIDGES[label]?.(selected);
+      if (bridge) bridges[label] = bridge;
+      else if (PAY_NEEDS.has(label) && hasCard) blocked = true;
     }
-    const item = { plan, matched, missing };
+    // ecoFirst：用户在这条路线的生态里，且已勾的卡没有把它卡死（没勾卡、能直接付或可补齐）。
+    const inEco = signal(plan.eco);
+    const item = { plan, matched, missing, bridges, inEco, ecoFirst: inEco && !blocked, usesChannel };
     if (missing.length) {
       groups.missing.push(item);
     } else if (!plan.unverified && ais.length === 1 && confirmedFor === plan.ai) {
@@ -261,19 +284,27 @@ export function matchPlans(ais, have, confirmedFor = "") {
     }
   }
 
-  groups.missing.sort((a, b) => a.missing.length - b.missing.length || b.matched.length - a.matched.length);
-  // 各平台独立保底，避免某个平台只差一项时挤掉其他平台的全部路线。
-  const near = groups.missing.filter(item => item.missing.length === 1);
-  const covered = new Set([...groups.confirmed, ...groups.pending, ...near].map(item => item.plan.ai));
-  const fallback = [];
-  for (const item of groups.missing) {
-    if (covered.has(item.plan.ai)) continue;
-    fallback.push(item);
-    if (ais.length !== 1) covered.add(item.plan.ai);
+  // 排序：生态信号 > 缺几项 > 是否用上了已勾材料；同分保持原顺序。
+  groups.missing.sort((a, b) => Number(b.ecoFirst) - Number(a.ecoFirst) || a.missing.length - b.missing.length ||
+    Number(b.matched.length > 0) - Number(a.matched.length > 0) || b.matched.length - a.matched.length);
+  // 保留：只差一项的、在用户生态里的、付款项已由所选通道满足的，其余各平台独立保底，
+  // 避免某个平台只差一项时把对口路线整条挤掉（issue #37：Apple Pay + U 卡、PayPal + U 卡时 App Store 消失）。
+  const keep = item => item.missing.length === 1 || item.inEco || item.usesChannel;
+  const kept = groups.missing.filter(keep);
+  let extra = [];
+  if (ais.length === 1) {
+    // 单选平台：没有只差一项的路线时，按排序补足前 3 条。
+    if (!groups.missing.some(item => item.missing.length === 1)) extra = groups.missing.slice(0, 3);
+  } else {
+    const covered = new Set([...groups.confirmed, ...groups.pending, ...kept].map(item => item.plan.ai));
+    for (const item of groups.missing) {
+      if (covered.has(item.plan.ai)) continue;
+      extra.push(item);
+      covered.add(item.plan.ai);
+    }
   }
-  groups.missing = near.concat(ais.length === 1 ? fallback.slice(0, 3) : fallback);
-  // 用上了已勾材料的路线排前面（稳定排序，组内保持原顺序）。
-  groups.missing.sort((a, b) => Number(b.matched.length > 0) - Number(a.matched.length > 0));
+  const shown = new Set([...kept, ...extra]);
+  groups.missing = groups.missing.filter(item => shown.has(item));
 
   for (const plan of CAUTIONS) {
     if (ais.length && !plan.ais.some(ai => ais.includes(ai))) continue;
@@ -292,6 +323,32 @@ export function selectionURL(href, ais, have) {
   return url.href;
 }
 
+// 材料标签（issue #37）：key 和筛选器的 LABELS 是同一套。生成脚本按整词 / 完整短语扫正文给每篇文章打标签，
+// 写进 search.json；搜索时查询里出现这些短语，就按标签过滤，不再按子串匹配，「Apple Pay」不会命中 PayPal / PayGo。
+// 拉丁字母部分前后不能紧挨字母或数字，中间空格可有可无（「ApplePay」「Apple Pay」都算）。
+export const MATERIAL_TERMS = {
+  apple_id: ["apple id", "苹果 id", "苹果账号"],
+  google_account: ["google 账号", "google 账户", "谷歌账号", "谷歌账户"],
+  apple_pay: ["apple pay", "苹果支付"],
+  google_pay: ["google pay", "谷歌支付"],
+  paypal: ["paypal", "贝宝"]
+};
+// 个别文章自动标签不准时在这里修正：{ "文章 id": { add: ["apple_pay"], remove: ["paypal"] } }。
+export const TAG_OVERRIDES = {};
+
+const termPattern = term => term.split(/\s+/).map(part => part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("\\s*")
+  .replace(/^(?=[a-z0-9])/, "(?<![a-z0-9])").replace(/(?<=[a-z0-9])$/, "(?![a-z0-9])");
+const TERM_RES = Object.entries(MATERIAL_TERMS).map(([key, terms]) => [key, new RegExp(terms.map(termPattern).join("|"), "gu")]);
+const normalize = text => text.normalize("NFKC").toLowerCase();
+
+export function materialTags(text, id = "") {
+  const plain = normalize(text);
+  const tags = new Set(TERM_RES.filter(([, re]) => { re.lastIndex = 0; return re.test(plain); }).map(([key]) => key));
+  for (const key of TAG_OVERRIDES[id]?.add || []) tags.add(key);
+  for (const key of TAG_OVERRIDES[id]?.remove || []) tags.delete(key);
+  return Object.keys(MATERIAL_TERMS).filter(key => tags.has(key));
+}
+
 const SYNONYMS = [
   ["收不到码", "收不到验证码", "验证码收不到", "手机收不到验证码", "短信收不到", "收不到短信", "收不到验证短信", "收不到短信验证码"],
   ["银行卡被拒", "银行卡被拒绝", "绑卡被拒", "发卡行拒绝", "卡被拒", "拒付", "card_declined"],
@@ -302,13 +359,22 @@ const SYNONYMS = [
 
 export function searchArticles(posts, query) {
   const text = query.normalize("NFKC").toLowerCase().trim().replace(/[?!.。]+$/u, "");
-  const words = text.replace(/\b(?:your\s+)?card\s+(?:was\s+)?declined\b/g, "card_declined")
+  // 先把材料短语抽成标签，剩下的词再走全文匹配。
+  const tags = [];
+  let rest = text;
+  for (const [key, re] of TERM_RES) {
+    re.lastIndex = 0;
+    if (!re.test(rest)) continue;
+    tags.push(key);
+    rest = rest.replace(re, " ");
+  }
+  const words = rest.replace(/\b(?:your\s+)?card\s+(?:was\s+)?declined\b/g, "card_declined")
     .replace(/(?:[您你]的)?银行卡被拒绝了?/g, "银行卡被拒")
     .replace(/(\p{Script=Han})(?=chatgpt|claude|gemini|grok|muse|codex|gpt)/gu, "$1 ")
     .replace(/(chatgpt|claude|gemini|grok|muse|codex|gpt)(?=\p{Script=Han})/gu, "$1 ")
     .replace(/(^|\s)(?:如何|怎么|怎样|请问)\s*/g, "$1")
     .split(/\s+/).filter(Boolean);
-  if (!words.length) return [];
+  if (!words.length && !tags.length) return [];
   // 「开通」放宽到订阅、充值，但只有标题里写着「开通」才加分：否则标题带「订阅」的被封、续费类文章
   // 会排到注册付款前面（「怎么开通 Claude」第一条曾是被封申诉）。
   const terms = words.map(word => word === "开通" ? ["开通", "订阅", "充值"] :
@@ -316,10 +382,12 @@ export function searchArticles(posts, query) {
   const ranked = terms.map((group, i) => words[i] === "开通" ? ["开通"] : group);
   const matches = [];
   for (const post of posts) {
+    if (!tags.every(key => (post.tags || []).includes(key))) continue;
     if (!terms.every(group => group.some(term => post.text.includes(term)))) continue;
     const title = post.title.toLowerCase();
-    const exact = words.filter(word => title.includes(word)).length;
-    const related = ranked.filter(group => group.some(term => title.includes(term))).length;
+    const titleTags = tags.filter(key => materialTags(post.title).includes(key)).length;
+    const exact = words.filter(word => title.includes(word)).length + titleTags;
+    const related = ranked.filter(group => group.some(term => title.includes(term))).length + titleTags;
     // 完整短语优先，其次看标题覆盖了多少个查询条件，同分保留站内顺序。
     matches.push({post, phrase: Number(title.includes(text)), related, exact});
   }

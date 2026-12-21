@@ -402,6 +402,7 @@ html:has(#site-info[open]){overflow:hidden;scrollbar-gutter:stable}
 .r-card .gap{display:block}
 .r-card .gap+.gap{margin-top:4px}
 .r-card .gap a{font-size:13px;overflow-wrap:anywhere}
+.r-card .gap-bridge{display:block;margin-top:2px;font-size:13px;color:var(--accent)}
 .r-go{display:grid;margin-top:auto;padding-top:5px;border-top:1px solid var(--line)}
 .r-go a{display:flex;align-items:center;gap:6px;min-height:44px;padding:4px 0;font-size:14px;font-weight:600;text-decoration:none;overflow-wrap:anywhere}
 .r-go a::after{content:"→";flex:none}
