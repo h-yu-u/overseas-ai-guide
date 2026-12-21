@@ -54,7 +54,7 @@ test("根目录有且只有一个 key 文件，内容就是 key，并且会部�
   assert(!ignored.some(rule => rule === keys[0] || rule === "*.txt"), "key 文件不能被 .assetsignore 排除");
 });
 
-test("站点地图日期：文章用核对日期，板块页和首页取其中最新", () => {
+test("站点地图日期：文章用核对日期，主题页和首页取其中最新", () => {
   const source = read("src/index.html");
   const dates = parseSitemap(read("sitemap.xml"));
   const boardLatest = new Map();
@@ -67,7 +67,7 @@ test("站点地图日期：文章用核对日期，板块页和首页取其中�
     const board = article.replace(/[^/]+\/$/, "");
     if (!(boardLatest.get(board) >= date)) boardLatest.set(board, date);
   }
-  assert.equal(boardLatest.size, 8);
+  assert.equal(boardLatest.size, [...source.matchAll(/<section class="guide-panel"/g)].length);
   for (const [board, date] of boardLatest) assert.equal(dates.get(board), date, board);
   assert.equal(dates.get("https://useoverseas.com/"), [...dates.values()].sort().at(-1));
   assert.doesNotMatch(read("sitemap.xml"), /changefreq/);

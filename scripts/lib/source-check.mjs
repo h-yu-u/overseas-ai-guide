@@ -197,7 +197,7 @@ export function classifyPage({url, status, finalUrl, contentType = "", html = ""
 }
 const host = url => new URL(url).hostname.replace(/^www\./, "");
 
-// 逐条核对一项内容（文章、板块要点或「帮我选」条目）。
+// 逐条核对一项内容（文章、主题要点或「帮我选」条目）。
 // item: {clauses, urls, ledger}；pages: 网址 → classifyPage 的结果；ledger 是关联台账记录的说法原文。
 // status：found 来源里找到、ledger 台账已记录、missing 来源可读但找不到、unverifiable 来源都读不了。
 export function checkItem(item, pages) {
@@ -261,9 +261,9 @@ export function renderReport({date, scope, results, pages, refs, stale, staleDay
     `- ${label(result)}：${grouped(result.facts, "unverifiable").map(fact => fact.raw).join("、")}`));
   section(`来源跳转到其他网站`, [...pages].filter(([, page]) => page.state === "ok" && page.note).map(([url, page]) =>
     `- ${url}（${page.note}）— 引用：${[...refs.get(url)].join("、")}`));
-  section(`超过 ${staleDays} 天未核对`, stale.map(post => `- 整理帖 ${post.number} · ${post.date} · ${post.title}`));
+  section(`超过 ${staleDays} 天未核对`, stale.map(post => `- 指南 ${post.number} · ${post.date} · ${post.title}`));
   section(`台账超过 ${ledgerDays} 天未复核（复核后更新 last_verified，核实不了就改为「存疑」）`, staleLedger.map(record =>
-    `- ${record.last_verified} · ${record.claim}（整理帖 ${record.post_ids}）`));
+    `- ${record.last_verified} · ${record.claim}（指南 ${record.post_ids}）`));
   const clean = results.filter(({facts}) => facts.length && facts.every(fact => ["found", "ledger"].includes(fact.status)));
   section(`数字全部对上`, clean.length ? [clean.map(({item}) => item.short ?? item.label).join("、")] : []);
   return lines.join("\n");

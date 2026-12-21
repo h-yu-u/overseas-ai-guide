@@ -140,7 +140,7 @@
 <link>https://useoverseas.com/gpt/chatgpt-plus-api-insufficient-quota/</link>
 <guid isPermaLink="false">https://useoverseas.com/gpt/chatgpt-plus-api-insufficient-quota/#2026-12-20</guid>
 <pubDate>Sat, 19 Dec 2026 16:00:00 GMT</pubDate>
-<category>GPT 注册与订阅</category>
+<category>ChatGPT 注册与订阅</category>
 <description>ChatGPT 订阅和 API 分开计费，续订 Plus 不会给 API 账户充值。遇到 429 insufficient_quota，先查 API 密钥属于哪个项目，再查对应组织的余额和支出上限。</description>
 </item>
 <item>
@@ -148,7 +148,7 @@
 <link>https://useoverseas.com/gpt/codex-phone-verification-errors/</link>
 <guid isPermaLink="false">https://useoverseas.com/gpt/codex-phone-verification-errors/#2026-12-20</guid>
 <pubDate>Sat, 19 Dec 2026 16:00:00 GMT</pubDate>
-<category>GPT 注册与订阅</category>
+<category>ChatGPT 注册与订阅</category>
 <description>12 月最常见的情况：老账号在浏览器里用 ChatGPT 一直正常，一启用 Codex 就要求绑手机号。三种报错在同一批虚拟号里继续试，只会拉长账号冷却；要换未被标记为 VoIP 的海外实体卡号段。</description>
 </item>
 <item>
@@ -189,7 +189,7 @@
 <guid isPermaLink="false">https://useoverseas.com/u-card/u-card-comparison-gate-okx-binance-redotpay/#2026-12-20</guid>
 <pubDate>Sat, 19 Dec 2026 16:00:00 GMT</pubDate>
 <category>U卡</category>
-<description>没有任何一张卡官方写明大陆居民可申请。社群有回报但条款受限的是 Bybit（帖 27）、Gate 蓝卡；存量可用、新户暂停的是 Bitget Wallet（帖 28）；官方排除大陆新户的是 OKX、Binance、RedotPay、Plasma One、Kast、ether.fi、Avici。</description>
+<description>没有任何一张卡官方写明大陆居民可申请。社群有回报但条款受限的是 Bybit（指南 27）、Gate 蓝卡；存量可用、新户暂停的是 Bitget Wallet（指南 28）；官方排除大陆新户的是 OKX、Binance、RedotPay、Plasma One、Kast、ether.fi、Avici。</description>
 </item>
 <item>
 <title>Muse 开放地区与付费档：约 50 个地区已开放，付费只买用量</title>
@@ -220,7 +220,7 @@
 <link>https://useoverseas.com/gpt/chatgpt-go-plus-pro-codex-api-plans/</link>
 <guid isPermaLink="false">https://useoverseas.com/gpt/chatgpt-go-plus-pro-codex-api-plans/#2026-12-20</guid>
 <pubDate>Sat, 19 Dec 2026 16:00:00 GMT</pubDate>
-<category>GPT 注册与订阅</category>
+<category>ChatGPT 注册与订阅</category>
 <description>个人档现在是 Go $8 / Plus $20 / Pro 100·200·500。写代码至少选 Plus：Go 可能带广告，Codex 只有受限版。API 平台单独计费，订阅额度不抵 API。</description>
 </item>
 <item>
@@ -301,7 +301,7 @@
 <guid isPermaLink="false">https://useoverseas.com/grok/grok-card-declined-cooldown-alipay/#2026-12-20</guid>
 <pubDate>Sat, 19 Dec 2026 16:00:00 GMT</pubDate>
 <category>Grok 注册与订阅</category>
-<description>付款被 Stripe 拒绝是 Grok 社区最常见的问题，主因是出口 IP、卡的发卡国、账单地址三者不一致；连续换卡重试会触发账号级锁定。有用户反馈网页结账时能看到支付宝，目前缺少直接的官方依据，见整理帖 43。</description>
+<description>付款被 Stripe 拒绝是 Grok 社区最常见的问题，主因是出口 IP、卡的发卡国、账单地址三者不一致；连续换卡重试会触发账号级锁定。有用户反馈网页结账时能看到支付宝，目前缺少直接的官方依据，见指南 43。</description>
 </item>
 <item>
 <title>Gemini 付款：国内万事达/Visa 绑 Play 优先，礼品卡只作备选</title>
@@ -316,7 +316,7 @@
 <link>https://useoverseas.com/gpt/chatgpt-plus-google-play-china-mastercard/</link>
 <guid isPermaLink="false">https://useoverseas.com/gpt/chatgpt-plus-google-play-china-mastercard/#2026-12-20</guid>
 <pubDate>Sat, 19 Dec 2026 16:00:00 GMT</pubDate>
-<category>GPT 注册与订阅</category>
+<category>ChatGPT 注册与订阅</category>
 <description>Linux.do 近两个月的讨论里，部分用户提到国内 Visa/万事达卡绑 Google Play 内购自动续费；iPhone 维持美区礼品卡内购。代充最大的新坑是按美区价收费、实际充低价区。</description>
 </item>
 <item>
@@ -356,7 +356,7 @@
 <link>https://useoverseas.com/gpt/chatgpt-shared-account-price-breakdown/</link>
 <guid isPermaLink="false">https://useoverseas.com/gpt/chatgpt-shared-account-price-breakdown/#2026-12-20</guid>
 <pubDate>Sat, 19 Dec 2026 16:00:00 GMT</pubDate>
-<category>GPT 注册与订阅</category>
+<category>ChatGPT 注册与订阅</category>
 <description>共享号 ¥29/月起、拼车 ¥69.88、镜像 ¥28.88、代充 ¥189–218.88/月是四件不同的事，价格差来自交付形式，不是商家良心。比价前先对齐：充到自己号还是共享号、有没有质保、标注日期。</description>
 </item>
 <item>
@@ -364,7 +364,7 @@
 <link>https://useoverseas.com/gpt/chatgpt-top-up-methods-compared/</link>
 <guid isPermaLink="false">https://useoverseas.com/gpt/chatgpt-top-up-methods-compared/#2026-12-20</guid>
 <pubDate>Sat, 19 Dec 2026 16:00:00 GMT</pubDate>
-<category>GPT 注册与订阅</category>
+<category>ChatGPT 注册与订阅</category>
 <description>四种方法里，最稳的自助路线是苹果礼品卡：自己的账号、自己续费。代充省事但售后窄，共享号最便宜但不推荐，虚拟卡旧教程里的平台已下线。这篇帮你先建立概念，具体平台信息已部分过时。</description>
 </item>
 <item>
@@ -380,7 +380,7 @@
 <link>https://useoverseas.com/gpt/chatgpt-plus-apple-gift-card-top-up/</link>
 <guid isPermaLink="false">https://useoverseas.com/gpt/chatgpt-plus-apple-gift-card-top-up/#2026-12-19</guid>
 <pubDate>Fri, 18 Dec 2026 16:00:00 GMT</pubDate>
-<category>GPT 注册与订阅</category>
+<category>ChatGPT 注册与订阅</category>
 <description>先核对 OpenAI 支持地区和 App 内的订阅条件：商店能兑换，不代表账号有使用资格。路线是美区 Apple ID + 美区礼品卡余额，在 iOS 版 ChatGPT 里订阅 Plus。下方价格来自第三方教程，本站未下单。</description>
 </item>
 <item>
@@ -405,7 +405,7 @@
 <guid isPermaLink="false">https://useoverseas.com/u-card/virtual-card-shutdown-list-yeka-onekey-dupay/#2026-12-10</guid>
 <pubDate>Wed, 09 Dec 2026 16:00:00 GMT</pubDate>
 <category>U卡</category>
-<description>旧教程的主角基本全军覆没：野卡暂停，OneKey、Dupay、NobePay 已停服，Wise/Revolut/Privacy 不发给大陆居民，RedotPay 大陆不支持。但这不等于 U卡全灭：Bybit、Bitget 等交易所卡仍在，见整理帖 27/28（2026-12-20 补漏修正）。</description>
+<description>旧教程的主角基本全军覆没：野卡暂停，OneKey、Dupay、NobePay 已停服，Wise/Revolut/Privacy 不发给大陆居民，RedotPay 大陆不支持。但这不等于 U卡全灭：Bybit、Bitget 等交易所卡仍在，见指南 27/28（2026-12-20 补漏修正）。</description>
 </item>
 <item>
 <title>Gemini 代充报价怎么核对：活动号 ¥49 起和官充不是同一产品</title>

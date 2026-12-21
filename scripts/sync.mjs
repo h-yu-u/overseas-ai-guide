@@ -1,4 +1,4 @@
-// 正文来源是 src/index.html。首页（只放摘要）、板块页、文章页、404、站点地图和搜索索引都由它生成。
+// 正文来源是 src/index.html。首页（只放摘要）、主题页、文章页、404、站点地图和搜索索引都由它生成。
 // 先检查结构再写入；--check 只比对不写入，CI 用它发现忘记同步的改动。
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -18,7 +18,6 @@ const repo = "https://github.com/h-yu-u/overseas-ai-guide";
 const SITE = "UseOverseas", TAGLINE = "海外 AI 开通指南";
 const pages = new Map();
 const source = read("src/index.html");
-const footer = source.match(/<footer class="site-footer">.*?<\/footer>/)[0];
 const icon = source.match(/<link rel="icon"[^>]*>/)[0];
 const graph = JSON.parse(source.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
 const entity = id => graph["@graph"].find(item => item["@id"] === id);
@@ -34,13 +33,15 @@ ${themeColor("dark")}
 <link rel="stylesheet" href="/assets/site.css?v=${version("assets/site.css")}">
 <script src="/assets/site.js?v=${version("assets/site.js")}" defer></script>
 <link rel="alternate" type="application/rss+xml" title="${SITE} 更新" href="/feed.xml">`;
-// 分享卡片图由 scripts/og-images.mjs 生成：全站一张，每个板块一张，文章用所属板块的图。
+// 分享卡片图由 scripts/og-images.mjs 生成：全站一张，每个主题一张，文章用所属主题的图。
 const shareTags = (key, alt) => `<meta property="og:image" content="${origin}/assets/og/${key}.png?v=${version(`assets/og/${key}.png`)}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${escape(alt)}">
 <meta name="twitter:card" content="summary_large_image">`;
 
 const {boards, posts, claims} = parseContent(source, read("docs/claim-ledger.csv"));
-assert.equal(boards.length, 8);
+assert(boards.length, "指南目录不能为空");
+const latest = dates => dates.reduce((a, b) => (a > b ? a : b));
+const lastUpdate = latest([modified, ...[...posts.values()].map(post => post.date)]);
 const byNumber = new Map([...posts.values()].map(post => [post.number, post]));
 
 // 只导出卡片实际引用的文章。筛选不依赖搜索索引，请求失败也能打开文章。
@@ -60,21 +61,21 @@ for (const n of Object.values(GAP_POSTS)) {
   finderPosts[n] = {path:post.path, title:post.shortTitle};
 }
 
-// 跳过已有链接及 HTML 标签，只改正文中的「帖 01」「整理帖 01/02」等引用。
+// 跳过已有链接及 HTML 标签，只改正文中的「指南 01」「指南 01/02」等引用。
 function linkPostNumbers(html) {
-  return html.replace(/<a\b[^>]*>[\s\S]*?<\/a>|<[^>]+>|((?:整理)?帖\s*)(\d{2,}(?:\s*[/、]\s*\d{2,})*)/g,
+  return html.replace(/<a\b[^>]*>[\s\S]*?<\/a>|<[^>]+>|(指南\s+)(\d{2,}(?:\s*[/、]\s*\d{2,})*)/g,
     (whole, prefix, numbers) => {
       if (!numbers) return whole;
       return prefix + numbers.replace(/\d+/g, n => {
         const post = byNumber.get(n);
         assert(post, `正文引用未知文章 ${n}`);
-        return `<a href="${post.path}" aria-label="整理帖 ${n} · ${escape(post.shortTitle)}">${n}</a>`;
+        return `<a href="${post.path}" aria-label="指南 ${n} · ${escape(post.shortTitle)}">${n}</a>`;
       });
     });
 }
 
-// U卡、礼品卡、手机卡板块的文章：短标题只提到一个平台时预选它（如整理帖 50 讲 Claude 被封后的礼品卡余额）。
-// 用短标题不用完整标题：完整标题会顺带提平台（整理帖 25「港卡……过不了 Claude」），文章本身并不只讲它。
+// U卡、礼品卡、手机卡主题的文章：短标题只提到一个平台时预选它（如指南 50 讲 Claude 被封后的礼品卡余额）。
+// 用短标题不用完整标题：完整标题会顺带提平台（指南 25「港卡……过不了 Claude」），文章本身并不只讲它。
 const PLATFORM_NAMES = {claude:/claude/i, gpt:/chatgpt|gpt|codex/i, gemini:/gemini/i, grok:/grok/i, muse:/muse/i};
 // 正文表格：外面包一层可横向滚动的容器，单元格带上所在列的表头，窄屏时 CSS 把每行排成一张小卡片。
 // 作者只写普通的 <table><thead>…</thead><tbody>…</tbody></table>。
@@ -98,7 +99,7 @@ const plainText = html => html.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim
 // 多个来源逐条列出；原来几个链接首尾相连，看起来像一条长链接。
 function sourceList(post) {
   const links = post.sourceLinks.match(/<a\b[^>]*>.*?<\/a>/g) || [];
-  assert.equal(links.join(""), post.sourceLinks, `整理帖 ${post.number} 的来源之间不能夹文字`);
+  assert.equal(links.join(""), post.sourceLinks, `指南 ${post.number} 的来源之间不能夹文字`);
   return links.length === 1
     ? `<p><span class="k">${post.sourceLabel}</span>${links[0]}</p>`
     : `<p class="src-head"><span class="k">${post.sourceLabel} · ${links.length} 个</span></p>\n<ul class="src-list">${links.map(link => `<li>${link}</li>`).join("")}</ul>`;
@@ -114,11 +115,12 @@ function finderLink(board, post) {
   return `<a href="/${ai ? `?ai=${ai}` : ""}#finder" class="finder-link">${label} →</a>`;
 }
 
-// 正文里的 #文章 / #板块 锚点改成独立页面地址；首页自身的锚点（筛选、搜索）指回首页。
-const BOARD_ALIAS = {"u-card":"ucard", "gift-card":"gift", "sim-card":"sim"};
+// 正文里的 #文章 / #主题 锚点改成独立页面地址；首页自身的锚点（筛选、搜索）指回首页。
+const BOARD_ALIAS = Object.fromEntries(boards.map(board => [board.path.slice(1, -1), board.key]));
 const homeIds = new Set([...source.matchAll(/ id="([\w-]+)"/g)].map(match => match[1]));
 function linkify(html, onHome) {
   return html.replace(/ data-goto-(?:board|post)="[\w-]+"/g, "").replace(/href="#([\w-]+)"/g, (whole, id) => {
+    if (!onHome && html.includes(` id="${id}"`)) return whole;
     if (posts.has(id)) return `href="${posts.get(id).path}"`;
     const board = boards.find(b => b.key === (BOARD_ALIAS[id] || id));
     if (board) return onHome ? whole : `href="${board.path}"`;
@@ -132,30 +134,89 @@ const icons = {
   search: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`,
   theme: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>`
 };
-// 顶栏：首页放站内锚点，其他页放八个板块入口并标出当前板块。
+// 两处目录都按源文件的主题分组，新增主题时无需另写导航链接。
+const groups = Object.entries(Object.groupBy(boards, board => board.group));
+function topicTabs() {
+  const rows = groups.map(([label, items]) => {
+    const tabs = items.map(board => {
+      const selected = board === boards[0];
+      return `<button type="button" class="board-btn" role="tab" id="tab-${board.key}" data-board="${board.key}" aria-selected="${selected}" aria-controls="panel-${board.key}"${selected ? "" : ' tabindex="-1"'}>
+        <span class="b-dot" aria-hidden="true" style="background:var(--${board.key})"></span>${escape(board.name)}
+      </button>`;
+    }).join("\n      ");
+    return `<div class="topic-row" role="presentation"><span class="topic-label" aria-hidden="true">${escape(label)}</span>
+      <div class="topic-options" role="presentation">${tabs}</div>
+    </div>`;
+  }).join("\n    ");
+  return `<div class="boards" role="tablist" aria-labelledby="boards-heading">
+    ${rows}
+  </div>`;
+}
+
 function siteHeader(current, inBoard) {
-  const links = current === "home"
-    ? `<a href="#finder">按材料筛选</a><a href="#boards">八大板块</a>`
-    : boards.map(b => `<a href="${b.path}"${b.key === current ? ` aria-current="${inBoard ? "true" : "page"}"` : ""}>${b.name}</a>`).join("");
+  const home = current === "home" ? "" : "/";
+  const directory = groups.map(([label, items]) => {
+    const links = items.map(b => `<a href="${b.path}"${b.key === current ? ` aria-current="${inBoard ? "true" : "page"}"` : ""}>${escape(b.name)}</a>`).join("");
+    return `<p>${escape(label)}</p><div>${links}</div>`;
+  }).join("\n");
   const modes = [["system", "跟随系统"], ["light", "浅色"], ["dark", "深色"]]
     .map(([mode, label]) => `<button type="button" data-theme-set="${mode}" aria-pressed="${mode === "system"}">${label}</button>`).join("");
   return `<header class="top"><div class="top-inner">
-<a class="brand" href="/"><span class="brand-mark">${icons.mark}</span><span class="brand-name">${SITE}<small>${TAGLINE}</small></span></a>
-<nav class="nav" aria-label="${current === "home" ? "页内导航" : "板块"}">${links}</nav>
-<div class="tools"><a class="search-link" href="${current === "home" ? "" : "/"}#lookup">${icons.search}<span>搜索</span></a><div class="theme" role="group" aria-label="外观">${modes}</div><button type="button" class="theme-cycle" data-theme-cycle aria-label="外观：跟随系统，点按切换为浅色">${icons.theme}<span>系统</span></button></div>
+<a class="brand" href="/"><span class="brand-mark">${icons.mark}</span>${SITE}</a>
+<nav class="nav" aria-label="主导航">
+<a class="finder-shortcut" href="${home}#finder">查材料</a>
+<details class="directory"><summary>指南目录</summary>
+<div class="directory-menu"><a class="finder-shortcut" href="${home}#finder">查材料</a>
+${directory}
+<a class="browse-all" href="${home}#boards">按主题浏览 →</a></div>
+</details>
+</nav>
+<div class="tools">
+<a class="search-link" href="${home}#lookup" aria-label="搜索">${icons.search}<span>搜索</span></a>
+<details class="appearance"><summary aria-label="选择外观" title="选择外观">${icons.theme}</summary><div class="theme" role="group" aria-label="外观">${modes}</div></details>
+<button type="button" class="theme-cycle" data-theme-cycle aria-label="外观：跟随系统，点按切换为浅色">${icons.theme}<span>系统</span></button>
+</div>
 </div></header>`;
 }
 
-const postRow = (post, showBoard) => `<li><a href="${post.path}"><span class="pr-no">${post.number}</span><span><span class="pr-title">${escape(post.title)}</span><span class="pr-verdict">${escape(post.description)}</span>${showBoard ? `<span class="pr-board">${post.board.name} · 整理帖 ${post.number}</span>` : ""}</span><span class="pr-date">${post.date} 核对</span></a></li>`;
+function siteFooter(onHome, feedback) {
+  const home = onHome ? "" : "/";
+  const report = feedback || `${repo}/issues/new?template=correction.yml`;
+  const info = `<dl>
+<dt>内容授权</dt>
+<dd>原创指南采用 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 许可。转载时请署名并附上原文链接。第三方材料的权利归原作者所有。</dd>
+<dt>代码许可</dt>
+<dd>网站源代码采用 <a href="${repo}/blob/main/LICENSE">MIT 许可</a>。</dd>
+<dt>隐私与统计</dt>
+<dd>访问统计用 Cloudflare Web Analytics，不用 cookie，不记录筛选和搜索内容。</dd>
+<dd>筛选和搜索在你的浏览器中完成。分享网址前，请留意链接中包含所选的平台和材料。</dd>
+</dl>`;
+  return `<footer class="site-footer"><div class="footer-inner">
+<span class="footer-brand"><span class="brand-mark">${icons.mark}</span>© 2026 h-yu-u</span>
+<nav aria-label="页尾导航"><a class="footer-finder" href="${home}#finder">查材料</a><a href="${repo}">GitHub</a><a href="/feed.xml">RSS 订阅</a>
+<button type="button" aria-haspopup="dialog" aria-controls="site-info" hidden>授权与隐私</button></nav>
+<a class="footer-feedback" href="${report}" rel="noreferrer">纠错反馈 <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l8-8M4 4h8v8"/></svg></a>
+</div>
+<dialog id="site-info" aria-labelledby="site-info-title">
+<form method="dialog">
+<div class="info-heading"><h2 id="site-info-title">授权与隐私</h2>
+<button aria-label="关闭" autofocus><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M4 16L16 4"/></svg></button></div>
+${info}
+</form>
+</dialog>
+<noscript>${info}</noscript></footer>`;
+}
 
-// 首页：每个板块只放要点和前 4 篇摘要，全文在板块页和文章页。
+const postRow = (post, showBoard) => `<li><a href="${post.path}"><span class="pr-no">${post.number}</span><span><span class="pr-title">${escape(post.title)}</span><span class="pr-verdict">${escape(post.description)}</span>${showBoard ? `<span class="pr-board">${post.board.name} · 指南 ${post.number}</span>` : ""}</span><span class="pr-date">${post.date} 核对</span></a></li>`;
+
+// 首页：每个主题只放要点和前 4 篇摘要，全文在主题页和文章页。
 let home = source.replace(panelPattern, (section, key) => {
   const board = boards.find(b => b.key === key);
-  const open = section.match(/^<section[^>]*>/)[0];
+  const open = `<section class="guide-panel" id="panel-${key}" role="tabpanel" aria-labelledby="tab-${key}"${board === boards[0] ? "" : " hidden"}>`;
   return `${open}
     ${board.head}
     <ol class="post-rows">${board.posts.slice(0, 4).map(post => postRow(post)).join("")}</ol>
-    <p class="panel-more"><a href="${board.path}">进入${board.name}板块：步骤、注意事项与全部 ${board.posts.length} 篇 →</a></p>
+    <p class="panel-more"><a href="${board.path}">查看全部 ${board.name} 指南 →</a></p>
   </section>`;
 });
 assert(!home.includes("<article "), "首页仍含文章正文");
@@ -163,7 +224,7 @@ assert(!home.includes("<article "), "首页仍含文章正文");
 const list = entity("#posts-list");
 const old = new Map(list.itemListElement.map(({item}) => [item["@id"].split("#").pop(), item]));
 list.numberOfItems = posts.size;
-list.name = `站内整理帖（${posts.size} 篇）`;
+list.name = `全部指南（${posts.size} 篇）`;
 list.itemListElement = [...posts.values()].map((post, i) => {
   const item = { ...old.get(post.id), "@type":"Article", "@id":origin+post.path, headline:post.title,
     description:post.description, inLanguage:"zh-CN", articleSection:post.board.title,
@@ -172,22 +233,24 @@ list.itemListElement = [...posts.values()].map((post, i) => {
   else delete item.dateModified;
   return {"@type":"ListItem", position:i+1, url:origin+post.path, item};
 });
-for (const item of entity("#boards-list").itemListElement) {
-  const key = item.url.replace(/^.*#/, "");
-  const board = boards.find(b => b.key === (BOARD_ALIAS[key] || key));
-  assert(board, `板块列表地址无效 ${item.url}`);
-  item.url = origin + board.path;
-}
+const topics = entity("#boards-list");
+const details = new Map(topics.itemListElement.map(item => [item.url.split("#").pop(), item]));
+topics.numberOfItems = boards.length;
+topics.itemListElement = boards.map((board, i) => ({
+  "@type":"ListItem", ...details.get(board.key), position:i+1, name:board.title, url:origin+board.path
+}));
 home = linkify(home, true)
   .replace("<!--finder-posts-->", () => `<script type="application/json" id="finder-posts">${json(finderPosts)}</script>`)
   .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => `<script type="application/ld+json">\n${json(graph)}\n</script>`)
   .replace("<!--site-head-->", () => `${siteHead}\n${shareTags("site", `${SITE} · ${TAGLINE}`)}`)
   .replace("<!--site-header-->", () => siteHeader("home"))
-  .replace(/\d+ 篇(站内)?整理帖/g, (_, suffix) => `${posts.size} 篇${suffix || ""}整理帖`);
+  .replace("<!--site-footer-->", () => siteFooter(true))
+  .replace("<!--topic-tabs-->", topicTabs)
+  .replace("<!--edition-->", `${lastUpdate.slice(0, 7).replace("-", ".")} 更新 · ${posts.size} 篇指南`);
 pages.set("index.html", home);
 
 // 只有目录页进入站点地图并带规范链接；404 页可能在任意路径下返回，标 noindex。
-function page({title, shortTitle = title, description, path, date, board, current, inBoard, file = path.slice(1)+"index.html"}, body) {
+function page({title, shortTitle = title, description, path, date, board, current, inBoard, feedback, file = path.slice(1)+"index.html"}, body) {
   const url = origin + path;
   const schema = board && {"@context":"https://schema.org", "@type":"Article", headline:title,
     description, inLanguage:"zh-CN", mainEntityOfPage:url, articleSection:board.title,
@@ -201,12 +264,12 @@ ${current ? shareTags(current, `${boards.find(b => b.key === current).title} · 
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light dark">
 <title>${escape(shortTitle)}｜${SITE}</title><meta name="description" content="${meta}">${icon}
 ${indexing}
-${siteHead}${schema ? `\n<script type="application/ld+json">${json(schema)}</script>` : ""}</head><body>
+${siteHead}${schema ? `\n<script type="application/ld+json">${json(schema)}</script>` : ""}</head><body id="top">
 ${siteHeader(current, inBoard)}
 <main class="read" id="main">
 ${body}
 </main>
-${footer}
+${siteFooter(false, feedback)}
 </body></html>
 `);
 }
@@ -214,7 +277,7 @@ ${footer}
 for (const board of boards) {
   const {title, key, posts:items} = board;
   const description = `${title}：注册、充值、费用、失败案例与评论反馈整理，共${items.length}篇。`;
-  // 板块页单栏阅读：原小标题升为 h2，保留 A/B 序号（正文里有「按 A/B 两栏走」的说法）。
+  // 主题页单栏阅读：原小标题升为 h2，保留 A/B 序号（正文里有「按 A/B 两栏走」的说法）。
   const rest = linkPostNumbers(linkify(board.rest, false)).replace(/<(\/?)h3>/g, "<$1h2>");
   page({...board, description, current:key}, `<nav class="crumbs" aria-label="位置"><a href="/">首页</a><span aria-hidden="true">/</span><span>${board.name}</span></nav>
 <h1>${title}</h1>
@@ -222,35 +285,44 @@ for (const board of boards) {
 <div class="g-facts">${board.facts}</div>
 ${finderLink(board)}
 ${rest}
-<h2>本板块整理帖（${items.length} 篇）</h2>
+<h2>${board.name} 指南（${items.length} 篇）</h2>
 <ol class="post-rows">${items.map(post => postRow(post)).join("")}</ol>`);
 
   items.forEach((post, i) => {
     const refs = claims.filter(record => record.ids.includes(post.number));
     const evidence = refs.length ? `<details><summary>核对记录 · ${refs.length} 条</summary><ul>${refs.map(r =>
       `<li><b>${escape(r.source_type)} · ${r.status}</b>　${escape(r.claim)}（${r.last_verified}）${r.conflict_note ? " · " + escape(r.conflict_note) : ""} · <a href="${escape(r.source_urls)}" target="_blank" rel="noopener">${escape(r.source_label)} ↗</a></li>`).join("")}</ul></details>` : "";
-    const issue = `${repo}/issues/new?template=correction.yml&amp;title=${encodeURIComponent(`[纠错] 整理帖 ${post.number} · ${post.id}`)}`;
-    // 接着读：优先用文章指定的相关帖，否则取本板块后面三篇。
+    const issue = `${repo}/issues/new?template=correction.yml&amp;title=${encodeURIComponent(`[纠错] 指南 ${post.number} · ${post.id}`)}`;
+    // 保留作者指定的相关指南。没有指定时，优先推荐同主题、同类型的两篇。
     const next = post.related.length ? post.related.map(id => {
       assert(posts.has(id), `接着读引用未知文章 ${id}`);
       return posts.get(id);
-    }) : [...items.slice(i + 1), ...items.slice(0, i)].slice(0, 3);
-    const sections = post.sections.map(([heading, content]) => `<h2>${heading}</h2>\n${enhanceTables(content)}`).join("\n");
-    page({...post, current:key, inBoard:true}, linkify(`<nav class="crumbs" aria-label="位置"><a href="/">首页</a><span aria-hidden="true">/</span><a href="${board.path}">${board.title}</a><span aria-hidden="true">/</span><span>整理帖 ${post.number}</span></nav>
+    }) : [...items.slice(i + 1), ...items.slice(0, i)]
+      .sort((a, b) => Number(b.type === post.type) - Number(a.type === post.type)).slice(0, 2);
+    const action = {
+      fix:["按顺序排查", "跳到排查步骤"], alert:["现在该做什么", "查看应对步骤"],
+      price:[post.sections[0][0], "查看价格对比"], compare:["怎么选", "查看选择建议"]
+    }[post.type];
+    const sections = post.sections.map(([heading, content]) => {
+      const anchor = heading === action?.[0] ? ' id="next-step"' : "";
+      return `<h2${anchor}>${heading}</h2>\n${enhanceTables(content)}`;
+    }).join("\n");
+    const finder = finderLink(board, post);
+    page({...post, current:key, inBoard:true, feedback:issue}, linkify(`<nav class="crumbs" aria-label="位置"><a href="/">首页</a><span aria-hidden="true">/</span><a href="${board.path}">${board.title}</a><span aria-hidden="true">/</span><span>指南 ${post.number}</span></nav>
 <article class="post" id="${post.id}" aria-labelledby="${post.id}-title">
 <h1 id="${post.id}-title">${post.titleHtml}</h1>
-<p class="byline"><span>整理帖 ${post.number}</span><span>${post.meta}</span><span>公开资料整理，本站未下单实测</span></p>
+<p class="byline"><span>指南 ${post.number}</span><span>${post.meta}</span><span>公开资料整理，本站未下单实测</span></p>
 ${post.forWhom ? `<p class="for-whom"><b>写给：</b>${linkPostNumbers(post.forWhom)}</p>\n` : ""}<div class="verdict"><span class="verdict-label">先说结论</span>${linkPostNumbers(post.verdict)}</div>
-${finderLink(board, post)}
+${action ? `<a href="#next-step" class="finder-link">${action[1]} ↓</a>` : finder}
 ${linkPostNumbers(sections)}
 <h2>评论反馈</h2>
 <p>${linkPostNumbers(post.feedback)}</p>
+${action ? finder : ""}
 <section class="sources" aria-labelledby="${post.id}-sources">
 <h2 id="${post.id}-sources">来源与核对</h2>
 <p>付款前请核对平台支持地区与账号资格；用户反馈只代表对应日期与条件。</p>
 ${sourceList(post)}
 ${post.interest ? `<p><span class="k">来源提醒</span>${post.interest}</p>\n` : ""}${evidence}
-<p><a href="${issue}" rel="noreferrer">纠错 / 补充来源 ↗</a></p>
 </section>
 </article>
 <section class="more" aria-labelledby="${post.id}-more">
@@ -260,9 +332,9 @@ ${post.interest ? `<p><span class="k">来源提醒</span>${post.interest}</p>\n`
   });
 }
 
-page({title:"页面不存在", description:"没有找到这个页面，可从板块导航或首页的筛选与搜索重新进入。",
+page({title:"页面不存在", description:"没有找到这个页面，可从指南目录或首页的筛选与搜索重新进入。",
   path:"/404.html", file:"404.html"}, `<h1>没有找到这个页面</h1>
-<p>链接可能已调整或输入有误。可以从上方板块进入，或回到首页<a href="/#finder">按材料筛选</a>、<a href="/#lookup">搜索报错</a>。</p>
+<p>链接可能已调整或输入有误。可以从上方指南目录进入，或回到首页<a href="/#finder">查材料</a>、<a href="/#lookup">搜索报错</a>。</p>
 <p>站内链接失效请<a href="${repo}/issues/new?template=correction.yml" rel="noreferrer">提交纠错 ↗</a>。</p>`);
 
 // 搜索索引：首页搜索框和旧锚点跳转按需加载。
@@ -298,10 +370,9 @@ ${feed.map(post => `<item>
 </rss>
 `);
 
-// 站点地图日期：文章用核对日期，板块页取板块内最新一篇，首页取全站最新。日期不准搜索引擎会整体忽略它，
+// 站点地图日期：文章用核对日期，主题页取主题内最新一篇，首页取全站最新。日期不准搜索引擎会整体忽略它，
 // IndexNow 推送也靠它判断哪些页面变了。changefreq 搜索引擎不采用，不再输出。
-const latest = dates => dates.reduce((a, b) => (a > b ? a : b));
-const lastmod = new Map([["/", latest([modified, ...[...posts.values()].map(post => post.date)])]]);
+const lastmod = new Map([["/", lastUpdate]]);
 for (const board of boards) lastmod.set(board.path, latest(board.posts.map(post => post.date)));
 for (const post of posts.values()) lastmod.set(post.path, post.date);
 const urls = [...pages.keys()].filter(file => file.endsWith("index.html")).map(file => {
@@ -325,4 +396,4 @@ for (const [path, html] of pages) {
     writeFileSync(path, html);
   }
 }
-console.log(`${boards.length} 个板块，${posts.size} 篇文章，${claims.length} 条核对记录`);
+console.log(`${boards.length} 个主题，${posts.size} 篇文章，${claims.length} 条核对记录`);

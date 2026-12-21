@@ -14,7 +14,7 @@
 
 ## 结论先行的文章
 
-每篇整理帖先给结论，再写关键步骤、避坑边界和评论反馈，文末附来源与核对日期。从文章或板块可以直接进入材料筛选。首页支持搜索错误码和常见说法，例如 `insufficient_quota`、「验证码收不到」「Claude 付款失败」。
+每篇指南先给结论，再写关键步骤、避坑边界和评论反馈，文末附来源与核对日期。从文章或主题可以直接进入材料筛选。首页支持搜索错误码和常见说法，例如 `insufficient_quota`、「验证码收不到」「Claude 付款失败」。
 
 ![文章页 · 深色](docs/images/article-dark.png)
 
@@ -24,12 +24,12 @@
   <img src="docs/images/mobile-article-dark.png" width="280" alt="手机文章页 · 深色">
 </p>
 
-## 八个板块
+## 指南目录
 
-| 板块 | 覆盖内容 |
+| 主题 | 覆盖内容 |
 | --- | --- |
 | [Claude](https://useoverseas.com/claude/) | Pro / Max、Claude Code、API Console、商店内购、KYC 与封号申诉 |
-| [GPT](https://useoverseas.com/gpt/) | ChatGPT Go / Plus / Pro、Codex、API、手机号验证、代充风险 |
+| [ChatGPT](https://useoverseas.com/gpt/) | ChatGPT Go / Plus / Pro、Codex、API、手机号验证、代充风险 |
 | [Gemini](https://useoverseas.com/gemini/) | Google AI Plus / Pro / Ultra、Google One、Play 区与礼品卡、家庭组 |
 | [Grok](https://useoverseas.com/grok/) | X Premium、The X Subscription、旧 SuperGrok 存量、API |
 | [Muse](https://useoverseas.com/muse/) | Meta Muse 开放地区、年龄验证、邀请码兑换 |

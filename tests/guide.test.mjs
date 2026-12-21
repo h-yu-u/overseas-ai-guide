@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { PLANS, CAUTIONS, LABELS, BOARD_PATHS, GAP_POSTS, boardPath, matchPlans, searchArticles, selectionURL } from "../finder.mjs";
-import { TEMPLATES, checkSections } from "../scripts/lib/content.mjs";
+import { TEMPLATES, checkSections, parseContent } from "../scripts/lib/content.mjs";
 
 const read = path => readFileSync(new URL("../" + path, import.meta.url), "utf8");
 // src/index.html 是正文来源；index.html 等页面由 scripts/sync.mjs 生成。
@@ -92,7 +92,7 @@ test("清空地址参数保留路径、其他参数与锚点，分享不写入�
   assert.equal(selectionURL("https://example.org/?ai=gpt&have=wechat", [], []), "https://example.org/");
 });
 
-test("每个材料都有匹配用途，所有筛选目标都属于对应板块", () => {
+test("每个材料都有匹配用途，所有筛选目标都属于对应主题", () => {
   const values = [...home.matchAll(/name="have" value="([^"]+)"/g)].map(m => m[1]);
   const used = [...PLANS.flatMap(p => p.needs.flatMap(([, keys]) => keys)),
     ...CAUTIONS.flatMap(p => p.trigger)].filter(key => key !== "__always");
@@ -124,9 +124,7 @@ test("用上已勾材料的路线排前面，缺口链到相关文章", () => {
     assert(labels.has(label), `GAP_POSTS 的需求名不存在：${label}`);
     assert.equal(links[n]?.path, index.find(p => p.n === n).path, label);
   }
-  // 窄屏结果区有「修改筛选」回跳，宽屏两栏并排时隐藏；搜索索引没到时先给出加载提示。
-  assert.match(home, /<button type="button" class="f-back" id="finder-back" hidden>修改筛选 ↑<\/button>/);
-  assert.match(read("assets/site.css"), /@media \(min-width:901px\)\{[^}]*\.f-back[^}]*display:none/);
+  // 搜索索引没到时先给出加载提示。
   assert.match(home, /if \(!indexData\) hits\.textContent = "正在加载搜索…";\s*let index;\s*try \{\s*index = await loadIndex\(\)/);
 });
 
@@ -135,7 +133,7 @@ test("日期说明统一为「核对日期 · 资料截至」，正文用词统�
   const internal = /案例拆条|核心实体审计|算账拆条|核至|核价|核实|复核|核查|反馈至/;
   for (const post of index) {
     const html = read(file(post.path));
-    const meta = html.match(/<p class="byline"><span>整理帖 \d+<\/span><span>(.*?)<\/span>/)[1];
+    const meta = html.match(/<p class="byline"><span>指南 \d+<\/span><span>(.*?)<\/span>/)[1];
     assert.match(meta, /^<time datetime="(\d{4}-\d{2}-\d{2})">\1<\/time> 核对(?: · [^·<]+)*$/, `${post.path} 日期说明：${meta}`);
     assert.doesNotMatch(meta, internal, post.path);
     const article = html.split('<article class="post"')[1].split('<section class="sources"')[0].replace(/<[^>]+>/g, "");
@@ -165,13 +163,61 @@ test("文章类型模板：小标题按顺序检查，按类型写的文章有�
   for (const [, id, n, type] of typed) {
     const html = read(file(index.find(p => p.n === n).path));
     const article = html.split('<article class="post"')[1].split('<section class="sources"')[0];
-    const headings = [...article.matchAll(/<h2>(.*?)<\/h2>/g)].map(m => m[1]).filter(h => h !== "评论反馈");
-    assert.equal(checkSections(type, headings), "", `整理帖 ${n}`);
-    assert.match(article, /<p class="for-whom"><b>写给：<\/b>/, `整理帖 ${n}`);
-    assert.doesNotMatch(article, /<h2>适合谁<\/h2>/, `整理帖 ${n}`);
+    const headings = [...article.matchAll(/<h2(?: id="next-step")?>(.*?)<\/h2>/g)].map(m => m[1]).filter(h => h !== "评论反馈");
+    if (type !== "howto") {
+      assert.match(article, /href="#next-step"/, id);
+      assert.equal(article.match(/<h2 id="next-step">/g)?.length, 1, id);
+      assert(article.indexOf('href="#next-step"') < article.indexOf('id="next-step"'), id);
+    }
+    assert.equal(checkSections(type, headings), "", `指南 ${n}`);
+    assert.match(article, /<p class="for-whom"><b>写给：<\/b>/, `指南 ${n}`);
+    assert.doesNotMatch(article, /<h2>适合谁<\/h2>/, `指南 ${n}`);
     for (const table of article.match(/<table>[\s\S]*?<\/table>/g) || []) {
-      assert(/^<table>/.test(table) && article.includes(`<div class="tbl">${table}`), `整理帖 ${n} 表格要包在 .tbl 里`);
-      assert.doesNotMatch(table.replace(/<thead>[\s\S]*?<\/thead>/, ""), /<td>/, `整理帖 ${n} 每个单元格都要有列名`);
+      assert(/^<table>/.test(table) && article.includes(`<div class="tbl">${table}`), `指南 ${n} 表格要包在 .tbl 里`);
+      assert.doesNotMatch(table.replace(/<thead>[\s\S]*?<\/thead>/, ""), /<td>/, `指南 ${n} 每个单元格都要有列名`);
+    }
+  }
+});
+
+test("材料筛选按类别分行，选项不重不漏，没勾选时不占结果区", () => {
+  const finder = home.match(/<section class="finder" id="finder"[\s\S]*?<\/section>/)[0];
+  const values = [...finder.matchAll(/<input type="checkbox" name="(ai|have)" value="([^"]+)"/g)];
+  assert.equal(new Set(values.map(m => m[2])).size, values.length, "选项重复");
+  assert.deepEqual(values.filter(m => m[1] === "ai").map(m => m[2]).sort(), [...new Set(PLANS.map(plan => plan.ai))].sort());
+  // 路线、风险提示用到的材料都要能勾到；页面上的材料也都要有名称。
+  const have = new Set(values.filter(m => m[1] === "have").map(m => m[2]));
+  for (const key of PLANS.flatMap(plan => plan.needs.flatMap(([, keys]) => keys))) assert(have.has(key), `筛选里没有材料 ${key}`);
+  for (const key of have) assert(LABELS[key], `材料 ${key} 没有名称`);
+  // 除平台外，每一类都有手机上用的展开按钮，且指向自己的选项。
+  const rows = finder.split('<div class="material-row ').slice(1);
+  assert.equal(rows.length, 6);
+  for (const row of rows) {
+    const id = row.match(/^row-(\w+)/)[1];
+    assert(row.includes(`id="items-${id}"`) && row.includes(`aria-labelledby="label-${id}"`), id);
+    assert.equal(row.includes(`class="material-toggle" aria-expanded="false" aria-controls="items-${id}"`), id !== "ai", id);
+  }
+  for (const part of ['class="result-strip" hidden', 'id="finder-side" hidden', 'id="finder-clear" hidden']) assert(finder.includes(part), part);
+  assert.match(finder, /<button type="button" id="finder-example"/);
+});
+
+test("悬停样式只给鼠标设备，勾选选项只变色", () => {
+  const css = read("assets/site.css").replace(/\/\*[\s\S]*?\*\//g, "");
+  // 去掉 @media (hover:hover) 块之后，不应再有 :hover，否则手机点按后会残留悬停态。
+  let rest = "";
+  for (let i = 0; i < css.length;) {
+    const start = css.indexOf("@media (hover:hover){", i);
+    if (start < 0) { rest += css.slice(i); break; }
+    rest += css.slice(i, start);
+    let depth = 0, j = css.indexOf("{", start);
+    do { depth += css[j] === "{" ? 1 : css[j] === "}" ? -1 : 0; j++; } while (depth);
+    i = j;
+  }
+  assert.doesNotMatch(rest, /:hover/, "悬停样式要写在 @media (hover:hover) 里");
+  // 字重、内边距、边框粗细一变，按钮宽度就会跳；对号也不要。
+  for (const [, selector, body] of rest.matchAll(/([^{}]*\.chip[^{}]*(?:\.on|:checked)[^{}]*)\{([^{}]*)\}/g)) {
+    assert.doesNotMatch(selector, /::before|::after/, selector);
+    for (const name of body.split(";").map(rule => rule.split(":")[0].trim()).filter(Boolean)) {
+      assert(["background", "border-color", "color"].includes(name), `${selector.trim()} 勾选时改了 ${name}`);
     }
   }
 });
@@ -209,7 +255,7 @@ test("中文问句、换序与拒付报错能找到专文，完整错误码和�
   }
 });
 
-test("每张卡的全部帖号都能独立跳转，每个平台都有官方核对入口", () => {
+test("每张卡的全部指南编号都能独立跳转，每个平台都有官方核对入口", () => {
   const links = JSON.parse(home.match(/<script type="application\/json" id="finder-posts">(.+?)<\/script>/)[1]);
   for (const plan of [...PLANS, ...CAUTIONS]) {
     const numbers = plan.postLabel.match(/\d+/g);
@@ -224,7 +270,7 @@ test("每张卡的全部帖号都能独立跳转，每个平台都有官方核�
   }
 });
 
-test("文章与板块按平台预选，正文引用逐个链接，社区等待期保留证据边界", () => {
+test("文章与主题按平台预选，正文引用逐个链接，社区等待期保留证据边界", () => {
   const platforms = new Set(PLANS.map(plan => plan.ai));
   const names = {claude:/claude/i, gpt:/chatgpt|gpt|codex/i, gemini:/gemini/i, grok:/grok/i, muse:/muse/i};
   for (const path of pages.filter(path => path !== "/")) {
@@ -236,14 +282,14 @@ test("文章与板块按平台预选，正文引用逐个链接，社区等待�
     const main = read(file(path)).split('<main class="read"')[1].split("</main>")[0];
     assert(main.includes('href="/' + query + '#finder"'), path);
     assert.doesNotMatch(main, /<a\b[^>]*>(?:(?!<\/a>)[\s\S])*?<a\b/, path);
-    for (const [, url, n] of main.matchAll(/<a href="([^"]+)" aria-label="整理帖 (\d+) · /g)) {
+    for (const [, url, n] of main.matchAll(/<a href="([^"]+)" aria-label="指南 (\d+) · /g)) {
       assert.equal(url, index.find(p => p.n === n).path);
     }
   }
   const article = n => read(file(index.find(p => p.n === n).path));
-  assert.match(article("29"), /帖 <a [^>]+>01<\/a>\/<a [^>]+>02<\/a>\/<a [^>]+>16<\/a>/);
-  assert.match(article("12"), /帖 <a [^>]+>27<\/a>、<a [^>]+>28<\/a>/);
-  // 礼品卡板块讲 Claude 的文章预选 Claude；完整标题顺带提到 Claude 的手机卡对比文不预选。
+  assert.match(article("29"), /指南 <a [^>]+>01<\/a>\/<a [^>]+>02<\/a>\/<a [^>]+>16<\/a>/);
+  assert.match(article("12"), /指南 <a [^>]+>27<\/a>、<a [^>]+>28<\/a>/);
+  // 礼品卡主题讲 Claude 的文章预选 Claude；完整标题顺带提到 Claude 的手机卡对比文不预选。
   assert.match(article("50"), /<a href="\/\?ai=claude#finder" class="finder-link">按我的材料查 Claude 开通条件 →<\/a>/);
   assert.match(article("25"), /<a href="\/#finder" class="finder-link">按已有材料比较开通方案 →<\/a>/);
   const refund = article("50");
@@ -254,7 +300,7 @@ test("文章与板块按平台预选，正文引用逐个链接，社区等待�
   assert.match(PLANS.find(plan => plan.postLabel.includes("50")).risk, /社区.*180 天.*尚未确认/);
 });
 
-test("首页只放摘要，全文在板块页和文章页，搜索索引覆盖全部文章", () => {
+test("首页只放摘要，全文在主题页和文章页，搜索索引覆盖全部文章", () => {
   assert(!home.includes("<article ") && !home.includes('class="digest-grid"'));
   assert.equal(index.length, articles.length);
   for (const [, id, n] of articles) {
@@ -270,6 +316,57 @@ test("首页只放摘要，全文在板块页和文章页，搜索索引覆盖�
   const text = home.replace(/<head>[\s\S]*?<\/head>|<script[\s\S]*?<\/script>/g, "")
     .replace(/<[^>]+>/g, "").replace(/\s+/g, "");
   assert(text.length < 10000, `首页可见文字 ${text.length} 字`);
+});
+
+test("指南目录、首页主题、结构化数据和搜索索引随内容同步", () => {
+  const {boards, posts} = parseContent(source, read("docs/claim-ledger.csv"));
+  const graph = JSON.parse(home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
+  const topics = graph.find(item => item["@id"] === "#boards-list");
+  const guides = graph.find(item => item["@id"] === "#posts-list");
+  assert.equal(topics.name, "指南目录");
+  assert.equal(topics.numberOfItems, boards.length);
+  assert.deepEqual(topics.itemListElement.map(item => new URL(item.url).pathname), boards.map(b => b.path));
+  assert.equal(guides.numberOfItems, posts.size);
+  assert.equal(guides.itemListElement.length, posts.size);
+  assert(home.includes(" 更新 · " + posts.size + " 篇指南</p>"));
+  assert(home.includes('<h2 id="boards-heading">按主题浏览</h2>'));
+  const tabs = [...home.matchAll(/role="tab" id="tab-(\w+)" data-board="\1" aria-selected="(true|false)" aria-controls="panel-\1"/g)];
+  assert.equal(tabs.length, boards.length);
+  assert.equal(tabs.filter(tab => tab[2] === "true").length, 1);
+  for (const b of boards) {
+    const row = home.split('class="topic-label" aria-hidden="true">' + b.group + '</span>')[1].split("</div>")[0];
+    assert(row.includes('id="tab-' + b.key + '"'), b.name);
+    assert(home.includes('href="' + b.path + '">查看全部 ' + b.name + ' 指南 →</a>'));
+    assert.equal(index.filter(item => item.board === b.name).length, b.posts.length);
+  }
+  assert.doesNotMatch(read("search.json") + read("feed.xml") + read("llms.txt"), /整理帖|八大板块|八个板块/);
+});
+
+test("固定顶栏提供指南目录，页尾不重复目录，指南编号和纠错标题一致", () => {
+  for (const path of [...pages, "/404.html"]) {
+    const html = read(file(path));
+    const header = html.split("<header")[1].split("</header>")[0];
+    const footer = html.split("<footer")[1].split("</footer>")[0];
+    const root = path === "/" ? "" : "/";
+    assert.doesNotMatch(html, /八大板块|八个板块|\d+ 个板块|整理帖|帖\s+\d{2}/, path);
+    assert(header.includes("<summary>指南目录</summary>"), path);
+    assert.doesNotMatch(footer, /回顶部|href="#top"/, path);
+    assert.match(footer, /<button [^>]*aria-haspopup="dialog" aria-controls="site-info"[^>]*>授权与隐私<\/button>/, path);
+    const info = footer.match(/<dialog id="site-info" aria-labelledby="site-info-title">([\s\S]*?)<\/dialog>/)?.[1];
+    assert(info && info.includes('<h2 id="site-info-title">授权与隐私</h2>'), path);
+    assert.match(info, /<form method="dialog">[\s\S]*<button aria-label="关闭"/, path);
+    assert.match(info, /CC BY 4\.0[\s\S]*MIT 许可[\s\S]*Cloudflare Web Analytics/, path);
+    assert(header.includes('href="' + root + '#finder">查材料'), path);
+    assert(header.includes('href="' + root + '#boards">'), path);
+    assert.doesNotMatch(footer, /指南目录|#boards/, path);
+    assert(footer.includes('class="footer-finder" href="' + root + '#finder">查材料'), path);
+    for (const key of Object.keys(BOARD_PATHS)) assert(header.includes('href="' + boardPath(key) + '"'), path);
+    const post = index.find(item => item.path === path);
+    if (post) {
+      assert(html.includes('<span>指南 ' + post.n + '</span>'), path);
+      assert(footer.includes(encodeURIComponent('[纠错] 指南 ' + post.n + " · " + post.id)), path);
+    }
+  }
 });
 
 test("每页首屏绘制前应用外观选择，带三态切换，样式地址随内容变化", () => {
@@ -292,7 +389,7 @@ test("每页首屏绘制前应用外观选择，带三态切换，样式地址�
   assert.equal(vars(/:root:not\(\[data-theme="light"\]\)\{([^}]*)\}/), vars(/:root\[data-theme="dark"\]\{([^}]*)\}/));
 });
 
-test("标题不超过约 32 个汉字宽，分享卡片用所属板块的 1200×630 图", () => {
+test("标题不超过约 32 个汉字宽，分享卡片用所属主题的 1200×630 图", () => {
   const hash = path => createHash("sha256").update(readFileSync(new URL("../" + path, import.meta.url))).digest("hex").slice(0, 10);
   const width = text => [...text].reduce((sum, ch) => sum + (/[\u2E80-\u9FFF\u3000-\u303F\uFF00-\uFFEF]/.test(ch) ? 2 : 1), 0);
   for (const path of pages) {
@@ -314,7 +411,7 @@ test("访问统计由 Cloudflare 自动注入：页面不自带第三方脚本�
   for (const path of [...pages, "/404.html"]) {
     const html = read(file(path));
     assert.doesNotMatch(html, /<script[^>]* src="https?:/, path);
-    assert.match(html.match(/<footer class="site-footer">.*?<\/footer>/)[0], /访问统计用 Cloudflare Web Analytics，不用 cookie/, path);
+    assert.match(html.match(/<footer class="site-footer">[\s\S]*?<\/footer>/)[0], /访问统计用 Cloudflare Web Analytics，不用 cookie/, path);
   }
   // Cache-Control 带 no-transform 时 Cloudflare 不再注入统计脚本，统计会静默中断。
   assert.doesNotMatch(read("_headers"), /no-transform/);
@@ -343,9 +440,9 @@ test("RSS 按核对日期列出全部文章，地址有效、编号不重复，�
   }
 });
 
-test("站点地图、文章与板块一致，内链有效，纠错地址不带筛选状态", () => {
+test("站点地图、文章与主题一致，内链有效，纠错地址不带筛选状态", () => {
   assert.equal(new Set(pages).size, pages.length);
-  assert.equal(pages.length, 1 + 8 + articles.length);
+  assert.equal(pages.length, 1 + Object.keys(BOARD_PATHS).length + articles.length);
   let articlePages = 0;
   for (const path of pages) {
     const html = read(file(path));

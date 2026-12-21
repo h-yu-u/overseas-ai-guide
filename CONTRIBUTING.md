@@ -2,7 +2,7 @@
 
 ## 提 Issue 时请包含
 
-- **哪个板块**：Claude / GPT / Gemini / Grok / Muse / U卡 / 礼品卡 / 手机卡
+- **哪个主题**：Claude / ChatGPT / Gemini / Grok / Muse / U卡 / 礼品卡 / 手机卡
 - **什么变了**：方案失效、价格变化、平台停服、新方案出现、外链打不开
 - **证据**：官方链接、脱敏截图或带日期的实测结果。请勿公开验证码、账号、证件、订单号或带登录凭据的链接
 - **利益相关**：如果你推荐的站点/渠道与你有关（代充、推广、邀请码），必须明说
@@ -24,8 +24,8 @@
 
 ## 维护节奏（建议）
 
-- 每月：抽查八个板块的外链可用性与价格日期，见 `docs/维护清单.md`
-- 平台大事件（涨价、停服、风控收紧）后：48 小时内更新对应板块并在相应文章标明核对日期
+- 每月：抽查各主题的外链可用性与价格日期，见 `docs/维护清单.md`
+- 平台大事件（涨价、停服、风控收紧）后：48 小时内更新对应主题并在相应文章标明核对日期
 
 ## 提交修改
 
@@ -33,15 +33,21 @@
 
 | 要改什么 | 改哪里 |
 | --- | --- |
-| 板块要点、文章正文 | `src/index.html`。保留已有文章的 `id` 和 `data-post`，旧链接 `/#文章id`、`/#post-NN` 靠它们跳转 |
+| 主题要点、文章正文 | `src/index.html`。保留已有文章的 `id` 和 `data-post`，旧链接 `/#文章id`、`/#post-NN` 靠它们跳转 |
 | 筛选规则、风险提示 | `finder.mjs` |
 | 已核对的规则与来源 | [`docs/claim-ledger.csv`](docs/claim-ledger.csv)，按文章编号显示在文末「核对记录」 |
 | 样式、明暗切换 | `assets/site.css`、`assets/site.js` |
 | 浏览器标签和搜索结果里的标题 | 文章标签上的 `data-short-title`，约 25 个汉字以内。不写就取标题冒号前半句，过长时测试会报错 |
 | RSS 订阅、站点地图日期、搜索引擎推送 | 不用手动改。`feed.xml` 和 `sitemap.xml` 由同步脚本生成，都按核对日期：新文章或核对日期变化会推送给 RSS 订阅者，合并后也会自动通知 Bing 重新抓取（见下方「搜索引擎推送」），所以只在真正重新核对后才改核对日期 |
-| 分享卡片图 | 改了板块名称、`llms.txt` 的板块说明或配色后，运行 `node scripts/og-images.mjs`（需要本机 Chrome）重新生成 `assets/og/` |
+| 分享卡片图 | 改了主题名称、`llms.txt` 的主题说明或配色后，运行 `node scripts/og-images.mjs`（需要本机 Chrome）重新生成 `assets/og/` |
 
-改完后重新生成并检查：
+### 维护指南目录
+
+首页的「按主题浏览」和各页的「指南目录」共用 `src/index.html` 中的 `guide-panel`。每个主题的 `data-group` 指定分组，例如「AI 平台」或「支付与验证」。显示名取自面板标题里第一个中文左括号之前的文字。同一分组的主题按源文件顺序排列。指南篇数和更新月份由同步脚本生成。
+
+增删主题时，同步维护 `finder.mjs` 的 `BOARD_PATHS`、主题配色、`llms.txt` 说明和相关链接，重新生成分享图。仅改显示名时保留主题键、网址和已有指南编号。
+
+### 重新生成与检查
 
 ```bash
 node scripts/sync.mjs
@@ -49,7 +55,7 @@ node scripts/sync.mjs --check
 node --test tests/guide.test.mjs tests/source-check.test.mjs tests/indexnow.test.mjs
 ```
 
-首页、板块页、文章页、404、`search.json` 和 `sitemap.xml` 都由 `scripts/sync.mjs` 生成，和源文件一起提交，不要手改。本地预览：在仓库根目录运行 `python3 -m http.server 8000 --bind 127.0.0.1`，打开 http://127.0.0.1:8000/ 。PR 会由 GitHub Actions 运行同样的检查。
+首页、主题页、文章页、404、`search.json` 和 `sitemap.xml` 都由 `scripts/sync.mjs` 生成，和源文件一起提交，不要手改。本地预览：在仓库根目录运行 `python3 -m http.server 8000 --bind 127.0.0.1`，打开 http://127.0.0.1:8000/ 。PR 会由 GitHub Actions 运行同样的检查。
 
 ### 来源核对
 
@@ -57,10 +63,10 @@ node --test tests/guide.test.mjs tests/source-check.test.mjs tests/indexnow.test
 
 ```bash
 node scripts/check-sources.mjs            # 全站
-node scripts/check-sources.mjs --post 06  # 只查一篇；--board gemini 只查一个板块
+node scripts/check-sources.mjs --post 06  # 只查一篇；--board gemini 只查一个主题
 ```
 
-脚本会抓取每篇文章引用的来源，加上台账里关联到这篇的来源，检查正文、板块要点和「帮我选」里带单位的数字（价格、百分比、天数、容量、倍数、日期）能不能在来源里找到。来源里换一种写法也认，比如 `$19.99` 对 `US$19.99/month`、`90 天` 对 `90 days`、`约 ¥134` 对 `¥134.44`。新文章按现有结构写就会自动纳入，不用另外登记。
+脚本会抓取每篇文章引用的来源，加上台账里关联到这篇的来源，检查正文、主题要点和「帮我选」里带单位的数字（价格、百分比、天数、容量、倍数、日期）能不能在来源里找到。来源里换一种写法也认，比如 `$19.99` 对 `US$19.99/month`、`90 天` 对 `90 days`、`约 ¥134` 对 `¥134.44`。新文章按现有结构写就会自动纳入，不用另外登记。
 
 报告打印在终端，同时保存到 `.cache/source-report.md`；`.cache/source-report.json` 里还记录了每个数字是在哪个来源找到的。来源页缓存 24 小时，`--refresh` 全部重新抓取，`--offline` 只用缓存。`.cache/` 不提交也不部署。这个脚本要联网，不进 CI。
 
@@ -79,7 +85,7 @@ node scripts/check-sources.mjs --post 06  # 只查一篇；--board gemini 只查
 
 ### 搜索引擎推送（IndexNow）
 
-`sitemap.xml` 里每个页面的日期取自核对日期：文章用自己的，板块页取板块内最新一篇，首页取全站最新。合并到 main 后，如果站点地图的日期有变化，GitHub Actions 会运行 `scripts/indexnow.mjs`：等 Cloudflare 部署完成，再把新增、日期变化或已删除的页面推给 IndexNow（Bing 等搜索引擎共用），请它们尽快重新抓取。Google 不参与 IndexNow，仍靠站点地图和 Search Console。
+`sitemap.xml` 里每个页面的日期取自核对日期：文章用自己的，主题页取主题内最新一篇，首页取全站最新。合并到 main 后，如果站点地图的日期有变化，GitHub Actions 会运行 `scripts/indexnow.mjs`：等 Cloudflare 部署完成，再把新增、日期变化或已删除的页面推给 IndexNow（Bing 等搜索引擎共用），请它们尽快重新抓取。Google 不参与 IndexNow，仍靠站点地图和 Search Console。
 
 根目录的 `<一串十六进制>.txt` 是 IndexNow 的 key 文件，公开文件、不是密钥，不要删除或改名。本地可以先预览要推送的地址：
 
