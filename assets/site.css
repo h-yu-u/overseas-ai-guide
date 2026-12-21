@@ -11,7 +11,7 @@
   --ucard:#b45309;--gift:#be185d;--sim:#166534;
   --font:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --header-h:64px;
+  --header-h:64px;--layout-max:1120px;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
@@ -161,9 +161,10 @@ html:has(#site-info[open]){overflow:hidden;scrollbar-gutter:stable}
   .info-heading h2{font-size:18px}
 }
 
-/* 版心：首页宽版，正文单栏 680px */
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px 72px}
+/* 版心：桌面首页与指南详情对齐，主题页保留窄栏。 */
+.wrap{max-width:var(--layout-max);margin:0 auto;padding:0 24px 72px}
 .read{max-width:728px;margin:0 auto;padding:40px 24px 72px}
+@media (width > 680px){.read-guide{max-width:var(--layout-max)}}
 @media (max-width:640px){.wrap{padding:0 16px 56px}.read{padding:24px 16px 56px}}
 
 /* 面包屑与正文 */
@@ -298,7 +299,7 @@ html:has(#site-info[open]){overflow:hidden;scrollbar-gutter:stable}
 #changes a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;text-decoration:none;
   border-bottom:1px solid var(--line);color:var(--ink2)}
 #changes a::after{content:"→";color:var(--accent)}
-@media (hover:hover){#changes a:hover,.show-more:hover{color:var(--accent);text-decoration:underline}}
+@media (hover:hover){#changes a:hover{color:var(--accent)}.show-more:hover{color:var(--accent);text-decoration:underline}}
 @media (max-width:940px){
   .wrap main{grid-template-columns:minmax(0,1fr)}
   #changes{order:1;margin-top:32px;padding:0;border:0}
@@ -364,6 +365,7 @@ html:has(#site-info[open]){overflow:hidden;scrollbar-gutter:stable}
 .result-stats .positive:nth-child(3) b{color:var(--danger);background:var(--dsoft)}
 .result-action{min-width:125px;min-height:42px;border:0;border-radius:10px;background:var(--accent);color:var(--on)}
 .result-strip.reading .result-action svg{transform:rotate(180deg)}
+@media (width > 680px){.result-strip:not(.reading) .result-action svg{transform:rotate(90deg)}}
 .result-clear{min-height:42px;border:0;background:none;color:var(--ink2)}
 @media (hover:hover){
   .btn:hover{border-color:var(--ink3)}

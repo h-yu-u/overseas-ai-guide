@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 import { panelPattern, parseContent } from "./lib/content.mjs";
 import { PLANS, CAUTIONS, GAP_POSTS } from "../finder.mjs";
+import { guideReferenceParts } from "../finder-decision.mjs";
 
 process.chdir(fileURLToPath(new URL("../", import.meta.url)));
 const check = process.argv.includes("--check");
@@ -53,6 +54,16 @@ for (const plan of [...PLANS, ...CAUTIONS]) {
     const post = byNumber.get(n);
     assert(post, `筛选卡片引用未知文章 ${n}`);
     finderPosts[n] = {path:post.path, title:post.shortTitle};
+  }
+}
+for (const caution of CAUTIONS) {
+  for (const field of [caution.cost, caution.why, caution.risk]) {
+    for (const {number} of guideReferenceParts(field || "")) {
+      if (!number) continue;
+      const post = byNumber.get(number);
+      assert(post, `风险说明引用未知文章 ${number}`);
+      finderPosts[number] = {path:post.path, title:post.shortTitle};
+    }
   }
 }
 for (const n of Object.values(GAP_POSTS)) {
@@ -248,6 +259,7 @@ topics.itemListElement = boards.map((board, i) => ({
 home = linkify(home, true)
   .replace("<!--finder-posts-->", () => `<script type="application/json" id="finder-posts">${json(finderPosts)}</script>`)
   .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => `<script type="application/ld+json">\n${json(graph)}\n</script>`)
+  .replace("<!--finder-decision-style-->", () => `<link rel="stylesheet" href="/assets/finder-decision.css?v=${version("assets/finder-decision.css")}">`)
   .replace("<!--site-head-->", () => `${siteHead}\n${shareTags("site", `${SITE} · ${TAGLINE}`)}`)
   .replace("<!--site-header-->", () => siteHeader("home"))
   .replace("<!--site-footer-->", () => siteFooter(true))
@@ -272,7 +284,7 @@ ${current ? shareTags(current, `${boards.find(b => b.key === current).title} · 
 ${indexing}
 ${siteHead}${schema ? `\n<script type="application/ld+json">${json(schema)}</script>` : ""}</head><body id="top">
 ${siteHeader(current, inBoard)}
-<main class="read" id="main">
+<main class="read${board ? " read-guide" : ""}" id="main">
 ${body}
 </main>
 ${siteFooter(false, feedback)}

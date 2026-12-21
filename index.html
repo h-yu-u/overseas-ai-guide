@@ -26,12 +26,13 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5f6">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1215">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link rel="stylesheet" href="/assets/site.css?v=55a5f29360">
+<link rel="stylesheet" href="/assets/site.css?v=ea5feeebac">
 <script src="/assets/site.js?v=3c2fa5ab51" defer></script>
 <link rel="alternate" type="application/rss+xml" title="UseOverseas 更新" href="/feed.xml">
 <meta property="og:image" content="https://useoverseas.com/assets/og/site.png?v=79f522382e">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="UseOverseas · 海外 AI 开通指南">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/finder-decision.css?v=f395f9335b">
 <noscript><style>.guide-panel[hidden]{display:flex}.boards,#lookup,#finder{display:none}</style></noscript>
 <link rel="canonical" href="https://useoverseas.com/">
 <meta property="og:url" content="https://useoverseas.com/">
@@ -89,7 +90,7 @@
     <h2 id="finder-heading">按已有材料筛选</h2>
     <button type="button" id="finder-example" title="想开通 Claude，已有海外 Apple ID、海外 Apple Store 礼品卡和海外手机号"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8m-6 0v6l-6 10a1.5 1.5 0 0 0 1 2h14a1.5 1.5 0 0 0 1-2L14 9V3M7 15h10"/></svg>填入示例</button>
     <button type="button" id="finder-clear" hidden><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>清空筛选</button>
-    <p>平台和材料均可多选，勾选后实时更新。所在地和账号资格需自行核对。</p>
+    <p>勾选想用的平台和手头已有的材料，结果会告诉你先核对什么。</p>
   </div>
   <div class="finder-body">
     <form id="finder-form" autocomplete="off">
@@ -140,8 +141,27 @@
           <label class="chip"><input type="checkbox" name="have" value="passport" aria-label="护照">护照</label>
         </div>
       </div>
-      <div class="eligibility-box" hidden>
-        <div id="eligibility" hidden>
+      <p class="f-privacy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3 9 8 11 5-2 8-6 8-11V5Z"/><path d="m9 12 2 2 4-4"/></svg><span>仅在本地筛选，无需填写卡号、密码或验证码。分享网址会带上已选平台和材料。</span></p>
+    </form>
+    <div class="result-strip" hidden>
+      <div class="result-stats" role="status" aria-atomic="true"><span>匹配<b></b></span><span>缺材料<b></b></span><span>风险<b></b></span></div>
+      <button class="result-clear" type="button" hidden>清空筛选</button>
+      <button class="result-action" type="button"><span>查看结果</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+    </div>
+    <span id="finder-result-slot" hidden></span>
+    <div class="f-side" id="finder-side" hidden>
+      <div class="f-side-head"><h3 class="f-side-title">筛选结果</h3><span class="f-count" id="finder-count"></span></div>
+      <section class="finder-next" id="finder-next" aria-label="优先行动">
+        <div class="next-top"><span>优先行动</span><span id="next-status" class="next-status"></span></div>
+        <div id="next-live" aria-live="polite"><h4 id="next-title"></h4><p id="next-message"></p></div>
+        <p id="next-materials" class="next-materials" hidden></p>
+        <div class="next-controls">
+          <button type="button" class="next-primary" id="next-primary"></button>
+        </div>
+        <details id="next-evidence" class="next-evidence">
+          <summary id="next-evidence-label">核对清单与依据</summary>
+          <div class="next-evidence-body next-eligibility" id="next-eligibility">
+            <div id="eligibility" hidden>
           <span>先看官方说明</span>
           <a data-ai="claude" href="https://www.anthropic.com/legal/supported-regions" target="_blank" rel="noreferrer">Claude 支持地区 ↗</a>
           <a data-ai="gpt" href="https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories" target="_blank" rel="noreferrer">ChatGPT 支持地区 ↗</a>
@@ -152,20 +172,26 @@
         <div id="confirmation" hidden>
           <label><input id="confirmed" type="checkbox"><span>我已在该平台自行核对所在地和账号资格（仅本页有效）</span></label>
         </div>
-      </div>
-      <p class="f-privacy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3 9 8 11 5-2 8-6 8-11V5Z"/><path d="m9 12 2 2 4-4"/></svg><span>仅在本地筛选，无需填写卡号、密码或验证码。分享网址会带上已选平台和材料。</span></p>
-    </form>
-    <div class="result-strip" hidden>
-      <div class="result-stats" role="status" aria-atomic="true"><span>匹配<b></b></span><span>缺材料<b></b></span><span>风险<b></b></span></div>
-      <button class="result-clear" type="button" hidden>清空筛选</button>
-      <button class="result-action" type="button"><span>查看结果</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></button>
-    </div>
-    <div class="f-side" id="finder-side" hidden>
-      <div class="f-side-head"><h3 class="f-side-title">筛选结果</h3><span class="f-count" id="finder-count"></span></div>
-      <div class="f-results" id="finder-results" tabindex="-1" role="region" aria-label="筛选结果"></div>
+          </div>
+          <div class="next-evidence-body" id="next-checkout" hidden>
+            <p><strong>结算前：</strong>核对币种、金额、续费与退款条件，以及结算页实际接受的付款方式。</p>
+          </div>
+          <p class="next-note" id="next-note">官方条件以官方说明为准；社区反馈只是个案。本站的材料匹配不保证订阅成功。</p>
+        </details>
+      </section>
+      <div class="f-results" id="finder-results" tabindex="-1" role="region" aria-label="方案与风险详情"></div>
     </div>
   </div>
 </section>
+<dialog id="finder-focus" class="finder-focus" aria-labelledby="finder-focus-title">
+  <div class="finder-focus-frame">
+    <div class="finder-focus-bar">
+      <div><p>按已有材料筛选</p><h2 id="finder-focus-title" tabindex="-1" autofocus>查看结果</h2></div>
+      <button type="button" id="finder-focus-return" aria-label="返回修改筛选"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m6 6-6-6 6-6"/></svg></button>
+    </div>
+    <div id="finder-focus-scroll" class="finder-focus-scroll"></div>
+  </div>
+</dialog>
 
 <section id="boards" aria-labelledby="boards-heading">
   <h2 id="boards-heading">按主题浏览</h2>
@@ -324,6 +350,7 @@
 <script type="application/json" id="finder-posts">{"10":{"path":"/muse/muse-registration-meta-account-regions/","title":"Muse 注册条件：Meta 账号、18 岁、开放地区"},"11":{"path":"/u-card/virtual-card-shutdown-list-yeka-onekey-dupay/","title":"已停服虚拟卡清单：野卡、OneKey、Dupay、NobePay"},"13":{"path":"/gift-card/apple-gift-card-us-region-redeem/","title":"Apple 礼品卡买卡兑换全流程：区服三一致"},"14":{"path":"/gift-card/google-play-gift-card-gemini-region/","title":"Google Play 礼品卡开 Gemini：先查兑换地点"},"15":{"path":"/gift-card/claude-pro-apple-gift-card-in-app-purchase/","title":"Claude 用 Apple 礼品卡内购划算吗"},"17":{"path":"/gpt/chatgpt-plus-google-play-china-mastercard/","title":"ChatGPT 长期订阅：Google Play 绑卡与代充风险"},"18":{"path":"/gemini/gemini-google-play-china-mastercard/","title":"Gemini 付款案例：先核对 Play 所在地与付款资料"},"19":{"path":"/grok/grok-card-declined-cooldown-alipay/","title":"Grok 绑卡被拒先停手：重复尝试的风险"},"20":{"path":"/muse/muse-invite-code-48-hours/","title":"Muse 邀请码怎么用：48 小时内兑换，大陆未开放"},"21":{"path":"/u-card/u-card-account-closure-unauthorized-charges/","title":"U卡新风险：开卡被关户、盗刷与连扣费"},"22":{"path":"/gift-card/apple-gift-card-black-card-apple-id-ban/","title":"Apple 礼品卡最大的雷：黑卡封 Apple ID"},"25":{"path":"/sim-card/overseas-sim-giffgaff-tello-hong-kong-card/","title":"海外自持手机卡怎么选：港卡、美卡、英卡"},"27":{"path":"/u-card/bybit-card-china-registration-subscription/","title":"Bybit 卡大陆能开吗：社群可开，官方条款排除"},"28":{"path":"/u-card/bitget-card-wallet-card-status/","title":"Bitget 两张卡：交易所卡停新申请，Wallet 卡暂停"},"34":{"path":"/u-card/u-card-comparison-gate-okx-binance-redotpay/","title":"U卡大陆新户全表：Gate 可开，OKX/Binance 不可开"},"38":{"path":"/claude/claude-payment-failed-stripe-declined/","title":"Claude 付款失败：Stripe 拦截还是发卡行拒绝"},"49":{"path":"/gift-card/gift-card-out-of-stock-pockyt-seagm/","title":"礼品卡断货期怎么买：Pockyt/SEAGM 与官网直购"},"50":{"path":"/gift-card/claude-ban-apple-gift-card-balance-refund/","title":"Claude 被封后怎样处理 Apple 余额与订阅"},"01":{"path":"/claude/claude-register-phone-kyc-before-payment/","title":"Claude 注册顺序：先过手机号和 KYC，付款排最后"},"03":{"path":"/gpt/chatgpt-plus-apple-gift-card-top-up/","title":"ChatGPT Plus 用美区 Apple 礼品卡：先查地区条件"},"04":{"path":"/gpt/chatgpt-top-up-methods-compared/","title":"ChatGPT 充值四种方法：礼品卡、代充、共享号、虚拟卡"},"06":{"path":"/gemini/gemini-google-play-region-gift-card/","title":"Gemini 开通先查 Play 区：礼品卡自充还是代充"},"09":{"path":"/grok/grok-payment-overseas-card-userid/","title":"Grok 国内怎么付：海外卡直付最稳"},"08":{"path":"/grok/grok-x-subscription-pricing-plans/","title":"Grok 定价全表：Plus $8 到 Ultra $200"},"02":{"path":"/claude/claude-phone-verification-sms-vs-overseas-sim/","title":"Claude 手机号验证：接码只适合体验，长期用真号"}}</script>
 <script type="module">
 import { matchPlans, selectionURL, searchArticles, GAP_POSTS } from "./finder.mjs";
+import { finderDecision, riskPoints, guideReferenceParts } from "./finder-decision.mjs";
 
 /* ---------- 按主题浏览 ---------- */
 const tabs = [...document.querySelectorAll(".board-btn")];
@@ -403,7 +430,11 @@ const side = document.getElementById("finder-side");
 const results = document.getElementById("finder-results");
 const confirmBox = document.getElementById("confirmed");
 const eligibility = document.getElementById("eligibility");
-const qualify = finder.querySelector(".eligibility-box");
+const byId = id => document.getElementById(id);
+const nextCard = byId("finder-next");
+const evidence = byId("next-evidence");
+const primary = byId("next-primary");
+let nextState = "";
 const example = document.getElementById("finder-example");
 const clear = document.getElementById("finder-clear");
 const finderPosts = JSON.parse(document.getElementById("finder-posts").textContent);
@@ -423,9 +454,50 @@ const toggles = [...form.querySelectorAll(".material-toggle")].map(button => ({
   choices: [...button.nextElementSibling.querySelectorAll("input")]
 }));
 let lastEdited = boxes[0], reading = null;
+const focusDialog = byId("finder-focus");
+const focusScroller = byId("finder-focus-scroll");
+const focusReturn = byId("finder-focus-return");
+const supportsFocusedResults = typeof focusDialog.showModal === "function";
+if (supportsFocusedResults) finder.classList.add("has-focus-view");
+const resultSlot = byId("finder-result-slot");
+let focusOrigin = null;
+
+function openFocusedResults() {
+  if (focusDialog.open) return;
+  focusOrigin = { x: scrollX, y: scrollY };
+  document.documentElement.classList.add("finder-focus-open");
+  focusScroller.append(side);
+  focusDialog.showModal();
+  focusScroller.scrollTop = 0;
+}
+
+focusReturn.addEventListener("click", () => focusDialog.close());
+focusDialog.addEventListener("close", () => {
+  resultSlot.after(side);
+  document.documentElement.classList.remove("finder-focus-open");
+  if (focusOrigin && (scrollX !== focusOrigin.x || scrollY !== focusOrigin.y)) {
+    scrollTo({left:focusOrigin.x, top:focusOrigin.y, behavior:"instant"});
+  }
+  focusOrigin = null;
+  updateAction();
+  if (!strip.hidden) action.focus({preventScroll:true});
+});
 
 function selected(name) {
   return boxes.filter(box => box.checked && box.name === name).map(box => box.value);
+}
+
+function appendGuideReferences(target, text) {
+  for (const part of guideReferenceParts(text)) {
+    const post = part.number && finderPosts[part.number];
+    if (!post) { target.append(part.text); continue; }
+    const link = document.createElement("a");
+    link.className = "r-guide-reference";
+    link.href = post.path;
+    link.textContent = part.text;
+    link.setAttribute("aria-label", "指南 " + part.number + " · " + post.title);
+    target.append(link);
+  }
 }
 
 function card({ plan, matched, missing }, risk) {
@@ -433,7 +505,9 @@ function card({ plan, matched, missing }, risk) {
   el.className = "r-card";
   el.innerHTML = '<div class="r-tags"><span class="r-tag"></span><span class="r-tag cost"></span></div><h4></h4><dl></dl><div class="r-go"></div>';
   el.querySelector(".r-tag").textContent = plan.aiName;
-  el.querySelector(".cost").textContent = plan.cost;
+  const cost = el.querySelector(".cost");
+  if (risk) appendGuideReferences(cost, plan.cost);
+  else cost.textContent = plan.cost;
   el.querySelector("h4").textContent = plan.title;
   function row(label, text) {
     const dt = document.createElement("dt"), dd = document.createElement("dd");
@@ -443,8 +517,20 @@ function card({ plan, matched, missing }, risk) {
     return dd;
   }
   if (risk) {
-    if (plan.why) row("与所选材料的关系", plan.why);
-    row("风险说明", plan.risk);
+    if (plan.why) appendGuideReferences(row("与所选材料的关系", ""), plan.why);
+    const points = riskPoints(plan.risk);
+    if (points.length === 1) appendGuideReferences(row("风险说明", ""), points[0]);
+    else if (points.length > 1) {
+      const list = document.createElement("ul");
+      list.className = "r-risk-points";
+      list.setAttribute("role", "list");
+      for (const point of points) {
+        const item = document.createElement("li");
+        appendGuideReferences(item, point);
+        list.append(item);
+      }
+      row("风险说明", "").append(list);
+    }
   } else {
     if (matched.length) row("已匹配", matched.join("、"));
     if (missing.length) {
@@ -528,7 +614,7 @@ function showChoices() {
 function updateAction() {
   if (strip.hidden) return;
   const header = document.querySelector(".top").getBoundingClientRect().bottom;
-  const next = side.getBoundingClientRect().top <= header + strip.offsetHeight + 14;
+  const next = !(phone.matches && supportsFocusedResults) && side.getBoundingClientRect().top <= header + strip.offsetHeight + 14;
   if (reading === next) return;
   reading = next;
   strip.classList.toggle("reading", reading);
@@ -537,14 +623,62 @@ function updateAction() {
   resetAction.hidden = !reading;
 }
 
+function renderNext(ais, groups) {
+  const names = boxes.filter(box => ais.includes(box.value) && box.name === "ai").map(box => box.getAttribute("aria-label"));
+  const platform = names[0];
+  const matched = groups.confirmed.length + groups.pending.length;
+  const gapCount = groups.missing[0]?.missing.length;
+  const state = finderDecision(ais, groups, confirmBox.checked);
+  const copy = {
+    choose: ["待选平台", "先选你想开通的平台", "这些材料可以用于不同平台。先选一个，再看它的资格和路线。", "回到平台选择"],
+    compare: ["逐个平台核对", "先对比，再核对各自的资格", "选了 " + names.join("、") + "。各平台要求不同；要标记已核对，请只保留一个平台。", "查看各路线"],
+    eligibility: ["先别付款", "先核对 " + platform + " 的订阅资格", "把所在地和账号资格核对清楚，再决定是否准备材料或付款。", "打开核对清单"],
+    checkout: ["材料匹配", "下一步：核对结算页", "你已自行核对资格。付款方式、价格和续费以自己账号的结算页为准。", "看匹配路线"],
+    "verify-route": ["路线待核实", "先核实这条路线，再决定付款", "材料匹配不代表路线已验证。先看指南里的适用条件和来源。", "看待核实路线"],
+    missing: ["仍缺材料", "先看最接近的路线还差什么", "你已自行核对资格，但现在没有材料齐全的路线。不确定是否适用时，先别购卡或充值。", "看缺口详情"],
+    "no-route": ["无匹配路线", "暂无匹配路线", "试着调整所选材料，或查阅站内指南。", "修改选择"]
+  }[state];
+  if (state !== nextState && (state === "compare" || state === "choose")) evidence.open = false;
+  nextState = state;
+  nextCard.dataset.state = state;
+  ["next-status", "next-title", "next-message", "next-primary"].forEach((id, i) => byId(id).textContent = copy[i]);
+  const line = byId("next-materials");
+  line.hidden = state === "choose" || !matched && gapCount == null;
+  line.textContent = matched ? "材料匹配 " + matched + " 条（不等于已通过资格）"
+    : gapCount == null ? "" : "最接近的材料路线还缺 " + gapCount + " 项";
+  evidence.hidden = state === "choose" || state === "no-route";
+  byId("next-checkout").hidden = state !== "checkout";
+  byId("next-eligibility").hidden = !ais.length;
+  byId("confirmation").hidden = ais.length !== 1;
+  eligibility.hidden = !ais.length;
+  for (const link of eligibility.querySelectorAll("a")) link.hidden = !ais.includes(link.dataset.ai);
+}
+
+function focusFinder(element) {
+  element.focus({preventScroll:true});
+  element.scrollIntoView({block:"start", behavior:focusDialog.open ? "instant" : "auto"});
+}
+
+primary.addEventListener("click", () => {
+  if (nextState === "eligibility") {
+    evidence.open = true;
+    evidence.querySelector("summary").focus({preventScroll:true});
+    if (!focusDialog.open) evidence.scrollIntoView({block:"nearest"});
+  } else if (nextState === "choose" || nextState === "no-route") {
+    if (focusDialog.open) focusDialog.close();
+    else focusFinder(boxes.find(box => box.name === "ai"));
+  } else {
+    focusFinder(results);
+  }
+});
+
+confirmBox.addEventListener("change", () => renderFinder());
+
 function renderFinder() {
   const ais = selected("ai"), have = selected("have");
   const active = Boolean(ais.length || have.length);
   for (const box of boxes) box.closest(".chip").classList.toggle("on", box.checked);
   describeChoices();
-  qualify.hidden = eligibility.hidden = !ais.length;
-  for (const link of eligibility.querySelectorAll("a")) link.hidden = !ais.includes(link.dataset.ai);
-  document.getElementById("confirmation").hidden = ais.length !== 1;
   // 没勾选时不显示结果区，避免留下大片空白。
   side.hidden = strip.hidden = clear.hidden = !active;
   example.hidden = active;
@@ -555,6 +689,7 @@ function renderFinder() {
   results.replaceChildren();
   if (!active) return;
   const groups = matchPlans(ais, have, confirmBox.checked ? ais[0] : "");
+  renderNext(ais, groups);
   const matched = groups.confirmed.length + groups.pending.length;
   [matched, groups.missing.length, groups.risks.length].forEach((n, i) => {
     counters[i].textContent = n;
@@ -596,7 +731,10 @@ function renderFinder() {
 }
 
 form.addEventListener("change", event => {
-  if (event.target.name === "ai") confirmBox.checked = false;
+  if (event.target.name === "ai") {
+    confirmBox.checked = false;
+    evidence.open = false;
+  }
   lastEdited = event.target;
   renderFinder();
   // 计数条第一次出现时可能盖住刚点的选项，挪到看得见的位置。
@@ -616,7 +754,12 @@ for (const row of toggles) {
 }
 // 从宽窗口缩到手机宽度时，展开有已选项或正在操作的类别。
 phone.addEventListener("change", () => {
-  if (!phone.matches) return;
+  if (!phone.matches) {
+    if (focusDialog.open) focusDialog.close();
+    updateAction();
+    return;
+  }
+  updateAction();
   for (const row of toggles) {
     if (row.choices.some(box => box.checked || box === document.activeElement)) expand(row, true);
   }
@@ -624,6 +767,7 @@ phone.addEventListener("change", () => {
 
 function preset(values) {
   form.reset();
+  confirmBox.checked = evidence.open = false;
   for (const box of boxes) box.checked = values.includes(box.value);
   lastEdited = boxes[0];
   showChoices();
@@ -637,14 +781,19 @@ resetAction.addEventListener("click", () => preset([]));
 
 // 看结果时点「修改筛选」，回到刚才改过的那一类。
 action.addEventListener("click", () => {
+  if (phone.matches && supportsFocusedResults) {
+    openFocusedResults();
+    return;
+  }
   if (!reading) {
     side.scrollIntoView({block: "start"});
-    results.focus({preventScroll: true});
+    byId("next-title").tabIndex = -1;
+    byId("next-title").focus({preventScroll: true});
     return;
   }
   const row = toggles.find(item => item.choices.includes(lastEdited));
   if (row && phone.matches) expand(row, true);
-  const target = row && phone.matches ? lastEdited.closest(".material-row") : lastEdited === confirmBox ? qualify : finder;
+  const target = row && phone.matches ? lastEdited.closest(".material-row") : finder;
   target.scrollIntoView({block: "start"});
   lastEdited.focus({preventScroll: true});
 });

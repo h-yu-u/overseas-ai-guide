@@ -1,4 +1,5 @@
 import test from "node:test";
+import "./finder-decision.test.mjs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -308,7 +309,7 @@ test("文章与主题按平台预选，正文引用逐个链接，社区等待�
     const mentioned = short ? Object.keys(names).filter(ai => names[ai].test(short)) : [];
     const ai = platforms.has(board) ? board : mentioned.length === 1 ? mentioned[0] : "";
     const query = ai ? "?ai=" + ai : "";
-    const main = read(file(path)).split('<main class="read"')[1].split("</main>")[0];
+    const main = read(file(path)).match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
     assert(main.includes('href="/' + query + '#finder"'), path);
     assert.doesNotMatch(main, /<a\b[^>]*>(?:(?!<\/a>)[\s\S])*?<a\b/, path);
     for (const [, url, n] of main.matchAll(/<a href="([^"]+)" aria-label="指南 (\d+) · /g)) {
@@ -328,6 +329,15 @@ test("文章与主题按平台预选，正文引用逐个链接，社区等待�
   assert.match(refund, /社区提到的 180 天解绑等待期尚未得到官方确认/);
   // 原「美区 PayPal」路线已并入海外 App Store 内购路线，180 天解绑等待期的存疑说明跟着保留在那里。
   assert.match(PLANS.find(plan => plan.ai === "claude" && plan.title.includes("App Store 内购")).risk, /社区.*180 天.*尚未确认/);
+});
+
+test("仅指南详情使用桌面宽版，首页保留共享版心", () => {
+  const guidePaths = new Set(index.map(post => post.path));
+  for (const path of pages.filter(path => path !== "/")) {
+    const className = guidePaths.has(path) ? "read read-guide" : "read";
+    assert(read(file(path)).includes(`<main class="${className}" id="main">`), path);
+  }
+  assert(home.includes('class="wrap"'));
 });
 
 test("首页只放摘要，全文在主题页和文章页，搜索索引覆盖全部文章", () => {
