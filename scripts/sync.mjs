@@ -279,6 +279,9 @@ home = linkify(home, true)
   .replace("<!--edition-->", `${lastUpdate.slice(0, 7).replace("-", ".")} 更新 · ${posts.size} 篇指南`);
 pages.set("index.html", home);
 
+// 从搜索进来的读者和 AI 多半直接打开文章页，所以主题页和文章页末尾都写明 Skill 怎么装，不只留页脚链接。
+const agentHint = `<p class="agent-hint">用 AI Agent 查：<code>npx skills add ${origin}</code>，装好后可以按你已有的材料筛选方案。<a href="/#agent">查看用法</a></p>`;
+
 // 只有目录页进入站点地图并带规范链接；404 页可能在任意路径下返回，标 noindex。
 function page({title, shortTitle = title, description, path, date, board, current, inBoard, feedback, file = path.slice(1)+"index.html"}, body) {
   const url = origin + path;
@@ -297,7 +300,7 @@ ${indexing}
 ${siteHead}${schema ? `\n<script type="application/ld+json">${json(schema)}</script>` : ""}</head><body id="top">
 ${siteHeader(current, inBoard)}
 <main class="read${current ? " read-guide" : ""}" id="main">
-${body}
+${body}${current ? `\n${agentHint}` : ""}
 </main>
 ${siteFooter(false, feedback)}
 </body></html>
