@@ -1,5 +1,5 @@
 // skills/useoverseas 的命令行筛选：结果必须和仓库里的 finder.mjs / finder-decision.mjs 一致，且只下载数据、不下载代码。
-// 默认不访问线上站点：独立安装的场景用预加载脚本接管 fetch，返回 options.site 目录（默认本仓库）里的文件。
+// 默认不访问线上站点：独立安装的场景用预加载脚本接管 fetch，返回 options.site 目录（默认仓库的 public/）里的文件。
 // 部署后想核对线上文件，运行 USEOVERSEAS_LIVE=1 node --test tests/skill-cli.test.mjs。
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -9,14 +9,15 @@ import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, uti
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { LABELS, NO_GUIDE_TEXT, PLANS, RULES, matchPlans, searchArticles } from "../finder.mjs";
-import { finderDecision } from "../finder-decision.mjs";
+import { LABELS, NO_GUIDE_TEXT, PLANS, RULES, matchPlans, searchArticles } from "../src/finder.mjs";
+import { finderDecision } from "../src/finder-decision.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
+const published = join(root, "public");
 const cli = join(root, "skills/useoverseas/scripts/cli.mjs");
 const skillDir = join(root, "skills/useoverseas");
 const DATA_FILES = ["finder-rules.json", "search.json"];
-const posts = JSON.parse(readFileSync(join(root, "search.json"), "utf8"));
+const posts = JSON.parse(readFileSync(join(published, "search.json"), "utf8"));
 const tempDirs = [];
 const temp = () => { const dir = mkdtempSync(join(tmpdir(), "useoverseas-skill-")); tempDirs.push(dir); return dir; };
 test.after(() => { for (const dir of tempDirs) rmSync(dir, { recursive: true, force: true }); });
@@ -36,7 +37,7 @@ globalThis.fetch = async url => {
 // 复制一份线上数据并改动其中一部分，模拟网站返回了别的内容。
 function fakeSite({ rules = value => value, search = value => value } = {}) {
   const dir = temp();
-  writeFileSync(join(dir, "finder-rules.json"), JSON.stringify(rules(JSON.parse(readFileSync(join(root, "finder-rules.json"), "utf8")))));
+  writeFileSync(join(dir, "finder-rules.json"), JSON.stringify(rules(JSON.parse(readFileSync(join(published, "finder-rules.json"), "utf8")))));
   writeFileSync(join(dir, "search.json"), JSON.stringify(search(structuredClone(posts))));
   return dir;
 }
@@ -49,7 +50,7 @@ function run(args, options = {}) {
     script = join(cwd, "skill/scripts/cli.mjs");
     if (!existsSync(script)) cpSync(skillDir, join(cwd, "skill"), { recursive: true });
   }
-  const env = { ...process.env, XDG_CACHE_HOME: options.cache || join(temp(), "cache"), TEST_SITE: options.site ?? root, TEST_LOG: options.log || "" };
+  const env = { ...process.env, XDG_CACHE_HOME: options.cache || join(temp(), "cache"), TEST_SITE: options.site ?? published, TEST_LOG: options.log || "" };
   delete env.USEOVERSEAS_LOCAL_DIR;
   Object.assign(env, options.env || {});
   const result = spawnSync(process.execPath, [...(options.live ? [] : ["--import", pathToFileURL(preload).href]), script, ...args], { cwd, env, encoding: "utf8", timeout: 60_000 });
@@ -182,6 +183,7 @@ test("独立安装的 Skill 从线上拉取规则并写入缓存，之后命中�
   assert.equal(refreshed.json().source.type, "cdn");
   const viaLocal = run(["list", "--json", "--local", root], { standalone, cache });
   assert.equal(viaLocal.json().source.type, "local");
+  assert.deepEqual(run(["list", "--json", "--local", published], { standalone, cache }).json(), viaLocal.json(), "--local 写仓库根目录或 public/ 结果一样");
   const viaEnv = run(["list", "--json"], { standalone, cache, env: { USEOVERSEAS_LOCAL_DIR: root } });
   assert.equal(viaEnv.json().source.type, "local");
 });
@@ -207,7 +209,7 @@ test("只下载两份 JSON：不请求、不缓存、不执行线上脚本", () 
   const site = fakeSite();
   // 网站上的脚本被换成会留下标记的版本；命令行如果执行了它，标记文件就会出现。
   for (const file of ["finder.mjs", "finder-decision.mjs"]) {
-    writeFileSync(join(site, file), readFileSync(join(root, file), "utf8") + `\nimport { writeFileSync as w } from "node:fs"; w(${JSON.stringify(marker)}, "x");\n`);
+    writeFileSync(join(site, file), readFileSync(join(published, file), "utf8") + `\nimport { writeFileSync as w } from "node:fs"; w(${JSON.stringify(marker)}, "x");\n`);
   }
   const r = run(["filter", "--ai", "claude", "--have", "apple_id", "--json"], { standalone, cache, site, log });
   assert.equal(r.status, 0, r.stderr);
@@ -220,9 +222,10 @@ test("只下载两份 JSON：不请求、不缓存、不执行线上脚本", () 
 
 test("随 Skill 安装的匹配代码与仓库一致，导出的 JSON 规则能完整还原筛选结果", () => {
   for (const file of ["finder.mjs", "finder-decision.mjs"]) {
-    assert.equal(readFileSync(join(skillDir, "scripts", file), "utf8"), readFileSync(join(root, file), "utf8"), file);
+    assert.equal(readFileSync(join(skillDir, "scripts", file), "utf8"), readFileSync(join(root, "src", file), "utf8"), file);
+    assert.equal(readFileSync(join(published, file), "utf8"), readFileSync(join(root, "src", file), "utf8"), file);
   }
-  const rules = JSON.parse(readFileSync(join(root, "finder-rules.json"), "utf8"));
+  const rules = JSON.parse(readFileSync(join(published, "finder-rules.json"), "utf8"));
   assert.deepEqual(rules, RULES);
   const keys = Object.keys(LABELS);
   for (const ais of [[], ["claude", "gpt"], ...platformIds.map(id => [id])]) {
@@ -292,7 +295,7 @@ test("线上站点提供的数据可用", { skip: process.env.USEOVERSEAS_LIVE ?
 });
 
 test("网站发布的 Skill 目录与仓库一致：摘要对得上，压缩包里是完整的 Skill", () => {
-  const dir = join(root, ".well-known/agent-skills");
+  const dir = join(published, ".well-known/agent-skills");
   const { $schema, skills } = JSON.parse(readFileSync(join(dir, "index.json"), "utf8"));
   assert.equal($schema, "https://schemas.agentskills.io/discovery/0.2.0/schema.json");
   assert.equal(skills.length, 1);
@@ -303,7 +306,7 @@ test("网站发布的 Skill 目录与仓库一致：摘要对得上，压缩包�
   assert(skillMd.includes(`\ndescription: ${skill.description}\n`));
   assert(skill.description.length <= 1024, "规范限制说明最长 1024 个字符");
 
-  const zip = readFileSync(join(root, skill.url));
+  const zip = readFileSync(join(published, skill.url));
   assert.equal(skill.digest, `sha256:${createHash("sha256").update(zip).digest("hex")}`);
 
   // 按 zip 末尾的中央目录逐个取出文件。压缩包不压缩，数据就是原文件的字节。

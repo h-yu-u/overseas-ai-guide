@@ -3,7 +3,7 @@
   "compatibility_date": "2026-12-20",
   "previews": {},
   "assets": {
-    "directory": ".",
+    "directory": "public",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   }

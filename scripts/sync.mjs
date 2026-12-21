@@ -1,4 +1,5 @@
 // 正文来源是 src/index.html。首页（只放摘要）、主题页、文章页、404、站点地图和搜索索引都由它生成。
+// 发布到网站的文件都写进 public/，Skill 用的匹配代码写进 skills/。
 // 先检查结构再写入；--check 只比对不写入，CI 用它发现忘记同步的改动。
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -7,8 +8,8 @@ import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 import { panelPattern, parseContent } from "./lib/content.mjs";
 import { storedZip } from "./lib/zip.mjs";
-import { PLANS, CAUTIONS, GAP_POSTS, BRIDGE_TEXTS, RULES, materialTags, planGuides } from "../finder.mjs";
-import { guideReferenceParts } from "../finder-decision.mjs";
+import { PLANS, CAUTIONS, GAP_POSTS, BRIDGE_TEXTS, RULES, materialTags, planGuides } from "../src/finder.mjs";
+import { guideReferenceParts } from "../src/finder-decision.mjs";
 
 process.chdir(fileURLToPath(new URL("../", import.meta.url)));
 const check = process.argv.includes("--check");
@@ -18,7 +19,7 @@ const json = value => JSON.stringify(value).replaceAll("<", "\\u003c");
 const origin = "https://useoverseas.com";
 const repo = "https://github.com/h-yu-u/overseas-ai-guide";
 const SITE = "UseOverseas", TAGLINE = "海外 AI 开通指南";
-const pages = new Map();
+const pages = new Map(); // 网站路径（相对 public/）→ 内容
 const source = read("src/index.html");
 const icon = source.match(/<link rel="icon"[^>]*>/)[0];
 const graph = JSON.parse(source.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
@@ -26,7 +27,7 @@ const entity = id => graph["@graph"].find(item => item["@id"] === id);
 const modified = entity("#webpage").dateModified;
 
 // 样式和脚本放在 /assets/（_headers 设为长期缓存），地址带内容哈希，改了文件地址就变。
-const version = path => createHash("sha256").update(readFileSync(path)).digest("hex").slice(0, 10);
+const version = path => createHash("sha256").update(readFileSync(`public/${path}`)).digest("hex").slice(0, 10);
 const themeColor = scheme => `<meta name="theme-color" media="(prefers-color-scheme: ${scheme})" content="${scheme === "dark" ? "#0d1215" : "#f3f5f6"}">`;
 // 首屏绘制前应用用户选过的外观，避免深色用户先看到浅色页面闪一下。
 const siteHead = `${themeColor("light")}
@@ -378,11 +379,16 @@ pages.set("search.json", JSON.stringify([...posts.values()].map(post => ({
 
 // 命令行 Skill：匹配代码随 Skill 一起安装，线上只提供规则数据，命令行不下载也不执行线上脚本。
 pages.set("finder-rules.json", JSON.stringify(RULES) + "\n");
-for (const file of ["finder.mjs", "finder-decision.mjs"]) pages.set(`skills/useoverseas/scripts/${file}`, read(file));
+// 首页直接加载 /finder.mjs 和 /finder-decision.mjs，Skill 里也带一份，都从 src/ 复制。
+const skillCopies = new Map();
+for (const file of ["finder.mjs", "finder-decision.mjs"]) {
+  pages.set(file, read(`src/${file}`));
+  skillCopies.set(`skills/useoverseas/scripts/${file}`, read(`src/${file}`));
+}
 
 // Skill 目录：安装工具和 Agent 按约定读 /.well-known/agent-skills/index.json，发现并下载 Skill。
 // 规范：https://github.com/cloudflare/agent-skills-discovery-rfc （0.2.0）。digest 是压缩包的 SHA-256。
-const skillFile = path => pages.get(`skills/useoverseas/${path}`) ?? read(`skills/useoverseas/${path}`);
+const skillFile = path => skillCopies.get(`skills/useoverseas/${path}`) ?? read(`skills/useoverseas/${path}`);
 const skillField = key => skillFile("SKILL.md").match(new RegExp(`^${key}: (.+)$`, "m"))[1];
 const skillZip = storedZip(["SKILL.md", "scripts/cli.mjs", "scripts/finder-decision.mjs", "scripts/finder.mjs"]
   .map(path => [path, skillFile(path)]));
@@ -440,7 +446,8 @@ ${urls.join("\n")}
 </urlset>
 `);
 
-for (const [path, content] of pages) {
+const outputs = [...[...pages].map(([path, content]) => [`public/${path}`, content]), ...skillCopies];
+for (const [path, content] of outputs) {
   if (existsSync(path) && readFileSync(path).equals(Buffer.from(content))) continue;
   if (check) {
     console.error(`需要同步 ${path}`);

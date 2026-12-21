@@ -3,9 +3,9 @@ const assert = require("node:assert/strict");
 const { join } = require("node:path");
 const { chromium } = require("playwright");
 
-const root = join(__dirname, "..");
+const root = join(__dirname, "../public");
 const origin = "https://homepage.test";
-const index = require("../search.json");
+const index = require("../public/search.json");
 const article = index.find(post => String(post.n) === "13");
 const legacy = "/#post-13";
 const error = "搜索暂时不可用，请刷新页面重试。";

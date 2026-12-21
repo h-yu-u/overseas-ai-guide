@@ -10,12 +10,12 @@
 //   --strict          有找不到出处的数字或失效来源时以退出码 1 结束，给定时任务用
 //
 // 报告打印到终端，同时写入 .cache/source-report.md 和 .cache/source-report.json。
-// 需要联网，不进 CI。来源页缓存在 .cache/sources/，.gitignore 和 .assetsignore 都已排除 .cache。
+// 需要联网，不进 CI。来源页缓存在 .cache/sources/，.gitignore 已排除 .cache。
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { gunzipSync, gzipSync } from "node:zlib";
-import { CAUTIONS, PLANS, planGuides } from "../finder.mjs";
+import { CAUTIONS, PLANS, planGuides } from "../src/finder.mjs";
 import { parseContent } from "./lib/content.mjs";
 import { checkItem, classifyPage, decodeEntities, htmlToClauses, renderReport, staleClaims, staleItems } from "./lib/source-check.mjs";
 

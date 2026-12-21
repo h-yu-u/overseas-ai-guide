@@ -1,7 +1,7 @@
 // 解析 src/index.html 的主题与文章，以及核对台账。同步脚本和来源核对脚本共用这一份解析：
 // 新文章只要按现有结构写，两边都会自动纳入；结构不符直接报错，避免生成残缺页面或漏查。
 import assert from "node:assert/strict";
-import { BOARD_PATHS, boardPath, postPath } from "../../finder.mjs";
+import { BOARD_PATHS, boardPath, postPath } from "../../src/finder.mjs";
 
 export const plain = html => html.replace(/<[^>]+>/g, "").replaceAll("&amp;", "&").replace(/\s+/g, " ").trim();
 export const panelPattern = /<section class="guide-panel" id="panel-(\w+)"[^>]*>([\s\S]*?)<\/section>/g;

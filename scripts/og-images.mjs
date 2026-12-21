@@ -1,4 +1,4 @@
-// 生成分享卡片图（1200×630）：assets/og/site.png 给首页，每个主题一张给主题页和文章页。
+// 生成分享卡片图（1200×630）：public/assets/og/site.png 给首页，每个主题一张给主题页和文章页。
 // 主题图的说明取自 llms.txt 的主题列表（覆盖范围，不含日期，少变动），不用主题页里常更新的简介。
 // 需要本机 Chrome，不进 CI。改了主题名称、llms.txt 的主题说明或配色后运行本脚本，再运行 sync.mjs 更新图片地址里的哈希。
 // 用法：node scripts/og-images.mjs（Chrome 不在默认位置时用 CHROME=/path/to/chrome 指定）
@@ -18,7 +18,7 @@ const read = path => readFileSync(path, "utf8");
 // 英文词组之间用不换行空格，换行只落在顿号等标点处，避免「API / Console」被拆开。
 const escape = s => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll("\n", "<br>")
   .replace(/(?<=[\w/.])\s(?=[\w/])/g, "&nbsp;");
-const css = read("assets/site.css"), source = read("src/index.html"), llms = read("llms.txt");
+const css = read("public/assets/site.css"), source = read("src/index.html"), llms = read("public/llms.txt");
 const color = name => css.match(new RegExp(`--${name}:(#[0-9a-f]{6})`))[1];
 const {boards: topics} = parseContent(source, read("docs/claim-ledger.csv"));
 const boards = topics.map(({key, path, name, title}) => {
@@ -57,15 +57,15 @@ const cards = [
   ...boards.map(b => ({file: b.key, title: b.title, sub: b.sub, accent: b.color, current: b.key})),
 ];
 const temp = mkdtempSync(join(tmpdir(), "og-"));
-mkdirSync("assets/og", {recursive: true});
+mkdirSync("public/assets/og", {recursive: true});
 try {
   for (const item of cards) {
     const html = join(temp, `${item.file}.html`);
     writeFileSync(html, card(item));
     execFileSync(chrome, ["--headless=new", `--user-data-dir=${join(temp, "profile")}`, "--no-first-run", "--disable-gpu",
       "--hide-scrollbars", "--force-device-scale-factor=1", "--window-size=1200,630",
-      `--screenshot=${resolve(`assets/og/${item.file}.png`)}`, `file://${html}`], {stdio: "ignore"});
-    console.log(`assets/og/${item.file}.png`);
+      `--screenshot=${resolve(`public/assets/og/${item.file}.png`)}`, `file://${html}`], {stdio: "ignore"});
+    console.log(`public/assets/og/${item.file}.png`);
   }
 } finally {
   rmSync(temp, {recursive: true, force: true});
