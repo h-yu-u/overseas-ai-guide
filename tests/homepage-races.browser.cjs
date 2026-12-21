@@ -25,6 +25,8 @@ test("首页不让迟到的索引响应覆盖最新操作", { timeout: 30_000 },
     const files = new Map([
       ["/", "index.html"],
       ["/finder.mjs", "finder.mjs"],
+      ["/finder-decision.mjs", "finder-decision.mjs"],
+      ["/assets/finder-decision.css", "assets/finder-decision.css"],
       ["/assets/site.css", "assets/site.css"],
       ["/assets/site.js", "assets/site.js"],
       [article.path, join(article.path.slice(1), "index.html")],
