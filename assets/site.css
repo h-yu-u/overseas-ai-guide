@@ -161,7 +161,7 @@ html:has(#site-info[open]){overflow:hidden;scrollbar-gutter:stable}
   .info-heading h2{font-size:18px}
 }
 
-/* 版心：桌面首页与指南详情对齐，主题页保留窄栏。 */
+/* 版心：桌面首页、主题页与指南详情对齐，404 保留窄栏。 */
 .wrap{max-width:var(--layout-max);margin:0 auto;padding:0 24px 72px}
 .read{max-width:728px;margin:0 auto;padding:40px 24px 72px}
 @media (width > 680px){.read-guide{max-width:var(--layout-max)}}

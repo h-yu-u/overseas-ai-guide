@@ -284,7 +284,7 @@ ${current ? shareTags(current, `${boards.find(b => b.key === current).title} · 
 ${indexing}
 ${siteHead}${schema ? `\n<script type="application/ld+json">${json(schema)}</script>` : ""}</head><body id="top">
 ${siteHeader(current, inBoard)}
-<main class="read${board ? " read-guide" : ""}" id="main">
+<main class="read${current ? " read-guide" : ""}" id="main">
 ${body}
 </main>
 ${siteFooter(false, feedback)}
