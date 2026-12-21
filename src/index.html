@@ -63,13 +63,12 @@
 <section class="finder" id="finder" aria-labelledby="finder-heading">
   <div class="finder-head">
     <h2 id="finder-heading">按已有材料筛选</h2>
-    <button type="button" id="finder-example" title="想开通 Claude，已有 iPhone 和美区 Apple ID"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8m-6 0v6l-6 10a1.5 1.5 0 0 0 1 2h14a1.5 1.5 0 0 0 1-2L14 9V3M7 15h10"/></svg>填入示例</button>
+    <button type="button" id="finder-example" title="想开通 Claude，已有海外 Apple ID、海外 Apple Store 礼品卡和海外手机号"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8m-6 0v6l-6 10a1.5 1.5 0 0 0 1 2h14a1.5 1.5 0 0 0 1-2L14 9V3M7 15h10"/></svg>填入示例</button>
     <button type="button" id="finder-clear" hidden><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>清空筛选</button>
     <p>平台和材料均可多选，勾选后实时更新。所在地和账号资格需自行核对。</p>
   </div>
   <div class="finder-body">
     <form id="finder-form" autocomplete="off">
-      <p id="legacy-note" class="notice" hidden>旧链接没有区分支付宝和微信，请重新选择实际支付方式。</p>
       <div class="material-row row-ai" role="group" aria-labelledby="label-ai">
         <span class="material-label" id="label-ai"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>想开通<small>留空看全部平台</small></span>
         <div class="chips" id="items-ai">
@@ -81,60 +80,40 @@
           <small>留空查看全部平台</small>
         </div>
       </div>
-      <div class="material-row row-device" role="group" aria-labelledby="label-device">
-        <span class="material-label" id="label-device"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></svg>设备与证件</span>
-        <button type="button" class="material-toggle" aria-expanded="false" aria-controls="items-device"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></svg><span class="toggle-name">设备与证件</span><b hidden></b><span class="row-hint">iPhone / iPad、安卓手机、护照</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="chips" id="items-device">
-          <label class="chip"><input type="checkbox" name="have" value="iphone" aria-label="iPhone / iPad">iPhone / iPad</label>
-          <label class="chip"><input type="checkbox" name="have" value="android" aria-label="安卓手机">安卓手机</label>
-          <label class="chip"><input type="checkbox" name="have" value="passport" aria-label="护照">护照</label>
-        </div>
-      </div>
       <div class="material-row row-account" role="group" aria-labelledby="label-account">
-        <span class="material-label" id="label-account"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2c0-3 3-5 6-5h4c3 0 6 2 6 5v2"/></svg>已有账号</span>
-        <button type="button" class="material-toggle" aria-expanded="false" aria-controls="items-account"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2c0-3 3-5 6-5h4c3 0 6 2 6 5v2"/></svg><span class="toggle-name">已有账号</span><b hidden></b><span class="row-hint">Apple ID、Google、邮箱、AI 账号</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <span class="material-label" id="label-account"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2c0-3 3-5 6-5h4c3 0 6 2 6 5v2"/></svg>海外账号</span>
+        <button type="button" class="material-toggle" aria-expanded="false" aria-controls="items-account"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2c0-3 3-5 6-5h4c3 0 6 2 6 5v2"/></svg><span class="toggle-name">海外账号</span><b hidden></b><span class="row-hint">海外 Apple ID、海外 Google 账号</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="chips" id="items-account">
-          <label class="chip"><input type="checkbox" name="have" value="apple_us" aria-label="美区 Apple ID">美区 Apple ID</label>
-          <label class="chip"><input type="checkbox" name="have" value="apple_hk_jp" aria-label="港区 / 日区 Apple ID">港区 / 日区 Apple ID</label>
-          <label class="chip"><input type="checkbox" name="have" value="google_us" aria-label="美区 Google 账号">美区 Google 账号</label>
-          <label class="chip"><input type="checkbox" name="have" value="google_hk" aria-label="港区 Google 账号">港区 Google 账号</label>
-          <label class="chip"><input type="checkbox" name="have" value="email_overseas" aria-label="海外邮箱">海外邮箱</label>
-          <label class="chip"><input type="checkbox" name="have" value="ai_account" aria-label="已有对应 AI 账号">已有对应 AI 账号</label>
+          <label class="chip"><input type="checkbox" name="have" value="apple_id" aria-label="海外 Apple ID">海外 Apple ID</label>
+          <label class="chip"><input type="checkbox" name="have" value="google_account" aria-label="海外 Google 账号">海外 Google 账号</label>
         </div>
       </div>
-      <div class="material-row row-money" role="group" aria-labelledby="label-money">
-        <span class="material-label" id="label-money"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h3"/></svg>支付方式</span>
-        <button type="button" class="material-toggle" aria-expanded="false" aria-controls="items-money"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h3"/></svg><span class="toggle-name">支付方式</span><b hidden></b><span class="row-hint">支付宝、微信、银行卡、PayPal</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="chips" id="items-money">
-          <label class="chip"><input type="checkbox" name="have" value="alipay" aria-label="支付宝">支付宝</label>
-          <label class="chip"><input type="checkbox" name="have" value="wechat" aria-label="微信">微信</label>
-          <label class="chip"><input type="checkbox" name="have" value="foreign_card" aria-label="境外实体银行卡">境外实体银行卡</label>
+      <div class="material-row row-channel" role="group" aria-labelledby="label-channel">
+        <span class="material-label" id="label-channel"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h3"/></svg>支付通道</span>
+        <button type="button" class="material-toggle" aria-expanded="false" aria-controls="items-channel"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h3"/></svg><span class="toggle-name">支付通道</span><b hidden></b><span class="row-hint">Apple Pay、Google Pay、PayPal、礼品卡</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="chips" id="items-channel">
+          <label class="chip"><input type="checkbox" name="have" value="apple_pay" aria-label="Apple Pay">Apple Pay</label>
+          <label class="chip"><input type="checkbox" name="have" value="google_pay" aria-label="Google Pay">Google Pay</label>
+          <label class="chip"><input type="checkbox" name="have" value="paypal" aria-label="PayPal">PayPal</label>
+          <label class="chip"><input type="checkbox" name="have" value="apple_gift" aria-label="海外 Apple Store 礼品卡"><span>海外 Apple Store<br>礼品卡</span></label>
+        </div>
+      </div>
+      <div class="material-row row-card" role="group" aria-labelledby="label-card">
+        <span class="material-label" id="label-card"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11v10h16V11M12 7v14M12 7c0-4-2-5-4-5-3 0-4 5 0 5M12 7c0-4 2-5 4-5 3 0 4 5 0 5"/><rect x="2" y="7" width="20" height="4" rx="1"/></svg>银行卡类型</span>
+        <button type="button" class="material-toggle" aria-expanded="false" aria-controls="items-card"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11v10h16V11M12 7v14M12 7c0-4-2-5-4-5-3 0-4 5 0 5M12 7c0-4 2-5 4-5 3 0 4 5 0 5"/><rect x="2" y="7" width="20" height="4" rx="1"/></svg><span class="toggle-name">银行卡类型</span><b hidden></b><span class="row-hint">海外实体卡、U 卡、国内 Visa / Mastercard</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="chips" id="items-card">
+          <label class="chip"><input type="checkbox" name="have" value="overseas_card" aria-label="海外实体银行卡">海外实体银行卡</label>
+          <label class="chip"><input type="checkbox" name="have" value="ucard" aria-label="U 卡（Bybit / Bitget 等）"><span>U 卡<span class="pay-region">（Bybit / Bitget 等）</span></span></label>
           <label class="chip"><input type="checkbox" name="have" value="cn_card" aria-label="国内 Visa / Mastercard"><span>国内 Visa /<wbr> Mastercard</span></label>
-          <label class="chip"><input type="checkbox" name="have" value="paypal_us" aria-label="美区 PayPal">美区 PayPal</label>
-          <label class="chip"><input type="checkbox" name="have" value="paypal" aria-label="PayPal（其他地区或不确定）"><span>PayPal<span class="pay-region">（其他地区或不确定）</span></span></label>
-        </div>
-      </div>
-      <div class="material-row row-gift" role="group" aria-labelledby="label-gift">
-        <span class="material-label" id="label-gift"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11v10h16V11M12 7v14M12 7c0-4-2-5-4-5-3 0-4 5 0 5M12 7c0-4 2-5 4-5 3 0 4 5 0 5"/><rect x="2" y="7" width="20" height="4" rx="1"/></svg>礼品卡与 U卡</span>
-        <button type="button" class="material-toggle" aria-expanded="false" aria-controls="items-gift"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11v10h16V11M12 7v14M12 7c0-4-2-5-4-5-3 0-4 5 0 5M12 7c0-4 2-5 4-5 3 0 4 5 0 5"/><rect x="2" y="7" width="20" height="4" rx="1"/></svg><span class="toggle-name">礼品卡与 U卡</span><b hidden></b><span class="row-hint">Apple、Google Play、各类 U卡</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="chips" id="items-gift">
-          <label class="chip"><input type="checkbox" name="have" value="apple_gift" aria-label="Apple 礼品卡余额">Apple 礼品卡余额</label>
-          <label class="chip"><input type="checkbox" name="have" value="play_gift" aria-label="Google Play 礼品卡">Google Play 礼品卡</label>
-          <label class="chip"><input type="checkbox" name="have" value="bybit_card" aria-label="Bybit 卡">Bybit 卡</label>
-          <label class="chip"><input type="checkbox" name="have" value="bitget_wallet_card" aria-label="Bitget Wallet 卡">Bitget Wallet 卡</label>
-          <label class="chip"><input type="checkbox" name="have" value="gate_card" aria-label="Gate 蓝卡">Gate 蓝卡</label>
-          <label class="chip" title="其他 U卡（RedotPay / PokePay 等）"><input type="checkbox" name="have" value="ucard" aria-label="其他 U卡（RedotPay / PokePay 等）">其他 U卡</label>
         </div>
       </div>
       <div class="material-row row-phone" role="group" aria-labelledby="label-phone">
-        <span class="material-label" id="label-phone"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/><rect x="8" y="10" width="7" height="8" rx="1"/><path d="M8 14h7M11.5 14v4"/></svg>手机卡与接码</span>
-        <button type="button" class="material-toggle" aria-expanded="false" aria-controls="items-phone"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/><rect x="8" y="10" width="7" height="8" rx="1"/><path d="M8 14h7M11.5 14v4"/></svg><span class="toggle-name">手机卡与接码</span><b hidden></b><span class="row-hint">海外手机号、SIM 卡、接码平台</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <span class="material-label" id="label-phone"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/><rect x="8" y="10" width="7" height="8" rx="1"/><path d="M8 14h7M11.5 14v4"/></svg>手机号与证件</span>
+        <button type="button" class="material-toggle" aria-expanded="false" aria-controls="items-phone"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/><rect x="8" y="10" width="7" height="8" rx="1"/><path d="M8 14h7M11.5 14v4"/></svg><span class="toggle-name">手机号与证件</span><b hidden></b><span class="row-hint">海外手机号、国内手机号、护照</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="chips" id="items-phone">
-          <label class="chip"><input type="checkbox" name="have" value="giffgaff" aria-label="giffgaff（英国卡）">giffgaff（英国卡）</label>
-          <label class="chip"><input type="checkbox" name="have" value="us_sim" aria-label="美国 SIM / eSIM">美国 SIM / eSIM</label>
-          <label class="chip"><input type="checkbox" name="have" value="hk_sim" aria-label="香港手机号">香港手机号</label>
-          <label class="chip"><input type="checkbox" name="have" value="other_sim" aria-label="其他海外长期手机号">其他海外长期手机号</label>
-          <label class="chip"><input type="checkbox" name="have" value="sms_platform" aria-label="接码平台账号">接码平台账号</label>
+          <label class="chip"><input type="checkbox" name="have" value="overseas_phone" aria-label="海外手机号">海外手机号</label>
+          <label class="chip"><input type="checkbox" name="have" value="cn_phone" aria-label="国内手机号">国内手机号</label>
+          <label class="chip"><input type="checkbox" name="have" value="passport" aria-label="护照">护照</label>
         </div>
       </div>
       <div class="eligibility-box" hidden>
@@ -147,7 +126,7 @@
           <a data-ai="muse" href="https://www.meta.com/help/superintelligence/1331373868832401/" target="_blank" rel="noreferrer">Muse 使用条件 ↗</a>
         </div>
         <div id="confirmation" hidden>
-          <label><input id="confirmed" type="checkbox"> 我已在该平台自行核对所在地和账号资格（仅本页有效）</label>
+          <label><input id="confirmed" type="checkbox"><span>我已在该平台自行核对所在地和账号资格（仅本页有效）</span></label>
         </div>
       </div>
       <p class="f-privacy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3 9 8 11 5-2 8-6 8-11V5Z"/><path d="m9 12 2 2 4-4"/></svg><span>仅在本地筛选，无需填写卡号、密码或验证码。分享网址会带上已选平台和材料。</span></p>
@@ -1398,8 +1377,9 @@ function card({ plan, matched, missing }, risk) {
         dd.append(line);
       }
     }
-    row("付款前核对", plan.risk);
   }
+  // 方案卡片不再罗列付款前核对，细节看指南；「仍缺材料」卡片只保留缺口旁的文章链接。
+  if (!risk && missing.length) { el.querySelector(".r-go").remove(); return el; }
   for (const n of plan.postLabel.match(/\d+/g)) {
     const post = finderPosts[n];
     const link = document.createElement("a");
@@ -1495,6 +1475,7 @@ function renderFinder() {
     ["confirmed", "材料匹配 · 资格已自行核对", "ok", "仅表示你自行确认了资格，仍须查看平台实际结账条件。"],
     ["pending", "材料匹配 · 资格待核对", "mid", "请先查平台支持地区、账号验证要求和付款条件。来源存疑的方案会保留在这里。"],
     ["missing", "仍缺材料", "mid", "仅列较接近的方案，具体缺口见卡片。先核对资格，避免提前买卡。"],
+    ["notes", "补充说明 · 按所选材料", "mid", "地区、卡种、号段的差异放在这里，不代表方案不可用。"],
     ["risks", "风险提示 · 不推荐", "no", "以下内容仅作风险说明。不要向第三方提供密码、验证码或登录凭据。"]
   ];
   for (const [key, title, style, desc] of sections) {
@@ -1508,7 +1489,7 @@ function renderFinder() {
     pill.textContent = groups[key].length + " 条";
     section.querySelector("h3").append(title, pill);
     section.querySelector("p").textContent = desc;
-    const cards = groups[key].map(item => card(item, key === "risks"));
+    const cards = groups[key].map(item => card(item, key === "risks" || key === "notes"));
     section.lastElementChild.append(...cards);
     if (key === "missing") limitList(section, cards, 2, "条缺材料的方案");
     results.append(section);
@@ -1525,7 +1506,6 @@ function renderFinder() {
 }
 
 form.addEventListener("change", event => {
-  if (["alipay", "wechat"].includes(event.target.value)) document.getElementById("legacy-note").hidden = true;
   if (event.target.name === "ai") confirmBox.checked = false;
   lastEdited = event.target;
   renderFinder();
@@ -1554,7 +1534,6 @@ phone.addEventListener("change", () => {
 
 function preset(values) {
   form.reset();
-  document.getElementById("legacy-note").hidden = true;
   for (const box of boxes) box.checked = values.includes(box.value);
   lastEdited = boxes[0];
   showChoices();
@@ -1562,7 +1541,7 @@ function preset(values) {
   if (finder.getBoundingClientRect().top < 0) finder.scrollIntoView({block: "start"});
   (values.length ? clear : example).focus({preventScroll: true});
 }
-example.addEventListener("click", () => preset(["claude", "iphone", "apple_us"]));
+example.addEventListener("click", () => preset(["claude", "apple_id", "apple_gift", "overseas_phone"]));
 clear.addEventListener("click", () => preset([]));
 resetAction.addEventListener("click", () => preset([]));
 
@@ -1583,7 +1562,7 @@ addEventListener("scroll", updateAction, {passive: true});
 addEventListener("resize", updateAction);
 new ResizeObserver(updateAction).observe(form);
 
-// 资格确认仅在当前页面有效。旧版“支付宝 / 微信”合并选项不能推断为支付宝。
+// 资格确认仅在当前页面有效。
 const params = new URLSearchParams(location.search);
 for (const box of boxes) {
   box.checked = (params.get(box.name) || "").split(",").includes(box.value);
@@ -1591,9 +1570,6 @@ for (const box of boxes) {
 confirmBox.checked = false;
 showChoices();
 renderFinder();
-if (params.get("have")?.split(",").includes("alipay_wechat")) {
-  document.getElementById("legacy-note").hidden = false;
-}
 
 /* ---------- 搜索文章和报错 ---------- */
 const query = document.getElementById("query");

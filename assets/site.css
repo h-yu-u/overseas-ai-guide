@@ -321,7 +321,6 @@ html:has(#site-info[open]){overflow:hidden;scrollbar-gutter:stable}
 .finder-head button{grid-column:2;grid-row:1/3;min-height:38px;padding:0 14px;border:1px solid var(--line);border-radius:9px;background:none;color:var(--accent)}
 #finder-clear{color:var(--ink2)}
 #finder-form{padding:0 var(--gutter)}
-#legacy-note{margin:0;padding:10px 0}
 
 /* 每类材料一行：左边类别名，右边选项。勾选只变色，不改字重和图形，避免按钮宽度跳动。 */
 .material-row{display:grid;grid-template-columns:142px minmax(0,1fr);align-items:start;padding:13px 0;border-top:1px solid var(--line)}
@@ -344,8 +343,8 @@ html:has(#site-info[open]){overflow:hidden;scrollbar-gutter:stable}
 .eligibility-box{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin:2px 0 14px;padding:12px 16px;border-radius:9px;background:var(--s2)}
 #eligibility{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;color:var(--ink2)}
 #confirmation{font-size:14px;color:var(--ink2)}
-#confirmation label{display:flex;align-items:baseline;cursor:pointer}
-#confirmation input{flex:none;align-self:flex-start;width:16px;height:16px;margin:5px 6px 0 0;accent-color:var(--accent)}
+#confirmation label{display:flex;align-items:flex-start;gap:8px;line-height:1.6;padding:4px 0;cursor:pointer}
+#confirmation input{flex:none;font-size:inherit;width:16px;height:16px;margin:calc((1.6em - 16px) / 2) 0 0;accent-color:var(--accent)}
 .f-privacy{display:flex;align-items:center;gap:9px;min-height:54px;border-top:1px solid var(--line);font-size:13px;line-height:1.7;color:var(--ink3)}
 .f-privacy svg{flex:none;color:var(--accent)}
 .btn{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:999px;
@@ -481,7 +480,6 @@ html:has(#site-info[open]){overflow:hidden;scrollbar-gutter:stable}
   .eligibility-box{padding:12px 14px}
   #eligibility,#confirmation{font-size:13px;line-height:1.6}
   #eligibility span{flex-basis:100%}
-  #confirmation label{min-height:40px}
   .f-privacy{align-items:start;gap:7px;padding:13px 0;font-size:12px}
   .f-privacy svg{margin-top:2px}
   .result-strip{gap:10px}
@@ -575,4 +573,20 @@ html:has(#site-info[open]){overflow:hidden;scrollbar-gutter:stable}
   .top,.finder,.boards,.theme,.theme-cycle,.site-footer nav{display:none!important}
   body{background:#fff;color:#000}
   .guide-panel[hidden]{display:flex}
+}
+
+/* 新版 4 组 12 项的排版补充。原 site.css 里针对旧分组的规则：
+   .row-phone 的 6 列 / 末项跨列、.row-device 的 1.3fr 1.1fr .8fr、.row-money 的内边距，
+   新分组不再依赖它们；.row-phone 现在是「手机号与证件」3 项，需要取消旧的跨列规则。 */
+@media (max-width: 996px) {
+  .row-channel .chips, .row-card .chips { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .row-card .chips, .row-phone .chips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .row-account .chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .row-phone .chip, .row-phone .chip:nth-last-child(-n+2), .row-phone .chip:last-child { grid-column: auto; }
+}
+@media (max-width: 555px) {
+  .row-channel .chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .row-account .chips, .row-card .chips, .row-phone .chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .row-card .chip:last-child, .row-phone .chip:last-child { grid-column: span 2; }
+  .row-channel .chip { line-height: 1.35; }
 }
