@@ -1,4 +1,4 @@
-// 正文来源是 src/index.html。首页（只放摘要）、主题页、文章页、404、站点地图和搜索索引都由它生成。
+// 正文来源是 src/index.html（首页）和 src/guides/（主题要点、文章）。首页（只放摘要）、主题页、文章页、404、站点地图和搜索索引都由它生成。
 // 发布到网站的文件都写进 public/，Skill 用的匹配代码写进 skills/。
 // 先检查结构再写入；--check 只比对不写入，CI 用它发现忘记同步的改动。
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -7,6 +7,7 @@ import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 import { panelPattern, parseContent } from "./lib/content.mjs";
+import { readSource } from "./lib/guide-files.mjs";
 import { storedZip } from "./lib/zip.mjs";
 import { PLANS, CAUTIONS, GAP_POSTS, BRIDGE_TEXTS, RULES, materialTags, planGuides } from "../src/finder.mjs";
 import { guideReferenceParts } from "../src/finder-decision.mjs";
@@ -20,7 +21,7 @@ const origin = "https://useoverseas.com";
 const repo = "https://github.com/h-yu-u/overseas-ai-guide";
 const SITE = "UseOverseas", TAGLINE = "海外 AI 开通指南";
 const pages = new Map(); // 网站路径（相对 public/）→ 内容
-const source = read("src/index.html");
+const source = readSource();
 const icon = source.match(/<link rel="icon"[^>]*>/)[0];
 const graph = JSON.parse(source.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
 const entity = id => graph["@graph"].find(item => item["@id"] === id);

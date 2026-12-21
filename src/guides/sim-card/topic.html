@@ -1,0 +1,92 @@
+<!-- ============ 手机卡 ============ -->
+<section class="guide-panel" id="panel-sim" data-group="支付与验证">
+  <div class="g-head">
+    <div class="g-title"><span class="g-dot" style="background:var(--sim)"></span>
+      <h2 id="panel-sim-heading">手机卡<small>分两类看：接码平台（租一次） vs 海外手机卡注册（长期自持）</small></h2></div>
+    <div class="g-facts"><span class="fact">接码 <b>只解决一次性验证</b></span><span class="fact">自持卡 <b>要保号、防清退</b></span><span class="fact">港号 +852 <b>过不了 Claude / ChatGPT</b></span></div>
+  </div>
+
+  <div class="g-block">
+    <h3><span class="mono">A</span>接码平台：租一个号码收一次码，所有权不在你手里</h3>
+    <div class="status-rows">
+      <div class="srow"><span class="s-name">一次性接码</span><span class="s-desc">HeroSMS、5sim、SMSPool 等：按服务+国家买号，常见窗口约 20 分钟，超时号码回池给下一个人。2026-11-16 核价：HeroSMS 美国 OpenAI 号 from $0.165，5sim 美国号 $0.14–0.1765 且页面自报送达率仅 11.4%——价格和成功率都以购买页实时显示为准</span><span class="pill mid">只适合体验</span></div>
+      <div class="srow"><span class="s-name">SMS-Man</span><span class="s-desc">一次性 200+ 国、$0.05/次起，号码寿命约 20 分钟；租用覆盖 16 国、最长 90 天。官方称云号码不绑定实体 SIM；激活过号码后余额不可退款——充值前先想清</span><span class="pill mid">只适合体验</span></div>
+      <div class="srow"><span class="s-name">长期租号</span><span class="s-desc">部分平台卖按周/月租的 non-VoIP 号，能反复收码找回账号；但租期到、平台停服或号源被收回，号码照样没了，本质仍是租不是买</span><span class="pill mid">看清租期</span></div>
+      <div class="srow"><span class="s-name">免费公共接码站</span><span class="s-desc">号码和短信全公开，任何人都能读同一收件箱；号码被反复使用、早在各平台黑名单里，成功率最低、隐私最差</span><span class="pill no">不要用</span></div>
+      <div class="srow"><span class="s-name">SMS-Activate</span><span class="s-desc">老牌平台已于 2025 年 12 月关停，官方公告称技术交给 HeroSMS；现在还打着 SMS-Activate 旗号的新站按仿冒处理，不要充值</span><span class="pill no">已关停</span></div>
+      <div class="srow"><span class="s-name">Google Voice / VoIP 号</span><span class="s-desc">OpenAI 与 Anthropic 官方都明文不收 VoIP、Google Voice、座机与 App 生成号；能过是号段没被识别的偶然，不是规则允许</span><span class="pill no">官方不收</span></div>
+    </div>
+    <div class="g-grid">
+      <div class="g-block">
+        <h3><span class="mono">A1</span>怎么用（把损失压到最小）</h3>
+        <ol class="steps">
+          <li><b>先确认你卡的真的是手机号这一步</b>：ChatGPT 建号与日常使用一般不需要手机验证，强制验证主要出现在 Codex 登录、生成第一个 API key 等场景；Claude 新账号则必须用支持地区的手机号收短信、不能跳过。</li>
+          <li><b>小额充值</b>：接码平台普遍先充余额再买号，只充够试几次的金额，不要囤余额——平台关停、提现收手续费（如 HeroSMS 提现 5%）都是常态。</li>
+          <li><b>按「服务+国家」买号</b>，先看页面显示的送达率/通过率再下单；买到的号在窗口内（常见约 20 分钟）填入注册页收码，超时自动回池。</li>
+          <li><b>没收到码先取消退款再换</b>：主流平台规则是窗口内没来码可取消退回余额；换国家或运营商重试，不要在同一账号上反复点「重新发送」触发风控。</li>
+          <li><b>收完码立刻加固账号</b>：绑验证器/Passkey、确认邮箱找回可用。Claude 绑定号码不能自己换、OpenAI 号码也不能改——一次性号绑上去就是长期隐患，只能靠其他找回方式兜底。</li>
+        </ol>
+      </div>
+      <div class="g-block">
+        <h3><span class="mono">A2</span>风险清单（为什么不写成推荐）</h3>
+        <ul class="plain-list">
+          <li><b>号码复用/黑名单</b>：池子里的号被无数人用过。Claude 同一号码最多验证 3 个账号，OpenAI 一号最多验证 3 次且回收号会直接报错——你买到的号可能早就「烧」完了。</li>
+          <li><b>收不到码是常态不是意外</b>：平台先查号段类型（VoIP/虚拟段直接拒），再谈发码；社区反馈同一平台不同月份、不同国家段结果完全相反（见指南 24 的冲突标注）。</li>
+          <li><b>账号找回无门</b>：换设备、改安全设置、二次核验再发短信时，一次性号早已回池，验证码可能发给下一个租到该号的陌生人。</li>
+          <li><b>隐私</b>：验证码短信经平台服务器中转，免费公共站更是全网可见；不要用接码号收银行、支付、主邮箱的验证码。</li>
+          <li><b>封号与售后</b>：接码平台条款普遍写明「账号被目标平台封了不退款」；接码只过收码一步，解决不了 Claude 的地区资格（人在不支持地区仍违规）。</li>
+          <li><b>停服</b>：SMS-Activate、DaisySMS 等老牌已相继关闭，余额提现都有截止日；仿冒站借尸还魂是这个行业的高频骗局。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="g-block">
+    <h3><span class="mono">B</span>海外手机卡注册：长期自持的实体 SIM / eSIM</h3>
+    <div class="status-rows">
+      <div class="srow"><span class="s-name">英国 giffgaff</span><span class="s-desc">0 月租预付费，激活首充至少 £10，在中国漫游收短信免费、发短信约 30p；每 6 个月至少用一次保号。但官方已停寄中国大陆/香港（2025-10 起），2026 年又集中清退长期境外漫游号码</span><span class="pill mid">能用但在收紧</span></div>
+      <div class="srow"><span class="s-name">美国 Tello</span><span class="s-desc">T-Mobile 网络 eSIM，保号档约 $5/月（通话+无限短信），官网线上开通、靠 Wi-Fi Calling 在国内收码；2026 年境外下单砍单、换机重注册停机的反馈在变多，国行安卓 Wi-Fi Calling 兼容性是门槛</span><span class="pill mid">月租换稳定</span></div>
+      <div class="srow"><span class="s-name">美国 Ultra Mobile PayGo</span><span class="s-desc">约 $3/月，老牌保号卡、国内漫游有信号；多为先买实体卡再转 eSIM，购买渠道与激活比 Tello 折腾</span><span class="pill mid">渠道折腾</span></div>
+      <div class="srow"><span class="s-name">香港 ClubSIM / hahaSIM</span><span class="s-desc">保号最便宜：ClubSIM 网上办 eSIM、每年约 HK$15，hahaSIM 每年充 HK$10 延一年；都要实名（护照/港澳通行证，大陆身份证不行）。但 +852 不在 Claude/ChatGPT 支持地区，解决不了这两家的注册验证</span><span class="pill mid">便宜但不对口</span></div>
+      <div class="srow"><span class="s-name">中国移动香港 CMHK / 中国联通香港 / 电信蓝卡</span><span class="s-desc">CMHK（鴨聊佳、CMLink、MySIM）2026-06-17 起、联通香港 2026-08-01 起新卡须在香港激活（北上前 72 小时内），不能在内地激活；已激活老卡不受影响。CMHK MySIM 开卡约 HK$38、充 HK$200 起延 365 天，内地收短信免费</span><span class="pill no">新卡内地激活不了</span></div>
+      <div class="srow"><span class="s-name">3HK（hahaSIM / SoSIM / DIY）</span><span class="s-desc">未查到内地激活禁令；3HK DIY 官网可买 eSIM（支付宝/微信付款、My3 App 用港澳通行证实名），内地接打约 HK$6–8/分钟，收短信免费。仍是 +852，过不了 Claude/ChatGPT</span><span class="pill mid">便宜但不对口</span></div>
+    </div>
+    <div class="g-grid">
+      <div class="g-block">
+        <h3><span class="mono">B1</span>购买 / 开通 / 保号通用流程</h3>
+        <ol class="steps">
+          <li><b>先按用途选国家</b>：为 Claude/ChatGPT 验证选支持地区的号码（英、美等）；只为收港区服务验证码才选港卡——港号过不了 Claude/ChatGPT，别买错。</li>
+          <li><b>确认设备</b>：eSIM 需手机支持（国行 iPhone 多数无 eSIM）；美卡靠 Wi-Fi Calling 收码的，先查你的机型是否支持该运营商的 Wi-Fi Calling。</li>
+          <li><b>购买与实名 KYC</b>：港卡必须实名（护照/港澳通行证，运营商会抽查、逾期停卡）；giffgaff 无实名但激活首充只认 Visa/Mastercard 实体卡（虚拟卡、银联多被拒）；美卡线上开通常卡在账单地址与支付卡风控。</li>
+          <li><b>激活后立刻验证收码</b>：在国内实测一次漫游/Wi-Fi Calling 收短信，关掉数据漫游（giffgaff 中国流量约 20p/MB，误开刷视频就是几十镑）。</li>
+          <li><b>把保号日记进日历</b>：giffgaff 每 6 个月至少发一条短信或产生一次消费；港卡按年充值续期（注意有效期不叠加、到期超宽限期号码收回）；美卡按月自动续费并盯支付卡是否过期。</li>
+        </ol>
+      </div>
+      <div class="g-block">
+        <h3><span class="mono">B2</span>费用、适用平台与失效风险</h3>
+        <ul class="plain-list">
+          <li><b>年成本量级</b>：港卡约 HK$10–15/年最便宜但不对口 AI 注册；giffgaff 首充 £10 后每年约 £0.6 保号（两次发短信）但有清退风险；美卡约 $5/月起（年 $36–60）最贵但号段最「真」。</li>
+          <li><b>适用平台</b>：英/美自持号是 Claude、OpenAI（Codex/API）手机验证的正解形态——真实移动号段、长期可找回；仍解决不了「人须在支持地区」的地区资格问题。</li>
+          <li><b>长期漫游清退</b>：giffgaff 条款写明境外仅限短期出行，2026 年 1 月与 7 月两波集中停号，余额退款要走投诉拉锯、号码保不住（见指南 26）。</li>
+          <li><b>渠道风险</b>：giffgaff 停寄大陆后只能买二手白卡/成品卡，价格被炒到一百多至两百多元；买成品号等于实名与账户控制权在别人手里，按接码的风险等级看待。</li>
+          <li><b>单点故障</b>：重要账号不要只绑一个海外号；号码被清退、过期收回后，绑定的账号找回会连环出问题，提前备验证器/Passkey 与备用邮箱。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="g-notes"><h3>注意事项</h3>
+    <ul>
+      <li>判断标准只有一个：这个号以后还会不会再被要求收码。会，就不能用一次性接码；不会，接码小额试错即可，别囤余额。</li>
+      <li>看到还在推荐 SMS-Activate 官网充值的教程直接关掉——平台已关停，剩下的是仿冒站。</li>
+      <li>港卡便宜但 +852 过不了 Claude/ChatGPT；为 AI 注册买卡先选英/美号段，别被「保号只要十几块」带偏。</li>
+      <li>自持卡也不是一劳永逸：保号日历、漫游清退、支付卡过期，任何一环断了号码就没了，重要账号务必多备一条找回路径。</li>
+    </ul>
+  </div>
+  <div class="g-sites"><h3 class="posts-title">站内指南</h3>
+    <p class="sites-intro">下列文章整理自公开资料。核对日期见各篇指南，用户反馈仅代表特定条件下的经历。</p>
+    <div class="site-mini">
+      <!--articles-->
+    </div>
+  </div>
+</section>

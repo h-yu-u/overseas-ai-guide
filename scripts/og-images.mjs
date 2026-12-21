@@ -8,6 +8,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseContent } from "./lib/content.mjs";
+import { readSource } from "./lib/guide-files.mjs";
 
 process.chdir(fileURLToPath(new URL("../", import.meta.url)));
 const chrome = [process.env.CHROME, "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
@@ -18,7 +19,7 @@ const read = path => readFileSync(path, "utf8");
 // 英文词组之间用不换行空格，换行只落在顿号等标点处，避免「API / Console」被拆开。
 const escape = s => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll("\n", "<br>")
   .replace(/(?<=[\w/.])\s(?=[\w/])/g, "&nbsp;");
-const css = read("public/assets/site.css"), source = read("src/index.html"), llms = read("public/llms.txt");
+const css = read("public/assets/site.css"), source = readSource(), llms = read("public/llms.txt");
 const color = name => css.match(new RegExp(`--${name}:(#[0-9a-f]{6})`))[1];
 const {boards: topics} = parseContent(source, read("docs/claim-ledger.csv"));
 const boards = topics.map(({key, path, name, title}) => {

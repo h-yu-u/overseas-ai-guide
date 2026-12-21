@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { parseContent } from "../scripts/lib/content.mjs";
+import { readSource } from "../scripts/lib/guide-files.mjs";
 import { checkItem, classifyPage, extractFacts, findFact, htmlToClauses, htmlToText, normalize, renderReport, staleClaims, staleItems }
   from "../scripts/lib/source-check.mjs";
 
@@ -84,7 +85,7 @@ test("报告列出找不到出处的数字，区间只有一端找不到时注�
 });
 
 test("现有文章都能拆出正文和来源，核对脚本可以覆盖全部文章", () => {
-  const {posts} = parseContent(readFileSync("src/index.html", "utf8"), readFileSync("docs/claim-ledger.csv", "utf8"));
+  const {posts} = parseContent(readSource(), readFileSync("docs/claim-ledger.csv", "utf8"));
   for (const post of posts.values()) {
     assert.match(post.sourceLinks, /href="https?:\/\//, `指南 ${post.number} 没有来源链接`);
     assert(htmlToClauses(post.verdict).length, `指南 ${post.number} 没有结论`);

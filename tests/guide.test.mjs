@@ -5,10 +5,11 @@ import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { PLANS, CAUTIONS, LABELS, RULES, BOARD_PATHS, GAP_POSTS, boardPath, matchPlans, planGuides, searchArticles, selectionURL, materialTags, MATERIAL_TERMS } from "../src/finder.mjs";
 import { TEMPLATES, checkSections, parseContent } from "../scripts/lib/content.mjs";
+import { readSource } from "../scripts/lib/guide-files.mjs";
 
 const read = path => readFileSync(new URL("../" + path, import.meta.url), "utf8");
-// src/index.html 是正文来源；public/ 里的页面由 scripts/sync.mjs 生成。
-const source = read("src/index.html");
+// src/index.html 和 src/guides/ 是正文来源；public/ 里的页面由 scripts/sync.mjs 生成。
+const source = readSource();
 const home = read("public/index.html");
 const index = JSON.parse(read("public/search.json"));
 const pages = [...read("public/sitemap.xml").matchAll(/<loc>https:\/\/useoverseas.com(\/[^<]*)<\/loc>/g)]

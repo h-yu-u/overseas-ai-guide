@@ -19,4 +19,4 @@ jobs:
       - name: 派生页面与首页一致
         run: node scripts/sync.mjs --check
       - name: 运行测试
-        run: node --test tests/guide.test.mjs tests/source-check.test.mjs tests/indexnow.test.mjs tests/skill-cli.test.mjs
+        run: node --test tests/*.test.mjs

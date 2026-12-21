@@ -58,7 +58,9 @@
 | Visa/Mastercard | Visa/Master |
 | 核对（日期说明与来源日期） | 核实、复核、核查、核价 |
 
-## 5. 源码写法（src/index.html）
+## 5. 源码写法（src/guides/）
+
+一篇文章一个文件：`src/guides/<主题>/<编号>-<标识>.html`，例如 `src/guides/gpt/61-chatgpt-payment-declined-card-region.html`。`<主题>` 是网址里的目录名（claude、gpt、gemini、grok、muse、u-card、gift-card、sim-card）；`<编号>` 用全站下一个编号，`<标识>` 会成为网址的一部分。文件名要和文章的 `data-post`、`id` 一致，对不上时生成脚本会报错。新文章直接加文件，不用在别处登记；主题要点写在同一文件夹的 `topic.html`。
 
 按类型写的文章在 `<article class="mini">` 上加 `data-type`（`howto` / `fix` / `price` / `compare` / `alert`），结构如下（以报错排查为例）：
 

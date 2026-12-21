@@ -133,8 +133,8 @@ evidence_score, conflict_note, source_urls, source_label, post_ids, source_type`
 - **每月首次运行**：执行 §8 的每月更新，重新核对两个期限已过的帖子和台账。
 
 ### 数据与代码边界
-- 数据源：`src/index.html`（保留文章 id / data-post / data-short-title）、`docs/claim-ledger.csv`、`src/finder.mjs` 方案映射数据。
-- 禁止改 UI、构建与检查代码：`public/assets/`、`scripts/`（含 `sync.mjs`、`og-images.mjs`、`check-sources.mjs` 和 `lib/`）、`tests/`、`.github/`、`wrangler.jsonc`、`public/_headers`、`.gitignore`、`.gitattributes`。
+- 数据源：`src/guides/`（文章一篇一个文件，主题要点在各文件夹的 `topic.html`；保留文章 id / data-post / data-short-title，写法见[写作基础第 5 节](writing/README.md)）、`docs/claim-ledger.csv`、`src/finder.mjs` 方案映射数据。
+- 禁止改 UI、构建与检查代码：`src/index.html`（首页界面）、`public/assets/`、`scripts/`（含 `sync.mjs`、`og-images.mjs`、`check-sources.mjs` 和 `lib/`）、`tests/`、`.github/`、`wrangler.jsonc`、`public/_headers`、`.gitignore`、`.gitattributes`。
 - `public/` 里的首页、板块页、文章页、404、search.json、sitemap.xml、feed.xml 由 `node scripts/sync.mjs` 生成，不手改派生页。
 - 新增/改标题文章必须写 `data-short-title`（只用原标题已有事实）；分享图按所属板块自动引用。
 - 核对日期只在实质更新或重新核对时更新，改错字不更新日期，避免 RSS 重复推送。
@@ -158,7 +158,7 @@ evidence_score, conflict_note, source_urls, source_label, post_ids, source_type`
 - 只进观察名单：单一案例、卖家宣传、无日期转载、评论冲突未决。
 
 ### PR 交叉验证流程（禁止直接推 main）
-1. 同步最新 main，只改数据，跑 `node scripts/sync.mjs`、`--check`、`node --test tests/guide.test.mjs tests/source-check.test.mjs tests/indexnow.test.mjs tests/skill-cli.test.mjs`，
+1. 同步最新 main，只改数据，跑 `node scripts/sync.mjs`、`--check`、`node --test tests/*.test.mjs`，
    再跑 `node scripts/check-sources.mjs --post <改动编号>`；改了板块要点或 `src/finder.mjs` 时改用 `--board <板块>`。
 2. 推 `daily/YYYY-MM-DD` 分支开 PR，描述写清改动篇目、每条新主张的证据链接与核对日期，并贴核对报告的摘要。
    改动篇目不得新增「找不到出处」的数字；存量问题另外列出，不混进当天的数据改动。
