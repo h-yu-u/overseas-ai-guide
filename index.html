@@ -26,7 +26,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5f6">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1215">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link rel="stylesheet" href="/assets/site.css?v=6850f43816">
+<link rel="stylesheet" href="/assets/site.css?v=55a5f29360">
 <script src="/assets/site.js?v=3c2fa5ab51" defer></script>
 <link rel="alternate" type="application/rss+xml" title="UseOverseas 更新" href="/feed.xml">
 <meta property="og:image" content="https://useoverseas.com/assets/og/site.png?v=79f522382e">
@@ -150,7 +150,7 @@
           <a data-ai="muse" href="https://www.meta.com/help/superintelligence/1331373868832401/" target="_blank" rel="noreferrer">Muse 使用条件 ↗</a>
         </div>
         <div id="confirmation" hidden>
-          <label><input id="confirmed" type="checkbox"> 我已在该平台自行核对所在地和账号资格（仅本页有效）</label>
+          <label><input id="confirmed" type="checkbox"><span>我已在该平台自行核对所在地和账号资格（仅本页有效）</span></label>
         </div>
       </div>
       <p class="f-privacy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3 9 8 11 5-2 8-6 8-11V5Z"/><path d="m9 12 2 2 4-4"/></svg><span>仅在本地筛选，无需填写卡号、密码或验证码。分享网址会带上已选平台和材料。</span></p>
@@ -467,10 +467,8 @@ function card({ plan, matched, missing }, risk) {
         dd.append(line);
       }
     }
-    // 「仍缺材料」里只列缺口，风险细节等材料齐了（匹配 / 待核对）再显示，点文章也能看到。
-    if (!missing.length) row("付款前核对", plan.risk);
   }
-  // 「仍缺材料」卡片只保留缺口旁的文章链接，路线指南留给匹配 / 待核对的卡片。
+  // 方案卡片不再罗列付款前核对，细节看指南；「仍缺材料」卡片只保留缺口旁的文章链接。
   if (!risk && missing.length) { el.querySelector(".r-go").remove(); return el; }
   for (const n of plan.postLabel.match(/\d+/g)) {
     const post = finderPosts[n];
