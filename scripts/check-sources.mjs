@@ -1,9 +1,9 @@
 // 来源核对：抓取文章引用的来源和关联台账的来源，检查正文里带单位的数字（价格、天数、百分比、日期等）能不能在来源里找到。
-// 范围按 src/index.html 和 finder.mjs 自动生成：每篇文章、每个板块的要点、「帮我选」的每个条目。新增内容不用另外登记。
+// 范围按 src/index.html 和 finder.mjs 自动生成：每篇文章、每个主题的要点、「帮我选」的每个条目。新增内容不用另外登记。
 //
 // 用法：node scripts/check-sources.mjs [选项]
 //   --post 06,12      只查这几篇（文章编号）
-//   --board gemini    只查一个板块：板块要点、该板块的文章和「帮我选」条目
+//   --board gemini    只查一个主题：主题要点、该主题的文章和「帮我选」条目
 //   --refresh         忽略缓存，全部重新抓取（默认复用 24 小时内的缓存）
 //   --offline         只用缓存，不联网
 //   --stale-days 30   文章核对日期早于多少天算过期，默认 30（台账按 docs/RESEARCH.md 固定 90 天）
@@ -41,7 +41,7 @@ const ledgerFor = numbers => claims.filter(record => record.status === "有效" 
 // 每项内容：要核对的句子、可用的来源网址、关联台账记录的说法原文。
 const postItem = post => {
   const ledger = ledgerFor([post.number]);
-  return {kind: "post", short: `整理帖 ${post.number}`, label: `整理帖 ${post.number} · ${post.shortTitle}`, path: post.path,
+  return {kind: "post", short: `指南 ${post.number}`, label: `指南 ${post.number} · ${post.shortTitle}`, path: post.path,
     board: post.board.key, number: post.number,
     clauses: [post.titleHtml, post.verdict, ...post.sections.map(([, list]) => list), post.forWhom].flatMap(htmlToClauses),
     urls: unique([...links(post.sourceLinks), ...ledger.map(record => record.source_urls)]), ledger: ledger.map(record => record.claim)};
@@ -51,7 +51,7 @@ const sourcesOf = numbers => {
   const related = postItems.filter(item => numbers.includes(item.number));
   return {urls: unique(related.flatMap(item => item.urls)), ledger: unique(related.flatMap(item => item.ledger))};
 };
-const boardItems = boards.map(board => ({kind: "board", short: `${board.name}板块要点`, label: `${board.name}板块要点`, path: board.path,
+const boardItems = boards.map(board => ({kind: "board", short: `${board.name}主题要点`, label: `${board.name}主题要点`, path: board.path,
   board: board.key, clauses: htmlToClauses(board.head + board.rest), ...sourcesOf(board.posts.map(post => post.number))}));
 const finderItems = [...PLANS, ...CAUTIONS].map(entry => ({kind: "finder", short: `帮我选「${entry.title}」`, label: `帮我选「${entry.title}」`,
   board: entry.board, clauses: [entry.cost, entry.risk].filter(Boolean).flatMap(htmlToClauses),
@@ -66,7 +66,7 @@ if (options.post) {
   items = postItems.filter(item => wanted.includes(item.number));
 }
 if (options.board) {
-  if (!boards.some(board => board.key === options.board)) { console.error(`没有这个板块：${options.board}（可选 ${boards.map(b => b.key).join(" ")}）`); process.exit(2); }
+  if (!boards.some(board => board.key === options.board)) { console.error(`没有这个主题：${options.board}（可选 ${boards.map(b => b.key).join(" ")}）`); process.exit(2); }
   items = items.filter(item => item.board === options.board);
 }
 
@@ -134,7 +134,7 @@ const stale = staleItems(checkedPosts, today, staleDays);
 const checkedNumbers = checkedPosts.map(post => post.number);
 const staleLedger = staleClaims(claims.filter(record => record.ids.some(id => checkedNumbers.includes(id))), today, 90);
 const count = kind => items.filter(item => item.kind === kind).length;
-const scope = [[count("post"), "篇文章"], [count("board"), "个板块要点"], [count("finder"), "条「帮我选」"]]
+const scope = [[count("post"), "篇文章"], [count("board"), "个主题要点"], [count("finder"), "条「帮我选」"]]
   .filter(([n]) => n).map(([n, unit]) => `${n} ${unit}`).join("、");
 const report = renderReport({date: today, scope, results, pages, refs, stale, staleDays, staleLedger});
 

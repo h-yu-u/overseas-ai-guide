@@ -1,4 +1,4 @@
-# 写作基础：所有整理帖共用的写法
+# 写作基础：所有指南共用的写法
 
 写新文章或改旧文章时，先读本文，再读对应类型的文档。只读需要的那一份，不必全看。
 
@@ -64,7 +64,7 @@
 
 ```html
 <article class="mini" id="文章-slug" data-post="post-NN" data-short-title="短标题" data-type="fix" aria-labelledby="文章-slug-title">
-  <div class="post-head"><span class="post-no">整理帖 NN</span><span class="post-meta"><time datetime="2026-12-20">2026-12-20</time> 核对</span></div>
+  <div class="post-head"><span class="post-no">指南 NN</span><span class="post-meta"><time datetime="2026-12-20">2026-12-20</time> 核对</span></div>
   <h3 class="post-title" id="文章-slug-title"><a href="#文章-slug">标题</a></h3>
   <p class="digest-for"><b>写给：</b>……的人</p>
   <p class="digest-verdict"><b>先说结论：</b>……</p>
@@ -84,7 +84,7 @@
 - **表格**只写 `<thead>` 和 `<tbody>`。生成脚本会补上每个单元格的列名，宽屏是表格，手机上每行排成一张小卡片；每行的列数要和表头一致。
 - **编号步骤**用 `<ol>`，补充说明放在 `<span class="stuck">` 里，会显示成一行小字。
 - 每段用 `<div class="part">`，不要用 `<section>`：板块容器本身是 `<section>`，嵌套会让解析出错。
-- 引用别的文章写「整理帖 NN」或「帖 NN」，生成页面时会自动变成链接。
+- 引用别的文章写「指南 NN」，生成页面时会自动变成链接。
 
 每篇都必须写 `data-type`，没写或小标题对不上，生成脚本直接报错。改写已有文章时只调整结构和说法，不改事实和数字，也不动核对日期；改完对比一遍来源核对的数字（`node scripts/check-sources.mjs --post NN`），并确认站内搜索还能找到这篇：标题和正文里要保留读者会搜的说法。
 

@@ -1,17 +1,19 @@
 # UseOverseas · 海外 AI 开通指南
 
-> 面向中国大陆用户的海外 AI 注册与充值指南。覆盖 Claude、GPT（ChatGPT）、Gemini、Grok、Muse 五个 AI 平台，以及 U卡、礼品卡、手机卡（接码平台与海外手机卡注册）三个基础设施板块。内容基于官方信息、社区一手反馈与评论纠错去重整理，每篇标注核对日期与来源。
+> 面向中国大陆用户的海外 AI 注册与充值指南。覆盖 Claude、ChatGPT、Gemini、Grok、Muse 等 AI 平台，以及 U卡、礼品卡、手机卡（接码平台与海外手机卡注册）等支付与验证主题。内容基于官方信息、社区一手反馈与评论纠错去重整理，每篇标注核对日期与来源。
 
-## 板块
+## AI 平台
 - [Claude 注册与订阅](https://useoverseas.com/claude/): Claude Pro/Max、Claude Code、API Console、商店内购、KYC 与封号申诉
-- [GPT 注册与订阅](https://useoverseas.com/gpt/): ChatGPT Go/Plus/Pro、Codex、API、手机号验证、代充风险
+- [ChatGPT 注册与订阅](https://useoverseas.com/gpt/): ChatGPT Go/Plus/Pro、Codex、API、手机号验证、代充风险
 - [Gemini 注册与订阅](https://useoverseas.com/gemini/): Google AI Plus/Pro/Ultra、Google One、Play 区与礼品卡、家庭组
 - [Grok 注册与订阅](https://useoverseas.com/grok/): X Premium、The X Subscription、旧 SuperGrok 存量、API
 - [Muse 注册](https://useoverseas.com/muse/): Meta Muse 开放地区、年龄验证、邀请码兑换
+
+## 支付与验证
 - [U卡](https://useoverseas.com/u-card/): Bybit Card、Bitget Wallet Card、Gate、OKX、Binance、RedotPay 等加密卡的大陆新户状态与订阅适用性
 - [礼品卡](https://useoverseas.com/gift-card/): Apple / Google Play 礼品卡各区购买、兑换、黑卡风险
 - [手机卡](https://useoverseas.com/sim-card/): 接码平台与海外手机卡（giffgaff、Tello、Ultra、港卡）注册验证
 
 ## 说明
-- 价格、开放地区与平台政策变化快，以各帖核对日期与官方页面为准。
+- 价格、开放地区与平台政策变化快，以各篇指南核对日期与官方页面为准。
 - 筛选工具按用户已有材料（美区 Apple ID、U卡、giffgaff 等）匹配方案，不收集卡号、密码或验证码。

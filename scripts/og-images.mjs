@@ -1,13 +1,13 @@
-// 生成分享卡片图（1200×630）：assets/og/site.png 给首页，每个板块一张给板块页和文章页。
-// 板块图的说明取自 llms.txt 的板块列表（覆盖范围，不含日期，少变动），不用板块页里常更新的简介。
-// 需要本机 Chrome，不进 CI。改了板块名称、llms.txt 的板块说明或配色后运行本脚本，再运行 sync.mjs 更新图片地址里的哈希。
+// 生成分享卡片图（1200×630）：assets/og/site.png 给首页，每个主题一张给主题页和文章页。
+// 主题图的说明取自 llms.txt 的主题列表（覆盖范围，不含日期，少变动），不用主题页里常更新的简介。
+// 需要本机 Chrome，不进 CI。改了主题名称、llms.txt 的主题说明或配色后运行本脚本，再运行 sync.mjs 更新图片地址里的哈希。
 // 用法：node scripts/og-images.mjs（Chrome 不在默认位置时用 CHROME=/path/to/chrome 指定）
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { BOARD_PATHS } from "../finder.mjs";
+import { parseContent } from "./lib/content.mjs";
 
 process.chdir(fileURLToPath(new URL("../", import.meta.url)));
 const chrome = [process.env.CHROME, "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
@@ -18,14 +18,13 @@ const read = path => readFileSync(path, "utf8");
 // 英文词组之间用不换行空格，换行只落在顿号等标点处，避免「API / Console」被拆开。
 const escape = s => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll("\n", "<br>")
   .replace(/(?<=[\w/.])\s(?=[\w/])/g, "&nbsp;");
-const plain = html => html.replace(/<[^>]+>/g, "").replaceAll("&amp;", "&").trim();
 const css = read("assets/site.css"), source = read("src/index.html"), llms = read("llms.txt");
 const color = name => css.match(new RegExp(`--${name}:(#[0-9a-f]{6})`))[1];
-const boards = Object.entries(BOARD_PATHS).map(([key, dir]) => {
-  const page = read(`${dir}/index.html`);
-  return {key, color: color(key), title: plain(page.match(/<h1>(.*?)<\/h1>/)[1]),
-    sub: llms.match(new RegExp(`^- \\[[^\\]]+\\]\\(https://useoverseas\\.com/${dir}/\\): (.+)$`, "m"))[1],
-    name: source.match(new RegExp(`data-board="${key}"[^>]*>\\s*<span[^>]*></span><span class="b-name">([^<]+)`))[1]};
+const {boards: topics} = parseContent(source, read("docs/claim-ledger.csv"));
+const boards = topics.map(({key, path, name, title}) => {
+  const row = llms.split("\n").find(line => line.includes(`](https://useoverseas.com${path}): `));
+  if (!row) throw new Error(`llms.txt 缺少主题说明 ${path}`);
+  return {key, name, title, color: color(key), sub: row.split("): ")[1]};
 });
 
 const mark = `<svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="14" fill="${color("accent")}"/><circle cx="32" cy="32" r="15" stroke="#fff" stroke-width="5"/><circle cx="32" cy="32" r="4" fill="#fff"/></svg>`;

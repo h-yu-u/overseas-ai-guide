@@ -23,7 +23,7 @@ test("从正文里找出带单位的数字：价格与区间、百分比、时�
 });
 
 test("编号、型号、等级和核对日期不算要核对的数字", () => {
-  assert.deepEqual(keys("见整理帖 41 和帖 06；GPT-5 与 Tier3 月刷；VIP5 档；2026-12-20 核对"), []);
+  assert.deepEqual(keys("见指南 41 和指南 06；GPT-5 与 Tier3 月刷；VIP5 档；2026-12-20 核对"), []);
 });
 
 test("来源换一种写法也能对上；币种、单位或数值不同就对不上", () => {
@@ -77,16 +77,16 @@ test("过期提醒：文章按核对日期，只写到月份的按当月 1 日�
 test("报告列出找不到出处的数字，区间只有一端找不到时注明是哪一端", () => {
   const facts = extractFacts("代充 ¥49–138/月").map((fact, i) => ({...fact, clause: "代充 ¥49–138/月", status: i ? "missing" : "found"}));
   const report = renderReport({date: "2026-12-20", scope: "1 篇文章", staleDays: 30, stale: [],
-    results: [{item: {label: "整理帖 06 · 测试", path: "/gemini/x/"}, facts}],
-    pages: new Map([["https://a.example", {state: "ok", note: ""}]]), refs: new Map([["https://a.example", new Set(["整理帖 06"])]])});
+    results: [{item: {label: "指南 06 · 测试", path: "/gemini/x/"}, facts}],
+    pages: new Map([["https://a.example", {state: "ok", note: ""}]]), refs: new Map([["https://a.example", new Set(["指南 06"])]])});
   assert.match(report, /找不到出处 1/);
-  assert.match(report, /### 整理帖 06 · 测试（\/gemini\/x\/）\n- \*\*¥49-138\*\* — 「代充 ¥49–138\/月」（其中 138 找不到）/);
+  assert.match(report, /### 指南 06 · 测试（\/gemini\/x\/）\n- \*\*¥49-138\*\* — 「代充 ¥49–138\/月」（其中 138 找不到）/);
 });
 
 test("现有文章都能拆出正文和来源，核对脚本可以覆盖全部文章", () => {
   const {posts} = parseContent(readFileSync("src/index.html", "utf8"), readFileSync("docs/claim-ledger.csv", "utf8"));
   for (const post of posts.values()) {
-    assert.match(post.sourceLinks, /href="https?:\/\//, `整理帖 ${post.number} 没有来源链接`);
-    assert(htmlToClauses(post.verdict).length, `整理帖 ${post.number} 没有结论`);
+    assert.match(post.sourceLinks, /href="https?:\/\//, `指南 ${post.number} 没有来源链接`);
+    assert(htmlToClauses(post.verdict).length, `指南 ${post.number} 没有结论`);
   }
 });

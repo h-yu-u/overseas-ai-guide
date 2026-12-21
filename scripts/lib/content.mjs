@@ -1,7 +1,7 @@
-// 解析 src/index.html 的板块与文章，以及核对台账。同步脚本和来源核对脚本共用这一份解析：
+// 解析 src/index.html 的主题与文章，以及核对台账。同步脚本和来源核对脚本共用这一份解析：
 // 新文章只要按现有结构写，两边都会自动纳入；结构不符直接报错，避免生成残缺页面或漏查。
 import assert from "node:assert/strict";
-import { boardPath, postPath } from "../../finder.mjs";
+import { BOARD_PATHS, boardPath, postPath } from "../../finder.mjs";
 
 export const plain = html => html.replace(/<[^>]+>/g, "").replaceAll("&amp;", "&").replace(/\s+/g, " ").trim();
 export const panelPattern = /<section class="guide-panel" id="panel-(\w+)"[^>]*>([\s\S]*?)<\/section>/g;
@@ -54,23 +54,23 @@ export function parseContent(source, ledgerCsv) {
   function parsePost(id, number, html, board, attrs) {
     const field = (pattern, name, optional) => {
       const match = html.match(pattern);
-      assert(match || optional, `整理帖 ${number} 缺少${name}`);
+      assert(match || optional, `指南 ${number} 缺少${name}`);
       return match;
     };
     const [, meta] = field(/<span class="post-meta">(.*?)<\/span>/, "核对日期");
     const [, titleHtml] = field(/<h3 class="post-title" id="[\w-]+-title"><a href="#[\w-]+">(.*?)<\/a><\/h3>/, "标题");
     const [, verdict] = field(/<p class="digest-verdict"><b>先说结论：<\/b>(.*?)<\/p>/, "结论");
     const type = attrs.match(/ data-type="(\w+)"/)?.[1];
-    assert(type, `整理帖 ${number} 缺少 data-type（文章类型），见 docs/writing/README.md`);
+    assert(type, `指南 ${number} 缺少 data-type（文章类型），见 docs/writing/README.md`);
     // 「写给」放在结论前，正文是若干 <div class="part"><h4>小标题</h4>内容</div>。
-    // 不用 <section>：板块容器本身是 <section>，嵌套会让板块解析提前结束。
+    // 不用 <section>：主题容器本身是 <section>，嵌套会让主题解析提前结束。
     const [, forWhom] = field(/<p class="digest-for"><b>写给：<\/b>(.*?)<\/p>/, "写给");
     const [, body] = field(/<div class="digest-body">([\s\S]*?)<\/div>\s*<p class="feedback">/, "正文");
     const sections = [...body.matchAll(/<div class="part"><h4>(.*?)<\/h4>([\s\S]*?)<\/div>/g)].map(match => [match[1], match[2].trim()]);
-    assert.equal(body.replace(/<div class="part"><h4>.*?<\/h4>[\s\S]*?<\/div>/g, "").trim(), "", `整理帖 ${number} 正文里有小标题之外的内容`);
+    assert.equal(body.replace(/<div class="part"><h4>.*?<\/h4>[\s\S]*?<\/div>/g, "").trim(), "", `指南 ${number} 正文里有小标题之外的内容`);
     const problem = checkSections(type, sections.map(([heading]) => heading));
-    assert(!problem, `整理帖 ${number}（${TEMPLATES[type]?.name ?? type}）：${problem}，见 ${TEMPLATES[type]?.doc ?? "docs/writing/README.md"}`);
-    assert(!html.includes("<section"), `整理帖 ${number} 正文分段用 <div class="part">，不要用 <section>`);
+    assert(!problem, `指南 ${number}（${TEMPLATES[type]?.name ?? type}）：${problem}，见 ${TEMPLATES[type]?.doc ?? "docs/writing/README.md"}`);
+    assert(!html.includes("<section"), `指南 ${number} 正文分段用 <div class="part">，不要用 <section>`);
     const [, feedback] = field(/<p class="feedback"><b>评论反馈汇总：<\/b>(.*?)<\/p>/, "评论反馈");
     const interest = field(/<p class="interest"><b>来源提醒：<\/b>(.*?)<\/p>/, "来源提醒", true)?.[1];
     const [, sourceLabel, sourceLinks] = field(/<div class="source-row"><span class="src-label">(.*?)：?<\/span>(.*?)<\/div>/, "来源");
@@ -85,14 +85,17 @@ export function parseContent(source, ledgerCsv) {
       related, path: postPath(board.key, id), text: plain(html).toLowerCase()};
   }
 
-  for (const [, key, body] of source.matchAll(panelPattern)) {
-    const name = source.match(new RegExp(`data-board="${key}"[^>]*>\\s*<span[^>]*></span><span class="b-name">([^<]+)`))[1];
-    const title = name + (key === "muse" ? " 注册" : ["ucard", "gift", "sim"].includes(key) ? "" : " 注册与订阅");
+  for (const [panel, key, body] of source.matchAll(panelPattern)) {
+    const group = panel.match(/^[^>]* data-group="([^"]+)"/)?.[1];
+    const name = body.match(/<h2 id="panel-\w+-heading">([^（<]+)/)?.[1].trim();
+    assert(group && name && Object.hasOwn(BOARD_PATHS, key), `主题缺少分组、名称或路径 ${key}`);
+    assert(!boards.some(board => board.key === key), `主题重复 ${key}`);
+    const title = name + (key === "muse" ? " 注册" : group === "AI 平台" ? " 注册与订阅" : "");
     const [summary, articles] = body.split('<div class="g-sites">');
-    assert(articles, `缺少整理帖容器 ${key}`);
+    assert(articles, `缺少指南容器 ${key}`);
     const head = summary.match(/<div class="g-head">[\s\S]*?<div class="g-facts">[\s\S]*?<\/div>\s*<\/div>/)?.[0];
-    assert(head, `板块要点结构错误 ${key}`);
-    const board = {key, name, title, path: boardPath(key), head, sub: plain(head.match(/<small>(.*?)<\/small>/)[1]),
+    assert(head, `主题要点结构错误 ${key}`);
+    const board = {key, group, name, title, path: boardPath(key), head, sub: plain(head.match(/<small>(.*?)<\/small>/)[1]),
       facts: head.match(/<div class="g-facts">([\s\S]*?)<\/div>/)[1], rest: summary.split(head)[1].trim(), posts: []};
     boards.push(board);
     for (const [, id, number, attrs, html] of articles.matchAll(postPattern)) {

@@ -1,5 +1,5 @@
 // 外观三态：跟随系统 / 浅色 / 深色。手动选择存 localStorage，
-// 每页 <head> 的内联脚本在首屏绘制前应用，这里只负责切换按钮和浏览器顶栏颜色。
+// 每页 <head> 的内联脚本在首屏绘制前应用。这里处理全站交互和浏览器顶栏颜色。
 (function () {
   "use strict";
   var root = document.documentElement;
@@ -43,10 +43,32 @@
     render();
   }
 
+  var menus = document.querySelectorAll(".top details");
+  function closeOutside(event) {
+    menus.forEach(function (menu) {
+      if (menu.open && !menu.contains(event.target)) menu.open = false;
+    });
+  }
+  document.addEventListener("focusin", closeOutside);
+  document.addEventListener("keydown", function (event) {
+    var menu = document.querySelector(".top details[open]");
+    if (event.key === "Escape" && menu) {
+      menu.open = false;
+      menu.querySelector("summary").focus();
+    }
+  });
   document.addEventListener("click", function (event) {
+    closeOutside(event);
+    var link = event.target.closest(".directory a");
+    if (link) link.closest("details").open = false;
     var button = event.target.closest("[data-theme-set],[data-theme-cycle]");
     if (!button) return;
     choose(button.hasAttribute("data-theme-cycle") ? NEXT[current()] : button.getAttribute("data-theme-set"));
+    var menu = button.closest("details");
+    if (menu) {
+      menu.open = false;
+      menu.querySelector("summary").focus();
+    }
   });
   // 其他标签页改了外观、或系统深浅色变化时同步。
   window.addEventListener("storage", function (event) {
@@ -56,4 +78,19 @@
   });
   if (media && media.addEventListener) media.addEventListener("change", render);
   render();
+
+  // 原生对话框管理焦点、Esc 和关闭后的焦点恢复。内容区由 form 完整包裹。
+  var info = document.getElementById("site-info");
+  var trigger = document.querySelector('[aria-controls="site-info"]');
+  if (info && trigger) {
+    if (typeof info.showModal === "function") {
+      trigger.hidden = false;
+      trigger.addEventListener("click", function () { info.showModal(); });
+      info.addEventListener("click", function (event) {
+        if (event.target === info) info.close();
+      });
+    } else {
+      info.replaceWith(info.querySelector("dl"));
+    }
+  }
 })();

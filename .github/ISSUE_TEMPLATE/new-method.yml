@@ -6,10 +6,10 @@ body:
   - type: dropdown
     id: section
     attributes:
-      label: 哪个板块
+      label: 哪个主题
       options:
         - Claude
-        - GPT
+        - ChatGPT
         - Gemini
         - Grok
         - Muse
