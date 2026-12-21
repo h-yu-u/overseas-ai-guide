@@ -20,6 +20,6 @@
 
 ## AI / Agent 调用
 - Skill：https://github.com/h-yu-u/overseas-ai-guide 的 `skills/useoverseas/` 目录（`SKILL.md` 与零依赖脚本 `scripts/cli.mjs`，需要 Node.js 18+）。安装：`npx skills add h-yu-u/overseas-ai-guide`，或把该目录复制到所用 Agent 的 skills 目录。
-- 本地命令：`node <skill目录>/scripts/cli.mjs filter --ai claude --have apple_id,apple_gift --json` 按已有材料筛选路线；`search "<关键词>" --json` 检索指南；`list --json` 列出平台与材料 ID。脚本从本站读取规则并缓存 1 小时，不需要 API key。
-- 静态数据：搜索索引 https://useoverseas.com/search.json ，筛选规则 https://useoverseas.com/finder.mjs
+- 本地命令：`node <skill目录>/scripts/cli.mjs filter --ai claude --have apple_id,apple_gift --json` 按已有材料筛选路线；`search "<关键词>" --json` 检索指南；`list --json` 列出平台与材料 ID。脚本只从本站下载 JSON 数据并缓存 1 小时，不下载或执行线上代码，不需要 API key。
+- 静态数据：搜索索引 https://useoverseas.com/search.json ，筛选规则 https://useoverseas.com/finder-rules.json
 - 深链：`https://useoverseas.com/?ai=<平台>&have=<材料>#finder`，平台与材料用上面的 ID，多个用英文逗号分隔，例如 https://useoverseas.com/?ai=claude&have=apple_id,apple_gift#finder

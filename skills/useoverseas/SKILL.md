@@ -5,7 +5,7 @@ description: Use when the user asks how to sign up, pay for, or subscribe to ove
 
 # UseOverseas 开通方案筛选
 
-本 Skill 附带一个零依赖的本地脚本 `scripts/cli.mjs`（需要 Node.js 18+）。脚本直接读取 https://useoverseas.com/ 线上的筛选规则（`finder.mjs`、`finder-decision.mjs`）和搜索索引（`search.json`），本地缓存 1 小时，所以结果和官网首页「按已有材料筛选」一致。完全免费，不需要 API key。
+本 Skill 附带一个零依赖的本地脚本 `scripts/cli.mjs`（需要 Node.js 18+）。匹配代码随 Skill 一起安装；脚本只从 https://useoverseas.com/ 下载两份 JSON 数据：筛选规则 `finder-rules.json` 和搜索索引 `search.json`，本地缓存 1 小时，结果和官网首页「按已有材料筛选」一致。脚本不下载、也不执行线上代码。完全免费，不需要 API key。
 
 下文的 `<skill_dir>` 指本 `SKILL.md` 所在目录。
 
@@ -38,6 +38,7 @@ node <skill_dir>/scripts/cli.mjs filter --ai claude --have apple_id --url-only
 - `--ai` 可省略（比较全部平台）、可多选，逗号分隔或重复传入。
 - `--have` 可多选，逗号分隔或重复传入。
 - `--refresh` 强制重新拉取线上规则；`--offline` 只用本地缓存。返回里 `cacheStale: true` 表示线上暂时取不到、用的是旧缓存，回答时可以说明规则可能不是最新。
+- 报错提示规则版本不支持时，说明本 Skill 需要更新：请用户重新运行 `npx skills add h-yu-u/overseas-ai-guide`，或先用官网筛选。不要自行改脚本绕过。
 - 脚本放在 overseas-ai-guide 仓库里运行时会直接读仓库文件，不联网。
 
 ## 自然语言 → 参数

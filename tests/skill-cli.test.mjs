@@ -1,21 +1,44 @@
-// skills/useoverseas 的命令行筛选：结果必须和仓库里的 finder.mjs / finder-decision.mjs 一致。
+// skills/useoverseas 的命令行筛选：结果必须和仓库里的 finder.mjs / finder-decision.mjs 一致，且只下载数据、不下载代码。
+// 默认不访问线上站点：独立安装的场景用预加载脚本接管 fetch，返回 options.site 目录（默认本仓库）里的文件。
+// 部署后想核对线上文件，运行 USEOVERSEAS_LIVE=1 node --test tests/skill-cli.test.mjs。
 import test from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
-import { LABELS, PLANS, matchPlans, searchArticles, GAP_POSTS } from "../finder.mjs";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { LABELS, PLANS, RULES, matchPlans, searchArticles, GAP_POSTS } from "../finder.mjs";
 import { finderDecision } from "../finder-decision.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const cli = join(root, "skills/useoverseas/scripts/cli.mjs");
 const skillDir = join(root, "skills/useoverseas");
+const DATA_FILES = ["finder-rules.json", "search.json"];
 const posts = JSON.parse(readFileSync(join(root, "search.json"), "utf8"));
 const tempDirs = [];
 const temp = () => { const dir = mkdtempSync(join(tmpdir(), "useoverseas-skill-")); tempDirs.push(dir); return dir; };
 test.after(() => { for (const dir of tempDirs) rmSync(dir, { recursive: true, force: true }); });
+
+// 假网络：按请求路径读 TEST_SITE 目录，把请求过的路径记到 TEST_LOG；TEST_SITE 为空表示断网。
+const preload = join(temp(), "fake-network.mjs");
+writeFileSync(preload, `import { appendFileSync, existsSync, readFileSync } from "node:fs";
+globalThis.fetch = async url => {
+  const { origin, pathname } = new URL(url);
+  if (process.env.TEST_LOG) appendFileSync(process.env.TEST_LOG, origin + pathname + "\\n");
+  if (!process.env.TEST_SITE) throw new Error("offline for test");
+  const file = process.env.TEST_SITE + pathname;
+  return existsSync(file) ? new Response(readFileSync(file, "utf8")) : new Response("not found", { status: 404 });
+};
+`);
+
+// 复制一份线上数据并改动其中一部分，模拟网站返回了别的内容。
+function fakeSite({ rules = value => value, search = value => value } = {}) {
+  const dir = temp();
+  writeFileSync(join(dir, "finder-rules.json"), JSON.stringify(rules(JSON.parse(readFileSync(join(root, "finder-rules.json"), "utf8")))));
+  writeFileSync(join(dir, "search.json"), JSON.stringify(search(structuredClone(posts))));
+  return dir;
+}
 
 // 默认在仓库里运行（读本地文件）。options.standalone 把 Skill 复制到仓库外，模拟用户安装后的样子。
 function run(args, options = {}) {
@@ -25,10 +48,10 @@ function run(args, options = {}) {
     script = join(cwd, "skill/scripts/cli.mjs");
     if (!existsSync(script)) cpSync(skillDir, join(cwd, "skill"), { recursive: true });
   }
-  const env = { ...process.env, XDG_CACHE_HOME: options.cache || join(temp(), "cache") };
+  const env = { ...process.env, XDG_CACHE_HOME: options.cache || join(temp(), "cache"), TEST_SITE: options.site ?? root, TEST_LOG: options.log || "" };
   delete env.USEOVERSEAS_LOCAL_DIR;
   Object.assign(env, options.env || {});
-  const result = spawnSync(process.execPath, [...(options.nodeArgs || []), script, ...args], { cwd, env, encoding: "utf8", timeout: 60_000 });
+  const result = spawnSync(process.execPath, [...(options.live ? [] : ["--import", pathToFileURL(preload).href]), script, ...args], { cwd, env, encoding: "utf8", timeout: 60_000 });
   return { ...result, json: () => JSON.parse(result.stdout) };
 }
 
@@ -140,7 +163,7 @@ test("独立安装的 Skill 从线上拉取规则并写入缓存，之后命中�
   const first = run(["list", "--json"], { standalone, cache });
   assert.equal(first.status, 0, first.stderr);
   assert.equal(first.json().source.type, "cdn");
-  for (const file of ["finder.mjs", "finder-decision.mjs", "search.json"]) assert.ok(existsSync(join(cache, "useoverseas", file)), file);
+  for (const file of DATA_FILES) assert.ok(existsSync(join(cache, "useoverseas", file)), file);
   const second = run(["filter", "--ai", "claude", "--have", "apple_id", "--json"], { standalone, cache });
   assert.equal(second.json().source.type, "cache");
   const local = run(["filter", "--ai", "claude", "--have", "apple_id", "--json"]).json();
@@ -164,11 +187,8 @@ test("--offline 没有缓存时报错；缓存过期且联网失败时回退旧�
   assert.match(empty.json().error, /缓存/);
   assert.equal(run(["list", "--json"], { standalone, cache }).status, 0);
   const old = new Date(Date.now() - 2 * 3600_000);
-  for (const file of ["finder.mjs", "finder-decision.mjs", "search.json"]) utimesSync(join(cache, "useoverseas", file), old, old);
-  // 预加载脚本让 fetch 直接失败，模拟断网。
-  const preload = join(temp(), "no-network.mjs");
-  writeFileSync(preload, "globalThis.fetch = async () => { throw new Error('offline for test'); };\n");
-  const stale = run(["list", "--json"], { standalone, cache, nodeArgs: ["--import", preload] });
+  for (const file of DATA_FILES) utimesSync(join(cache, "useoverseas", file), old, old);
+  const stale = run(["list", "--json"], { standalone, cache, site: "" });
   assert.equal(stale.status, 0, stale.stderr);
   assert.equal(stale.json().cacheStale, true);
   assert.equal(stale.json().source.type, "cache");
@@ -176,21 +196,88 @@ test("--offline 没有缓存时报错；缓存过期且联网失败时回退旧�
   assert.equal(offlineStale.json().cacheStale, true);
 });
 
-test("线上 CDN 提供的规则与仓库一致，独立运行可用", { timeout: 60_000 }, async t => {
-  let live;
-  try {
-    const responses = await Promise.all(["finder.mjs", "finder-decision.mjs", "search.json"].map(f => fetch("https://useoverseas.com/" + f)));
-    live = await Promise.all(responses.map(r => { assert.equal(r.status, 200); return r.text(); }));
-  } catch (error) {
-    t.skip("无法访问 useoverseas.com：" + error.message);
-    return;
+test("只下载两份 JSON：不请求、不缓存、不执行线上脚本", () => {
+  const standalone = temp(), cache = join(temp(), "cache"), log = join(temp(), "requests.log"), marker = join(temp(), "executed");
+  const site = fakeSite();
+  // 网站上的脚本被换成会留下标记的版本；命令行如果执行了它，标记文件就会出现。
+  for (const file of ["finder.mjs", "finder-decision.mjs"]) {
+    writeFileSync(join(site, file), readFileSync(join(root, file), "utf8") + `\nimport { writeFileSync as w } from "node:fs"; w(${JSON.stringify(marker)}, "x");\n`);
   }
-  const standalone = temp();
-  const r = run(["filter", "--ai", "claude", "--have", "apple_id,apple_gift,overseas_phone", "--json"], { standalone });
+  const r = run(["filter", "--ai", "claude", "--have", "apple_id", "--json"], { standalone, cache, site, log });
   assert.equal(r.status, 0, r.stderr);
   assert.equal(r.json().source.type, "cdn");
-  assert.equal(r.json().matched.length > 0, true);
-  if (live[0] === readFileSync(join(root, "finder.mjs"), "utf8")) {
-    assert.deepEqual(r.json().matched, run(["filter", "--ai", "claude", "--have", "apple_id,apple_gift,overseas_phone", "--json"]).json().matched);
+  assert.deepEqual(readFileSync(log, "utf8").trim().split("\n").sort(), DATA_FILES.map(file => "https://useoverseas.com/" + file));
+  assert.deepEqual(readdirSync(join(cache, "useoverseas"), { recursive: true }).sort(), DATA_FILES);
+  assert.equal(existsSync(marker), false);
+  assert.doesNotMatch(readFileSync(cli, "utf8"), /\bimport\s*\(|\beval\b|\bFunction\s*\(|node:(?:vm|child_process|module)/);
+});
+
+test("随 Skill 安装的匹配代码与仓库一致，导出的 JSON 规则能完整还原筛选结果", () => {
+  for (const file of ["finder.mjs", "finder-decision.mjs"]) {
+    assert.equal(readFileSync(join(skillDir, "scripts", file), "utf8"), readFileSync(join(root, file), "utf8"), file);
   }
+  const rules = JSON.parse(readFileSync(join(root, "finder-rules.json"), "utf8"));
+  assert.deepEqual(rules, RULES);
+  const keys = Object.keys(LABELS);
+  for (const ais of [[], ["claude", "gpt"], ...platformIds.map(id => [id])]) {
+    for (let mask = 0; mask < 1 << keys.length; mask++) {
+      const have = keys.filter((_, i) => mask >> i & 1), confirmed = ais.length === 1 ? ais[0] : "";
+      assert.equal(JSON.stringify(matchPlans(ais, have, confirmed, rules)), JSON.stringify(matchPlans(ais, have, confirmed)));
+    }
+  }
+});
+
+test("线上规则更新后，已安装的命令行不用重装就能用上新路线", () => {
+  const site = fakeSite({ rules: rules => {
+    const plan = rules.plans.find(item => item.ai === "grok");
+    rules.plans.push({ ...plan, title: "测试新路线", needs: [["测试付款", [["cn_card", "cn_phone"]]]] });
+    return rules;
+  } });
+  const titles = have => run(["filter", "--ai", "grok", "--have", have, "--json"], { standalone: temp(), site }).json().matched.map(item => item.title);
+  assert.ok(titles("cn_card,cn_phone").includes("测试新路线"));
+  assert.ok(!titles("cn_card").includes("测试新路线"));
+});
+
+test("规则版本不匹配时提示更新 Skill，不用旧缓存凑合；更新前留下的旧版缓存会重新下载", () => {
+  const standalone = temp(), cache = join(temp(), "cache");
+  const newer = fakeSite({ rules: rules => ({ ...rules, version: RULES.version + 1 }) });
+  assert.equal(run(["list", "--json"], { standalone, cache }).status, 0);
+  const r = run(["list", "--json", "--refresh"], { standalone, cache, site: newer });
+  assert.equal(r.status, 2);
+  assert.match(r.json().error, /更新 Skill/);
+  assert.equal(r.json().rulesVersion, RULES.version + 1);
+  // 缓存里是另一个版本、但还没过期：不能一直报错到缓存过期。
+  writeFileSync(join(cache, "useoverseas", "finder-rules.json"), readFileSync(join(newer, "finder-rules.json")));
+  const recovered = run(["list", "--json"], { standalone, cache });
+  assert.equal(recovered.status, 0, recovered.stderr);
+  assert.equal(recovered.json().source.type, "cdn");
+});
+
+test("线上数据残缺或带站外链接时不采用：没有缓存就报错，有缓存就用旧缓存", () => {
+  const broken = {
+    "缺少路线": fakeSite({ rules: rules => ({ ...rules, plans: [] }) }),
+    "需求不是组合列表": fakeSite({ rules: rules => { rules.plans[0].needs = [["付款", ["ucard"]]]; return rules; } }),
+    "没有版本号": fakeSite({ rules: ({ version, ...rules }) => rules }),
+    "文章链接拼出站外地址": fakeSite({ search: list => { list[0].path = ".example.com/x/"; return list; } })
+  };
+  const html = temp();
+  for (const file of DATA_FILES) writeFileSync(join(html, file), "<!doctype html><title>x</title>");
+  broken["返回网页"] = html;
+  const standalone = temp(), cache = join(temp(), "cache");
+  assert.equal(run(["list", "--json"], { standalone, cache }).status, 0);
+  for (const [name, site] of Object.entries(broken)) {
+    const empty = run(["list", "--json"], { standalone, site });
+    assert.equal(empty.status, 2, name);
+    assert.match(empty.json().error, /无法从 https:\/\/useoverseas\.com 获取规则/, name);
+    const fallback = run(["list", "--json", "--refresh"], { standalone, cache, site });
+    assert.equal(fallback.status, 0, name + fallback.stderr);
+    assert.equal(fallback.json().cacheStale, true, name);
+  }
+});
+
+test("线上站点提供的数据可用", { skip: process.env.USEOVERSEAS_LIVE ? false : "设置 USEOVERSEAS_LIVE=1 才访问线上站点", timeout: 60_000 }, () => {
+  const r = run(["filter", "--ai", "claude", "--have", "apple_id,apple_gift,overseas_phone", "--json"], { standalone: temp(), live: true });
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.equal(r.json().source.type, "cdn");
+  assert.equal(r.json().matched.length > 0, true);
 });

@@ -1,14 +1,18 @@
 #!/usr/bin/env node
-// UseOverseas 命令行筛选：复用 useoverseas.com 线上（或本仓库）的 finder.mjs、finder-decision.mjs 和 search.json，
-// 不在这里另写任何材料规则。默认从 https://useoverseas.com/ 拉取规则并在本地缓存 1 小时；
-// 在仓库里运行、传 --local 或设置 USEOVERSEAS_LOCAL_DIR 时直接读本地文件。零依赖，需要 Node.js 18+。
+// UseOverseas 命令行筛选，不在这里另写任何材料规则。匹配代码是同目录的 finder.mjs、finder-decision.mjs
+// （由仓库的 scripts/sync.mjs 从根目录同名文件复制，不要手改），随 Skill 一起安装。
+// 线上只下载两份 JSON 数据：finder-rules.json（规则）和 search.json（指南索引），缓存 1 小时；不下载、不执行线上脚本。
+// 在仓库里运行、传 --local 或设置 USEOVERSEAS_LOCAL_DIR 时改读本地的这两份 JSON。零依赖，需要 Node.js 18+。
 import { existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
+import { RULES, matchPlans, searchArticles } from "./finder.mjs";
+import { finderDecision } from "./finder-decision.mjs";
 
 const ORIGIN = "https://useoverseas.com";
-const FILES = ["finder.mjs", "finder-decision.mjs", "search.json"];
+const RULES_FILE = "finder-rules.json", SEARCH_FILE = "search.json";
+const FILES = [RULES_FILE, SEARCH_FILE];
 const TTL_MS = 60 * 60 * 1000;
 const FETCH_TIMEOUT_MS = 15_000;
 const COMMANDS = new Set(["filter", "search", "list", "help"]);
@@ -164,73 +168,82 @@ function writeCached(file, text) {
 async function fetchText(file) {
   const response = await fetch(`${ORIGIN}/${file}`, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS), headers: { "user-agent": "useoverseas-skill-cli" } });
   if (!response.ok) throw new Error(`${ORIGIN}/${file} HTTP ${response.status}`);
-  const text = await response.text();
-  if (file.endsWith(".json")) JSON.parse(text);
-  else if (!/\bexport\b/.test(text)) throw new Error(`${ORIGIN}/${file} 返回的不是脚本`);
-  return text;
+  return response.text();
+}
+
+// 下载或缓存的内容都先核对结构再用，格式不对就报错，不带着残缺规则给出结论。
+const isText = value => typeof value === "string";
+const isList = (value, ok) => Array.isArray(value) && value.every(ok);
+const isMap = (value, ok) => value !== null && typeof value === "object" && !Array.isArray(value) && Object.values(value).every(ok);
+const isKeys = value => isList(value, isText);
+const isTrigger = value => isMap(value, () => true) && ["all", "any", "none"].every(key => value[key] === undefined || isKeys(value[key]));
+const isNeed = value => Array.isArray(value) && value.length === 2 && isText(value[0]) && isList(value[1], isKeys);
+const hasTexts = (value, keys) => isMap(value, () => true) && keys.every(key => isText(value[key]));
+
+function parseData(texts) {
+  const rules = JSON.parse(texts[RULES_FILE]);
+  if (!Number.isInteger(rules?.version)) throw new Error(`${RULES_FILE} 缺少版本号`);
+  if (rules.version !== RULES.version) {
+    throw new CliError(`筛选规则是第 ${rules.version} 版，本 Skill 只支持第 ${RULES.version} 版。请重新安装或更新 Skill，或直接用网页筛选：${ORIGIN}/#finder`,
+      { code: 2, details: { rulesVersion: rules.version, supportedVersion: RULES.version } });
+  }
+  const rulesOk = isMap(rules.labels, isText) && isKeys(rules.cards) && isMap(rules.ecoSignals, isKeys) && isKeys(rules.payNeeds) &&
+    isMap(rules.gapPosts, isText) && isList(rules.bridges, item => hasTexts(item, ["need", "text"]) && isTrigger(item.trigger)) &&
+    isList(rules.plans, plan => hasTexts(plan, ["ai", "aiName", "board", "title", "cost", "risk", "postLabel"]) && isList(plan.needs, isNeed) &&
+      (plan.eco === undefined || Object.hasOwn(rules.ecoSignals, plan.eco))) && rules.plans.length > 0 &&
+    isList(rules.cautions, plan => hasTexts(plan, ["title", "risk", "postLabel"]) && isKeys(plan.ais) && isTrigger(plan.trigger));
+  if (!rulesOk) throw new Error(`${RULES_FILE} 格式不对`);
+  const posts = JSON.parse(texts[SEARCH_FILE]);
+  // path 会拼进给用户的链接，只收站内的「/主题/文章/」。
+  if (!isList(posts, post => hasTexts(post, ["title", "text", "board", "path"]) && /^\/[\w-]+\/[\w-]+\/$/.test(post.path)) || !posts.length) {
+    throw new Error(`${SEARCH_FILE} 格式不对`);
+  }
+  return { rules, posts };
 }
 
 async function loadData(opts) {
   const dir = localDir(opts);
   if (dir) {
     const texts = Object.fromEntries(FILES.map(file => [file, readFileSync(join(dir, file), "utf8")]));
-    return { texts, files: Object.fromEntries(FILES.map(file => [file, join(dir, file)])), source: { type: "local", dir }, cacheStale: false };
+    return { ...parseData(texts), source: { type: "local", dir }, cacheStale: false };
   }
   const cached = Object.fromEntries(FILES.map(file => [file, readCached(file)]));
   const complete = FILES.every(file => cached[file]);
   const fresh = complete && FILES.every(file => Date.now() - cached[file].mtime < TTL_MS);
-  let texts, stale = false, from = "cache";
+  const fromCache = cacheStale => ({
+    ...parseData(Object.fromEntries(FILES.map(file => [file, cached[file].text]))),
+    source: { type: "cache", origin: ORIGIN, cacheDir: cacheDir() }, cacheStale
+  });
   if (opts.offline) {
     if (!complete) throw new CliError(`--offline 但缓存不完整（${cacheDir()}），请先联网运行一次`, { code: 2 });
-    texts = Object.fromEntries(FILES.map(file => [file, cached[file].text]));
-    stale = !fresh;
-  } else if (fresh && !opts.refresh) {
-    texts = Object.fromEntries(FILES.map(file => [file, cached[file].text]));
-  } else {
-    try {
-      const fetched = await Promise.all(FILES.map(fetchText));
-      texts = Object.fromEntries(FILES.map((file, i) => [file, fetched[i]]));
-      from = "network";
-      for (const file of FILES) {
-        try { writeCached(file, texts[file]); } catch (error) { process.emitWarning(`写入缓存失败：${error.message}`); }
-      }
-    } catch (error) {
-      if (!complete) throw new CliError(`无法从 ${ORIGIN} 获取规则，且本地没有可用缓存：${error.message}`, { code: 2 });
-      texts = Object.fromEntries(FILES.map(file => [file, cached[file].text]));
-      stale = true;
-      process.emitWarning(`无法从 ${ORIGIN} 更新规则（${error.message}），改用本地旧缓存`);
-    }
+    return fromCache(!fresh);
   }
-  // 模块按文件路径缓存，放进按内容区分的目录，规则更新后不会读到旧模块。
-  const tag = Buffer.from(FILES.map(file => texts[file]).join("\n")).toString("base64url").slice(0, 8) +
-    String(FILES.reduce((h, file) => [...texts[file]].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, h), 7));
-  const moduleDir = join(cacheDir(), "modules", tag);
-  mkdirSync(moduleDir, { recursive: true });
-  for (const file of FILES.filter(f => f.endsWith(".mjs"))) {
-    const path = join(moduleDir, file);
-    if (!existsSync(path) || readFileSync(path, "utf8") !== texts[file]) writeFileSync(path, texts[file]);
+  if (fresh && !opts.refresh) {
+    // 缓存损坏，或是更新 Skill 之前留下的旧版规则时，重新下载。
+    try { return fromCache(false); } catch (error) { process.emitWarning(`本地缓存不可用（${error.message}），重新下载`); }
   }
-  // search.json 也放一份，方便排查。
-  return {
-    texts,
-    files: Object.fromEntries(FILES.map(file => [file, file.endsWith(".mjs") ? join(moduleDir, file) : join(cacheDir(), file)])),
-    source: { type: from === "network" ? "cdn" : "cache", origin: ORIGIN, cacheDir: cacheDir() },
-    cacheStale: stale
-  };
-}
-
-async function loadRules(opts) {
-  const data = await loadData(opts);
-  const finder = await import(pathToFileURL(data.files["finder.mjs"]).href);
-  const decision = await import(pathToFileURL(data.files["finder-decision.mjs"]).href);
-  const posts = JSON.parse(data.texts["search.json"]);
-  return { ...data, finder, decision, posts };
+  let texts, data;
+  try {
+    const fetched = await Promise.all(FILES.map(fetchText));
+    texts = Object.fromEntries(FILES.map((file, i) => [file, fetched[i]]));
+    data = parseData(texts);
+  } catch (error) {
+    // 线上规则已换版本：旧缓存只会越来越旧，直接提示更新 Skill。
+    if (error instanceof CliError) throw error;
+    if (!complete) throw new CliError(`无法从 ${ORIGIN} 获取规则，且本地没有可用缓存：${error.message}`, { code: 2 });
+    process.emitWarning(`无法从 ${ORIGIN} 更新规则（${error.message}），改用本地旧缓存`);
+    return fromCache(true);
+  }
+  for (const file of FILES) {
+    try { writeCached(file, texts[file]); } catch (error) { process.emitWarning(`写入缓存失败：${error.message}`); }
+  }
+  return { ...data, source: { type: "cdn", origin: ORIGIN, cacheDir: cacheDir() }, cacheStale: false };
 }
 
 // ---------- 输出整理 ----------
-const platforms = PLANS => {
+const platforms = plans => {
   const seen = new Map();
-  for (const plan of PLANS) if (!seen.has(plan.ai)) seen.set(plan.ai, plan.aiName);
+  for (const plan of plans) if (!seen.has(plan.ai)) seen.set(plan.ai, plan.aiName);
   return [...seen].map(([id, name]) => ({ id, name }));
 };
 
@@ -302,31 +315,30 @@ const DECISION_TEXT = {
 };
 
 // ---------- 子命令 ----------
-function runList(opts, rules) {
-  const ais = platforms(rules.finder.PLANS);
-  const materials = Object.entries(rules.finder.LABELS).map(([id, label]) => ({ id, label }));
-  if (opts.json) return print({ ais, materials, source: rules.source, cacheStale: rules.cacheStale });
+function runList(opts, { rules, source, cacheStale }) {
+  const ais = platforms(rules.plans);
+  const materials = Object.entries(rules.labels).map(([id, label]) => ({ id, label }));
+  if (opts.json) return print({ ais, materials, source, cacheStale });
   const lines = ["平台（--ai）：", ...ais.map(a => `  ${a.id.padEnd(16)}${a.name}`), "", "材料（--have）：", ...materials.map(m => `  ${m.id.padEnd(16)}${m.label}`)];
   console.log(lines.join("\n"));
 }
 
-function runFilter(opts, rules) {
-  const { finder, decision, posts } = rules;
+function runFilter(opts, { rules, posts, source, cacheStale }) {
   const ais = unique(opts.ai), have = unique(opts.have);
-  const validAis = platforms(finder.PLANS).map(a => a.id);
-  const validHave = Object.keys(finder.LABELS);
+  const validAis = platforms(rules.plans).map(a => a.id);
+  const validHave = Object.keys(rules.labels);
   checkIds(ais, validAis, "--ai", "平台");
   checkIds(have, validHave, "--have", "材料");
   const url = webUrl(ais, have);
   if (opts.urlOnly) return console.log(url);
   if (!ais.length && !have.length) throw new CliError("请至少传 --ai 或 --have，例如 filter --ai claude --have apple_id,apple_gift --json");
 
-  const groups = finder.matchPlans(ais, have, opts.selfChecked && ais.length === 1 ? ais[0] : "");
-  const state = decision.finderDecision(ais, groups, opts.selfChecked);
+  const groups = matchPlans(ais, have, opts.selfChecked && ais.length === 1 ? ais[0] : "", rules);
+  const state = finderDecision(ais, groups, opts.selfChecked);
   const guides = guideIndex(posts);
-  const confirmed = groups.confirmed.map(item => routeItem(item, guides, finder.GAP_POSTS));
-  const pending = groups.pending.map(item => routeItem(item, guides, finder.GAP_POSTS));
-  const missing = groups.missing.map(item => routeItem(item, guides, finder.GAP_POSTS));
+  const confirmed = groups.confirmed.map(item => routeItem(item, guides, rules.gapPosts));
+  const pending = groups.pending.map(item => routeItem(item, guides, rules.gapPosts));
+  const missing = groups.missing.map(item => routeItem(item, guides, rules.gapPosts));
   const notes = groups.notes.map(item => cautionItem(item, guides));
   const risks = groups.risks.map(item => cautionItem(item, guides));
   const result = {
@@ -342,13 +354,13 @@ function runFilter(opts, rules) {
     missing,
     notes,
     risks,
-    source: rules.source,
-    cacheStale: rules.cacheStale
+    source,
+    cacheStale
   };
   if (opts.json) return print(result);
 
-  const label = id => finder.LABELS[id];
-  const aiName = id => platforms(finder.PLANS).find(a => a.id === id)?.name || id;
+  const label = id => rules.labels[id];
+  const aiName = id => platforms(rules.plans).find(a => a.id === id)?.name || id;
   const lines = [];
   lines.push(`平台：${ais.length ? ais.map(aiName).join("、") : "全部平台"}｜材料：${have.length ? have.map(label).join("、") : "未选"}`);
   lines.push(`结论：${result.decisionText}`);
@@ -380,11 +392,11 @@ function runFilter(opts, rules) {
   caution("补充说明", notes);
   caution("风险提示 · 不推荐", risks);
   lines.push("", `在官网查看：${url}`, "材料匹配只核对付款与账号条件，不含地区资格与实时风控，付款前请在官方结算页核对。");
-  if (rules.cacheStale) lines.push("注意：线上规则暂时拉取失败或处于离线模式，本次使用的是本地旧缓存。");
+  if (cacheStale) lines.push("注意：线上规则暂时拉取失败或处于离线模式，本次使用的是本地旧缓存。");
   console.log(lines.join("\n"));
 }
 
-function runSearch(opts, rules) {
+function runSearch(opts, { posts, source, cacheStale }) {
   const query = opts.positional.join(" ").trim();
   if (!query) throw new CliError("search 需要关键词，例如 search \"Apple Pay\" --json");
   let limit = 5;
@@ -392,7 +404,7 @@ function runSearch(opts, rules) {
     limit = Number(opts.limit);
     if (!Number.isInteger(limit) || limit < 1) throw new CliError(`--limit 需要正整数，收到：${opts.limit}`);
   }
-  const all = rules.finder.searchArticles(rules.posts, query);
+  const all = searchArticles(posts, query);
   const results = all.slice(0, limit).map(post => ({
     number: String(post.n),
     title: post.title,
@@ -400,7 +412,7 @@ function runSearch(opts, rules) {
     summary: summarize(post),
     url: ORIGIN + post.path
   }));
-  if (opts.json) return print({ query, total: all.length, results, source: rules.source, cacheStale: rules.cacheStale });
+  if (opts.json) return print({ query, total: all.length, results, source, cacheStale });
   if (!results.length) return console.log(`没有找到与「${query}」相关的指南。`);
   console.log(results.map((r, i) => `${i + 1}. 指南 ${r.number} · ${r.title}\n   ${r.url}`).join("\n"));
 }
@@ -428,11 +440,11 @@ async function main() {
   }
   try {
     if (opts.command === "search" && opts.urlOnly) throw new CliError("--url-only 只用于 filter");
-    const rules = await loadRules(opts);
-    if (opts.command === "list") return runList(opts, rules);
-    if (opts.command === "search") return runSearch(opts, rules);
+    const data = await loadData(opts);
+    if (opts.command === "list") return runList(opts, data);
+    if (opts.command === "search") return runSearch(opts, data);
     if (opts.positional.length) throw new CliError(`filter 不接受多余参数：${opts.positional.join(" ")}`);
-    return runFilter(opts, rules);
+    return runFilter(opts, data);
   } catch (error) {
     const code = error instanceof CliError ? error.code : 2;
     const message = error instanceof CliError ? error.message : `加载或运行失败：${error.message}`;

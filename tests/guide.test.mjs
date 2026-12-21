@@ -113,11 +113,8 @@ test("清空地址参数保留路径、其他参数与锚点，分享不写入�
 
 test("每个材料都有匹配用途，所有筛选目标都属于对应主题", () => {
   const values = [...home.matchAll(/name="have" value="([^"]+)"/g)].map(m => m[1]);
-  // 需求的满足条件可以是键数组，也可以是按组合判断的函数；函数用到的键 = 全选时它返回的键。
-  const allKeys = Object.keys(LABELS);
-  const needKeys = keys => typeof keys === "function" ? keys(new Set(allKeys)) : keys;
   const triggerKeys = trigger => [...(trigger.all || []), ...(trigger.any || []), ...(trigger.none || [])];
-  const used = [...PLANS.flatMap(p => p.needs.flatMap(([, keys]) => needKeys(keys))),
+  const used = [...PLANS.flatMap(p => p.needs.flatMap(([, keys]) => keys.flat())),
     ...CAUTIONS.flatMap(p => triggerKeys(p.trigger))];
   assert.deepEqual(new Set(values), new Set(used));
   assert.deepEqual(new Set(values), new Set(Object.keys(LABELS)));
@@ -216,8 +213,7 @@ test("材料筛选按类别分行，选项不重不漏，没勾选时不占结�
   assert.deepEqual(values.filter(m => m[1] === "ai").map(m => m[2]).sort(), [...new Set(PLANS.map(plan => plan.ai))].sort());
   // 路线、风险提示用到的材料都要能勾到；页面上的材料也都要有名称。
   const have = new Set(values.filter(m => m[1] === "have").map(m => m[2]));
-  const keysOf = keys => typeof keys === "function" ? keys(new Set(Object.keys(LABELS))) : keys;
-  for (const key of PLANS.flatMap(plan => plan.needs.flatMap(([, keys]) => keysOf(keys)))) assert(have.has(key), `筛选里没有材料 ${key}`);
+  for (const key of PLANS.flatMap(plan => plan.needs.flatMap(([, keys]) => keys.flat()))) assert(have.has(key), `筛选里没有材料 ${key}`);
   for (const key of have) assert(LABELS[key], `材料 ${key} 没有名称`);
   // 除平台外，每一类都有手机上用的展开按钮，且指向自己的选项。
   const rows = finder.split('<div class="material-row ').slice(1);
