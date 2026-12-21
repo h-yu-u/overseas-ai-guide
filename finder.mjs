@@ -78,7 +78,7 @@ const ECO_SIGNALS = { apple: ["apple_id", "apple_pay", "apple_gift"], google: ["
 // 国内卡仍不算 App Store 的直接付款来源，Apple Pay 绑国内卡可以先在 Apple Store App 买礼品卡再兑换。
 const BRIDGES = {
   [APPLE_FUND]: s => s.has("apple_pay") && s.has("cn_card") && !s.has("apple_gift")
-    ? "可补齐：用 Apple Pay（国内卡）先在 Apple Store App 买同区礼品卡，再兑换到 Apple ID（指南 49）" : ""
+    ? "可补齐：用 Apple Pay（国内卡）先在 Apple Store App 买同区礼品卡，再兑换到 Apple ID（指南 59）" : ""
 };
 // 生成脚本据此导出「可补齐」里引用的文章链接。
 export const BRIDGE_TEXTS = [BRIDGES[APPLE_FUND](new Set(["apple_pay", "cn_card"]))];
@@ -162,10 +162,10 @@ export const CAUTIONS = [
  risk:"可先试 Google 账号登录，有机会免手机号验证（指南 02）；长期使用请准备自己持有的海外号，别用接码平台一次性号绑长期账号"},
 
 // ---------- Apple Pay 与卡的组合 ----------
-{kind:"risk",ais:AI4,aiName:"Apple Pay",board:"gift",post:"gift-card-out-of-stock-pockyt-seagm",postLabel:"指南 49 / 38",title:"Apple Pay 绑国内卡：纯银联不行，多币种 Visa / Mastercard 也看发卡行",trigger:{all:["apple_pay","cn_card"],none:OVERSEAS_CARDS},
+{kind:"risk",ais:AI4,aiName:"Apple Pay",board:"gift",post:"apple-store-app-us-gift-card-china-card",postLabel:"指南 59 / 49 / 38",title:"Apple Pay 绑国内卡：纯银联不行，多币种 Visa / Mastercard 也看发卡行",trigger:{all:["apple_pay","cn_card"],none:OVERSEAS_CARDS},
  why:"Apple Pay 扣的是绑定的国内卡",
  cost:"—",
- risk:"纯银联卡过不了海外结账；国内多币种 Visa 用 Apple Pay 在 Apple Store App 买美区 Email 礼品卡有社区成功记录（指南 49），但官网订阅仍走 Stripe 风控；被拒先问发卡行，别连续重试。更稳的是先买海外 Apple Store 礼品卡再内购"},
+ risk:"纯银联卡过不了海外结账；国内多币种 Visa 用 Apple Pay 在 Apple Store App 买美区 Email 礼品卡有社区成功记录（指南 59），但官网订阅仍走 Stripe 风控；被拒先问发卡行，别连续重试。更稳的是先买海外 Apple Store 礼品卡再内购"},
 {kind:"risk",ais:AI4,aiName:"U卡 · Apple Pay",board:"ucard",post:"bybit-card-china-registration-subscription",postLabel:"指南 27 / 28 / 34",title:"Apple Pay 绑 U 卡：多数大陆可开的 U 卡暂不支持 Apple Pay",trigger:{all:["apple_pay","ucard"]},
  why:"U 卡能否加入 Apple Pay 取决于发卡区和卡组织",
  cost:"—",

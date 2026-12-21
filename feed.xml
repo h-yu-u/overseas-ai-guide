@@ -21,7 +21,7 @@
 <guid isPermaLink="false">https://useoverseas.com/muse/muse-grok-bot-cloud-mac-signup/#2026-12-21</guid>
 <pubDate>Sun, 20 Dec 2026 16:00:00 GMT</pubDate>
 <category>Muse 注册</category>
-<description>让 Grok Bot 用自己的云端 Mac 在谷歌搜 muse.ai 进官网，邮箱用安全卡片输入，再把邮件验证码交给它，就能完成注册。截至 2026-12-21 验证可行，前提是订阅里含 Grok Bot。</description>
+<description>让 Grok Bot 用自己的云端 Mac 在谷歌搜 muse.ai 进官网，邮箱用安全卡片输入，再把邮件验证码交给它，就能完成注册。截至 2026-12-21 有验证反馈称可行（暂无截图），前提是订阅里含 Grok Bot。</description>
 </item>
 <item>
 <title>Muse 卡等候名单：用 ip-info 网页代理选香港节点注册</title>
@@ -29,7 +29,7 @@
 <guid isPermaLink="false">https://useoverseas.com/muse/muse-ip-info-web-proxy-signup/#2026-12-21</guid>
 <pubDate>Sun, 20 Dec 2026 16:00:00 GMT</pubDate>
 <category>Muse 注册</category>
-<description>用 ip-info.com 免费网页代理选香港节点打开 muse.ai，用新 Gmail 注册；报错就点代理页面里的返回箭头重新加载，卡住换日本节点。截至 2026-12-21 验证可行，随时可能失效。</description>
+<description>用 ip-info.com 免费网页代理选香港节点打开 muse.ai，用新 Gmail 注册；报错就点代理页面里的返回箭头重新加载，卡住换日本节点。截至 2026-12-21 有验证反馈称可行，随时可能失效。</description>
 </item>
 <item>
 <title>Antigravity 403 停用：第三方工具借用登录凭据会触发，申诉只有一次机会</title>
@@ -72,20 +72,20 @@
 <description>港台 2026-12-10 开放后，可以直接在 App Store、Google Play 或 muse.ai 注册，不需要邀请码资格。报错先分三类：地区不符、邀请码窗口问题、订阅未开放，处理方式完全不同。</description>
 </item>
 <item>
-<title>Gemini 低价会员成批被收回：学生、运营商、赠送渠道都在掉档</title>
-<link>https://useoverseas.com/gemini/gemini-cheap-membership-crackdown/</link>
-<guid isPermaLink="false">https://useoverseas.com/gemini/gemini-cheap-membership-crackdown/#2026-12-21</guid>
-<pubDate>Sun, 20 Dec 2026 16:00:00 GMT</pubDate>
-<category>Gemini 注册与订阅</category>
-<description>2026-10 月下旬起，经印度运营商、学生优惠、0 元 12 个月活动、Pixel/小米赠送和低价漏洞开的 Pro/Ultra 持续被成批取消或强制退款，11 月 24–28 日和 12 月初清退仍未停。明显低于官价的成品号和代充，默认按「随时清退」来看待。</description>
-</item>
-<item>
 <title>礼品卡渠道与区服全表：美、港、日区税费与退款，Pockyt 缺货怎么办</title>
 <link>https://useoverseas.com/gift-card/gift-card-channels-pockyt-regions-tax-refund/</link>
 <guid isPermaLink="false">https://useoverseas.com/gift-card/gift-card-channels-pockyt-regions-tax-refund/#2026-12-21</guid>
 <pubDate>Sun, 20 Dec 2026 16:00:00 GMT</pubDate>
 <category>礼品卡</category>
 <description>Apple 礼品卡相对正规的只有两条路：Apple 官网 Email 直购，和支付宝 PockytShop（2026-12-05 前后起美区卡缺货）。支付宝境外版的「由我付」是第三方经销商代售，不是 Apple 官方，不支持退款。卡区必须等于商店账号区，余额不可跨区、不可退款。</description>
+</item>
+<item>
+<title>Bybit 卡大陆能开吗：社群回报最多，但官方条款排除大陆</title>
+<link>https://useoverseas.com/u-card/bybit-card-china-registration-subscription/</link>
+<guid isPermaLink="false">https://useoverseas.com/u-card/bybit-card-china-registration-subscription/#2026-12-21</guid>
+<pubDate>Sun, 20 Dec 2026 16:00:00 GMT</pubDate>
+<category>U卡</category>
+<description>能开不等于官方支持。官方条款（2026-10-16 版）把中国大陆列为排除/受限地区；与此同时，8 月以来大陆社群用护照或身份证 KYC、选台湾/格鲁吉亚等海外发卡区开下虚拟卡的回报，是所有 U卡里最多的。居住地和所选发卡区不一致，始终有拒卡、停卡风险，这条路随时可能收紧。</description>
 </item>
 <item>
 <title>海外自持手机卡怎么选：港卡最便宜但过不了 Claude，美卡、英卡各有门槛</title>
@@ -184,6 +184,14 @@
 <description>家庭组车位（把自己的 Gmail 拉进别人的 Google One 家庭组）用的是自己的号，对话记录和云盘隔离，Ultra 20x 月卡中位约 ¥737、5x 约 ¥187，低于自订官价；代价是 Antigravity/Flow 额度全组共用一份、会被抢，Cloud 赠金和第三方 Agent 试点只给管理员本人。</description>
 </item>
 <item>
+<title>Gemini 低价会员成批被收回：学生、运营商、赠送渠道都在掉档</title>
+<link>https://useoverseas.com/gemini/gemini-cheap-membership-crackdown/</link>
+<guid isPermaLink="false">https://useoverseas.com/gemini/gemini-cheap-membership-crackdown/#2026-12-20</guid>
+<pubDate>Sat, 19 Dec 2026 16:00:00 GMT</pubDate>
+<category>Gemini 注册与订阅</category>
+<description>2026-10 月下旬起，经印度运营商、学生优惠、0 元 12 个月活动、Pixel/小米赠送和低价漏洞开的 Pro/Ultra 持续被成批取消或强制退款，11 月 24–28 日和 12 月初清退仍未停。明显低于官价的成品号和代充，默认按「随时清退」来看待。</description>
+</item>
+<item>
 <title>ChatGPT API 报 insufficient_quota：Plus 订阅不会给 API 充值</title>
 <link>https://useoverseas.com/gpt/chatgpt-plus-api-insufficient-quota/</link>
 <guid isPermaLink="false">https://useoverseas.com/gpt/chatgpt-plus-api-insufficient-quota/#2026-12-20</guid>
@@ -278,14 +286,6 @@
 <pubDate>Sat, 19 Dec 2026 16:00:00 GMT</pubDate>
 <category>U卡</category>
 <description>交易所版 Bitget Card 自 2026-08-01 起停止新申请、存量卡到期不续；Bitget Wallet Card 中国大陆新户暂停（发卡行 Fiat24 自 2026-06-05 暂停大陆新开户），已开的存量卡可以继续充值消费。11 月仍有大陆入口下卡和被拒两种回报，不能写成大陆可稳定新开。</description>
-</item>
-<item>
-<title>Bybit 卡大陆能开吗：社群回报最多，但官方条款排除大陆</title>
-<link>https://useoverseas.com/u-card/bybit-card-china-registration-subscription/</link>
-<guid isPermaLink="false">https://useoverseas.com/u-card/bybit-card-china-registration-subscription/#2026-12-20</guid>
-<pubDate>Sat, 19 Dec 2026 16:00:00 GMT</pubDate>
-<category>U卡</category>
-<description>能开不等于官方支持。官方条款（2026-10-16 版）把中国大陆列为排除/受限地区；与此同时，8 月以来大陆社群用护照或身份证 KYC、选台湾/格鲁吉亚等海外发卡区开下虚拟卡的回报，是所有 U卡里最多的。居住地和所选发卡区不一致，始终有拒卡、停卡风险，这条路随时可能收紧。</description>
 </item>
 <item>
 <title>giffgaff 不是一劳永逸：停寄大陆，两波长期漫游清退</title>
