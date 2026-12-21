@@ -1,144 +1,254 @@
 // 筛选器只比对勾选项，不请求账号、支付或网络信息。
-export const LABELS = {iphone:"iPhone / iPad",android:"安卓手机",
-apple_us:"美区 Apple ID",apple_hk_jp:"港区 / 日区 Apple ID",google_us:"美区 Google 账号",
-google_hk:"港区 Google 账号",email_overseas:"海外邮箱",ai_account:"已有对应 AI 账号",
-apple_gift:"Apple 礼品卡余额",play_gift:"Google Play 礼品卡",bybit_card:"Bybit 卡",bitget_wallet_card:"Bitget Wallet 卡",gate_card:"Gate 蓝卡",ucard:"其他 U卡",passport:"护照",
-foreign_card:"境外实体银行卡",cn_card:"国内 Visa / Mastercard",paypal:"PayPal（其他地区或不确定）",paypal_us:"美区 PayPal",
-alipay:"支付宝",wechat:"微信",giffgaff:"giffgaff 英国卡",us_sim:"美国 SIM / eSIM",
-hk_sim:"香港手机号",other_sim:"其他海外长期手机号",sms_platform:"接码平台账号"};
-const VERIFY = ["对应账号或支持地区长期手机号（仍需核对验证状态）",["ai_account","giffgaff","us_sim","other_sim"]];
-// 「还缺」的材料去哪篇看：需求名 → 指南编号。键必须和路线里的需求名一字不差（测试会核对），
-// 改了需求名而忘了这里，测试会报错，不会悄悄丢链接。没有合适文章的材料（境外实体卡等）不列。
-export const GAP_POSTS = {
-  "美区 Apple ID": "13",
-  "Apple 礼品卡余额": "13",
-  [VERIFY[0]]: "25",
-  "Google 账号（先确认 Play 区）": "06",
-  "Google Play 礼品卡（核对所在地、币种与 Play 区）": "14"
+// 2026-12 改版：5 组 26 项 → 4 组 12 项。支付通道（Apple Pay / Google Pay / PayPal / 礼品卡）
+// 与银行卡类型（海外实体卡 / U 卡 / 国内 Visa、Mastercard）分开勾选，可自由组合。
+// 地区、卡种、号段差异（美区与港日区 Apple ID、香港号、giffgaff 保号、接码回收、Bybit/Bitget/Gate 差异）
+// 不再做成勾选项，改为结果里的「补充说明 / 风险提示」。
+export const LABELS = {
+  apple_id: "海外 Apple ID",
+  google_account: "海外 Google 账号",
+  apple_pay: "Apple Pay",
+  google_pay: "Google Pay",
+  paypal: "PayPal",
+  apple_gift: "海外 Apple Store 礼品卡",
+  overseas_card: "海外实体银行卡",
+  ucard: "U 卡（Bybit / Bitget 等）",
+  cn_card: "国内 Visa / Mastercard",
+  overseas_phone: "海外手机号",
+  cn_phone: "国内手机号",
+  passport: "护照"
 };
-const GOOGLE = ["Google 账号（先确认 Play 区）",["google_us","google_hk"]];
+
+// 需求名（「还缺」里显示的文字）
+const APPLE_ID = "海外 Apple ID";
+const GOOGLE = "海外 Google 账号（先确认 Play 区）";
+const APPLE_FUND = "海外 Apple Store 礼品卡，或绑海外卡的 Apple Pay / PayPal（国内卡请先买礼品卡）";
+const PHONE = "海外手机号（支持地区的长期号，仍需核对验证状态）";
+const PLAY_PAY = "Google Play 可用的付款方式（国内 / 海外卡、U 卡，或绑定了卡的 Google Pay）";
+const WEB_PAY = "官网可用的付款方式（海外实体卡、U 卡，或绑定了海外卡 / U 卡的 Apple Pay / Google Pay）";
+const MUSE_ACCOUNT = "注册账号（海外 Apple ID / 海外 Google 账号）";
+
+// 「还缺」的材料去哪篇看：需求名 → 指南编号。键必须和路线里的需求名一字不差（测试会核对），
+// 改了需求名而忘了这里，测试会报错，不会悄悄丢链接。
+export const GAP_POSTS = {
+  [APPLE_ID]: "13",
+  [APPLE_FUND]: "13",
+  [PHONE]: "25",
+  [GOOGLE]: "06",
+  [PLAY_PAY]: "17",
+  [WEB_PAY]: "04",
+  [MUSE_ACCOUNT]: "10"
+};
+
+const CARDS = ["overseas_card", "ucard", "cn_card"];
+const OVERSEAS_CARDS = ["overseas_card", "ucard"];
+// 需求写法：[显示名, 满足条件]。满足条件是键数组（任一即可），或函数 selected => 命中的键数组。
+// Apple 账户付款来源：礼品卡余额；或 Apple Pay / PayPal 且同时勾选了任一银行卡类型（钱包本身不是资金）。
+const appleFund = s => {
+  const hits = [];
+  if (s.has("apple_gift")) hits.push("apple_gift");
+  // 国内卡不计入：美区等海外 Apple ID 通常绑不了国内卡，国内卡应先买礼品卡再兑换。
+  // Apple Pay 只认海外实体卡（多数大陆可开 U 卡不支持 Apple Pay）；PayPal 认海外实体卡或 U 卡。
+  if (s.has("apple_pay") && s.has("overseas_card")) hits.push("apple_pay", "overseas_card");
+  const pp = OVERSEAS_CARDS.filter(k => s.has(k));
+  if (s.has("paypal") && pp.length) hits.push("paypal", ...pp);
+  return [...new Set(hits)];
+};
+// Google Play 付款：任一银行卡类型；Google Pay 只在同时勾了卡时计入。
+const playPay = s => {
+  const hits = CARDS.filter(k => s.has(k));
+  if (s.has("google_pay") && hits.length) hits.unshift("google_pay");
+  return hits;
+};
+// 官网付款：海外实体卡 / U 卡；Apple Pay / Google Pay 绑定海外卡或 U 卡时也算。国内卡官网直付不算可用。
+// Apple Pay 只在绑海外实体卡时计入官网路线：Bybit / Bitget 亚太卡、Gate 蓝卡多不支持 Apple Pay。
+// Google Pay 在 Bybit / Bitget 亚太卡上可用，绑 U 卡时也计入。
+const webPay = s => {
+  const hits = OVERSEAS_CARDS.filter(k => s.has(k));
+  if (!hits.length) return hits;
+  if (s.has("apple_pay") && s.has("overseas_card")) hits.unshift("apple_pay");
+  if (s.has("google_pay")) hits.unshift("google_pay");
+  return hits;
+};
+const museAccount = s => ["apple_id", "google_account"].filter(k => s.has(k));
+
+const APPLE_NOTE = "需 iPhone / iPad；Apple ID 须为海外区，礼品卡地区要和 Apple ID 一致（美区优先），港区 / 日区 Apple ID 充不了美区卡（指南 13 / 22）";
+const PHONE_NOTE = "先过手机号 / KYC 再付款；香港号过不了验证，接码平台号码可能被回收，长期用请自持海外号（指南 02 / 25）";
+
 export const PLANS = [
-{ai:"claude",aiName:"Claude",board:"claude",post:"claude-register-phone-kyc-before-payment",postLabel:"指南 01 / 15",title:"美区 App Store 内购（礼品卡余额订阅）",
- needs:[["iPhone / iPad",["iphone"]],["美区 Apple ID",["apple_us"]],["Apple 礼品卡余额",["apple_gift"]],VERIFY],
- cost:"内购价高于网页价，如 Max 网页 $100、iOS 内购约 $125",risk:"先过手机号 / KYC 再买卡；2026-11 月起纯余额无备用付款方式的首订频繁被风控拦截，续费相对顺畅；被封可向 Apple 申请退款（是否获批由商店定）"},
-{ai:"claude",aiName:"Claude",board:"gift",post:"claude-pro-apple-gift-card-in-app-purchase",postLabel:"指南 15",title:"Google Play 内购（安卓）",
- needs:[["安卓手机",["android"]],GOOGLE,["Google Play 礼品卡（核对所在地、币种与 Play 区）",["play_gift"]],VERIFY],
- cost:"按 Play 内购价扣余额，面额按内购价算、别按网页价",risk:"需在购卡国家或地区兑换，并核对 Play 区和币种；见指南 14"},
-{ai:"claude",aiName:"Claude",board:"claude",post:"claude-register-phone-kyc-before-payment",postLabel:"指南 01",title:"境外实体卡官网网页直付",
- needs:[["境外实体银行卡",["foreign_card"]],VERIFY],
- cost:"官网价、无内购溢价",risk:"被封通常不退款；付款解决不了地区资格，KYC 通过也不等于不会被封"},
-{ai:"gpt",aiName:"ChatGPT",board:"gpt",post:"chatgpt-plus-apple-gift-card-top-up",postLabel:"指南 03 / 13",title:"美区 Apple 礼品卡内购开 Plus",
- needs:[["iPhone / iPad",["iphone"]],["美区 Apple ID",["apple_us"]],["Apple 礼品卡余额",["apple_gift"]]],
- cost:"Plus $20/月；第三方教程记录 $20 美区卡约 ¥134–136",risk:"区服三一致（商店区 = 卡区 = App 下载区）；余额不可跨区、不可退款，低价黑卡会连坐封 Apple ID"},
-{ai:"gpt",aiName:"ChatGPT",board:"gpt",post:"chatgpt-plus-google-play-china-mastercard",postLabel:"指南 17",title:"国内 Visa / 万事达套 Google Play 内购",
- needs:[["安卓手机",["android"]],GOOGLE,["国内 Visa / Mastercard",["cn_card"]]],
- cost:"Plus $20/月，Play 内自动续费",risk:"社区有续费成功记录，未验证普遍适用性；先核对地区、账号和结算条件"},
-{ai:"gpt",aiName:"ChatGPT",board:"gpt",post:"chatgpt-top-up-methods-compared",postLabel:"指南 04",title:"境外实体卡官网直付",
- needs:[["境外实体银行卡",["foreign_card"]]],
- cost:"Plus $20/月，官网价无溢价",risk:"官网订阅退款被拒的反馈在增加；商店内购退款相对顺畅"},
-{ai:"gemini",aiName:"Gemini",board:"gemini",post:"gemini-google-play-china-mastercard",postLabel:"指南 18",title:"国内万事达 / Visa 套 Google Play 订阅",
- needs:[["安卓手机",["android"]],GOOGLE,["国内 Visa / Mastercard",["cn_card"]]],
- cost:"Plus $4.99 / Pro $19.99（现名 Google AI Pro）",risk:"社区有招行万事达成功案例，样本有限；权益认付款地区不认账号地区，港币支付买到的 Pro 部分功能用不了"},
-{ai:"gemini",aiName:"Gemini",board:"gemini",post:"gemini-google-play-region-gift-card",postLabel:"指南 06",title:"境外实体卡官网 / Play 直付",
- needs:[GOOGLE,["境外实体银行卡",["foreign_card"]]],
- cost:"Plus $4.99 / Pro $19.99",risk:"付款区与账号 Play 区须一致；改区条件见指南 06"},
-{ai:"grok",aiName:"Grok",board:"grok",post:"grok-payment-overseas-card-userid",postLabel:"指南 09 / 08",title:"境外实体卡官网直付",
- needs:[["境外实体银行卡",["foreign_card"]]],
- cost:"付费四档 $8 / $30 / $100 / $200，官网价无溢价",risk:"开通前核对当地支付选项和税费，遇到拒付不要连续换卡重试"},
-{ai:"grok",aiName:"Grok",board:"grok",post:"grok-alipay-payment-availability",postLabel:"指南 43",title:"grok.com 网页支付宝选项（官方清单已列）",
- needs:[["支付宝",["alipay"]],["已有对应 AI 账号",["ai_account"]]],
- cost:"Plus $8 / Premium $30 起，标价不含税，首月半价以结账页为准",risk:"官方清单已列 Alipay，但部分国家可用；App 内购与 API 充值不走支付宝。结账页没有就走银行卡，别为此预付第三方"},
-{ai:"claude",aiName:"Claude",board:"gift",post:"claude-ban-apple-gift-card-balance-refund",postLabel:"指南 50 / 15",title:"美区 App Store 内购（美区 PayPal 付款）",
- needs:[["iPhone / iPad",["iphone"]],["美区 Apple ID",["apple_us"]],["美区 PayPal（请核对账户地区）",["paypal_us"]],VERIFY],
- cost:"内购价高于网页价，如 Max 约 $125、Ultra 约 $250",risk:"先确认 Apple 账户可使用该付款方式。退款以商店审核为准。社区提到的 180 天解绑等待期尚未确认适用于所有账号。"},
+{ai:"claude",aiName:"Claude",board:"claude",post:"claude-register-phone-kyc-before-payment",postLabel:"指南 01 / 15",title:"海外 App Store 内购（Apple 礼品卡 / Apple Pay / PayPal）",
+ needs:[[APPLE_ID,["apple_id"]],[APPLE_FUND,appleFund],[PHONE,["overseas_phone"]]],
+ cost:"内购价高于网页价，如 Max 网页 $100、iOS 内购约 $125",
+ risk:APPLE_NOTE + "。" + PHONE_NOTE + "；2026-11 月起纯余额无备用付款方式的首订频繁被风控拦截，续费相对顺畅；被封可向 Apple 申请退款（是否获批由商店定）；社区提到的 180 天解绑等待期尚未确认适用于所有账号"},
+{ai:"claude",aiName:"Claude",board:"gift",post:"claude-pro-apple-gift-card-in-app-purchase",postLabel:"指南 15 / 14",title:"Google Play 内购（安卓）",
+ needs:[[GOOGLE,["google_account"]],[PLAY_PAY,playPay],[PHONE,["overseas_phone"]]],
+ cost:"按 Play 内购价扣款，面额按内购价算、别按网页价",
+ risk:"需安卓手机；用 Google Play 礼品卡时须在购卡国家或地区兑换，并核对 Play 区和币种（指南 14）；Claude 的 Play 绑卡成功记录少于 ChatGPT / Gemini，先小额验证。" + PHONE_NOTE},
+{ai:"claude",aiName:"Claude",board:"claude",post:"claude-register-phone-kyc-before-payment",postLabel:"指南 01",title:"海外实体卡 / U 卡官网网页直付",
+ needs:[[WEB_PAY,webPay],[PHONE,["overseas_phone"]]],
+ cost:"官网价、无内购溢价",
+ risk:"U 卡有停卡与地区条款风险，见下方提示；网页上的 Apple Pay / Google Pay 仍走 Stripe 并受风控评估，不算内购。被封通常不退款；付款解决不了地区资格，KYC 通过也不等于不会被封。" + PHONE_NOTE},
+{ai:"gpt",aiName:"ChatGPT",board:"gpt",post:"chatgpt-plus-apple-gift-card-top-up",postLabel:"指南 03 / 13",title:"海外 App Store 内购开 Plus（Apple 礼品卡 / Apple Pay / PayPal）",
+ needs:[[APPLE_ID,["apple_id"]],[APPLE_FUND,appleFund]],
+ cost:"Plus $20/月；第三方教程记录 $20 美区卡约 ¥134–136",
+ risk:"需 iPhone / iPad；区服三一致（商店区 = 卡区 = App 下载区）；余额不可跨区、不可退款，低价黑卡会连坐封 Apple ID"},
+{ai:"gpt",aiName:"ChatGPT",board:"gpt",post:"chatgpt-plus-google-play-china-mastercard",postLabel:"指南 17",title:"Google Play 绑卡 / Google Pay 内购",
+ needs:[[GOOGLE,["google_account"]],[PLAY_PAY,playPay]],
+ cost:"Plus $20/月，Play 内自动续费",
+ risk:"需安卓手机；国内 Visa / 万事达绑 Play 有社区续费成功记录，未验证普遍适用性；先核对地区、账号和结算条件"},
+{ai:"gpt",aiName:"ChatGPT",board:"gpt",post:"chatgpt-top-up-methods-compared",postLabel:"指南 04",title:"海外实体卡 / U 卡官网直付",
+ needs:[[WEB_PAY,webPay]],
+ cost:"Plus $20/月，官网价无溢价",
+ risk:"U 卡有停卡与地区条款风险，见下方提示；官网订阅退款被拒的反馈在增加；商店内购退款相对顺畅"},
+{ai:"gemini",aiName:"Gemini",board:"gemini",post:"gemini-google-play-china-mastercard",postLabel:"指南 18",title:"Google Play 绑卡 / Google Pay 订阅",
+ needs:[[GOOGLE,["google_account"]],[PLAY_PAY,playPay]],
+ cost:"Plus $4.99 / Pro $19.99（现名 Google AI Pro）",
+ risk:"需安卓手机（手机端 Play 商店内订阅，网页端绑卡失败的反馈多）；社区有招行万事达成功案例，样本有限；权益认付款地区不认账号地区，港币支付买到的 Pro 部分功能用不了"},
+{ai:"gemini",aiName:"Gemini",board:"gemini",post:"gemini-google-play-region-gift-card",postLabel:"指南 06",title:"海外实体卡 / U 卡官网 / Play 直付",
+ needs:[[GOOGLE,["google_account"]],[WEB_PAY,webPay]],
+ cost:"Plus $4.99 / Pro $19.99",
+ risk:"付款区与账号 Play 区须一致；改区条件见指南 06"},
+{ai:"grok",aiName:"Grok",board:"grok",post:"grok-payment-overseas-card-userid",postLabel:"指南 09 / 08",title:"海外实体卡 / U 卡官网直付",
+ needs:[[WEB_PAY,webPay]],
+ cost:"付费四档 $8 / $30 / $100 / $200，官网价无溢价",
+ risk:"开通前核对当地支付选项和税费，遇到拒付不要连续换卡重试"},
 {ai:"muse",aiName:"Muse",board:"muse",post:"muse-invite-code-48-hours",postLabel:"指南 20 / 10",title:"官方注册订阅（先确认人在开放地区）",
- needs:[["注册账号（海外邮箱 / Google / Apple / 已有账号）",["email_overseas","google_us","google_hk","apple_us","apple_hk_jp","ai_account"]]],
- cost:"Power $20 / Maximum $100，订阅跟随购买平台",risk:"材料筛不出地区资格：大陆仍未开放，港台已开放（2026-12-10 起），以 muse.ai 实时提示为准；邀请码只换新人奖励、注册后 48 小时内在设置兑换，不给使用资格"}
+ needs:[[MUSE_ACCOUNT,museAccount]],
+ cost:"Power $20 / Maximum $100，订阅跟随购买平台",
+ risk:"材料筛不出地区资格：大陆仍未开放，港台已开放（2026-12-10 起），以 muse.ai 实时提示为准；邀请码只换新人奖励、注册后 48 小时内在设置兑换，不给使用资格"}
 ];
+
+// 提示卡片。trigger 为对象：
+//   all: 这些键都要勾选    any: 这些键至少一个    none: 这些键一个都不能勾选    alwaysMuse: 选中 Muse 时显示
+// kind: "risk" 进「风险提示 · 不推荐」并计入风险数；"note" 是补充说明，放在 groups.notes，不算风险。
+const AI4 = ["claude","gpt","gemini","grok"];
+const APPLE_AIS = ["claude","gpt"];
 export const CAUTIONS = [
-{ais:["claude"],aiName:"Claude",board:"claude",post:"claude-register-phone-kyc-before-payment",postLabel:"指南 01",title:"第三方代充（支付宝 / 微信付款）",trigger:["alipay","wechat"],
- cost:"价格以结算页为准",risk:"多家明说无质保；登录链接、验证码、sessionKey 谁要都不给，要求交密码的直接拉黑"},
-{ais:["gpt"],aiName:"ChatGPT",board:"gpt",post:"chatgpt-shared-account-price-breakdown",postLabel:"指南 05",title:"第三方代充到自己账号",trigger:["alipay","wechat"],
- cost:"约 ¥189–218.88/月",risk:"售后很窄：封号无售后、大规模掉会员无售后、退款只退平台余额；不要预付或共享登录凭据"},
-{ais:["gemini"],aiName:"Gemini",board:"gemini",post:"gemini-google-play-region-gift-card",postLabel:"指南 06 / 07",title:"第三方代充",trigger:["alipay","wechat"],
- cost:"Pro ¥49/月起（活动号），官充与 Plus 档以结算页为准",risk:"低价档多为活动号，可能被成批清退；人工登录可能要求你交出凭据，请勿提供"},
-{ais:["gemini"],aiName:"Gemini",board:"gift",post:"google-play-gift-card-gemini-region",postLabel:"指南 14 / 18",title:"Google Play 礼品卡自充（已降为备选）",trigger:["play_gift"],
- cost:"Plus $4.99 / Pro $19.99，扣 Play 余额",risk:"须在购卡地所属国家或地区兑换并核对币种，Play 礼品卡余额支付限制多、失败案例集中（「只能在本地使用」报错、不能叠加凑额）；不要在核对兑换和订阅条件之前买卡"},
-{ais:["grok"],aiName:"Grok",board:"grok",post:"grok-payment-overseas-card-userid",postLabel:"指南 09",title:"第三方自助开通的账号风险",trigger:["alipay","wechat"],
- cost:"约 ¥230 起（以档位与商家报价为准）",risk:"无法核实第三方交付与售后保障，不要提供密码或登录凭据；新版联合订阅可能索取 SSO 凭据，切勿提供"},
-{ais:["grok"],aiName:"Grok",board:"grok",post:"grok-card-declined-cooldown-alipay",postLabel:"指南 19",title:"国内卡套 Google Play 订阅（结果不稳定）",trigger:["cn_card"],
- cost:"按 Play 内显示档位价",risk:"只有成功个例（农行 Visa），也有 OR-FGEMF-86 等报错个例，结果因账号而异；被拒后冷却 24 小时再试，别连环重试"},
-{ais:["claude"],aiName:"Claude",board:"ucard",post:"bybit-card-china-registration-subscription",postLabel:"指南 27",title:"Bybit 卡官网直付订阅（官方返还名单含 Claude Pro）",trigger:["bybit_card"],
- cost:"Claude Pro 官网价；100% 积分返还限 VIP/Tier3+，普通用户按无返还算",risk:"Bybit 官方条款排除大陆、卡随时可能被停，不建议预存或绑定年付；卡能付不等于 Claude 账号不会被封，先过手机号/KYC 再付款"},
-{ais:["gpt"],aiName:"ChatGPT",board:"ucard",post:"bybit-card-china-registration-subscription",postLabel:"指南 27",title:"Bybit 卡官网直付开 Plus（官方返还名单含 ChatGPT Plus）",trigger:["bybit_card"],
- cost:"Plus $20/月；加密资产出资约 0.9% 兑换费，100% 积分返还限 VIP/Tier3+",risk:"须在 OpenAI 官网直付才计返还（App 内购不计）；OpenAI API 充值有实测失败，别混为一谈；官方排除大陆，停卡风险自担"},
-{ais:["claude"],aiName:"Claude",board:"ucard",post:"bitget-card-wallet-card-status",postLabel:"指南 28",title:"Bitget Wallet 存量卡官网绑卡（风险提示）",trigger:["bitget_wallet_card"],
- cost:"Claude Pro 官网价，另有 0.05%–0.2% 兑换费；资产返现 2%–3%",risk:"大陆新户已暂停、存量卡政策变过一次，重要订阅别只绑这一张；Claude 侧无稳定成功回报汇总，不建议用来承担长期订阅"},
-{ais:["gpt"],aiName:"ChatGPT",board:"ucard",post:"bitget-card-wallet-card-status",postLabel:"指南 28",title:"Bitget Wallet 存量卡官网绑卡开 Plus",trigger:["bitget_wallet_card"],
- cost:"Plus $20/月，另有 0.05%–0.2% 兑换费；资产返现 2%–3%",risk:"存量卡可继续用，但发卡行政策已变过（Fiat24 暂停大陆新户），避免预充值；新美国卡为企业采购卡机制，消费者保护弱、余额小额"},
-{ais:["claude"],aiName:"Claude",board:"ucard",post:"u-card-comparison-gate-okx-binance-redotpay",postLabel:"指南 34",title:"Gate 蓝卡官网绑卡订阅（风险提示）",trigger:["gate_card"],
- cost:"Claude Pro 官网价；兑换费约 0.9%、非美元外汇约 1%，返现 1% 起（上限 $5）",risk:"用户协议仍把大陆列为受限、卡有被停用风险，不建议预存或绑定年付；订阅类支付官方页面未明示，不建议预付"},
-{ais:["gpt"],aiName:"ChatGPT",board:"ucard",post:"u-card-comparison-gate-okx-binance-redotpay",postLabel:"指南 34",title:"Gate 蓝卡官网直付开 Plus（风险提示）",trigger:["gate_card"],
- cost:"Plus $20/月；兑换费约 0.9%，返现 1% 起",risk:"条款存在地区限制，可能停卡；Stripe 预付 BIN 拒付先自查卡类型与账单地址，别连环重试"},
-{ais:["claude","gpt","gemini","grok"],aiName:"U卡 · 通用",board:"ucard",post:"virtual-card-shutdown-list-yeka-onekey-dupay",postLabel:"指南 11 / 21 / 34",trigger:["ucard"],
- title:"用其他 U卡绑卡订阅：留意停服与余额风险",
- why:"你已有其他 U卡（非 Bybit / Bitget Wallet / Gate），但它在本站的定位是降级方案",
- cost:"开卡 / 入金 / 汇兑费用各平台不同，下单前逐项看费率表",risk:"野卡、OneKey、Dupay、NobePay 已停服；小平台成功率多为商家自述，Grok 成功率缺少独立验证；还有关户与盗刷连扣的社区反馈。避免预存大额资金。Bybit/Bitget/Gate 的单独口径见指南 27/28/34；OKX、Binance、Plasma One、Kast、ether.fi、Avici 大陆新户均不可开，别为开卡填假居住地"},
-{ais:["claude","gpt","gemini","grok"],aiName:"U卡 · 开卡材料",board:"ucard",post:"u-card-comparison-gate-okx-binance-redotpay",postLabel:"指南 34",trigger:["passport"],
- title:"有护照不等于 U 卡随便开：多数核心卡卡在居住地与地址证明",
- why:"你有护照，这是 Bybit/Bitget 等卡的常见 KYC 材料，但不是全部",
- cost:"开卡本身多为免费，贵的是地址证明与停卡损失",risk:"OKX、Binance、Plasma One、Kast、ether.fi、Avici 官方均排除大陆新户；Bybit/Gate 属条款受限但社群有回报。填假居住地是关户理由，反复 KYC 还可能被 Sumsub 标记连带其他卡"},
-{ais:["claude","gpt"],aiName:"手机卡",board:"sim",post:"overseas-sim-giffgaff-tello-hong-kong-card",postLabel:"指南 25",trigger:["hk_sim"],
- title:"香港手机号过不了 Claude / GPT 验证",
- why:"你有香港手机号，但 +852 不在 Claude / GPT 支持地区",
- cost:"港卡保号约 HK$10–15/年，便宜但不对口",risk:"先查平台的地区与验证要求，持有号码不代表有使用资格，别被「保号只要十几块」带偏"},
-{ais:["claude","gpt"],aiName:"手机卡",board:"sim",post:"sms-activation-platform-herosms-risks",postLabel:"指南 23 / 24",trigger:["sms_platform"],
- title:"接码平台的号码可能被回收，无法用于找回账号",
- why:"一次性号码可能无法通过验证或用于找回账号",
- cost:"HeroSMS 美国号 $0.165 起（2026-11-16 核价），警惕预存余额损失",risk:"一次性号约 20 分钟窗口、超时回池；Claude / OpenAI 绑定号码不能自己换，后续二次验证基本无解；收不到码是常态，平台关停后余额难退"},
-{ais:["claude","gpt","gemini","grok","muse"],aiName:"手机卡",board:"sim",post:"giffgaff-roaming-crackdown-keep-number",postLabel:"指南 26",trigger:["giffgaff"],
- title:"giffgaff 能用但要防清退：重要账号别只绑它一个",
- why:"你有 giffgaff，英区号段可用于 Claude 等验证",
- cost:"首充 £10 后每 6 个月至少用一次保号（发短信约 30p）",risk:"官方已停寄大陆，2026 年两波集中清退长期漫游号码，号码可能保不住；收到清退邮件先申请 PAC 码保号、换绑账号，再走投诉退余额；务必关数据漫游（约 20p/MB）"},
-{ais:["claude","gpt"],aiName:"礼品卡",board:"gift",post:"apple-gift-card-us-region-redeem",postLabel:"指南 13 / 22",trigger:["apple_hk_jp"],
- title:"港区 / 日区 Apple ID 充不了美区礼品卡",
- why:"你有港区 / 日区 Apple ID，但本站内购路线用的是美区 ID + 美区卡",
- cost:"美区 $20 卡约 ¥134–136，需另备美区 Apple ID",risk:"区服三一致是铁律：商店区、礼品卡区、App 下载区不一致，余额充不进去且不可跨区退款"},
-{ais:["gemini"],aiName:"Gemini",board:"gemini",post:"gemini-top-up-price-activity-vs-official",postLabel:"指南 07 / 18",trigger:["google_hk"],
- title:"港区 Google 账号订 Gemini：先确认付款币种与权益",
- why:"你有港区 Google 账号，Play 区决定能在哪区订阅",
- cost:"Pro $19.99 档，港币支付的权益与美区不同",risk:"社区反馈港币支付买到的 Pro 部分功能用不了、退款经历被拒后人工申诉；权益认付款地区，改区须核对所在地和当地支付方式，改区条件见指南 06"},
-{ais:["grok"],aiName:"Grok",board:"grok",post:"grok-x-subscription-pricing-plans",postLabel:"指南 08",trigger:["paypal","paypal_us"],
- title:"PayPal 是否可用需查看结账页",
+// ---------- 补充说明 ----------
+{kind:"note",ais:AI4,aiName:"手机号",board:"sim",post:"overseas-sim-giffgaff-tello-hong-kong-card",postLabel:"指南 25 / 02",title:"海外手机号：确认号段和是否自持",trigger:{any:["overseas_phone"]},
+ why:"你勾选了海外手机号，但不同号段差别很大",
+ cost:"giffgaff 首充 £10 后每 6 个月至少用一次保号；Tello 保号档约 $5/月",
+ risk:"香港号（+852）过不了 Claude / ChatGPT 验证；接码平台号码约 20 分钟回池、可能被回收，无法用于找回账号；giffgaff 2026 年两波清退长期漫游号码，重要账号别只绑它一个；Tello 也有长期漫游删号反馈"},
+{kind:"note",ais:AI4,aiName:"U卡 · 开卡材料",board:"ucard",post:"u-card-comparison-gate-okx-binance-redotpay",postLabel:"指南 34 / 27",title:"护照可用于 U 卡 KYC，但有护照不等于 U 卡随便开",trigger:{any:["passport"]},
+ why:"你有护照，这是 Bybit / Bitget 等卡的常见 KYC 材料，但不是全部",
+ cost:"开卡本身多为免费，贵的是地址证明与停卡损失",
+ risk:"多数核心卡卡在居住地与地址证明：OKX、Binance、Plasma One、Kast、ether.fi、Avici 官方均排除大陆新户；Bybit / Gate 属条款受限但社群有回报；Gate 自 2026-11-20 起开卡须冻结 50 USDT 保证金。填假居住地是关户理由，反复 KYC 还可能被 Sumsub 标记连带其他卡"},
+{kind:"note",ais:APPLE_AIS,aiName:"礼品卡",board:"gift",post:"apple-gift-card-us-region-redeem",postLabel:"指南 13 / 22",title:"海外 Apple Store 礼品卡：地区要和 Apple ID 一致",trigger:{any:["apple_gift"]},
+ why:"礼品卡只能在同一地区的 Apple ID 兑换",
+ cost:"美区 $20 卡约 ¥134–136",
+ risk:"区服三一致是铁律：商店区、礼品卡区、App 下载区不一致，余额充不进去且不可跨区退款；港区 / 日区 Apple ID 充不了美区卡；低价黑卡会连坐封 Apple ID"},
+{kind:"note",ais:APPLE_AIS,aiName:"Apple ID",board:"gift",post:"apple-gift-card-us-region-redeem",postLabel:"指南 13 / 50",title:"用 Apple Pay / PayPal 付 App Store 内购：先看 Apple 账户能添加哪种付款方式",trigger:{any:["apple_pay","paypal"],none:["apple_gift"]},
+ why:"你没有勾选礼品卡，可以用 Apple Pay / PayPal 作为 Apple 账户的付款方式",
+ cost:"按内购价",
+ risk:"先确认该 Apple 账户能添加这种付款方式；Apple Pay / PayPal 实际扣的是里面绑定的卡，见下方组合提示"},
+{kind:"note",ais:AI4,aiName:"Google Pay",board:"gemini",post:"gemini-google-play-china-mastercard",postLabel:"指南 18 / 17",title:"Google Pay 本身不是资金来源，关键看里面绑的卡",trigger:{any:["google_pay"]},
+ why:"Google Pay 只是把已绑定的卡用于付款",
+ cost:"按订阅价",
+ risk:"Google Play 内购由 Google 收款，卡片不经过官网的 Stripe 风控；网页结账里的 Google Pay 仍走 Stripe 并受风控评估"},
+{kind:"note",ais:["claude","gpt","gemini"],aiName:"PayPal",board:"gift",post:"claude-ban-apple-gift-card-balance-refund",postLabel:"指南 50",title:"PayPal：账户地区和绑定的卡决定能否使用",trigger:{any:["paypal"]},
+ why:"你勾选了 PayPal",
+ cost:"—",
+ risk:"原路线按美区 PayPal 记录，美区 PayPal 本身注册门槛高，不要为此买来路不明的 PayPal 号；PayPal 仍需绑定可用的卡"},
+
+// ---------- 手机号 ----------
+{kind:"risk",ais:["claude","gpt"],aiName:"手机卡",board:"claude",post:"claude-phone-verification-sms-vs-overseas-sim",postLabel:"指南 02 / 25",title:"只有国内手机号：Claude / ChatGPT 注册验证需要海外号",trigger:{any:["cn_phone"],none:["overseas_phone"]},
+ why:"+86 国内号不在 Claude / ChatGPT 的手机验证支持范围",
+ cost:"海外自持号成本见指南 25",
+ risk:"可先试 Google 账号登录，有机会免手机号验证（指南 02）；长期使用请准备自己持有的海外号，别用接码平台一次性号绑长期账号"},
+
+// ---------- Apple Pay 与卡的组合 ----------
+{kind:"risk",ais:AI4,aiName:"Apple Pay",board:"gift",post:"gift-card-out-of-stock-pockyt-seagm",postLabel:"指南 49 / 38",title:"Apple Pay 绑国内卡：纯银联不行，多币种 Visa / Mastercard 也看发卡行",trigger:{all:["apple_pay","cn_card"],none:OVERSEAS_CARDS},
+ why:"Apple Pay 扣的是绑定的国内卡",
+ cost:"—",
+ risk:"纯银联卡过不了海外结账；国内多币种 Visa 用 Apple Pay 在 Apple Store App 买美区 Email 礼品卡有社区成功记录（指南 49），但官网订阅仍走 Stripe 风控；被拒先问发卡行，别连续重试。更稳的是先买海外 Apple Store 礼品卡再内购"},
+{kind:"risk",ais:AI4,aiName:"U卡 · Apple Pay",board:"ucard",post:"bybit-card-china-registration-subscription",postLabel:"指南 27 / 28 / 34",title:"Apple Pay 绑 U 卡：多数大陆可开的 U 卡暂不支持 Apple Pay",trigger:{all:["apple_pay","ucard"]},
+ why:"U 卡能否加入 Apple Pay 取决于发卡区和卡组织",
+ cost:"—",
+ risk:"Bybit 台湾（亚太版 Visa）卡不支持 Apple Pay；Gate 蓝卡 12 月实测 Apple Pay 暂不可用；Bitget 亚太发行卡暂不支持 Apple Pay，英国 / 欧洲区卡可绑。以自己卡的实际绑卡结果为准；U 卡多可绑 Google Pay 或直接在官网绑卡"},
+{kind:"note",ais:AI4,aiName:"Apple Pay",board:"claude",post:"claude-payment-failed-stripe-declined",postLabel:"指南 38",title:"Apple Pay 绑海外实体卡：官网结账仍受 Stripe 风控",trigger:{all:["apple_pay","overseas_card"]},
+ why:"海外卡是最稳的资金来源，但通道仍会影响风控",
+ cost:"官网价",
+ risk:"网页上的 Apple Pay 仍走 Stripe 并受风控评估；账单地址填发卡行登记的真实信息，被拒别连续换方式重试"},
+{kind:"note",ais:AI4,aiName:"Apple Pay",board:"gift",post:"gift-card-out-of-stock-pockyt-seagm",postLabel:"指南 49",title:"只勾了 Apple Pay：请再勾选它绑定的银行卡类型",trigger:{any:["apple_pay"],none:CARDS},
+ why:"Apple Pay 能否付款取决于里面绑的卡",
+ cost:"—",
+ risk:"在「银行卡类型」里勾选海外实体银行卡、U 卡或国内 Visa / Mastercard，结果会按组合给出对应提醒"},
+
+// ---------- Google Pay 与卡的组合 ----------
+{kind:"note",ais:["gpt","gemini","claude"],aiName:"Google Pay",board:"gpt",post:"chatgpt-plus-google-play-china-mastercard",postLabel:"指南 17 / 18",title:"Google Pay 绑国内 Visa / Mastercard：对应 Google Play 绑卡内购路线",trigger:{all:["google_pay","cn_card"]},
+ why:"国内双币卡加入 Google Pay 后，可用于 Play 内订阅",
+ cost:"ChatGPT Plus $20/月；Gemini Plus $4.99 / Pro $19.99",
+ risk:"需要海外 Google 账号且 Play 区支持；社区有国内万事达 / Visa 绑 Play 续费成功记录，样本有限；优先在手机端 Play 商店内订阅"},
+{kind:"note",ais:AI4,aiName:"Google Pay",board:"gemini",post:"gemini-google-play-china-mastercard",postLabel:"指南 18 / 09",title:"Google Pay 绑海外实体卡：可用于 Play 内购和官网 Google Pay 结账",trigger:{all:["google_pay","overseas_card"]},
+ why:"海外卡可用于 Play 和官网",
+ cost:"官网价",
+ risk:"Play 区与付款资料地区须一致；官网 Google Pay 仍走 Stripe 风控"},
+{kind:"note",ais:AI4,aiName:"U卡 · Google Pay",board:"ucard",post:"bybit-card-china-registration-subscription",postLabel:"指南 27 / 28",title:"Google Pay 绑 U 卡：Bybit、Bitget 亚太卡支持 Google Pay",trigger:{all:["google_pay","ucard"]},
+ why:"与 Apple Pay 不同，Google Pay 在多张亚太 U 卡上可用",
+ cost:"另有兑换费，见各 U 卡指南",
+ risk:"Bybit 台湾（亚太版 Visa）卡支持 Google Pay；Bitget 亚太发行卡支持 Google Pay。U 卡本身有停卡和地区条款风险，见下方 U 卡提示"},
+{kind:"note",ais:AI4,aiName:"Google Pay",board:"gemini",post:"gemini-google-play-china-mastercard",postLabel:"指南 18",title:"只勾了 Google Pay：请再勾选它绑定的银行卡类型",trigger:{any:["google_pay"],none:CARDS},
+ why:"Google Pay 能否付款取决于里面绑的卡",
+ cost:"—",
+ risk:"在「银行卡类型」里勾选海外实体银行卡、U 卡或国内 Visa / Mastercard，结果会按组合给出对应提醒"},
+
+// ---------- PayPal 与卡的组合 ----------
+{kind:"risk",ais:["claude","gpt","gemini"],aiName:"PayPal",board:"gift",post:"claude-ban-apple-gift-card-balance-refund",postLabel:"指南 50",title:"PayPal 绑国内卡：能否扣款取决于 PayPal 账户地区与发卡行",trigger:{all:["paypal","cn_card"],none:OVERSEAS_CARDS},
+ why:"PayPal 需要可用的资金来源",
+ cost:"—",
+ risk:"国内卡能否绑定并扣外币以 PayPal 账户实际提示为准；Apple 账户能否使用该 PayPal 也要先确认。失败别反复重试"},
+{kind:"note",ais:["claude","gpt","gemini"],aiName:"PayPal",board:"gift",post:"claude-ban-apple-gift-card-balance-refund",postLabel:"指南 50 / 15",title:"PayPal 绑海外卡 / U 卡：可作为 Apple 账户的付款方式",trigger:{all:["paypal"],any:OVERSEAS_CARDS},
+ why:"PayPal 绑定了海外卡或 U 卡",
+ cost:"按内购价",
+ risk:"先确认 Apple 账户可使用该 PayPal；绑 U 卡时 U 卡的停卡风险同样适用"},
+{kind:"note",ais:["claude","gpt","gemini"],aiName:"PayPal",board:"gift",post:"claude-ban-apple-gift-card-balance-refund",postLabel:"指南 50",title:"只勾了 PayPal：请再勾选它绑定的银行卡类型",trigger:{any:["paypal"],none:CARDS},
+ why:"PayPal 能否付款取决于账户地区和绑定的卡",
+ cost:"—",
+ risk:"在「银行卡类型」里勾选海外实体银行卡、U 卡或国内 Visa / Mastercard，结果会按组合给出对应提醒"},
+
+// ---------- 原有风险提示（按新键触发） ----------
+{kind:"risk",ais:["grok"],aiName:"Grok",board:"grok",post:"grok-x-subscription-pricing-plans",postLabel:"指南 08",title:"PayPal 是否可用需查看结账页",trigger:{any:["paypal"]},
  why:"你勾选了 PayPal，需核对实际结账选项",
  cost:"—",risk:"官方支付方式清单未列 PayPal，以你结账页为准；结账页没有就别在 PayPal 上耗时间，更不要为此预付第三方"},
-{ais:["gpt"],aiName:"ChatGPT",board:"gpt",post:"chatgpt-shared-account-price-breakdown",postLabel:"指南 05",trigger:["alipay","wechat"],
- title:"共享号 / 拼车 / 镜像便宜，但不建议使用",
- why:"你勾选了支付宝或微信，市场上共享号 ¥29/月起、拼车 ¥69.88、镜像 ¥28.88",
- cost:"¥28.88–69.88/月",risk:"聊天可能互见、额度无保证、封号通常仅售后 1 次；重要对话不要放共享号；「Plus 年付代充」是第三方包装，官方无消费者年付"},
-{ais:["muse"],aiName:"Muse",board:"muse",post:"muse-registration-meta-account-regions",postLabel:"指南 10 / 20",trigger:["__always"],
- title:"卖 Muse 邀请码 / 代开通的，先按骗局处理",
- why:"本站没有核实可信的 Muse 代充或合租方案",
+{kind:"risk",ais:["grok"],aiName:"Grok",board:"grok",post:"grok-card-declined-cooldown-alipay",postLabel:"指南 19",title:"国内卡套 Google Play 订阅（结果不稳定）",trigger:{any:["cn_card"]},
+ cost:"按 Play 内显示档位价",risk:"只有成功个例（农行 Visa），也有 OR-FGEMF-86 等报错个例，结果因账号而异；被拒后冷却 24 小时再试，别连环重试"},
+{kind:"risk",ais:AI4,aiName:"U卡 · 通用",board:"ucard",post:"bybit-card-china-registration-subscription",postLabel:"指南 27 / 28 / 34 / 11 / 21",trigger:{any:["ucard"]},
+ title:"用 U 卡（Bybit / Bitget 等）绑卡订阅：留意停服、停卡与余额风险",
+ why:"U 卡在本站的定位是降级方案",
+ cost:"开卡 / 入金 / 汇兑费用各平台不同，下单前逐项看费率表",
+ risk:"Bybit：官方条款排除大陆、卡随时可能被停，官网直付才计返还，不建议预存或绑年付（指南 27）。Bitget：交易所卡停新申请，Wallet 存量卡政策变过，大陆新户暂停（指南 28）。Gate 蓝卡：条款仍列大陆受限，2026-11-20 起须冻结 50 USDT 保证金（指南 34）。其他 U 卡：野卡、OneKey、Dupay、NobePay 已停服；OKX、Binance、Plasma One、Kast、ether.fi、Avici 大陆新户均不可开，别为开卡填假居住地（指南 11 / 21）"},
+{kind:"risk",ais:["muse"],aiName:"Muse",board:"muse",post:"muse-registration-meta-account-regions",postLabel:"指南 10 / 20",trigger:{alwaysMuse:true},
+ title:"卖 Muse 邀请码 / 代开通的，先按骗局处理",why:"本站没有核实可信的 Muse 代充或合租方案",
  cost:"邀请码本身是免费互助奖励，不该付费买",risk:"邀请码不给使用资格、地区不对填什么码都没用；不要为「代开通」交出 Meta 账号密码或验证码"}
 ];
 
+function triggered(c, selected, ais) {
+  const t = c.trigger;
+  if (t.alwaysMuse) return ais.includes("muse");
+  if (t.all && !t.all.every(k => selected.has(k))) return false;
+  if (t.any && !t.any.some(k => selected.has(k))) return false;
+  if (t.none && t.none.some(k => selected.has(k))) return false;
+  return Boolean(t.all || t.any);
+}
 
 // 指南目录与文章地址；生成脚本和首页脚本共用，保证筛选结果、搜索结果与静态页一致。
 export const BOARD_PATHS = {claude:"claude",gpt:"gpt",gemini:"gemini",grok:"grok",muse:"muse",ucard:"u-card",gift:"gift-card",sim:"sim-card"};
-export const boardPath = board => `/${BOARD_PATHS[board]}/`;
+export const boardPath = board => "/" + BOARD_PATHS[board] + "/";
 export const postPath = (board, id) => boardPath(board) + id + "/";
 
+const hitLabels = hits => [...new Set(hits.map(key => LABELS[key]))].join(" / ");
+
 export function matchPlans(ais, have, confirmedFor = "") {
-  const selected = new Set(have);
-  const groups = { confirmed: [], pending: [], missing: [], risks: [] };
-  if (!ais.length && !have.length) return groups;
+  // 只认 LABELS 里的 12 个新键，其他值一律忽略。
+  const selected = new Set((have || []).filter(key => Object.hasOwn(LABELS, key)));
+  const groups = { confirmed: [], pending: [], missing: [], risks: [], notes: [] };
+  if (!ais.length && !selected.size) return groups;
 
   for (const plan of PLANS) {
     if (ais.length && !ais.includes(plan.ai)) continue;
     const matched = [], missing = [];
     for (const [label, alternatives] of plan.needs) {
-      const hits = alternatives.filter(key => selected.has(key));
-      if (hits.length) matched.push(hits.map(key => LABELS[key]).join(" / "));
+      const hits = typeof alternatives === "function" ? alternatives(selected) : alternatives.filter(key => selected.has(key));
+      if (hits.length) matched.push(hitLabels(hits));
       else missing.push(label);
     }
     const item = { plan, matched, missing };
@@ -162,15 +272,13 @@ export function matchPlans(ais, have, confirmedFor = "") {
     if (ais.length !== 1) covered.add(item.plan.ai);
   }
   groups.missing = near.concat(ais.length === 1 ? fallback.slice(0, 3) : fallback);
-  // 用上了已勾材料的路线排前面（稳定排序，组内保持原顺序）。只勾「国内 Visa / Mastercard」时，
-  // 原来排第一的是只差「境外实体银行卡」、和你的材料无关的路线，真正用上这张卡的路线排到了第四。
+  // 用上了已勾材料的路线排前面（稳定排序，组内保持原顺序）。
   groups.missing.sort((a, b) => Number(b.matched.length > 0) - Number(a.matched.length > 0));
 
   for (const plan of CAUTIONS) {
     if (ais.length && !plan.ais.some(ai => ais.includes(ai))) continue;
-    if (plan.trigger.some(key => key === "__always" ? ais.includes("muse") : selected.has(key))) {
-      groups.risks.push({ plan });
-    }
+    if (!triggered(plan, selected, ais)) continue;
+    (plan.kind === "note" ? groups.notes : groups.risks).push({ plan });
   }
   return groups;
 }
@@ -184,7 +292,6 @@ export function selectionURL(href, ais, have) {
   return url.href;
 }
 
-// 同一报错的常见说法。只扩展完整关键词，保留未知错误码和附加条件。
 const SYNONYMS = [
   ["收不到码", "收不到验证码", "验证码收不到", "手机收不到验证码", "短信收不到", "收不到短信", "收不到验证短信", "收不到短信验证码"],
   ["银行卡被拒", "银行卡被拒绝", "绑卡被拒", "发卡行拒绝", "卡被拒", "拒付", "card_declined"],
