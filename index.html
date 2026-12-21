@@ -467,8 +467,11 @@ function card({ plan, matched, missing }, risk) {
         dd.append(line);
       }
     }
-    row("付款前核对", plan.risk);
+    // 「仍缺材料」里只列缺口，风险细节等材料齐了（匹配 / 待核对）再显示，点文章也能看到。
+    if (!missing.length) row("付款前核对", plan.risk);
   }
+  // 「仍缺材料」卡片只保留缺口旁的文章链接，路线指南留给匹配 / 待核对的卡片。
+  if (!risk && missing.length) { el.querySelector(".r-go").remove(); return el; }
   for (const n of plan.postLabel.match(/\d+/g)) {
     const post = finderPosts[n];
     const link = document.createElement("a");
