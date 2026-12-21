@@ -234,13 +234,16 @@ ${info}
 
 const postRow = (post, showBoard) => `<li><a href="${post.path}"><span class="pr-no">${post.number}</span><span><span class="pr-title">${escape(post.title)}</span><span class="pr-verdict">${escape(post.description)}</span>${showBoard ? `<span class="pr-board">${post.board.name} · 指南 ${post.number}</span>` : ""}</span><span class="pr-date">${post.date} 核对</span></a></li>`;
 
-// 首页：每个主题只放要点和前 4 篇摘要，全文在主题页和文章页。
+// 列表里新写的指南排前面。编号按写作先后递增，所以按编号倒序；重新核对旧文章只改日期，不会把它顶上来。
+const newestFirst = items => [...items].sort((a, b) => b.number - a.number);
+
+// 首页：每个主题只放要点和最新 4 篇摘要，全文在主题页和文章页。
 let home = source.replace(panelPattern, (section, key) => {
   const board = boards.find(b => b.key === key);
   const open = `<section class="guide-panel" id="panel-${key}" role="tabpanel" aria-labelledby="tab-${key}"${board === boards[0] ? "" : " hidden"}>`;
   return `${open}
     ${board.head}
-    <ol class="post-rows">${board.posts.slice(0, 4).map(post => postRow(post)).join("")}</ol>
+    <ol class="post-rows">${newestFirst(board.posts).slice(0, 4).map(post => postRow(post)).join("")}</ol>
     <p class="panel-more"><a href="${board.path}">查看全部 ${board.name} 指南 →</a></p>
   </section>`;
 });
@@ -312,7 +315,7 @@ for (const board of boards) {
 ${finderLink(board)}
 ${rest}
 <h2>${board.name} 指南（${items.length} 篇）</h2>
-<ol class="post-rows">${items.map(post => postRow(post)).join("")}</ol>`);
+<ol class="post-rows">${newestFirst(items).map(post => postRow(post)).join("")}</ol>`);
 
   items.forEach((post, i) => {
     const refs = claims.filter(record => record.ids.includes(post.number));

@@ -657,3 +657,14 @@ test("匹配结果按用户勾的付款方式给指南，没有就说明暂无",
   // 页面和命令行都用匹配结果里的指南，不自己再查一遍。
   assert.match(home, /if \(noPayGuide\) row\("付款指南", NO_GUIDE_TEXT\);/);
 });
+
+test("各主题的指南列表把新写的排在前面，首页显示最新 4 篇", () => {
+  const numbers = html => [...html.matchAll(/<span class="pr-no">(\d+)<\/span>/g)].map(match => match[1]);
+  for (const [key, path] of Object.entries(BOARD_PATHS)) {
+    const page = read(file(boardPath(key)));
+    const listed = numbers(page.match(/<ol class="post-rows">[\s\S]*?<\/ol>/)[0]);
+    assert.deepEqual(listed, index.filter(post => post.path.startsWith(boardPath(key))).map(post => post.n).sort().reverse(), path);
+    const panel = home.match(new RegExp(`id="panel-${key}"[\\s\\S]*?<ol class="post-rows">([\\s\\S]*?)</ol>`))[1];
+    assert.deepEqual(numbers(panel), listed.slice(0, 4), `首页 ${path}`);
+  }
+});
