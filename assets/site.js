@@ -5,7 +5,7 @@
   var root = document.documentElement;
   var KEY = "theme";
   var LABELS = { system: "跟随系统", light: "浅色", dark: "深色" };
-  var SHORT = { system: "系统", light: "浅色", dark: "深色" };
+  var SHORT = { system: "跟随系统", light: "浅色", dark: "深色" };
   var NEXT = { system: "light", light: "dark", dark: "system" };
   var media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
 
@@ -64,6 +64,12 @@
     var button = event.target.closest("[data-theme-set],[data-theme-cycle]");
     if (!button) return;
     choose(button.hasAttribute("data-theme-cycle") ? NEXT[current()] : button.getAttribute("data-theme-set"));
+    // 手机端点按后短暂显示当前外观名称：「跟随系统」与系统同色时页面不变，靠这里给出反馈。
+    if (button.hasAttribute("data-theme-cycle")) {
+      button.classList.add("flash");
+      clearTimeout(button.flashTimer);
+      button.flashTimer = setTimeout(function () { button.classList.remove("flash"); }, 1500);
+    }
     var menu = button.closest("details");
     if (menu) {
       menu.open = false;
