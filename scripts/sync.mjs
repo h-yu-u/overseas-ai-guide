@@ -6,7 +6,7 @@ import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 import { panelPattern, parseContent } from "./lib/content.mjs";
-import { PLANS, CAUTIONS, GAP_POSTS } from "../finder.mjs";
+import { PLANS, CAUTIONS, GAP_POSTS, BRIDGE_TEXTS, materialTags } from "../finder.mjs";
 import { guideReferenceParts } from "../finder-decision.mjs";
 
 process.chdir(fileURLToPath(new URL("../", import.meta.url)));
@@ -64,6 +64,14 @@ for (const caution of CAUTIONS) {
       assert(post, `风险说明引用未知文章 ${number}`);
       finderPosts[number] = {path:post.path, title:post.shortTitle};
     }
+  }
+}
+for (const text of BRIDGE_TEXTS) {
+  for (const {number} of guideReferenceParts(text)) {
+    if (!number) continue;
+    const post = byNumber.get(number);
+    assert(post, `「可补齐」引用未知文章 ${number}`);
+    finderPosts[number] = {path:post.path, title:post.shortTitle};
   }
 }
 for (const n of Object.values(GAP_POSTS)) {
@@ -357,7 +365,8 @@ page({title:"页面不存在", description:"没有找到这个页面，可从指
 
 // 搜索索引：首页搜索框和旧锚点跳转按需加载。
 pages.set("search.json", JSON.stringify([...posts.values()].map(post => ({
-  id:post.id, n:post.number, board:post.board.name, path:post.path, title:post.title, text:post.text
+  id:post.id, n:post.number, board:post.board.name, path:post.path, title:post.title, text:post.text,
+  tags:materialTags(post.title + " " + post.text, post.id)
 }))) + "\n");
 
 // RSS：新文章和重新核对都算一条更新。guid 带核对日期，日期变了才会再推一次，只改错字不会重复推送。

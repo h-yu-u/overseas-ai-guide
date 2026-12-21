@@ -26,7 +26,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5f6">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1215">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link rel="stylesheet" href="/assets/site.css?v=212b3525b6">
+<link rel="stylesheet" href="/assets/site.css?v=e24c73792f">
 <script src="/assets/site.js?v=3c2fa5ab51" defer></script>
 <link rel="alternate" type="application/rss+xml" title="UseOverseas 更新" href="/feed.xml">
 <meta property="og:image" content="https://useoverseas.com/assets/og/site.png?v=79f522382e">
@@ -500,7 +500,7 @@ function appendGuideReferences(target, text) {
   }
 }
 
-function card({ plan, matched, missing }, risk) {
+function card({ plan, matched, missing, bridges = {} }, risk) {
   const el = document.createElement("div");
   el.className = "r-card";
   el.innerHTML = '<div class="r-tags"><span class="r-tag"></span><span class="r-tag cost"></span></div><h4></h4><dl></dl><div class="r-go"></div>';
@@ -549,6 +549,13 @@ function card({ plan, matched, missing }, risk) {
           link.href = finderPosts[n].path;
           link.textContent = "见指南 " + n + " · " + finderPosts[n].title;
           line.append(" ", link);
+        }
+        // 可补齐：已勾材料能转换成这一项（如 Apple Pay 绑国内卡先买礼品卡），仍算缺口，只多一行提示。
+        if (bridges[label]) {
+          const bridge = document.createElement("span");
+          bridge.className = "gap-bridge";
+          appendGuideReferences(bridge, bridges[label]);
+          line.append(bridge);
         }
         dd.append(line);
       }
