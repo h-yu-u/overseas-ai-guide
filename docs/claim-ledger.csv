@@ -21,3 +21,6 @@ Gemini,Antigravity 只在官方名单内的国家和地区提供；名单含香�
 Gemini,不得在官方运行环境之外的第三方软件里直接使用 Antigravity 的权益或凭据（如 OAuth token），违规会停用 Antigravity 访问并可申诉恢复,有效,2026-12-20,2026-12-20,1,,,官方称不影响整个 Google 账号；每个账号只有一次申诉恢复机会出自论坛回复,https://antigravity.google/docs/faq/,Antigravity 官方 FAQ,54,官方说明
 Muse,ip-info.com 网页代理选香港节点（卡住换日本）可完成 Muse 注册，报错时点代理页面内的返回箭头,有效,2026-12-06,2026-12-21,5,,8,返回键与节点各来源说法不一，已按掘金口径统一；与「Muse 拦机房 IP」的说法冲突，原因不明,https://juejin.cn/post/7717134246784516123,ip-info 网页代理注册法,57,社区汇总
 Muse,Grok Bot 用云端 Mac 打开 muse.ai，邮箱经安全卡片输入、验证码交给 Bot 即可完成注册,有效,2026-12-02,2026-12-21,2,1,8,反对一例因无订阅权限未走到注册；Grok 云端电脑出口多为机房 IP，成功原因不明,https://www.threads.com/@enok1015/post/DgdHUSWo0Yn,Grok Bot 云端 Mac 注册法,58,社区汇总
+手机卡,Tello PAYG 启用漫游余额至少 $5、网站最低充值 $20、无套餐余额 3 个月过期后号码永久删除,有效,2026-12-21,2026-12-21,1,,,官方帮助页脚本读不了，人工打开核对；7 天宽限说法与官方口径不一致,https://tello.com/help_center/new-to-tello/how-does-pay-as-you-go-work,Tello 官方 PAYG 帮助页,25 51,官方说明
+U卡,Gate 积分结算后 1 天内到账、自授权起一般 1–5 天、广告航空类最长 30 天,有效,2026-12-21,2026-12-21,1,,,官方 FAQ 2026-12-04 更新，脚本被拦截，人工打开核对,https://www.gate.com/help/gatecard/benefits/49985,Gate 官方返现 FAQ,48,官方说明
+Claude,2026-12-20 社区仍有新封号案例且申诉成败分化,有效,2026-12-21,2026-12-21,2,,,V2EX 一手帖与评论，Linux.do 帖脚本被拦截,https://www.v2ex.com/t/1266022,V2EX 封号与申诉案例,16,社区汇总
