@@ -1,8 +1,11 @@
-# 检索与维护手册（RESEARCH.md）
+# 检索与维护手册
 
-> 用途：本站八个板块（Claude / GPT / Gemini / Grok / Muse / U卡 / 礼品卡 / 手机卡）的内容不是转载链接，
-> 而是自己检索、去重、核对后写成的站内帖子。这份手册把「怎么查、怎么判、怎么写、怎么更新」
-> 固定成可复用的流程，放进 GitHub 仓库 `docs/RESEARCH.md` 即可。页面本身不展示本手册。
+本站八个板块（Claude / GPT / Gemini / Grok / Muse / U卡 / 礼品卡 / 手机卡）的文章不是转载，
+而是自己检索、去重、核对后写成的。这份手册说明怎么查、怎么判断、怎么更新：
+
+- §1–§7：来源分层、检索、证据评分和台账
+- §8：更新节奏和每月清单
+- §9：每日更新的执行规则，自动化任务也按这里执行
 
 ---
 
@@ -92,29 +95,51 @@ evidence_score, conflict_note, source_urls, source_label, post_ids, source_type`
 
 每行一条规则，字段中使用中文逗号，不使用英文逗号、双引号或换行。`source_urls` 填主要依据的 HTTPS 地址，`source_label` 写明来源，`post_ids` 用空格分隔编号（例如 `06 14`）。`first_seen` 记录首次入账日期。未核实的样本数或未评分的字段留空。官方规则按原文核对，支持数只计算该条已核对来源，不能解释为成功案例数。社区经验按上文评分。
 
-运行 `node scripts/sync.mjs` 将记录关联到对应的独立文章页。改动状态时同步检查正文和 `finder.mjs`，避免把有争议或已失效的方案列为推荐。
+运行 `node scripts/sync.mjs` 将记录关联到对应的独立文章页。改动状态时同步检查正文和 `src/finder.mjs`，避免把有争议或已失效的方案列为推荐。
 
 ## 8. 更新节奏与触发器
 
-- **每月**：重跑 §2 哨兵查询；运行 `node scripts/check-sources.mjs --refresh`，按报告复核价格、档位、停服状态和来源链接，再按 `docs/维护清单.md` 逐项勾选。
+- **每月**：重跑 §2 哨兵查询；运行 `node scripts/check-sources.mjs --refresh`，按报告复核价格、档位、停服状态和来源链接，再过一遍下面的每月清单。
   两个期限：帖子核对日期超过 30 天的重新核对；台账 `last_verified` 超过 90 天、复核不了的主张降级为「存疑」。两者都会列在核对报告里。
 - **事件触发**（不等月度）：官方宣布地区开放/涨价/新档位、某支付平台停服或关户潮、
   社区出现集中封号反馈（48 小时内 ≥3 个独立来源）——当天核对并更新对应帖子。
 - **每次更新**：改帖子正文 + 台账 `last_verified` + 帖子的核对日期（`<time datetime>`）。
-  改错字不动核对日期：RSS、站点地图日期和搜索引擎推送（IndexNow）都按核对日期。不另设更新日志模块（已按产品决定移除尾部模块）。
+  改错字不动核对日期：RSS、站点地图日期和搜索引擎推送（IndexNow）都按核对日期。不另设更新日志模块。
+
+### 每月清单
+
+八个板块逐个确认：
+
+- [ ] 注册入口与地区支持仍成立（查官方帮助页，不查二手教程）
+- [ ] 订阅档位与价格未变
+- [ ] 推荐的付款路线仍可用（商店内购 / 海外卡 / 虚拟卡 / 代充 / 礼品卡），`src/finder.mjs` 的方案与正文一致
+- [ ] 来源能打开、没有换成广告页，利益关系标注仍准确
+
+变化最快的几处重点看：
+
+- [ ] U卡平台：新停服、停开卡、跑路消息
+- [ ] 礼品卡：支付宝等渠道的购买入口与溢价
+- [ ] 风控：手机号验证、身份验证、封号口径
+- [ ] 已标停服或失效的方案：确认仍失效，避免标注本身过时
 
 ---
 
-## 9. 当前执行规则（2026-12-20 起，与每日任务指令同步）
+## 9. 每日更新执行规则
+
+维护者的自动化任务每天约 10:03（Asia/Shanghai）运行，按本节执行：
+
+- **每天**：扫八个板块近 24 小时的变化，轮流深挖一个板块（含评论）。去重对账后，达到下面的更新门槛才准备更新；没有就不改、不通知。重大紧急变化加急通知，仍等维护者确认后合并。
+- **每周一**：运行 `node scripts/check-sources.mjs --refresh` 全量核对价格与链接，核心实体按下面的清单人工对照。
+- **每月首次运行**：执行 §8 的每月更新，重新核对两个期限已过的帖子和台账。
 
 ### 数据与代码边界
-- 数据源：`src/index.html`（保留文章 id / data-post / data-short-title）、`docs/claim-ledger.csv`、`finder.mjs` 方案映射数据。
-- 禁止改 UI、构建与检查代码：`assets/site.css`、`assets/site.js`、`assets/og/`、`scripts/`（含 `sync.mjs`、`og-images.mjs`、`check-sources.mjs` 和 `lib/`）、`tests/`、`.github/`、`wrangler.jsonc`、`_headers`、`.assetsignore`、`.gitignore`。
-- 首页、板块页、文章页、404、search.json、sitemap.xml、feed.xml 由 `node scripts/sync.mjs` 生成，不手改派生页。
+- 数据源：`src/index.html`（保留文章 id / data-post / data-short-title）、`docs/claim-ledger.csv`、`src/finder.mjs` 方案映射数据。
+- 禁止改 UI、构建与检查代码：`public/assets/`、`scripts/`（含 `sync.mjs`、`og-images.mjs`、`check-sources.mjs` 和 `lib/`）、`tests/`、`.github/`、`wrangler.jsonc`、`public/_headers`、`.gitignore`、`.gitattributes`。
+- `public/` 里的首页、板块页、文章页、404、search.json、sitemap.xml、feed.xml 由 `node scripts/sync.mjs` 生成，不手改派生页。
 - 新增/改标题文章必须写 `data-short-title`（只用原标题已有事实）；分享图按所属板块自动引用。
 - 核对日期只在实质更新或重新核对时更新，改错字不更新日期，避免 RSS 重复推送。
 - 已删的无出处 Gemini 价格（¥138/¥58/¥69）无新来源不得写回；所有价格必须有出处与日期。
-- 核对报告列为「找不到出处」的数字，修正前不得复制到其他文章、板块要点或 `finder.mjs`：同一个数字常被抄到多处，¥138 就曾出现在 6 处。
+- 核对报告列为「找不到出处」的数字，修正前不得复制到其他文章、板块要点或 `src/finder.mjs`：同一个数字常被抄到多处，¥138 就曾出现在 6 处。
 - 有人机验证的来源（如 Linux.do）脚本不绕过，需人工打开核对。核对后，官方规则或证据评分 ≥5（§5）的主张写进台账，状态为「有效」的台账记录脚本会认；不足 5 分的只写「有反馈称」。
 
 ### 核心实体清单（每次检索先对照，停服/暂停保留状态，不得默默删除）
@@ -133,8 +158,8 @@ evidence_score, conflict_note, source_urls, source_label, post_ids, source_type`
 - 只进观察名单：单一案例、卖家宣传、无日期转载、评论冲突未决。
 
 ### PR 交叉验证流程（禁止直接推 main）
-1. 同步最新 main，只改数据，跑 `node scripts/sync.mjs`、`--check`、`node --test tests/guide.test.mjs tests/source-check.test.mjs`，
-   再跑 `node scripts/check-sources.mjs --post <改动编号>`；改了板块要点或 `finder.mjs` 时改用 `--board <板块>`。
+1. 同步最新 main，只改数据，跑 `node scripts/sync.mjs`、`--check`、`node --test tests/guide.test.mjs tests/source-check.test.mjs tests/indexnow.test.mjs tests/skill-cli.test.mjs`，
+   再跑 `node scripts/check-sources.mjs --post <改动编号>`；改了板块要点或 `src/finder.mjs` 时改用 `--board <板块>`。
 2. 推 `daily/YYYY-MM-DD` 分支开 PR，描述写清改动篇目、每条新主张的证据链接与核对日期，并贴核对报告的摘要。
    改动篇目不得新增「找不到出处」的数字；存量问题另外列出，不混进当天的数据改动。
 3. 独立审查逐条核：来源支撑、日期、单一案例/卖家宣传误写、核心实体遗漏、生成页一致性、误改 UI、短标题与 feed 条目。
