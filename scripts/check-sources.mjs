@@ -15,7 +15,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { gunzipSync, gzipSync } from "node:zlib";
-import { CAUTIONS, PLANS } from "../finder.mjs";
+import { CAUTIONS, PLANS, planGuides } from "../finder.mjs";
 import { parseContent } from "./lib/content.mjs";
 import { checkItem, classifyPage, decodeEntities, htmlToClauses, renderReport, staleClaims, staleItems } from "./lib/source-check.mjs";
 
@@ -55,7 +55,7 @@ const boardItems = boards.map(board => ({kind: "board", short: `${board.name}主
   board: board.key, clauses: htmlToClauses(board.head + board.rest), ...sourcesOf(board.posts.map(post => post.number))}));
 const finderItems = [...PLANS, ...CAUTIONS].map(entry => ({kind: "finder", short: `帮我选「${entry.title}」`, label: `帮我选「${entry.title}」`,
   board: entry.board, clauses: [entry.cost, entry.risk].filter(Boolean).flatMap(htmlToClauses),
-  ...sourcesOf(unique([...(entry.postLabel ?? "").matchAll(/\d+/g)].map(match => match[0].padStart(2, "0"))
+  ...sourcesOf(unique((entry.guides ? planGuides(entry) : entry.postLabel.match(/\d+/g)).map(n => n.padStart(2, "0"))
     .concat(posts.get(entry.post)?.number ?? [])))}));
 
 let items = [...postItems, ...boardItems, ...finderItems];
