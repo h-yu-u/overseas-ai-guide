@@ -26,3 +26,11 @@ U卡,Gate 积分结算后 1 天内到账、自授权起一般 1–5 天、广告
 Claude,2026-12-20 社区仍有新封号案例且申诉成败分化,有效,2026-12-21,2026-12-21,2,,,V2EX 一手帖与评论，Linux.do 帖脚本被拦截,https://www.v2ex.com/t/1266022,V2EX 封号与申诉案例,16,社区汇总
 Gemini,Google AI Pro 可在 iPhone 的 Gemini 或 Google One App 内订阅；一个 Apple 账户只能关联一个 Google 账号,有效,2026-12-21,2026-12-21,1,,,在网页或安卓上订过 Google One 的可能没法在 iPhone 上升级；礼品卡余额能否付这笔订阅未实测,https://support.google.com/googleone/answer/16476811?hl=en&co=GENIE.Platform%3DiOS,Google 官方：在 iPhone 上订阅 Google AI Pro,18,官方说明
 Grok,在售的新订阅只有 The X Subscription；官方付款方式页只列网页付款方式,有效,2026-12-21,2026-12-21,1,,,美区 App Store 仍列旧档 SuperGrok；新用户能否在商店订旧档未核实,https://docs.grok.com/x-subscription/pricing,Grok 官方价格与在售档位,32,官方说明
+礼品卡,2027-01-21 起 Apple 账户从中国大陆改到其他地区后须等 90 天才能改回中国大陆,有效,2026-12-21,2026-12-21,1,,,等待期内仍可改到其他国家或地区；家人共享组织者改区影响全组,https://support.apple.com/en-us/118283,Apple 官方更改国家或地区,60,官方说明
+礼品卡,Apple 账户改到中国大陆须关联 +86 手机号并验证，改入后 90 天内不能再改,有效,2026-12-21,2026-12-21,1,,,Apple 客服不能缩短等待期,https://support.apple.com/en-us/118283,Apple 官方更改国家或地区,60,官方说明
+礼品卡,在苹果设备的 App Store 等入口创建 Apple 账户时付款方式可以选无,有效,2026-12-21,2026-12-21,1,,,社区有页面不出现该选项的反馈，与改区和网络有关的说法未经官方证实,https://support.apple.com/en-us/108647,Apple 官方创建 Apple 账户,60,官方说明
+GPT,ChatGPT 付款卡须由支持地区的银行发行；支持名单不含中国大陆、香港和澳门,有效,2026-12-21,2026-12-21,1,,,商店内购由 Apple 或 Google 收款，能否绑卡看商店规则,https://help.openai.com/en/articles/7232916-why-was-my-credit-card-declined,OpenAI 官方付款卡被拒的原因,61,官方说明
+GPT,停用或关闭账号不自动退款；未怎么使用的个人订阅可在扣款后 7 天内申请酌情退款,有效,2026-12-21,2026-12-21,1,,,是否批准由 OpenAI 审核；当地法律另有规定的从其规定,https://help.openai.com/en/articles/7232895-how-do-i-request-a-refund-for-my-chatgpt-subscription,OpenAI 官方申请退款,62,官方说明
+GPT,ChatGPT 的 App Store 订阅退款找 Apple；官网和 Google Play 订阅退款找 OpenAI 客服,有效,2026-12-21,2026-12-21,1,,,取消订阅仍要到原购买平台操作,https://help.openai.com/en/articles/7232927-canceling-your-chatgpt-subscription,OpenAI 官方取消订阅,62,官方说明
+GPT,一名 Pro 用户 2026-10-02 被停用，10-20 收到误封通知，10-26 收到约一半费用的退款,有效,2026-12-21,2026-12-21,1,,7,单一案例；退款前提是官方承认误封，脚本被拦截，人工打开核对,https://linux.do/t/topic/3081123,Linux.do 误封后退款记录,62,社区反馈
+GPT,一名 Pro 用户续费次日被停用，2026-11-09 发帖记录已拿到退款；同帖另一名用户 11-11 收到维持停用的复审结果,有效,2026-12-21,2026-12-21,1,,7,单一帖子内的两个案例，不代表通常结果；脚本被拦截，人工打开核对,https://linux.do/t/topic/3146427,Linux.do 停用到退款的过程,62,社区反馈

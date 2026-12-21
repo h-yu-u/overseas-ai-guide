@@ -31,7 +31,7 @@ const MUSE_ACCOUNT = "注册账号（海外 Apple ID / 海外 Google 账号）";
 // 「还缺」的材料去哪篇看：需求名 → { 平台: 指南编号 }。同一项材料在不同平台指向不同的指南，不能把 Grok 用户带到 ChatGPT 的文章。
 // 站内没有合适的就写 null，页面只列缺口、不放链接。每个「需求 × 平台」都要写，漏了测试会报错。
 export const GAP_POSTS = {
-  [APPLE_ID]: {claude: "13", gpt: "13", gemini: "13"},
+  [APPLE_ID]: {claude: "60", gpt: "60", gemini: "60"},
   [APPLE_FUND]: {claude: "13", gpt: "13", gemini: "13"},
   [PHONE]: {claude: "25"},
   [GOOGLE]: {claude: null, gpt: null, gemini: "06"},
@@ -104,12 +104,12 @@ export const PLANS = [
  risk:"需 iPhone / iPad；区服三一致（商店区 = 卡区 = App 下载区）；余额不可跨区、不可退款，低价黑卡会连坐封 Apple ID"},
 {ai:"gpt",aiName:"ChatGPT",board:"gpt",eco:"google",title:"Google Play 绑卡 / Google Pay 内购",
  needs:[[GOOGLE,[["google_account"]]],[PLAY_PAY,PLAY_PAY_WAYS]],
- guides:["17"],payGuides:{overseas_card:[],ucard:[],cn_card:["17"],"google_pay+overseas_card":[],"google_pay+ucard":[],"google_pay+cn_card":[]},
+ guides:["17"],payGuides:{overseas_card:[],ucard:[],cn_card:["17"],"google_pay+overseas_card":[],"google_pay+ucard":[],"google_pay+cn_card":["61"]},
  cost:"Plus $20/月，Play 内自动续费",
  risk:"需安卓手机；国内 Visa / 万事达绑 Play 有社区续费成功记录，未验证普遍适用性；先核对地区、账号和结算条件"},
 {ai:"gpt",aiName:"ChatGPT",board:"gpt",title:"海外实体卡 / U 卡官网直付",
  needs:[[WEB_PAY,WEB_PAY_WAYS]],
- guides:["30"],payGuides:{overseas_card:[],ucard:["17","12"],"apple_pay+overseas_card":[],"google_pay+overseas_card":[],"google_pay+ucard":[]},
+ guides:["30"],payGuides:{overseas_card:["61"],ucard:["61","17","12"],"apple_pay+overseas_card":["61"],"google_pay+overseas_card":["61"],"google_pay+ucard":["61"]},
  cost:"Plus $20/月，官网价无溢价",
  risk:"U 卡有停卡与地区条款风险，见下方提示；官网订阅退款被拒的反馈在增加；商店内购退款相对顺畅"},
 {ai:"gemini",aiName:"Gemini",board:"gemini",eco:"google",title:"Google Play 绑卡 / Google Pay 订阅",
