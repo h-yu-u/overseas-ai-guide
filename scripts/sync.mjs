@@ -6,7 +6,7 @@ import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 import { panelPattern, parseContent } from "./lib/content.mjs";
-import { PLANS, CAUTIONS, GAP_POSTS, BRIDGE_TEXTS, RULES, materialTags } from "../finder.mjs";
+import { PLANS, CAUTIONS, GAP_POSTS, BRIDGE_TEXTS, RULES, materialTags, planGuides } from "../finder.mjs";
 import { guideReferenceParts } from "../finder-decision.mjs";
 
 process.chdir(fileURLToPath(new URL("../", import.meta.url)));
@@ -48,8 +48,8 @@ const byNumber = new Map([...posts.values()].map(post => [post.number, post]));
 // 只导出卡片实际引用的文章。筛选不依赖搜索索引，请求失败也能打开文章。
 const finderPosts = {};
 for (const plan of [...PLANS, ...CAUTIONS]) {
-  const numbers = plan.postLabel.match(/\d+/g);
-  assert.equal(byNumber.get(numbers[0])?.id, plan.post, plan.postLabel);
+  const numbers = plan.guides ? planGuides(plan) : plan.postLabel.match(/\d+/g);
+  if (!plan.guides) assert.equal(byNumber.get(numbers[0])?.id, plan.post, plan.postLabel);
   for (const n of numbers) {
     const post = byNumber.get(n);
     assert(post, `筛选卡片引用未知文章 ${n}`);
@@ -74,7 +74,7 @@ for (const text of BRIDGE_TEXTS) {
     finderPosts[number] = {path:post.path, title:post.shortTitle};
   }
 }
-for (const n of Object.values(GAP_POSTS)) {
+for (const n of Object.values(GAP_POSTS).flatMap(byAi => Object.values(byAi)).filter(Boolean)) {
   const post = byNumber.get(n);
   assert(post, `「还缺」链接引用未知文章 ${n}`);
   finderPosts[n] = {path:post.path, title:post.shortTitle};

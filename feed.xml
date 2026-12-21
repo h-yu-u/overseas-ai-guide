@@ -80,6 +80,14 @@
 <description>Apple 礼品卡相对正规的只有两条路：Apple 官网 Email 直购，和支付宝 PockytShop（2026-12-05 前后起美区卡缺货）。支付宝境外版的「由我付」是第三方经销商代售，不是 Apple 官方，不支持退款。卡区必须等于商店账号区，余额不可跨区、不可退款。</description>
 </item>
 <item>
+<title>Grok 与 X Premium 合并成 The X Subscription：五档怎么选</title>
+<link>https://useoverseas.com/grok/grok-x-premium-subscription-api/</link>
+<guid isPermaLink="false">https://useoverseas.com/grok/grok-x-premium-subscription-api/#2026-12-21</guid>
+<pubDate>Sun, 20 Dec 2026 16:00:00 GMT</pubDate>
+<category>Grok 注册与订阅</category>
+<description>2026-10-12 起新用户只有 The X Subscription：一个周额度池覆盖 Grok、Grok Bot、Grok Build 和 X Premium 权益。要 Grok Bot 和视频生成，至少选 Premium。旧 SuperGrok、X Premium 存量可以继续用，切换不可逆；xAI API 单独按 token 计费。</description>
+</item>
+<item>
 <title>Bybit 卡大陆能开吗：社群回报最多，但官方条款排除大陆</title>
 <link>https://useoverseas.com/u-card/bybit-card-china-registration-subscription/</link>
 <guid isPermaLink="false">https://useoverseas.com/u-card/bybit-card-china-registration-subscription/#2026-12-21</guid>
@@ -94,6 +102,14 @@
 <pubDate>Sun, 20 Dec 2026 16:00:00 GMT</pubDate>
 <category>手机卡</category>
 <description>先按用途选国家，再比价格。要用来验证 Claude/ChatGPT，选美国或英国号；港卡保号最便宜，但 +852 不在 Claude/ChatGPT 支持地区。长期自持没有免费午餐：渠道和清退都在收紧。</description>
+</item>
+<item>
+<title>Gemini 付款：国内万事达/Visa 绑 Play 优先，礼品卡只作备选</title>
+<link>https://useoverseas.com/gemini/gemini-google-play-china-mastercard/</link>
+<guid isPermaLink="false">https://useoverseas.com/gemini/gemini-google-play-china-mastercard/#2026-12-21</guid>
+<pubDate>Sun, 20 Dec 2026 16:00:00 GMT</pubDate>
+<category>Gemini 注册与订阅</category>
+<description>社区有 Play 余额支付失败、也有万事达卡订阅成功的案例，不能据此推断成功率，但反馈方向一致指向绑卡路线。先查实际所在地和付款资料。</description>
 </item>
 <item>
 <title>Claude 被封先申诉，别急着开新号：商店订阅记得手动取消</title>
@@ -248,14 +264,6 @@
 <description>截至 2026-12-15，Muse 已在约 50 个国家和地区开放：香港、台湾 12-10 开放，印度 12-15 开放（iPhone 先行），大陆仍未开放。所有档位功能相同，付费只买周用量、不买功能。</description>
 </item>
 <item>
-<title>Grok 与 X Premium 合并成 The X Subscription：五档怎么选</title>
-<link>https://useoverseas.com/grok/grok-x-premium-subscription-api/</link>
-<guid isPermaLink="false">https://useoverseas.com/grok/grok-x-premium-subscription-api/#2026-12-20</guid>
-<pubDate>Sat, 19 Dec 2026 16:00:00 GMT</pubDate>
-<category>Grok 注册与订阅</category>
-<description>2026-10-12 起新用户只有 The X Subscription：一个周额度池覆盖 Grok、Grok Bot、Grok Build 和 X Premium 权益。要 Grok Bot 和视频生成，至少选 Premium。旧 SuperGrok、X Premium 存量可以继续用，切换不可逆；xAI API 单独按 token 计费。</description>
-</item>
-<item>
 <title>Gemini 选哪档：Plus、Pro、Ultra 其实是 Google One 会员</title>
 <link>https://useoverseas.com/gemini/gemini-google-one-plus-pro-ultra-notebooklm-veo/</link>
 <guid isPermaLink="false">https://useoverseas.com/gemini/gemini-google-one-plus-pro-ultra-notebooklm-veo/#2026-12-20</guid>
@@ -342,14 +350,6 @@
 <pubDate>Sat, 19 Dec 2026 16:00:00 GMT</pubDate>
 <category>Grok 注册与订阅</category>
 <description>付款被 Stripe 拒绝是 Grok 社区最常见的问题，主因是出口 IP、卡的发卡国、账单地址三者不一致；连续换卡重试会触发账号级锁定。有用户反馈网页结账时能看到支付宝，目前缺少直接的官方依据，见指南 43。</description>
-</item>
-<item>
-<title>Gemini 付款：国内万事达/Visa 绑 Play 优先，礼品卡只作备选</title>
-<link>https://useoverseas.com/gemini/gemini-google-play-china-mastercard/</link>
-<guid isPermaLink="false">https://useoverseas.com/gemini/gemini-google-play-china-mastercard/#2026-12-20</guid>
-<pubDate>Sat, 19 Dec 2026 16:00:00 GMT</pubDate>
-<category>Gemini 注册与订阅</category>
-<description>社区有 Play 余额支付失败、也有万事达卡订阅成功的案例，不能据此推断成功率，但反馈方向一致指向绑卡路线。先查实际所在地和付款资料。</description>
 </item>
 <item>
 <title>ChatGPT 长期订阅：安卓 Play 绑卡、iPhone 礼品卡，代充当心暗改区</title>

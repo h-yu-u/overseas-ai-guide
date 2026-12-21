@@ -8,7 +8,7 @@ import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, uti
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { LABELS, PLANS, RULES, matchPlans, searchArticles, GAP_POSTS } from "../finder.mjs";
+import { LABELS, NO_GUIDE_TEXT, PLANS, RULES, matchPlans, searchArticles } from "../finder.mjs";
 import { finderDecision } from "../finder-decision.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -91,10 +91,15 @@ test("filter 的分组、decision 和链接与首页逻辑一致", () => {
     assert.deepEqual(out.missing.map(i => i.title), groups.missing.map(i => i.plan.title));
     assert.deepEqual(out.notes.map(i => i.title), groups.notes.map(i => i.plan.title));
     assert.deepEqual(out.risks.map(i => i.title), groups.risks.map(i => i.plan.title));
+    for (const [key, items] of [["matched", [...groups.confirmed, ...groups.pending]], ["missing", groups.missing]]) {
+      assert.deepEqual(out[key].map(i => i.guides.map(g => g.number)), items.map(i => i.guides));
+      assert.deepEqual(out[key].map(i => i.guideNote), items.map(i => i.noPayGuide ? NO_GUIDE_TEXT : undefined));
+    }
     for (const [i, item] of groups.missing.entries()) {
       assert.deepEqual(out.missing[i].gaps.map(g => g.need), item.missing);
       for (const gap of out.missing[i].gaps) {
-        if (GAP_POSTS[gap.need]) assert.equal(gap.guide.url, "https://useoverseas.com" + posts.find(p => p.n === GAP_POSTS[gap.need]).path);
+        const n = item.gapGuides[gap.need];
+        assert.equal(gap.guide?.url, n && "https://useoverseas.com" + posts.find(p => p.n === n).path);
       }
     }
     for (const item of [...out.matched, ...out.missing, ...out.notes, ...out.risks]) {
@@ -230,7 +235,9 @@ test("随 Skill 安装的匹配代码与仓库一致，导出的 JSON 规则能�
 test("线上规则更新后，已安装的命令行不用重装就能用上新路线", () => {
   const site = fakeSite({ rules: rules => {
     const plan = rules.plans.find(item => item.ai === "grok");
-    rules.plans.push({ ...plan, title: "测试新路线", needs: [["测试付款", [["cn_card", "cn_phone"]]]] });
+    rules.plans.push({ ...plan, title: "测试新路线", needs: [["测试付款", [["cn_card", "cn_phone"]]]], payGuides: { "cn_card+cn_phone": ["09"] } });
+    rules.payNeeds.push("测试付款");
+    rules.gapPosts["测试付款"] = { grok: null };
     return rules;
   } });
   const titles = have => run(["filter", "--ai", "grok", "--have", have, "--json"], { standalone: temp(), site }).json().matched.map(item => item.title);
@@ -257,6 +264,7 @@ test("线上数据残缺或带站外链接时不采用：没有缓存就报错�
   const broken = {
     "缺少路线": fakeSite({ rules: rules => ({ ...rules, plans: [] }) }),
     "需求不是组合列表": fakeSite({ rules: rules => { rules.plans[0].needs = [["付款", ["ucard"]]]; return rules; } }),
+    "付款组合漏写指南": fakeSite({ rules: rules => { delete rules.plans[0].payGuides.apple_gift; return rules; } }),
     "没有版本号": fakeSite({ rules: ({ version, ...rules }) => rules }),
     "文章链接拼出站外地址": fakeSite({ search: list => { list[0].path = ".example.com/x/"; return list; } })
   };

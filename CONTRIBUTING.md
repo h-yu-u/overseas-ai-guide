@@ -35,6 +35,7 @@
 | --- | --- |
 | 主题要点、文章正文 | `src/index.html`。保留已有文章的 `id` 和 `data-post`，旧链接 `/#文章id`、`/#post-NN` 靠它们跳转 |
 | 筛选规则、风险提示 | `finder.mjs`。规则只写数据、不写函数，同步脚本会导出成 `finder-rules.json`，并把 `finder.mjs`、`finder-decision.mjs` 复制到 `skills/useoverseas/scripts/`，这三个文件不要手改 |
+| 筛选结果链到哪篇指南 | `finder.mjs`。路线的 `guides` 是讲这条路线的指南，`payGuides` 按付款组合写指南，`GAP_POSTS` 按平台写缺材料时看哪篇。站内没有合适的就写 `[]` 或 `null`，不拿别的平台的文章顶替。新增付款类指南后，把编号补进对应的组合 |
 | 筛选的匹配逻辑、规则的数据结构 | `finder.mjs`，同时把 `RULES.version` 加一。命令行 Skill 的匹配代码装在用户电脑上，版本不同时它会提示更新 Skill |
 | 已核对的规则与来源 | [`docs/claim-ledger.csv`](docs/claim-ledger.csv)，按文章编号显示在文末「核对记录」 |
 | 样式、明暗切换 | `assets/site.css`、`assets/site.js` |

@@ -24,3 +24,5 @@ Muse,Grok Bot 用云端 Mac 打开 muse.ai，邮箱经安全卡片输入、验�
 手机卡,Tello PAYG 启用漫游余额至少 $5、网站最低充值 $20、无套餐余额 3 个月过期后号码永久删除,有效,2026-12-21,2026-12-21,1,,,官方帮助页脚本读不了，人工打开核对；7 天宽限说法与官方口径不一致,https://tello.com/help_center/new-to-tello/how-does-pay-as-you-go-work,Tello 官方 PAYG 帮助页,25 51,官方说明
 U卡,Gate 积分结算后 1 天内到账、自授权起一般 1–5 天、广告航空类最长 30 天,有效,2026-12-21,2026-12-21,1,,,官方 FAQ 2026-12-04 更新，脚本被拦截，人工打开核对,https://www.gate.com/help/gatecard/benefits/49985,Gate 官方返现 FAQ,48,官方说明
 Claude,2026-12-20 社区仍有新封号案例且申诉成败分化,有效,2026-12-21,2026-12-21,2,,,V2EX 一手帖与评论，Linux.do 帖脚本被拦截,https://www.v2ex.com/t/1266022,V2EX 封号与申诉案例,16,社区汇总
+Gemini,Google AI Pro 可在 iPhone 的 Gemini 或 Google One App 内订阅；一个 Apple 账户只能关联一个 Google 账号,有效,2026-12-21,2026-12-21,1,,,在网页或安卓上订过 Google One 的可能没法在 iPhone 上升级；礼品卡余额能否付这笔订阅未实测,https://support.google.com/googleone/answer/16476811?hl=en&co=GENIE.Platform%3DiOS,Google 官方：在 iPhone 上订阅 Google AI Pro,18,官方说明
+Grok,在售的新订阅只有 The X Subscription；官方付款方式页只列网页付款方式,有效,2026-12-21,2026-12-21,1,,,美区 App Store 仍列旧档 SuperGrok；新用户能否在商店订旧档未核实,https://docs.grok.com/x-subscription/pricing,Grok 官方价格与在售档位,32,官方说明

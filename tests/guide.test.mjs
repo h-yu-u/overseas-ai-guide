@@ -3,7 +3,7 @@ import "./finder-decision.test.mjs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { PLANS, CAUTIONS, LABELS, BOARD_PATHS, GAP_POSTS, boardPath, matchPlans, searchArticles, selectionURL, materialTags, MATERIAL_TERMS } from "../finder.mjs";
+import { PLANS, CAUTIONS, LABELS, RULES, BOARD_PATHS, GAP_POSTS, boardPath, matchPlans, planGuides, searchArticles, selectionURL, materialTags, MATERIAL_TERMS } from "../finder.mjs";
 import { TEMPLATES, checkSections, parseContent } from "../scripts/lib/content.mjs";
 
 const read = path => readFileSync(new URL("../" + path, import.meta.url), "utf8");
@@ -118,7 +118,7 @@ test("每个材料都有匹配用途，所有筛选目标都属于对应主题",
     ...CAUTIONS.flatMap(p => triggerKeys(p.trigger))];
   assert.deepEqual(new Set(values), new Set(used));
   assert.deepEqual(new Set(values), new Set(Object.keys(LABELS)));
-  for (const plan of [...PLANS,...CAUTIONS]) {
+  for (const plan of CAUTIONS) {
     const panel = source.split('id="panel-' + plan.board + '"')[1].split("</section>")[0];
     assert(panel.includes('id="' + plan.post + '"'), plan.post);
   }
@@ -144,12 +144,6 @@ test("缺几项相同时用上已勾材料的路线排前面，缺口链到相�
       const cmp = a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
       assert(cmp <= 0, JSON.stringify([ais, have, i]));
     }
-  }
-  const labels = new Set(PLANS.flatMap(plan => plan.needs.map(([label]) => label)));
-  const links = JSON.parse(home.match(/<script type="application\/json" id="finder-posts">(.+?)<\/script>/)[1]);
-  for (const [label, n] of Object.entries(GAP_POSTS)) {
-    assert(labels.has(label), `GAP_POSTS 的需求名不存在：${label}`);
-    assert.equal(links[n]?.path, index.find(p => p.n === n).path, label);
   }
   // 搜索索引没到时先给出加载提示。
   assert.match(home, /if \(!indexData\) hits\.textContent = "正在加载搜索…";\s*let index;\s*try \{\s*index = await loadIndex\(\)/);
@@ -289,8 +283,8 @@ test("中文问句、换序与拒付报错能找到专文，完整错误码和�
 test("每张卡的全部指南编号都能独立跳转，每个平台都有官方核对入口", () => {
   const links = JSON.parse(home.match(/<script type="application\/json" id="finder-posts">(.+?)<\/script>/)[1]);
   for (const plan of [...PLANS, ...CAUTIONS]) {
-    const numbers = plan.postLabel.match(/\d+/g);
-    assert.equal(index.find(p => p.id === plan.post).n, numbers[0]);
+    const numbers = plan.guides ? planGuides(plan) : plan.postLabel.match(/\d+/g);
+    if (!plan.guides) assert.equal(index.find(p => p.id === plan.post).n, numbers[0]);
     for (const n of numbers) {
       assert.equal(links[n].path, index.find(p => p.n === n).path);
       assert(links[n].title);
@@ -601,4 +595,65 @@ test("材料标签按整词匹配：Apple Pay / Google Pay 不命中 PayPal、Pa
   // 标签和其余关键词同时生效。
   const declined = searchArticles(index, "Apple Pay 被拒");
   assert(declined.length && declined.every(post => post.tags.includes("apple_pay") && post.text.includes("被拒")));
+});
+
+// 路线和指南的对应关系。以前每条路线写死一两篇指南，用户换一种付款方式就对不上，还会把 Grok 用户带到 ChatGPT 的文章。
+const AI_NAMES = {claude:/claude/i, gpt:/chatgpt|codex/i, gemini:/gemini|antigravity/i, grok:/grok/i, muse:/muse/i};
+const AI_BOARDS = {Claude:"claude", ChatGPT:"gpt", Gemini:"gemini", Grok:"grok", Muse:"muse"};
+// 指南正文（已转小写）里怎么称呼这种付款方式。礼品卡要认准 Apple 的，只讲 Google Play 礼品卡的不算。
+const PAY_TERMS = {apple_gift:/apple ?礼品卡|apple id ?\+ ?礼品卡|美区内购（礼品卡/, apple_pay:/apple ?pay/, google_pay:/google ?pay/, paypal:/paypal/,
+  overseas_card:/(?:海外|境外)(?:实体)?(?:银行)?卡|实体(?:银行)?卡/, ucard:/u ?卡|虚拟卡|交易所卡/, cn_card:/国内 ?(?:visa|万事达|mastercard|双币)/};
+// 指南属于别的平台，或标题只讲别的平台，就不能给这个平台用。
+const fitsPlatform = (n, ai) => {
+  const post = index.find(p => p.n === n);
+  assert(post, `没有指南 ${n}`);
+  const board = AI_BOARDS[post.board], named = Object.keys(AI_NAMES).filter(key => AI_NAMES[key].test(post.title));
+  return board ? board === ai : !named.length || named.includes(ai);
+};
+
+test("每种「平台 × 付款方式」都写明对应指南，指南要讲这个平台、提到这种付款方式", () => {
+  for (const plan of PLANS) {
+    const name = `${plan.aiName} · ${plan.title}`;
+    assert(plan.guides.length, `${name} 没有路线指南`);
+    for (const n of planGuides(plan)) assert(fitsPlatform(n, plan.ai), `${name} 链到了别的平台的指南 ${n}`);
+    const pay = plan.needs.find(([label]) => RULES.payNeeds.includes(label));
+    const ways = (pay?.[1] || []).map(way => way.join("+"));
+    // 漏写或多写一种付款组合都要报错；站内没有就明确写 []。
+    assert.deepEqual(Object.keys(plan.payGuides || {}).sort(), [...ways].sort(), name);
+    for (const [way, numbers] of Object.entries(plan.payGuides || {})) {
+      for (const n of numbers) assert.match(index.find(p => p.n === n).text, PAY_TERMS[way.split("+")[0]], `${name}：指南 ${n} 没提到 ${way}`);
+    }
+  }
+});
+
+test("每个「需求 × 平台」都写明缺材料时看哪篇，不链到别的平台", () => {
+  const wanted = new Set(PLANS.flatMap(plan => plan.needs.map(([label]) => label + "|" + plan.ai)));
+  const written = Object.entries(GAP_POSTS).flatMap(([label, byAi]) => Object.keys(byAi).map(ai => label + "|" + ai));
+  assert.deepEqual(written.sort(), [...wanted].sort());
+  for (const [label, byAi] of Object.entries(GAP_POSTS)) {
+    for (const [ai, n] of Object.entries(byAi)) if (n !== null) assert(fitsPlatform(n, ai), `${ai} 缺「${label}」时链到了别的平台的指南 ${n}`);
+  }
+});
+
+test("匹配结果按用户勾的付款方式给指南，没有就说明暂无", () => {
+  const route = (ai, have, title) => {
+    const g = matchPlans([ai], have);
+    return [...g.pending, ...g.missing].find(item => item.plan.title.includes(title));
+  };
+  // 同一条路线，付款方式不同，指南不同。
+  const gift = route("gpt", ["apple_id", "apple_gift"], "App Store"), paypal = route("gpt", ["apple_id", "paypal", "ucard"], "App Store");
+  assert.deepEqual([gift.guides, gift.noPayGuide], [["03", "13", "30"], false]);
+  assert.deepEqual([paypal.guides, paypal.noPayGuide], [["30"], true]);
+  // 缺付款方式时按平台给指南。
+  assert.deepEqual(["claude", "gpt", "gemini", "grok"].map(ai => Object.entries(route(ai, ["passport"], "官网").gapGuides).find(([label]) => label.startsWith("官网"))[1]), ["15", "04", "18", "09"]);
+  // Gemini 有 App Store 路线；Grok 没有，只给说明，不让用户为旧档买礼品卡。
+  const gemini = matchPlans(["gemini"], ["apple_id", "apple_gift", "google_account"]);
+  assert(gemini.pending.some(item => item.plan.title.includes("App Store")));
+  const grok = matchPlans(["grok"], ["apple_id", "apple_gift"]);
+  assert(![...grok.pending, ...grok.missing].some(item => item.plan.title.includes("App Store")));
+  assert(grok.notes.some(item => item.plan.postLabel === "指南 32"));
+  // Muse 卡等候名单的指南能从筛选器找到。
+  assert(matchPlans(["muse"], ["google_account"]).notes.some(item => item.plan.postLabel === "指南 45 / 57 / 58"));
+  // 页面和命令行都用匹配结果里的指南，不自己再查一遍。
+  assert.match(home, /if \(noPayGuide\) row\("付款指南", NO_GUIDE_TEXT\);/);
 });

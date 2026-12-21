@@ -7,7 +7,7 @@ import { existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSyn
 import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { RULES, matchPlans, searchArticles } from "./finder.mjs";
+import { NO_GUIDE_TEXT, RULES, matchPlans, searchArticles } from "./finder.mjs";
 import { finderDecision } from "./finder-decision.mjs";
 
 const ORIGIN = "https://useoverseas.com";
@@ -178,6 +178,9 @@ const isMap = (value, ok) => value !== null && typeof value === "object" && !Arr
 const isKeys = value => isList(value, isText);
 const isTrigger = value => isMap(value, () => true) && ["all", "any", "none"].every(key => value[key] === undefined || isKeys(value[key]));
 const isNeed = value => Array.isArray(value) && value.length === 2 && isText(value[0]) && isList(value[1], isKeys);
+// 每个需求都有「还缺」的指南表，付款需求的每种组合都写明了指南（没有就是空列表）。
+const hasGuides = (plan, rules) => isKeys(plan.guides) && plan.needs.every(([label, ways]) => Object.hasOwn(rules.gapPosts, label) &&
+  (!rules.payNeeds.includes(label) || ways.every(way => isKeys(plan.payGuides?.[way.join("+")]))));
 const hasTexts = (value, keys) => isMap(value, () => true) && keys.every(key => isText(value[key]));
 
 function parseData(texts) {
@@ -188,8 +191,8 @@ function parseData(texts) {
       { code: 2, details: { rulesVersion: rules.version, supportedVersion: RULES.version } });
   }
   const rulesOk = isMap(rules.labels, isText) && isKeys(rules.cards) && isMap(rules.ecoSignals, isKeys) && isKeys(rules.payNeeds) &&
-    isMap(rules.gapPosts, isText) && isList(rules.bridges, item => hasTexts(item, ["need", "text"]) && isTrigger(item.trigger)) &&
-    isList(rules.plans, plan => hasTexts(plan, ["ai", "aiName", "board", "title", "cost", "risk", "postLabel"]) && isList(plan.needs, isNeed) &&
+    isMap(rules.gapPosts, byAi => isMap(byAi, n => n === null || isText(n))) && isList(rules.bridges, item => hasTexts(item, ["need", "text"]) && isTrigger(item.trigger)) &&
+    isList(rules.plans, plan => hasTexts(plan, ["ai", "aiName", "board", "title", "cost", "risk"]) && isList(plan.needs, isNeed) && hasGuides(plan, rules) &&
       (plan.eco === undefined || Object.hasOwn(rules.ecoSignals, plan.eco))) && rules.plans.length > 0 &&
     isList(rules.cautions, plan => hasTexts(plan, ["title", "risk", "postLabel"]) && isKeys(plan.ais) && isTrigger(plan.trigger));
   if (!rulesOk) throw new Error(`${RULES_FILE} 格式不对`);
@@ -255,24 +258,25 @@ function guideIndex(posts) {
   });
 }
 
-function routeItem(item, guides, gapPosts) {
+function routeItem(item, guides) {
   const plan = item.plan;
-  const refs = guides(String(plan.postLabel || "").match(/\d+/g) || []);
+  const refs = guides(item.guides);
   const out = {
     ai: plan.ai,
     aiName: plan.aiName,
     title: plan.title,
     cost: plan.cost,
     matched: item.matched,
-    guideLabel: plan.postLabel,
+    guideLabel: "指南 " + item.guides.join(" / "),
     guides: refs,
     guideUrl: refs[0]?.url || ORIGIN + "/" + plan.board + "/"
   };
+  if (item.noPayGuide) out.guideNote = NO_GUIDE_TEXT;
   if (item.missing.length) {
     out.missingCount = item.missing.length;
     out.gaps = item.missing.map(need => {
       const gap = { need };
-      const n = gapPosts[need];
+      const n = item.gapGuides[need];
       if (n) gap.guide = guides([n])[0];
       if (item.bridges?.[need]) gap.bridge = item.bridges[need];
       return gap;
@@ -336,9 +340,9 @@ function runFilter(opts, { rules, posts, source, cacheStale }) {
   const groups = matchPlans(ais, have, opts.selfChecked && ais.length === 1 ? ais[0] : "", rules);
   const state = finderDecision(ais, groups, opts.selfChecked);
   const guides = guideIndex(posts);
-  const confirmed = groups.confirmed.map(item => routeItem(item, guides, rules.gapPosts));
-  const pending = groups.pending.map(item => routeItem(item, guides, rules.gapPosts));
-  const missing = groups.missing.map(item => routeItem(item, guides, rules.gapPosts));
+  const confirmed = groups.confirmed.map(item => routeItem(item, guides));
+  const pending = groups.pending.map(item => routeItem(item, guides));
+  const missing = groups.missing.map(item => routeItem(item, guides));
   const notes = groups.notes.map(item => cautionItem(item, guides));
   const risks = groups.risks.map(item => cautionItem(item, guides));
   const result = {
@@ -375,6 +379,7 @@ function runFilter(opts, { rules, posts, source, cacheStale }) {
         if (g.bridge) lines.push(`   ${g.bridge}`);
       }
       if (!gap && item.guides.length) lines.push(`   指南：${item.guides.map(g => `${g.number} ${g.url}`).join("；")}`);
+      if (!gap && item.guideNote) lines.push(`   ${item.guideNote}`);
     });
   };
   section("材料匹配 · 资格已自行核对", confirmed);
