@@ -132,8 +132,14 @@ function linkify(html, onHome) {
 const icons = {
   mark: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="16" stroke="currentColor" stroke-width="7"/><circle cx="32" cy="32" r="5" fill="currentColor"/></svg>`,
   search: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`,
-  theme: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>`
+  theme: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>`,
+  // 手机端切换按钮按当前外观显示三种图标：半圆 = 跟随系统，太阳 = 浅色，月亮 = 深色。
+  light: `<svg class="ico-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>`,
+  dark: `<svg class="ico-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>`
 };
+// 外观按钮（桌面下拉和手机切换）共用同一组图标，CSS 按 data-theme 只显示当前那一个。
+const modeIcons = {system: icons.theme.replace("<svg ", '<svg class="ico-system" '), light: icons.light, dark: icons.dark};
+const themeIcons = modeIcons.system + modeIcons.light + modeIcons.dark;
 // 两处目录都按源文件的主题分组，新增主题时无需另写导航链接。
 const groups = Object.entries(Object.groupBy(boards, board => board.group));
 function topicTabs() {
@@ -160,7 +166,7 @@ function siteHeader(current, inBoard) {
     return `<p>${escape(label)}</p><div>${links}</div>`;
   }).join("\n");
   const modes = [["system", "跟随系统"], ["light", "浅色"], ["dark", "深色"]]
-    .map(([mode, label]) => `<button type="button" data-theme-set="${mode}" aria-pressed="${mode === "system"}">${label}</button>`).join("");
+    .map(([mode, label]) => `<button type="button" data-theme-set="${mode}" aria-pressed="${mode === "system"}">${modeIcons[mode]}${label}</button>`).join("");
   return `<header class="top"><div class="top-inner">
 <a class="brand" href="/"><span class="brand-mark">${icons.mark}</span>${SITE}</a>
 <nav class="nav" aria-label="主导航">
@@ -173,8 +179,8 @@ ${directory}
 </nav>
 <div class="tools">
 <a class="search-link" href="${home}#lookup" aria-label="搜索">${icons.search}<span>搜索</span></a>
-<details class="appearance"><summary aria-label="选择外观" title="选择外观">${icons.theme}</summary><div class="theme" role="group" aria-label="外观">${modes}</div></details>
-<button type="button" class="theme-cycle" data-theme-cycle aria-label="外观：跟随系统，点按切换为浅色">${icons.theme}<span>系统</span></button>
+<details class="appearance"><summary aria-label="选择外观" title="选择外观">${themeIcons}</summary><div class="theme" role="group" aria-label="外观">${modes}</div></details>
+<button type="button" class="theme-cycle" data-theme-cycle aria-label="外观：跟随系统，点按切换为浅色">${themeIcons}<span>跟随系统</span></button>
 </div>
 </div></header>`;
 }

@@ -96,7 +96,16 @@ body>.wrap,body>.read{flex:1 0 auto;width:100%}
   .top .directory-menu .finder-shortcut{display:flex;margin-bottom:12px}
   .tools{margin-left:0;gap:0}
   .tools .theme-cycle,.search-link{display:flex;border:0;width:44px;padding:0}
+  .theme-cycle{position:relative}
+  .theme-cycle.flash span{display:block;position:absolute;top:calc(100% + 4px);right:0;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink2);font-size:13px;white-space:nowrap;pointer-events:none}
 }
+/* 切换按钮的图标跟随当前外观，首屏前由内联脚本设好 data-theme，不依赖 site.js */
+.theme-cycle .ico-light,.theme-cycle .ico-dark,:root[data-theme="light"] .theme-cycle .ico-system,:root[data-theme="dark"] .theme-cycle .ico-system,
+.appearance summary .ico-light,.appearance summary .ico-dark,:root[data-theme="light"] .appearance summary .ico-system,:root[data-theme="dark"] .appearance summary .ico-system{display:none}
+:root[data-theme="light"] .theme-cycle .ico-light,:root[data-theme="dark"] .theme-cycle .ico-dark,
+:root[data-theme="light"] .appearance summary .ico-light,:root[data-theme="dark"] .appearance summary .ico-dark{display:block}
+.theme button{display:flex;align-items:center;gap:8px}
+.theme button svg{width:16px;height:16px;flex:none}
 @media (max-width:359px){
   .top-inner{padding:0 10px;gap:5px}
   .brand{font-size:14px;gap:5px}
