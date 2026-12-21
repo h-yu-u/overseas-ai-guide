@@ -321,7 +321,6 @@ html:has(#site-info[open]){overflow:hidden;scrollbar-gutter:stable}
 .finder-head button{grid-column:2;grid-row:1/3;min-height:38px;padding:0 14px;border:1px solid var(--line);border-radius:9px;background:none;color:var(--accent)}
 #finder-clear{color:var(--ink2)}
 #finder-form{padding:0 var(--gutter)}
-#legacy-note{margin:0;padding:10px 0}
 
 /* 每类材料一行：左边类别名，右边选项。勾选只变色，不改字重和图形，避免按钮宽度跳动。 */
 .material-row{display:grid;grid-template-columns:142px minmax(0,1fr);align-items:start;padding:13px 0;border-top:1px solid var(--line)}
@@ -575,4 +574,20 @@ html:has(#site-info[open]){overflow:hidden;scrollbar-gutter:stable}
   .top,.finder,.boards,.theme,.theme-cycle,.site-footer nav{display:none!important}
   body{background:#fff;color:#000}
   .guide-panel[hidden]{display:flex}
+}
+
+/* 新版 4 组 12 项的排版补充。原 site.css 里针对旧分组的规则：
+   .row-phone 的 6 列 / 末项跨列、.row-device 的 1.3fr 1.1fr .8fr、.row-money 的内边距，
+   新分组不再依赖它们；.row-phone 现在是「手机号与证件」3 项，需要取消旧的跨列规则。 */
+@media (max-width: 996px) {
+  .row-channel .chips, .row-card .chips { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .row-card .chips, .row-phone .chips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .row-account .chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .row-phone .chip, .row-phone .chip:nth-last-child(-n+2), .row-phone .chip:last-child { grid-column: auto; }
+}
+@media (max-width: 555px) {
+  .row-channel .chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .row-account .chips, .row-card .chips, .row-phone .chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .row-card .chip:last-child, .row-phone .chip:last-child { grid-column: span 2; }
+  .row-channel .chip { line-height: 1.35; }
 }
