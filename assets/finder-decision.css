@@ -1,0 +1,45 @@
+.finder-next{margin:12px 0 17px;padding:17px 18px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:13px;box-shadow:0 4px 14px rgb(10 60 45 / .05)}
+.next-top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--accent);font-size:14px;font-weight:760}
+.next-status{padding:2px 8px;border-radius:99px;background:var(--wsoft);color:var(--warn);font-size:13px;white-space:nowrap}
+.finder-next[data-state=checkout] .next-status{background:var(--oksoft);color:var(--ok)}
+#next-title{font-size:clamp(21px,4.6vw,27px);margin:7px 0 4px;line-height:1.3;scroll-margin-top:calc(var(--rail-h) + 14px)}
+#next-message,.next-materials{color:var(--ink2);font-size:15px;line-height:1.6;margin:0}
+.next-materials{margin-top:7px;font-size:14px;color:var(--ink3)}
+.next-controls{display:flex;flex-wrap:wrap;align-items:center;gap:3px 12px;margin-top:12px}
+.next-primary{border:0;border-radius:9px;background:var(--accent);color:var(--on);cursor:pointer;font:inherit;font-weight:700;min-height:44px;padding:7px 15px}
+.next-evidence{margin-top:10px;border-top:1px solid var(--line);color:var(--ink2)}
+.next-evidence summary{padding:8px 0 0;color:var(--accent);cursor:pointer;font-size:14px;font-weight:650}
+.next-evidence-body,.next-note{font-size:14px;margin:8px 0 0;line-height:1.55}
+.next-note{color:var(--ink3)}
+.next-evidence #eligibility{margin-bottom:4px}
+#finder-results{scroll-margin-top:calc(var(--rail-h) + 12px)}
+@media (max-width:680px){
+  .finder-next{padding:14px 13px;margin:9px 0 14px}
+  .next-controls{margin-top:10px}
+  .next-primary{width:100%}
+}
+
+/* 窄屏独立结果视图：只滚动当前内容，底下的筛选页停在原位置。 */
+.finder-focus:not([open]){display:none}
+@media (max-width:680px){
+  #finder.has-focus-view .finder-body > .f-side{display:none}
+  html.finder-focus-open{overflow:hidden}
+  .finder-focus{position:fixed;inset:0;box-sizing:border-box;margin:0;padding:0;border:0;width:100%;height:100vh;height:100dvh;max-width:none;max-height:none;overflow:hidden;background:var(--bg);color:var(--ink)}
+  .finder-focus-frame{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr)}
+  .finder-focus-bar{padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .finder-focus-bar p{margin:0;color:var(--ink3);font-size:13px;line-height:1.4}
+  .finder-focus-bar h2{margin:2px 0 0;font-size:21px;line-height:1.3;color:var(--ink)}
+  #finder-focus-title:focus{outline:none}
+  #finder-focus-return{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:0;background:transparent;color:var(--ink3);cursor:pointer}
+  .finder-focus-scroll{min-height:0;overflow-y:auto;overscroll-behavior:contain;scroll-behavior:auto;scroll-padding-block:12px}
+  .finder-focus .f-side{margin:0;padding:13px 14px calc(21px + env(safe-area-inset-bottom,0px));background:transparent;border-radius:0;scroll-margin:0}
+  .finder-focus .f-side-title{display:none}
+  .finder-focus .finder-next{margin:8px 0 13px}
+  .finder-focus #finder-results,.finder-focus #next-title,.finder-focus .r-group,.finder-focus .r-card a{scroll-margin:0}
+}
+
+/* 保留原文，仅让不同风险有独立行和明确的阅读起点。 */
+.r-risk-points{margin:0;padding:0;list-style:none;overflow-wrap:anywhere}
+.r-risk-points li+li{margin-block-start:6px}
+
+.r-card .r-guide-reference{color:var(--accent);font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap}

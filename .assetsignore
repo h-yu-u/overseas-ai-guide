@@ -9,6 +9,7 @@ node_modules
 .dev.vars*
 docs
 scripts
+skills
 src
 tests
 wrangler.jsonc

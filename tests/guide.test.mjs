@@ -1,8 +1,9 @@
 import test from "node:test";
+import "./finder-decision.test.mjs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { PLANS, CAUTIONS, LABELS, BOARD_PATHS, GAP_POSTS, boardPath, matchPlans, searchArticles, selectionURL } from "../finder.mjs";
+import { PLANS, CAUTIONS, LABELS, BOARD_PATHS, GAP_POSTS, boardPath, matchPlans, searchArticles, selectionURL, materialTags, MATERIAL_TERMS } from "../finder.mjs";
 import { TEMPLATES, checkSections, parseContent } from "../scripts/lib/content.mjs";
 
 const read = path => readFileSync(new URL("../" + path, import.meta.url), "utf8");
@@ -22,7 +23,10 @@ test("未勾选时不推送路线，只选 Claude 时按真实缺口展示", () 
   const {missing, pending, confirmed} = matchPlans(["claude"], []);
   assert(missing.length && missing.every(item => item.missing.length >= 2 && !item.matched.length));
   assert(!pending.length && !confirmed.length);
-  assert(matchPlans(["claude"], ["ai_account"]).missing.every(item => item.missing.length === 1));
+  // 勾了海外手机号后，Claude 各路线都用上了它，剩下的缺口随之减少。
+  const withPhone = matchPlans(["claude"], ["overseas_phone"]).missing;
+  assert(withPhone.length && withPhone.some(item => item.matched.includes("海外手机号")));
+  assert(withPhone.every(item => item.missing.length <= 2));
 });
 
 test("材料齐全、账号资格与风险提示相互独立", () => {
@@ -39,25 +43,28 @@ test("材料齐全、账号资格与风险提示相互独立", () => {
   assert(!matchPlans(["claude","gpt"], all, "claude").confirmed.length);
   assert(!matchPlans(["gpt"], all, "claude").confirmed.length);
   assert(!PLANS.some(p => /代充|共享|第三方|拼车/.test(p.title) || p.board === "ucard"));
-  const claude = matchPlans(["claude"], ["ai_account","alipay"], "claude");
-  assert(!claude.confirmed.length && claude.risks.some(i => i.plan.title.includes("代充")));
-  const gpt = matchPlans(["gpt"], ["wechat"]);
-  assert(!gpt.pending.length && gpt.risks.some(i => i.plan.title.includes("共享")));
+  // 风险提示不影响路线匹配：U 卡风险卡出现时，官网直付路线仍按材料匹配展示。
+  const claude = matchPlans(["claude"], ["ucard", "overseas_phone"], "claude");
+  assert(claude.confirmed.some(i => i.plan.title.includes("官网")) && claude.risks.some(i => i.plan.title.includes("U 卡")));
   assert.doesNotMatch(home, /无，按帖子步骤走即可|不需要额外材料|现在就能走/);
 });
 
-test("微信和旧合并值不能匹配仅支持支付宝的路线", () => {
-  const hasAlipay = payment => matchPlans(["grok"], ["ai_account", payment])
-    .pending.some(item => item.plan.title.includes("支付宝"));
-  assert(hasAlipay("alipay"));
-  assert(!hasAlipay("wechat") && !hasAlipay("alipay_wechat"));
+test("只认 12 个新材料键，已移除的旧键不会命中任何路线或提示", () => {
+  assert.deepEqual(Object.keys(LABELS), ["apple_id", "google_account", "apple_pay", "google_pay", "paypal",
+    "apple_gift", "overseas_card", "ucard", "cn_card", "overseas_phone", "cn_phone", "passport"]);
+  const old = ["iphone", "android", "apple_us", "apple_hk_jp", "google_us", "google_hk", "email_overseas", "ai_account",
+    "alipay", "wechat", "alipay_wechat", "foreign_card", "paypal_us", "play_gift", "bybit_card", "bitget_wallet_card",
+    "gate_card", "giffgaff", "us_sim", "hk_sim", "other_sim", "sms_platform"];
+  for (const ai of [[], ["claude"], ["gpt"], ["grok"]]) {
+    assert.equal(JSON.stringify(matchPlans(ai, old)), JSON.stringify(matchPlans(ai, [])), ai.join(","));
+  }
 });
 
 test("只选平台时每家都有方案，其他平台材料齐全也不会挤掉已选平台", () => {
   const platforms = [...new Set(PLANS.map(plan => plan.ai))];
   for (let mask = 1; mask < 2 ** platforms.length; mask++) {
     const selected = platforms.filter((_, i) => mask & (1 << i));
-    for (const have of [[], ["foreign_card"], ["iphone", "apple_us", "apple_gift"]]) {
+    for (const have of [[], ["overseas_card"], ["apple_id", "apple_gift"]]) {
       const {pending, missing} = matchPlans(selected, have);
       const shown = [...pending, ...missing].map(item => item.plan.ai);
       assert.deepEqual(new Set(shown), new Set(selected), selected.join(","));
@@ -65,37 +72,53 @@ test("只选平台时每家都有方案，其他平台材料齐全也不会挤�
   }
   const {missing} = matchPlans(["claude", "gpt"], []);
   assert.deepEqual(missing.map(item => [item.plan.ai, item.missing.length]), [["gpt", 1], ["claude", 2]]);
-  const all = matchPlans([], ["foreign_card"]);
+  const all = matchPlans([], ["overseas_card"]);
   assert.deepEqual(new Set([...all.pending, ...all.missing].map(item => item.plan.ai)), new Set(platforms));
 });
 
-test("旧 PayPal 选项不推断地区，只有明确选择美区才能匹配 Claude 的 PayPal 路线", () => {
-  const have = ["iphone", "apple_us", "ai_account"];
-  const paypal = item => item.plan.title.includes("PayPal");
+test("PayPal / Apple Pay 只是支付通道，要搭配银行卡类型才算 App Store 内购的付款来源", () => {
+  const base = ["apple_id", "overseas_phone"];
+  const store = item => item.plan.title.includes("App Store 内购");
   for (const confirmed of ["", "claude"]) {
-    const legacy = matchPlans(["claude"], [...have, "paypal"], confirmed);
-    assert(![...legacy.pending, ...legacy.confirmed].some(paypal));
-    assert.match(legacy.missing.find(paypal).missing[0], /美区 PayPal/);
-    const explicit = matchPlans(["claude"], [...have, "paypal_us"], confirmed);
-    assert(explicit[confirmed ? "confirmed" : "pending"].some(paypal));
+    const group = confirmed ? "confirmed" : "pending";
+    for (const wallet of ["paypal", "apple_pay"]) {
+      const alone = matchPlans(["claude"], [...base, wallet], confirmed);
+      assert(![...alone.pending, ...alone.confirmed].some(store), wallet);
+      assert(alone.missing.some(store), wallet);
+      // 国内卡不算 Apple 账户的直接付款来源（应先买礼品卡）；Apple Pay 只认海外实体卡，PayPal 认海外实体卡或 U 卡。
+      const ok = wallet === "apple_pay" ? ["overseas_card"] : ["overseas_card", "ucard"];
+      for (const card of ["overseas_card", "ucard", "cn_card"]) {
+        const combo = matchPlans(["claude"], [...base, wallet, card], confirmed);
+        if (ok.includes(card)) assert(combo[group].some(store), wallet + "+" + card);
+        else {
+          assert(![...combo.pending, ...combo.confirmed].some(store), wallet + "+" + card);
+          assert(combo.missing.some(store), wallet + "+" + card);
+        }
+      }
+    }
+    assert(matchPlans(["claude"], [...base, "apple_gift"], confirmed)[group].some(store));
   }
-  for (const key of ["paypal", "paypal_us"]) assert(matchPlans(["grok"], [key]).risks.some(paypal));
+  assert(matchPlans(["grok"], ["paypal"]).risks.some(item => item.plan.title.includes("PayPal")));
 });
 
 test("清空地址参数保留路径、其他参数与锚点，分享不写入资格", () => {
   for (const suffix of ["", "#boards", "#gpt"]) {
     const base = "https://example.org/guide/?lang=zh" + suffix;
-    const saved = selectionURL(base, ["claude","gpt"], ["alipay","ai_account"]);
-    assert.equal(new URL(saved).searchParams.get("have"), "alipay,ai_account");
+    const saved = selectionURL(base, ["claude","gpt"], ["apple_pay","apple_id"]);
+    assert.equal(new URL(saved).searchParams.get("have"), "apple_pay,apple_id");
     assert.equal(selectionURL(saved, [], []), base);
   }
-  assert.equal(selectionURL("https://example.org/?ai=gpt&have=wechat", [], []), "https://example.org/");
+  assert.equal(selectionURL("https://example.org/?ai=gpt&have=apple_id", [], []), "https://example.org/");
 });
 
 test("每个材料都有匹配用途，所有筛选目标都属于对应主题", () => {
   const values = [...home.matchAll(/name="have" value="([^"]+)"/g)].map(m => m[1]);
-  const used = [...PLANS.flatMap(p => p.needs.flatMap(([, keys]) => keys)),
-    ...CAUTIONS.flatMap(p => p.trigger)].filter(key => key !== "__always");
+  // 需求的满足条件可以是键数组，也可以是按组合判断的函数；函数用到的键 = 全选时它返回的键。
+  const allKeys = Object.keys(LABELS);
+  const needKeys = keys => typeof keys === "function" ? keys(new Set(allKeys)) : keys;
+  const triggerKeys = trigger => [...(trigger.all || []), ...(trigger.any || []), ...(trigger.none || [])];
+  const used = [...PLANS.flatMap(p => p.needs.flatMap(([, keys]) => needKeys(keys))),
+    ...CAUTIONS.flatMap(p => triggerKeys(p.trigger))];
   assert.deepEqual(new Set(values), new Set(used));
   assert.deepEqual(new Set(values), new Set(Object.keys(LABELS)));
   for (const plan of [...PLANS,...CAUTIONS]) {
@@ -110,13 +133,20 @@ test("报错全文搜索不区分大小写，多个关键词须全部命中", ()
   assert.deepEqual(searchArticles(index, "不存在的报错000000"), []);
 });
 
-test("用上已勾材料的路线排前面，缺口链到相关文章", () => {
-  // 只勾国内卡：用上这张卡的 Gemini 路线排第一，而不是只差「境外实体银行卡」的路线。
-  assert.equal(matchPlans([], ["cn_card"]).missing[0].plan.ai, "gemini");
-  for (const [ais, have] of [[[], ["cn_card"]], [[], ["iphone", "apple_us"]], [["claude", "gpt"], ["cn_card"]],
-    [["gemini"], ["cn_card"]], [[], ["android", "play_gift"]], [["claude"], ["iphone"]]]) {
-    const used = matchPlans(ais, have).missing.map(item => item.matched.length > 0);
-    assert.deepEqual(used, [...used].sort((a, b) => b - a), JSON.stringify([ais, have]));
+test("缺几项相同时用上已勾材料的路线排前面，缺口链到相关文章", () => {
+  // 只勾国内卡：用上这张卡的 Google Play 路线（ChatGPT）排在前面，而不是只差海外卡的官网路线。
+  assert.equal(matchPlans([], ["cn_card"]).missing[0].plan.ai, "gpt");
+  assert(matchPlans([], ["cn_card"]).missing[0].matched.includes("国内 Visa / Mastercard"));
+  for (const [ais, have] of [[[], ["cn_card"]], [[], ["apple_id"]], [["claude", "gpt"], ["cn_card"]],
+    [["gemini"], ["cn_card"]], [[], ["google_account", "google_pay"]], [["claude"], ["overseas_phone"]]]) {
+    const items = matchPlans(ais, have).missing;
+    // 排序键：生态信号 > 缺几项 > 是否用上已勾材料。
+    const key = item => [Number(!item.ecoFirst), item.missing.length, Number(!item.matched.length)];
+    for (let i = 1; i < items.length; i++) {
+      const [a, b] = [key(items[i - 1]), key(items[i])];
+      const cmp = a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
+      assert(cmp <= 0, JSON.stringify([ais, have, i]));
+    }
   }
   const labels = new Set(PLANS.flatMap(plan => plan.needs.map(([label]) => label)));
   const links = JSON.parse(home.match(/<script type="application\/json" id="finder-posts">(.+?)<\/script>/)[1]);
@@ -186,11 +216,16 @@ test("材料筛选按类别分行，选项不重不漏，没勾选时不占结�
   assert.deepEqual(values.filter(m => m[1] === "ai").map(m => m[2]).sort(), [...new Set(PLANS.map(plan => plan.ai))].sort());
   // 路线、风险提示用到的材料都要能勾到；页面上的材料也都要有名称。
   const have = new Set(values.filter(m => m[1] === "have").map(m => m[2]));
-  for (const key of PLANS.flatMap(plan => plan.needs.flatMap(([, keys]) => keys))) assert(have.has(key), `筛选里没有材料 ${key}`);
+  const keysOf = keys => typeof keys === "function" ? keys(new Set(Object.keys(LABELS))) : keys;
+  for (const key of PLANS.flatMap(plan => plan.needs.flatMap(([, keys]) => keysOf(keys)))) assert(have.has(key), `筛选里没有材料 ${key}`);
   for (const key of have) assert(LABELS[key], `材料 ${key} 没有名称`);
   // 除平台外，每一类都有手机上用的展开按钮，且指向自己的选项。
   const rows = finder.split('<div class="material-row ').slice(1);
-  assert.equal(rows.length, 6);
+  assert.equal(rows.length, 5);
+  assert.deepEqual(rows.map(row => row.match(/^row-(\w+)/)[1]), ["ai", "account", "channel", "card", "phone"]);
+  assert.equal(have.size, 12);
+  assert.doesNotMatch(finder, /legacy-note/);
+  assert.doesNotMatch(home, /legacy-note|alipay_wechat/);
   for (const row of rows) {
     const id = row.match(/^row-(\w+)/)[1];
     assert(row.includes(`id="items-${id}"`) && row.includes(`aria-labelledby="label-${id}"`), id);
@@ -279,7 +314,7 @@ test("文章与主题按平台预选，正文引用逐个链接，社区等待�
     const mentioned = short ? Object.keys(names).filter(ai => names[ai].test(short)) : [];
     const ai = platforms.has(board) ? board : mentioned.length === 1 ? mentioned[0] : "";
     const query = ai ? "?ai=" + ai : "";
-    const main = read(file(path)).split('<main class="read"')[1].split("</main>")[0];
+    const main = read(file(path)).match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
     assert(main.includes('href="/' + query + '#finder"'), path);
     assert.doesNotMatch(main, /<a\b[^>]*>(?:(?!<\/a>)[\s\S])*?<a\b/, path);
     for (const [, url, n] of main.matchAll(/<a href="([^"]+)" aria-label="指南 (\d+) · /g)) {
@@ -297,7 +332,16 @@ test("文章与主题按平台预选，正文引用逐个链接，社区等待�
   assert.match(refund, /社区汇总 · 存疑/);
   assert.match(refund, /官方说明 · 有效/);
   assert.match(refund, /社区提到的 180 天解绑等待期尚未得到官方确认/);
-  assert.match(PLANS.find(plan => plan.postLabel.includes("50")).risk, /社区.*180 天.*尚未确认/);
+  // 原「美区 PayPal」路线已并入海外 App Store 内购路线，180 天解绑等待期的存疑说明跟着保留在那里。
+  assert.match(PLANS.find(plan => plan.ai === "claude" && plan.title.includes("App Store 内购")).risk, /社区.*180 天.*尚未确认/);
+});
+
+test("主题页和指南详情使用桌面宽版，首页保留共享版心", () => {
+  for (const path of pages.filter(path => path !== "/")) {
+    assert(read(file(path)).includes('<main class="read read-guide" id="main">'), path);
+  }
+  assert(read("404.html").includes('<main class="read" id="main">'));
+  assert(home.includes('class="wrap"'));
 });
 
 test("首页只放摘要，全文在主题页和文章页，搜索索引覆盖全部文章", () => {
@@ -497,4 +541,68 @@ test("部署时不发布仓库元数据、文档、脚本和测试", () => {
   for (const entry of [".git", ".github", "docs", "scripts", "src", "tests", "wrangler.jsonc", "*.md"]) {
     assert(ignored.includes(entry), entry);
   }
+});
+
+// issue #37 组合对照表：每个组合排第一的路线、必须出现 / 不能出现的路线和提示。改规则时这里任何一行变了都会报错。
+const STORE = "App Store 内购", PLAY = "Google Play", WEB = "官网";
+const COMBOS = [
+  {ai:"claude", have:["apple_id","apple_gift","overseas_phone"], ok:[STORE]},
+  {ai:"claude", have:["apple_pay","cn_card"], first:STORE, bridge:STORE, show:[PLAY, WEB], notes:["Apple Pay 绑国内卡"], hide:["可以用 Apple Pay"]},
+  {ai:"claude", have:["apple_id","apple_pay","cn_card","overseas_phone"], first:STORE, bridge:STORE},
+  {ai:"claude", have:["apple_id","apple_pay","ucard"], first:WEB, show:[STORE], notes:["Apple Pay 绑 U 卡"], hide:["可以用 Apple Pay", "Apple 账户能添加"]},
+  {ai:"claude", have:["apple_id","apple_pay","overseas_card","overseas_phone"], ok:[STORE, WEB], notes:["Apple Pay 绑海外实体卡"], hide:["Apple 账户能添加"]},
+  {ai:"claude", have:["paypal","ucard"], first:WEB, show:[STORE], paypal:1},
+  {ai:"claude", have:["paypal","cn_card"], first:PLAY, show:[WEB, STORE], paypal:1},
+  {ai:"claude", have:["google_account","google_pay","cn_card","overseas_phone"], ok:[PLAY]},
+  {ai:"claude", have:["cn_card","cn_phone"], first:PLAY, notes:["只有国内手机号"]},
+  {ai:"gpt", have:["apple_id","apple_pay","cn_card"], first:STORE, bridge:STORE},
+  {ai:"gpt", have:["google_pay","ucard"], ok:[WEB], first:PLAY},
+  {ai:"gemini", have:["google_account","cn_card"], ok:[PLAY]},
+  {ai:"grok", have:["paypal","cn_card"], first:WEB, notes:["结账页", "国内卡套 Google Play"]},
+  {ai:"grok", have:["ucard"], ok:[WEB], notes:["用 U 卡"]},
+  {ai:"muse", have:["apple_pay","ucard"], notes:["支付组合提示暂不适用", "邀请码"]},
+  {ai:"muse", have:["apple_id"], ok:["官方注册"], hide:["支付组合提示暂不适用"]},
+  {ai:"", have:["apple_pay"], firstAis:["gpt","claude"], firstTitle:STORE, notes:["只勾了 Apple Pay"], hide:["Apple 账户能添加"]}
+];
+
+test("组合对照表：生态信号、可补齐与组合提示", () => {
+  for (const c of COMBOS) {
+    const name = (c.ai || "全部") + " · " + c.have.join("+");
+    const g = matchPlans(c.ai ? [c.ai] : [], c.have, c.ai);
+    const ok = [...g.confirmed, ...g.pending], miss = g.missing;
+    const tips = [...g.notes, ...g.risks].map(item => item.plan.title + item.plan.why);
+    for (const t of c.ok || []) assert(ok.some(item => item.plan.title.includes(t)), name + " 应满足 " + t);
+    if (c.first) assert(miss[0]?.plan.title.includes(c.first), name + " 缺口第一条应为 " + c.first + "，实际 " + miss[0]?.plan.title);
+    for (const t of c.show || []) assert(miss.some(item => item.plan.title.includes(t)), name + " 应列出 " + t);
+    if (c.bridge) {
+      const item = miss.find(item => item.plan.title.includes(c.bridge));
+      assert(Object.values(item.bridges).some(text => text.startsWith("可补齐")), name + " 应显示可补齐");
+    } else assert(miss.every(item => !Object.keys(item.bridges).length), name + " 不应有可补齐");
+    for (const t of c.notes || []) assert(tips.some(x => x.includes(t)), name + " 应有提示 " + t);
+    for (const t of c.hide || []) assert(!tips.some(x => x.includes(t)), name + " 不应有提示 " + t);
+    if (c.paypal) assert.equal(tips.filter(x => x.includes("PayPal")).length, c.paypal, name + " PayPal 提示应合并成一张");
+    if (c.firstAis) {
+      assert.deepEqual(miss.slice(0, c.firstAis.length).map(item => item.plan.ai), c.firstAis, name);
+      assert(miss.slice(0, c.firstAis.length).every(item => item.plan.title.includes(c.firstTitle)), name);
+    }
+  }
+});
+
+test("材料标签按整词匹配：Apple Pay / Google Pay 不命中 PayPal、PayGo、google payments", () => {
+  assert.deepEqual(materialTags("PayPal 和 Ultra PayGo"), ["paypal"]);
+  assert.deepEqual(materialTags("看 google payments 页面"), []);
+  assert.deepEqual(materialTags("ApplePay 绑卡，也可用 Apple  Pay"), ["apple_pay"]);
+  assert.deepEqual(materialTags("Google Pay 与 Apple ID"), ["apple_id", "google_pay"]);
+  assert.deepEqual(Object.keys(MATERIAL_TERMS).filter(key => !Object.hasOwn(LABELS, key)), []);
+  // 每篇文章的标签和正文一致：标签里有的正文必须提到，正文提到的必须打上。
+  for (const post of index) assert.deepEqual(post.tags, materialTags(post.title + " " + post.text, post.id), post.n);
+  for (const [q, key] of [["Google Pay", "google_pay"], ["Apple Pay", "apple_pay"], ["applepay", "apple_pay"], ["PayPal", "paypal"]]) {
+    const found = searchArticles(index, q);
+    assert(found.length, q);
+    assert(found.every(post => post.tags.includes(key)), q);
+    assert.deepEqual(found.map(p => p.n).sort(), index.filter(p => p.tags.includes(key)).map(p => p.n).sort(), q);
+  }
+  // 标签和其余关键词同时生效。
+  const declined = searchArticles(index, "Apple Pay 被拒");
+  assert(declined.length && declined.every(post => post.tags.includes("apple_pay") && post.text.includes("被拒")));
 });

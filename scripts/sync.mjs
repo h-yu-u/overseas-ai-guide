@@ -6,7 +6,8 @@ import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 import { panelPattern, parseContent } from "./lib/content.mjs";
-import { PLANS, CAUTIONS, GAP_POSTS } from "../finder.mjs";
+import { PLANS, CAUTIONS, GAP_POSTS, BRIDGE_TEXTS, materialTags } from "../finder.mjs";
+import { guideReferenceParts } from "../finder-decision.mjs";
 
 process.chdir(fileURLToPath(new URL("../", import.meta.url)));
 const check = process.argv.includes("--check");
@@ -53,6 +54,24 @@ for (const plan of [...PLANS, ...CAUTIONS]) {
     const post = byNumber.get(n);
     assert(post, `筛选卡片引用未知文章 ${n}`);
     finderPosts[n] = {path:post.path, title:post.shortTitle};
+  }
+}
+for (const caution of CAUTIONS) {
+  for (const field of [caution.cost, caution.why, caution.risk]) {
+    for (const {number} of guideReferenceParts(field || "")) {
+      if (!number) continue;
+      const post = byNumber.get(number);
+      assert(post, `风险说明引用未知文章 ${number}`);
+      finderPosts[number] = {path:post.path, title:post.shortTitle};
+    }
+  }
+}
+for (const text of BRIDGE_TEXTS) {
+  for (const {number} of guideReferenceParts(text)) {
+    if (!number) continue;
+    const post = byNumber.get(number);
+    assert(post, `「可补齐」引用未知文章 ${number}`);
+    finderPosts[number] = {path:post.path, title:post.shortTitle};
   }
 }
 for (const n of Object.values(GAP_POSTS)) {
@@ -132,8 +151,14 @@ function linkify(html, onHome) {
 const icons = {
   mark: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="16" stroke="currentColor" stroke-width="7"/><circle cx="32" cy="32" r="5" fill="currentColor"/></svg>`,
   search: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`,
-  theme: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>`
+  theme: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>`,
+  // 手机端切换按钮按当前外观显示三种图标：半圆 = 跟随系统，太阳 = 浅色，月亮 = 深色。
+  light: `<svg class="ico-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>`,
+  dark: `<svg class="ico-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>`
 };
+// 外观按钮（桌面下拉和手机切换）共用同一组图标，CSS 按 data-theme 只显示当前那一个。
+const modeIcons = {system: icons.theme.replace("<svg ", '<svg class="ico-system" '), light: icons.light, dark: icons.dark};
+const themeIcons = modeIcons.system + modeIcons.light + modeIcons.dark;
 // 两处目录都按源文件的主题分组，新增主题时无需另写导航链接。
 const groups = Object.entries(Object.groupBy(boards, board => board.group));
 function topicTabs() {
@@ -160,7 +185,7 @@ function siteHeader(current, inBoard) {
     return `<p>${escape(label)}</p><div>${links}</div>`;
   }).join("\n");
   const modes = [["system", "跟随系统"], ["light", "浅色"], ["dark", "深色"]]
-    .map(([mode, label]) => `<button type="button" data-theme-set="${mode}" aria-pressed="${mode === "system"}">${label}</button>`).join("");
+    .map(([mode, label]) => `<button type="button" data-theme-set="${mode}" aria-pressed="${mode === "system"}">${modeIcons[mode]}${label}</button>`).join("");
   return `<header class="top"><div class="top-inner">
 <a class="brand" href="/"><span class="brand-mark">${icons.mark}</span>${SITE}</a>
 <nav class="nav" aria-label="主导航">
@@ -173,8 +198,8 @@ ${directory}
 </nav>
 <div class="tools">
 <a class="search-link" href="${home}#lookup" aria-label="搜索">${icons.search}<span>搜索</span></a>
-<details class="appearance"><summary aria-label="选择外观" title="选择外观">${icons.theme}</summary><div class="theme" role="group" aria-label="外观">${modes}</div></details>
-<button type="button" class="theme-cycle" data-theme-cycle aria-label="外观：跟随系统，点按切换为浅色">${icons.theme}<span>系统</span></button>
+<details class="appearance"><summary aria-label="选择外观" title="选择外观">${themeIcons}</summary><div class="theme" role="group" aria-label="外观">${modes}</div></details>
+<button type="button" class="theme-cycle" data-theme-cycle aria-label="外观：跟随系统，点按切换为浅色">${themeIcons}<span>跟随系统</span></button>
 </div>
 </div></header>`;
 }
@@ -242,6 +267,7 @@ topics.itemListElement = boards.map((board, i) => ({
 home = linkify(home, true)
   .replace("<!--finder-posts-->", () => `<script type="application/json" id="finder-posts">${json(finderPosts)}</script>`)
   .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => `<script type="application/ld+json">\n${json(graph)}\n</script>`)
+  .replace("<!--finder-decision-style-->", () => `<link rel="stylesheet" href="/assets/finder-decision.css?v=${version("assets/finder-decision.css")}">`)
   .replace("<!--site-head-->", () => `${siteHead}\n${shareTags("site", `${SITE} · ${TAGLINE}`)}`)
   .replace("<!--site-header-->", () => siteHeader("home"))
   .replace("<!--site-footer-->", () => siteFooter(true))
@@ -266,7 +292,7 @@ ${current ? shareTags(current, `${boards.find(b => b.key === current).title} · 
 ${indexing}
 ${siteHead}${schema ? `\n<script type="application/ld+json">${json(schema)}</script>` : ""}</head><body id="top">
 ${siteHeader(current, inBoard)}
-<main class="read" id="main">
+<main class="read${current ? " read-guide" : ""}" id="main">
 ${body}
 </main>
 ${siteFooter(false, feedback)}
@@ -339,7 +365,8 @@ page({title:"页面不存在", description:"没有找到这个页面，可从指
 
 // 搜索索引：首页搜索框和旧锚点跳转按需加载。
 pages.set("search.json", JSON.stringify([...posts.values()].map(post => ({
-  id:post.id, n:post.number, board:post.board.name, path:post.path, title:post.title, text:post.text
+  id:post.id, n:post.number, board:post.board.name, path:post.path, title:post.title, text:post.text,
+  tags:materialTags(post.title + " " + post.text, post.id)
 }))) + "\n");
 
 // RSS：新文章和重新核对都算一条更新。guid 带核对日期，日期变了才会再推一次，只改错字不会重复推送。

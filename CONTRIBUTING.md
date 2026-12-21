@@ -57,6 +57,15 @@ node --test tests/guide.test.mjs tests/source-check.test.mjs tests/indexnow.test
 
 首页、主题页、文章页、404、`search.json` 和 `sitemap.xml` 都由 `scripts/sync.mjs` 生成，和源文件一起提交，不要手改。本地预览：在仓库根目录运行 `python3 -m http.server 8000 --bind 127.0.0.1`，打开 http://127.0.0.1:8000/ 。PR 会由 GitHub Actions 运行同样的检查。
 
+若修改首页搜索或旧文章跳转，可另外运行 Chromium 浏览器回归测试。它使用生成后的首页和受控的索引响应，不访问线上站点，也不改变常规检查的零依赖要求：
+
+```bash
+pw_dir=$(mktemp -d)
+npm install --prefix "$pw_dir" playwright
+"$pw_dir/node_modules/.bin/playwright" install chromium
+NODE_PATH="$pw_dir/node_modules" node --test tests/homepage-races.browser.cjs
+```
+
 ### 来源核对
 
 改了价格、日期、天数这类数字，或者每月维护时，运行：
