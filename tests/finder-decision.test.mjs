@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { matchPlans } from "../finder.mjs";
-import { finderDecision, riskPoints, guideReferenceParts } from "../finder-decision.mjs";
+import { matchPlans } from "../src/finder.mjs";
+import { finderDecision, riskPoints, guideReferenceParts } from "../src/finder-decision.mjs";
 
 test("只匹配材料不会跳过账号资格", () => {
   const ais = ["claude"], have = ["apple_id", "apple_gift", "overseas_phone"];

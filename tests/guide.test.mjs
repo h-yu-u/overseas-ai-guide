@@ -2,18 +2,18 @@ import test from "node:test";
 import "./finder-decision.test.mjs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
-import { PLANS, CAUTIONS, LABELS, RULES, BOARD_PATHS, GAP_POSTS, boardPath, matchPlans, planGuides, searchArticles, selectionURL, materialTags, MATERIAL_TERMS } from "../finder.mjs";
+import { readdirSync, readFileSync } from "node:fs";
+import { PLANS, CAUTIONS, LABELS, RULES, BOARD_PATHS, GAP_POSTS, boardPath, matchPlans, planGuides, searchArticles, selectionURL, materialTags, MATERIAL_TERMS } from "../src/finder.mjs";
 import { TEMPLATES, checkSections, parseContent } from "../scripts/lib/content.mjs";
 
 const read = path => readFileSync(new URL("../" + path, import.meta.url), "utf8");
-// src/index.html 是正文来源；index.html 等页面由 scripts/sync.mjs 生成。
+// src/index.html 是正文来源；public/ 里的页面由 scripts/sync.mjs 生成。
 const source = read("src/index.html");
-const home = read("index.html");
-const index = JSON.parse(read("search.json"));
-const pages = [...read("sitemap.xml").matchAll(/<loc>https:\/\/useoverseas.com(\/[^<]*)<\/loc>/g)]
+const home = read("public/index.html");
+const index = JSON.parse(read("public/search.json"));
+const pages = [...read("public/sitemap.xml").matchAll(/<loc>https:\/\/useoverseas.com(\/[^<]*)<\/loc>/g)]
   .map(match => match[1]);
-const file = path => path === "/404.html" ? "404.html" : path.slice(1) + "index.html";
+const file = path => "public" + (path === "/404.html" ? path : path + "index.html");
 // 站内链接只能指向站点地图里的页面，或页脚的 RSS 订阅地址。
 const linkable = path => pages.includes(path) || path === "/feed.xml";
 const articles = [...source.matchAll(/<article class="mini" id="([^"]+)" data-post="post-(\d+)"(.*?)<\/article>/gs)];
@@ -226,7 +226,7 @@ test("材料筛选按类别分行，选项不重不漏，没勾选时不占结�
 });
 
 test("悬停样式只给鼠标设备，勾选选项只变色", () => {
-  const css = read("assets/site.css").replace(/\/\*[\s\S]*?\*\//g, "");
+  const css = read("public/assets/site.css").replace(/\/\*[\s\S]*?\*\//g, "");
   // 去掉 @media (hover:hover) 块之后，不应再有 :hover，否则手机点按后会残留悬停态。
   let rest = "";
   for (let i = 0; i < css.length;) {
@@ -330,7 +330,7 @@ test("主题页和指南详情使用桌面宽版，首页保留共享版心", ()
   for (const path of pages.filter(path => path !== "/")) {
     assert(read(file(path)).includes('<main class="read read-guide" id="main">'), path);
   }
-  assert(read("404.html").includes('<main class="read" id="main">'));
+  assert(read("public/404.html").includes('<main class="read" id="main">'));
   assert(home.includes('class="wrap"'));
 });
 
@@ -373,7 +373,7 @@ test("指南目录、首页主题、结构化数据和搜索索引随内容同�
     assert(home.includes('href="' + b.path + '">查看全部 ' + b.name + ' 指南 →</a>'));
     assert.equal(index.filter(item => item.board === b.name).length, b.posts.length);
   }
-  assert.doesNotMatch(read("search.json") + read("feed.xml") + read("llms.txt"), /整理帖|八大板块|八个板块/);
+  assert.doesNotMatch(read("public/search.json") + read("public/feed.xml") + read("public/llms.txt"), /整理帖|八大板块|八个板块/);
 });
 
 test("固定顶栏提供指南目录，页尾不重复目录，指南编号和纠错标题一致", () => {
@@ -404,7 +404,7 @@ test("固定顶栏提供指南目录，页尾不重复目录，指南编号和�
 });
 
 test("每页首屏绘制前应用外观选择，带三态切换，样式地址随内容变化", () => {
-  const hash = path => createHash("sha256").update(readFileSync(new URL("../" + path, import.meta.url))).digest("hex").slice(0, 10);
+  const hash = path => createHash("sha256").update(readFileSync(new URL("../public/" + path, import.meta.url))).digest("hex").slice(0, 10);
   for (const path of [...pages, "/404.html"]) {
     const html = read(file(path));
     const head = html.split("</head>")[0];
@@ -418,13 +418,13 @@ test("每页首屏绘制前应用外观选择，带三态切换，样式地址�
     assert.doesNotMatch(html.replace(/<noscript>[\s\S]*?<\/noscript>/g, ""), /fonts\.googleapis|<style>/, path);
   }
   // 跟随系统的深色与手动选择的深色必须是同一套变量。
-  const css = read("assets/site.css");
+  const css = read("public/assets/site.css");
   const vars = pattern => css.match(pattern)[1].replace(/\s+/g, "");
   assert.equal(vars(/:root:not\(\[data-theme="light"\]\)\{([^}]*)\}/), vars(/:root\[data-theme="dark"\]\{([^}]*)\}/));
 });
 
 test("标题不超过约 32 个汉字宽，分享卡片用所属主题的 1200×630 图", () => {
-  const hash = path => createHash("sha256").update(readFileSync(new URL("../" + path, import.meta.url))).digest("hex").slice(0, 10);
+  const hash = path => createHash("sha256").update(readFileSync(new URL("../public/" + path, import.meta.url))).digest("hex").slice(0, 10);
   const width = text => [...text].reduce((sum, ch) => sum + (/[\u2E80-\u9FFF\u3000-\u303F\uFF00-\uFFEF]/.test(ch) ? 2 : 1), 0);
   for (const path of pages) {
     const html = read(file(path));
@@ -435,7 +435,7 @@ test("标题不超过约 32 个汉字宽，分享卡片用所属主题的 1200×
     assert.equal(html.match(/<meta name="twitter:card" content="summary_large_image">/g)?.length, 1, path);
   }
   for (const key of ["site", ...Object.keys(BOARD_PATHS)]) {
-    const png = readFileSync(new URL(`../assets/og/${key}.png`, import.meta.url));
+    const png = readFileSync(new URL(`../public/assets/og/${key}.png`, import.meta.url));
     assert.equal(png.toString("latin1", 1, 4), "PNG", key);
     assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630], key);
   }
@@ -448,11 +448,11 @@ test("访问统计由 Cloudflare 自动注入：页面不自带第三方脚本�
     assert.match(html.match(/<footer class="site-footer">[\s\S]*?<\/footer>/)[0], /访问统计用 Cloudflare Web Analytics，不用 cookie/, path);
   }
   // Cache-Control 带 no-transform 时 Cloudflare 不再注入统计脚本，统计会静默中断。
-  assert.doesNotMatch(read("_headers"), /no-transform/);
+  assert.doesNotMatch(read("public/_headers"), /no-transform/);
 });
 
 test("RSS 按核对日期列出全部文章，地址有效、编号不重复，每页声明订阅地址", () => {
-  const feed = read("feed.xml");
+  const feed = read("public/feed.xml");
   assert.doesNotMatch(feed, /&(?!amp;|lt;|gt;)/);
   const items = [...feed.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(match => match[1]);
   assert.equal(items.length, articles.length);
@@ -514,7 +514,7 @@ test("站点地图、文章与主题一致，内链有效，纠错地址不带�
 });
 
 test("404 页不进站点地图、不被收录，站内链接有效", () => {
-  const html = read("404.html");
+  const html = read("public/404.html");
   assert(!pages.includes("/404.html"));
   assert.match(html, /<meta name="robots" content="noindex">/);
   assert.doesNotMatch(html, /rel="canonical"/);
@@ -526,10 +526,12 @@ test("404 页不进站点地图、不被收录，站内链接有效", () => {
   }
 });
 
-test("部署时不发布仓库元数据、文档、脚本和测试", () => {
-  const ignored = read(".assetsignore").split("\n").map(line => line.trim());
-  for (const entry of [".git", ".github", "docs", "scripts", "src", "tests", "wrangler.jsonc", "*.md"]) {
-    assert(ignored.includes(entry), entry);
+test("只发布 public/，里面没有文档、源文件、脚本和隐藏文件", () => {
+  assert.equal(JSON.parse(read("wrangler.jsonc")).assets.directory, "public");
+  const files = readdirSync(new URL("../public/", import.meta.url), {recursive: true}).map(path => path.replaceAll("\\", "/"));
+  for (const path of files) {
+    assert.doesNotMatch(path, /\.(md|csv|jsonc|env.*)$|(^|\/)(docs|scripts|src|tests|node_modules)(\/|$)/, path);
+    assert(!path.startsWith(".") || path.startsWith(".well-known") || path === ".DS_Store", path);
   }
 });
 

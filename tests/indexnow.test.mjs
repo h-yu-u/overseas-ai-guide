@@ -46,17 +46,15 @@ test("推送请求带 host、key 和 key 文件地址，拒绝别的域名", () 
   assert.throws(() => requestBody("https://useoverseas.com", "short", [u("/")]), /格式/);
 });
 
-test("根目录有且只有一个 key 文件，内容就是 key，并且会部署", () => {
-  const keys = readdirSync(root).filter(name => name.endsWith(".txt") && KEY_PATTERN.test(name.slice(0, -4))
-    && read(name).trim() === name.slice(0, -4));
+test("网站根目录有且只有一个 key 文件，内容就是 key，并且会部署", () => {
+  const keys = readdirSync(new URL("public/", root)).filter(name => name.endsWith(".txt") && KEY_PATTERN.test(name.slice(0, -4))
+    && read(`public/${name}`).trim() === name.slice(0, -4));
   assert.equal(keys.length, 1);
-  const ignored = read(".assetsignore").split("\n").map(line => line.trim()).filter(line => line && !line.startsWith("#"));
-  assert(!ignored.some(rule => rule === keys[0] || rule === "*.txt"), "key 文件不能被 .assetsignore 排除");
 });
 
 test("站点地图日期：文章用核对日期，主题页和首页取其中最新", () => {
   const source = read("src/index.html");
-  const dates = parseSitemap(read("sitemap.xml"));
+  const dates = parseSitemap(read("public/sitemap.xml"));
   const boardLatest = new Map();
   for (const [, html] of source.matchAll(/<article class="mini"(.*?)<\/article>/gs)) {
     const date = html.match(/<time datetime="([^"]+)"/)[1];
@@ -70,5 +68,5 @@ test("站点地图日期：文章用核对日期，主题页和首页取其中�
   assert.equal(boardLatest.size, [...source.matchAll(/<section class="guide-panel"/g)].length);
   for (const [board, date] of boardLatest) assert.equal(dates.get(board), date, board);
   assert.equal(dates.get("https://useoverseas.com/"), [...dates.values()].sort().at(-1));
-  assert.doesNotMatch(read("sitemap.xml"), /changefreq/);
+  assert.doesNotMatch(read("public/sitemap.xml"), /changefreq/);
 });

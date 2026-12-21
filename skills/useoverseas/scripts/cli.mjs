@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // UseOverseas 命令行筛选，不在这里另写任何材料规则。匹配代码是同目录的 finder.mjs、finder-decision.mjs
-// （由仓库的 scripts/sync.mjs 从根目录同名文件复制，不要手改），随 Skill 一起安装。
+// （由仓库的 scripts/sync.mjs 从 src/ 同名文件复制，不要手改），随 Skill 一起安装。
 // 线上只下载两份 JSON 数据：finder-rules.json（规则）和 search.json（指南索引），缓存 1 小时；不下载、不执行线上脚本。
 // 在仓库里运行、传 --local 或设置 USEOVERSEAS_LOCAL_DIR 时改读本地的这两份 JSON。零依赖，需要 Node.js 18+。
 import { existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
@@ -112,14 +112,14 @@ function parseArgs(argv) {
 const unique = list => [...new Set(list)];
 
 // ---------- 规则与数据加载 ----------
-function isRepoRoot(dir) {
-  return FILES.every(file => existsSync(join(dir, file)));
-}
+// 两份数据在仓库的 public/ 里。--local 写仓库根目录，或直接写数据所在的目录都可以。
+const dataDir = dir => [join(dir, "public"), dir].find(path => FILES.every(file => existsSync(join(path, file)))) ?? null;
 
-function findRepoRoot(start) {
+function findRepoData(start) {
   let dir = resolve(start);
   for (;;) {
-    if (isRepoRoot(dir) && existsSync(join(dir, "src", "index.html"))) return dir;
+    const data = dataDir(dir);
+    if (data && existsSync(join(dir, "src", "index.html"))) return data;
     const parent = dirname(dir);
     if (parent === dir) return null;
     dir = parent;
@@ -128,22 +128,22 @@ function findRepoRoot(start) {
 
 function localDir(opts) {
   if (typeof opts.local === "string") {
-    const dir = resolve(opts.local);
-    if (!isRepoRoot(dir)) throw new CliError(`--local ${opts.local} 下找不到 ${FILES.join("、")}`, { code: 2 });
+    const dir = dataDir(resolve(opts.local));
+    if (!dir) throw new CliError(`--local ${opts.local} 下找不到 ${FILES.join("、")}`, { code: 2 });
     return dir;
   }
   if (process.env.USEOVERSEAS_LOCAL_DIR) {
-    const dir = resolve(process.env.USEOVERSEAS_LOCAL_DIR);
-    if (!isRepoRoot(dir)) throw new CliError(`USEOVERSEAS_LOCAL_DIR=${process.env.USEOVERSEAS_LOCAL_DIR} 下找不到 ${FILES.join("、")}`, { code: 2 });
+    const dir = dataDir(resolve(process.env.USEOVERSEAS_LOCAL_DIR));
+    if (!dir) throw new CliError(`USEOVERSEAS_LOCAL_DIR=${process.env.USEOVERSEAS_LOCAL_DIR} 下找不到 ${FILES.join("、")}`, { code: 2 });
     return dir;
   }
   if (opts.local === true) {
-    const dir = findRepoRoot(process.cwd()) || findRepoRoot(dirname(fileURLToPath(import.meta.url)));
+    const dir = findRepoData(process.cwd()) || findRepoData(dirname(fileURLToPath(import.meta.url)));
     if (!dir) throw new CliError("--local 没有找到仓库根目录，请写成 --local <目录>", { code: 2 });
     return dir;
   }
   // Skill 装在仓库里（skills/useoverseas/scripts/）时直接用仓库文件，离线也能跑。
-  return findRepoRoot(dirname(fileURLToPath(import.meta.url)));
+  return findRepoData(dirname(fileURLToPath(import.meta.url)));
 }
 
 const cacheDir = () => join(process.env.XDG_CACHE_HOME || join(homedir(), ".cache"), "useoverseas");

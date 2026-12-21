@@ -8,7 +8,7 @@
 //   --dry-run        只列出要推送的地址，不发请求
 //
 // 哪些页面「变了」看站点地图的 lastmod，也就是文章的核对日期：改错字不动日期，就不会推送。
-// key 是根目录的 <key>.txt，公开文件，不是密钥：搜索引擎靠它确认推送者能控制这个网站。
+// key 是 public/<key>.txt，发布后在网站根目录，公开文件，不是密钥：搜索引擎靠它确认推送者能控制这个网站。
 import { execFileSync } from "node:child_process";
 import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -34,19 +34,21 @@ function sitemapAt(revision) {
     console.error(`找不到提交 ${revision}（CI 里要用 fetch-depth: 0 拉全历史）`);
     process.exit(2);
   }
-  try {
-    return git("show", `${revision}:sitemap.xml`);
-  } catch {
-    return ""; // 那次提交还没有站点地图，全部算新增。
+  // 站点文件搬进 public/ 之前的提交，站点地图在仓库根目录。
+  for (const path of ["public/sitemap.xml", "sitemap.xml"]) {
+    try {
+      return git("show", `${revision}:${path}`);
+    } catch { /* 这个位置没有，看下一个 */ }
   }
+  return ""; // 那次提交还没有站点地图，全部算新增。
 }
 
-const keys = readdirSync(".").filter(name => name.endsWith(".txt") && KEY_PATTERN.test(name.slice(0, -4))
-  && readFileSync(name, "utf8").trim() === name.slice(0, -4)).map(name => name.slice(0, -4));
-if (keys.length !== 1) { console.error(`根目录应有且只有一个 IndexNow key 文件（<key>.txt，内容为 key），找到 ${keys.length} 个`); process.exit(1); }
+const keys = readdirSync("public").filter(name => name.endsWith(".txt") && KEY_PATTERN.test(name.slice(0, -4))
+  && readFileSync(`public/${name}`, "utf8").trim() === name.slice(0, -4)).map(name => name.slice(0, -4));
+if (keys.length !== 1) { console.error(`public/ 里应有且只有一个 IndexNow key 文件（<key>.txt，内容为 key），找到 ${keys.length} 个`); process.exit(1); }
 const [key] = keys;
 
-const after = parseSitemap(readFileSync("sitemap.xml", "utf8"));
+const after = parseSitemap(readFileSync("public/sitemap.xml", "utf8"));
 const before = options.all ? new Map() : parseSitemap(sitemapAt(options.before));
 const {changed, removed, urls} = changedUrls(before, after);
 const origin = new URL([...after.keys()][0]).origin;
