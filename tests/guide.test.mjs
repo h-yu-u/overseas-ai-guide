@@ -331,12 +331,11 @@ test("文章与主题按平台预选，正文引用逐个链接，社区等待�
   assert.match(PLANS.find(plan => plan.ai === "claude" && plan.title.includes("App Store 内购")).risk, /社区.*180 天.*尚未确认/);
 });
 
-test("仅指南详情使用桌面宽版，首页保留共享版心", () => {
-  const guidePaths = new Set(index.map(post => post.path));
+test("主题页和指南详情使用桌面宽版，首页保留共享版心", () => {
   for (const path of pages.filter(path => path !== "/")) {
-    const className = guidePaths.has(path) ? "read read-guide" : "read";
-    assert(read(file(path)).includes(`<main class="${className}" id="main">`), path);
+    assert(read(file(path)).includes('<main class="read read-guide" id="main">'), path);
   }
+  assert(read("404.html").includes('<main class="read" id="main">'));
   assert(home.includes('class="wrap"'));
 });
 
