@@ -6,7 +6,7 @@ import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 import { panelPattern, parseContent } from "./lib/content.mjs";
-import { PLANS, CAUTIONS, GAP_POSTS, BRIDGE_TEXTS, materialTags } from "../finder.mjs";
+import { PLANS, CAUTIONS, GAP_POSTS, BRIDGE_TEXTS, RULES, materialTags } from "../finder.mjs";
 import { guideReferenceParts } from "../finder-decision.mjs";
 
 process.chdir(fileURLToPath(new URL("../", import.meta.url)));
@@ -368,6 +368,10 @@ pages.set("search.json", JSON.stringify([...posts.values()].map(post => ({
   id:post.id, n:post.number, board:post.board.name, path:post.path, title:post.title, text:post.text,
   tags:materialTags(post.title + " " + post.text, post.id)
 }))) + "\n");
+
+// 命令行 Skill：匹配代码随 Skill 一起安装，线上只提供规则数据，命令行不下载也不执行线上脚本。
+pages.set("finder-rules.json", JSON.stringify(RULES) + "\n");
+for (const file of ["finder.mjs", "finder-decision.mjs"]) pages.set(`skills/useoverseas/scripts/${file}`, read(file));
 
 // RSS：新文章和重新核对都算一条更新。guid 带核对日期，日期变了才会再推一次，只改错字不会重复推送。
 // 列出全部文章：一次集中复核几十篇时也不会有文章被挤出订阅。日期只到月份的按当月 1 日计；

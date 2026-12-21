@@ -1,6 +1,6 @@
 # 部署静态站
 
-仓库包含首页、八个板块目录、每篇文章的独立目录、`assets/` 下的共用样式与脚本、`search.json` 以及 `finder.mjs`。直接使用已提交的静态文件。内容改动后先按[贡献指南](CONTRIBUTING.md#提交修改)同步派生页面并验证。
+仓库包含首页、八个板块目录、每篇文章的独立目录、`assets/` 下的共用样式与脚本、`search.json`、`finder-rules.json` 以及 `finder.mjs`。直接使用已提交的静态文件。内容改动后先按[贡献指南](CONTRIBUTING.md#提交修改)同步派生页面并验证。
 
 ## Cloudflare
 
@@ -13,7 +13,7 @@
 ## 上线检查
 
 - [ ] 首页、`/gpt/`、`/gpt/chatgpt-plus-api-insufficient-quota/` 能直接打开，刷新后仍然是对应内容。
-- [ ] `/finder.mjs` 返回正确的 JavaScript MIME 类型，`/search.json` 可访问。搜索和筛选可用，旧深链（如 `/#post-40`）能跳到对应文章页。
+- [ ] `/finder.mjs` 返回正确的 JavaScript MIME 类型，`/search.json`、`/finder-rules.json` 可访问。搜索和筛选可用，旧深链（如 `/#post-40`）能跳到对应文章页。
 - [ ] 外观切换为浅色或深色后换页、刷新仍保持，首屏不闪白。
 - [ ] 手机首屏有筛选和浏览入口，八个板块可切换，清空后刷新不恢复旧材料。
 - [ ] `/feed.xml` 可访问，最新几条与最近核对的文章一致。

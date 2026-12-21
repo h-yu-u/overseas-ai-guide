@@ -34,7 +34,8 @@
 | 要改什么 | 改哪里 |
 | --- | --- |
 | 主题要点、文章正文 | `src/index.html`。保留已有文章的 `id` 和 `data-post`，旧链接 `/#文章id`、`/#post-NN` 靠它们跳转 |
-| 筛选规则、风险提示 | `finder.mjs` |
+| 筛选规则、风险提示 | `finder.mjs`。规则只写数据、不写函数，同步脚本会导出成 `finder-rules.json`，并把 `finder.mjs`、`finder-decision.mjs` 复制到 `skills/useoverseas/scripts/`，这三个文件不要手改 |
+| 筛选的匹配逻辑、规则的数据结构 | `finder.mjs`，同时把 `RULES.version` 加一。命令行 Skill 的匹配代码装在用户电脑上，版本不同时它会提示更新 Skill |
 | 已核对的规则与来源 | [`docs/claim-ledger.csv`](docs/claim-ledger.csv)，按文章编号显示在文末「核对记录」 |
 | 样式、明暗切换 | `assets/site.css`、`assets/site.js` |
 | 浏览器标签和搜索结果里的标题 | 文章标签上的 `data-short-title`，约 25 个汉字以内。不写就取标题冒号前半句，过长时测试会报错 |
@@ -52,10 +53,10 @@
 ```bash
 node scripts/sync.mjs
 node scripts/sync.mjs --check
-node --test tests/guide.test.mjs tests/source-check.test.mjs tests/indexnow.test.mjs
+node --test tests/guide.test.mjs tests/source-check.test.mjs tests/indexnow.test.mjs tests/skill-cli.test.mjs
 ```
 
-首页、主题页、文章页、404、`search.json` 和 `sitemap.xml` 都由 `scripts/sync.mjs` 生成，和源文件一起提交，不要手改。本地预览：在仓库根目录运行 `python3 -m http.server 8000 --bind 127.0.0.1`，打开 http://127.0.0.1:8000/ 。PR 会由 GitHub Actions 运行同样的检查。
+首页、主题页、文章页、404、`search.json`、`finder-rules.json` 和 `sitemap.xml` 都由 `scripts/sync.mjs` 生成，和源文件一起提交，不要手改。本地预览：在仓库根目录运行 `python3 -m http.server 8000 --bind 127.0.0.1`，打开 http://127.0.0.1:8000/ 。PR 会由 GitHub Actions 运行同样的检查。
 
 若修改首页搜索或旧文章跳转，可另外运行 Chromium 浏览器回归测试。它使用生成后的首页和受控的索引响应，不访问线上站点，也不改变常规检查的零依赖要求：
 

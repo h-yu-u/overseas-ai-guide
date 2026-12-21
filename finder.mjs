@@ -41,92 +41,77 @@ export const GAP_POSTS = {
 
 const CARDS = ["overseas_card", "ucard", "cn_card"];
 const OVERSEAS_CARDS = ["overseas_card", "ucard"];
-// 需求写法：[显示名, 满足条件]。满足条件是键数组（任一即可），或函数 selected => 命中的键数组。
-// Apple 账户付款来源：礼品卡余额；或 Apple Pay / PayPal 且同时勾选了任一银行卡类型（钱包本身不是资金）。
-const appleFund = s => {
-  const hits = [];
-  if (s.has("apple_gift")) hits.push("apple_gift");
-  // 国内卡不计入：美区等海外 Apple ID 通常绑不了国内卡，国内卡应先买礼品卡再兑换。
-  // Apple Pay 只认海外实体卡（多数大陆可开 U 卡不支持 Apple Pay）；PayPal 认海外实体卡或 U 卡。
-  if (s.has("apple_pay") && s.has("overseas_card")) hits.push("apple_pay", "overseas_card");
-  const pp = OVERSEAS_CARDS.filter(k => s.has(k));
-  if (s.has("paypal") && pp.length) hits.push("paypal", ...pp);
-  return [...new Set(hits)];
-};
+// 需求写法：[显示名, 组合列表]。每个组合里的材料全部勾选才算命中，命中任一组合即满足；
+// 「已匹配」按组合列表的先后合并显示。只写数据、不写函数：同一份规则要导出成 finder-rules.json 给命令行用。
+// Apple 账户付款来源：礼品卡余额；或 Apple Pay / PayPal 且同时勾选了银行卡类型（钱包本身不是资金）。
+// 国内卡不计入：美区等海外 Apple ID 通常绑不了国内卡，国内卡应先买礼品卡再兑换。
+// Apple Pay 只认海外实体卡（多数大陆可开 U 卡不支持 Apple Pay）；PayPal 认海外实体卡或 U 卡。
+const APPLE_FUND_WAYS = [["apple_gift"], ["apple_pay", "overseas_card"], ["paypal", "overseas_card"], ["paypal", "ucard"]];
 // Google Play 付款：任一银行卡类型；Google Pay 只在同时勾了卡时计入。
-const playPay = s => {
-  const hits = CARDS.filter(k => s.has(k));
-  if (s.has("google_pay") && hits.length) hits.unshift("google_pay");
-  return hits;
-};
+const PLAY_PAY_WAYS = [...CARDS.map(card => ["google_pay", card]), ...CARDS.map(card => [card])];
 // 官网付款：海外实体卡 / U 卡；Apple Pay / Google Pay 绑定海外卡或 U 卡时也算。国内卡官网直付不算可用。
 // Apple Pay 只在绑海外实体卡时计入官网路线：Bybit / Bitget 亚太卡、Gate 蓝卡多不支持 Apple Pay。
 // Google Pay 在 Bybit / Bitget 亚太卡上可用，绑 U 卡时也计入。
-const webPay = s => {
-  const hits = OVERSEAS_CARDS.filter(k => s.has(k));
-  if (!hits.length) return hits;
-  if (s.has("apple_pay") && s.has("overseas_card")) hits.unshift("apple_pay");
-  if (s.has("google_pay")) hits.unshift("google_pay");
-  return hits;
-};
-const museAccount = s => ["apple_id", "google_account"].filter(k => s.has(k));
+const WEB_PAY_WAYS = [["google_pay", "apple_pay", "overseas_card"], ...OVERSEAS_CARDS.map(card => ["google_pay", card]),
+  ["apple_pay", "overseas_card"], ...OVERSEAS_CARDS.map(card => [card])];
+const MUSE_ACCOUNT_WAYS = [["apple_id"], ["google_account"]];
 
 // 材料之间的关系（issue #37）：通道离不开卡、材料分苹果 / 安卓生态、材料可以转换。
 // 生态信号：勾了这些材料，说明用户在对应生态里，同等条件下对应路线排前。PayPal 不分生态，不算信号。
 const ECO_SIGNALS = { apple: ["apple_id", "apple_pay", "apple_gift"], google: ["google_account", "google_pay"] };
 // 可补齐：直接付款来源不满足，但已勾材料能转换成它。只提示、不计入「已满足」，#32 的规则不变：
 // 国内卡仍不算 App Store 的直接付款来源，Apple Pay 绑国内卡可以先在 Apple Store App 买礼品卡再兑换。
-const BRIDGES = {
-  [APPLE_FUND]: s => s.has("apple_pay") && s.has("cn_card") && !s.has("apple_gift")
-    ? "可补齐：用 Apple Pay（国内卡）先在 Apple Store App 买同区礼品卡，再兑换到 Apple ID（指南 59）" : ""
-};
+const BRIDGES = [
+  {need: APPLE_FUND, trigger: {all: ["apple_pay", "cn_card"], none: ["apple_gift"]},
+   text: "可补齐：用 Apple Pay（国内卡）先在 Apple Store App 买同区礼品卡，再兑换到 Apple ID（指南 59）"}
+];
 // 生成脚本据此导出「可补齐」里引用的文章链接。
-export const BRIDGE_TEXTS = [BRIDGES[APPLE_FUND](new Set(["apple_pay", "cn_card"]))];
+export const BRIDGE_TEXTS = BRIDGES.map(bridge => bridge.text);
 // 付款类需求：已勾了卡却满足不了、也补不齐，说明这条路线被卡住，不再按生态信号提前。
-const PAY_NEEDS = new Set([APPLE_FUND, PLAY_PAY, WEB_PAY]);
+const PAY_NEEDS = [APPLE_FUND, PLAY_PAY, WEB_PAY];
 
 const APPLE_NOTE = "需 iPhone / iPad；Apple ID 须为海外区，礼品卡地区要和 Apple ID 一致（美区优先），港区 / 日区 Apple ID 充不了美区卡（指南 13 / 22）";
 const PHONE_NOTE = "先过手机号 / KYC 再付款；香港号过不了验证，接码平台号码可能被回收，长期用请自持海外号（指南 02 / 25）";
 
 export const PLANS = [
 {ai:"claude",aiName:"Claude",board:"claude",post:"claude-register-phone-kyc-before-payment",postLabel:"指南 01 / 15",eco:"apple",title:"海外 App Store 内购（Apple 礼品卡 / Apple Pay / PayPal）",
- needs:[[APPLE_ID,["apple_id"]],[APPLE_FUND,appleFund],[PHONE,["overseas_phone"]]],
+ needs:[[APPLE_ID,[["apple_id"]]],[APPLE_FUND,APPLE_FUND_WAYS],[PHONE,[["overseas_phone"]]]],
  cost:"内购价高于网页价，如 Max 网页 $100、iOS 内购约 $125",
  risk:APPLE_NOTE + "。" + PHONE_NOTE + "；2026-11 月起纯余额无备用付款方式的首订频繁被风控拦截，续费相对顺畅；被封可向 Apple 申请退款（是否获批由商店定）；社区提到的 180 天解绑等待期尚未确认适用于所有账号"},
 {ai:"claude",aiName:"Claude",board:"gift",post:"claude-pro-apple-gift-card-in-app-purchase",postLabel:"指南 15 / 14",eco:"google",title:"Google Play 内购（安卓）",
- needs:[[GOOGLE,["google_account"]],[PLAY_PAY,playPay],[PHONE,["overseas_phone"]]],
+ needs:[[GOOGLE,[["google_account"]]],[PLAY_PAY,PLAY_PAY_WAYS],[PHONE,[["overseas_phone"]]]],
  cost:"按 Play 内购价扣款，面额按内购价算、别按网页价",
  risk:"需安卓手机；用 Google Play 礼品卡时须在购卡国家或地区兑换，并核对 Play 区和币种（指南 14）；Claude 的 Play 绑卡成功记录少于 ChatGPT / Gemini，先小额验证。" + PHONE_NOTE},
 {ai:"claude",aiName:"Claude",board:"claude",post:"claude-register-phone-kyc-before-payment",postLabel:"指南 01",title:"海外实体卡 / U 卡官网网页直付",
- needs:[[WEB_PAY,webPay],[PHONE,["overseas_phone"]]],
+ needs:[[WEB_PAY,WEB_PAY_WAYS],[PHONE,[["overseas_phone"]]]],
  cost:"官网价、无内购溢价",
  risk:"U 卡有停卡与地区条款风险，见下方提示；网页上的 Apple Pay / Google Pay 仍走 Stripe 并受风控评估，不算内购。被封通常不退款；付款解决不了地区资格，KYC 通过也不等于不会被封。" + PHONE_NOTE},
 {ai:"gpt",aiName:"ChatGPT",board:"gpt",post:"chatgpt-plus-apple-gift-card-top-up",postLabel:"指南 03 / 13",eco:"apple",title:"海外 App Store 内购开 Plus（Apple 礼品卡 / Apple Pay / PayPal）",
- needs:[[APPLE_ID,["apple_id"]],[APPLE_FUND,appleFund]],
+ needs:[[APPLE_ID,[["apple_id"]]],[APPLE_FUND,APPLE_FUND_WAYS]],
  cost:"Plus $20/月；第三方教程记录 $20 美区卡约 ¥134–136",
  risk:"需 iPhone / iPad；区服三一致（商店区 = 卡区 = App 下载区）；余额不可跨区、不可退款，低价黑卡会连坐封 Apple ID"},
 {ai:"gpt",aiName:"ChatGPT",board:"gpt",post:"chatgpt-plus-google-play-china-mastercard",postLabel:"指南 17",eco:"google",title:"Google Play 绑卡 / Google Pay 内购",
- needs:[[GOOGLE,["google_account"]],[PLAY_PAY,playPay]],
+ needs:[[GOOGLE,[["google_account"]]],[PLAY_PAY,PLAY_PAY_WAYS]],
  cost:"Plus $20/月，Play 内自动续费",
  risk:"需安卓手机；国内 Visa / 万事达绑 Play 有社区续费成功记录，未验证普遍适用性；先核对地区、账号和结算条件"},
 {ai:"gpt",aiName:"ChatGPT",board:"gpt",post:"chatgpt-top-up-methods-compared",postLabel:"指南 04",title:"海外实体卡 / U 卡官网直付",
- needs:[[WEB_PAY,webPay]],
+ needs:[[WEB_PAY,WEB_PAY_WAYS]],
  cost:"Plus $20/月，官网价无溢价",
  risk:"U 卡有停卡与地区条款风险，见下方提示；官网订阅退款被拒的反馈在增加；商店内购退款相对顺畅"},
 {ai:"gemini",aiName:"Gemini",board:"gemini",post:"gemini-google-play-china-mastercard",postLabel:"指南 18",eco:"google",title:"Google Play 绑卡 / Google Pay 订阅",
- needs:[[GOOGLE,["google_account"]],[PLAY_PAY,playPay]],
+ needs:[[GOOGLE,[["google_account"]]],[PLAY_PAY,PLAY_PAY_WAYS]],
  cost:"Plus $4.99 / Pro $19.99（现名 Google AI Pro）",
  risk:"需安卓手机（手机端 Play 商店内订阅，网页端绑卡失败的反馈多）；社区有招行万事达成功案例，样本有限；权益认付款地区不认账号地区，港币支付买到的 Pro 部分功能用不了"},
 {ai:"gemini",aiName:"Gemini",board:"gemini",post:"gemini-google-play-region-gift-card",postLabel:"指南 06",eco:"google",title:"海外实体卡 / U 卡官网 / Play 直付",
- needs:[[GOOGLE,["google_account"]],[WEB_PAY,webPay]],
+ needs:[[GOOGLE,[["google_account"]]],[WEB_PAY,WEB_PAY_WAYS]],
  cost:"Plus $4.99 / Pro $19.99",
  risk:"付款区与账号 Play 区须一致；改区条件见指南 06"},
 {ai:"grok",aiName:"Grok",board:"grok",post:"grok-payment-overseas-card-userid",postLabel:"指南 09 / 08",title:"海外实体卡 / U 卡官网直付",
- needs:[[WEB_PAY,webPay]],
+ needs:[[WEB_PAY,WEB_PAY_WAYS]],
  cost:"付费四档 $8 / $30 / $100 / $200，官网价无溢价",
  risk:"开通前核对当地支付选项和税费，遇到拒付不要连续换卡重试"},
 {ai:"muse",aiName:"Muse",board:"muse",post:"muse-invite-code-48-hours",postLabel:"指南 20 / 10",title:"官方注册订阅（先确认人在开放地区）",
- needs:[[MUSE_ACCOUNT,museAccount]],
+ needs:[[MUSE_ACCOUNT,MUSE_ACCOUNT_WAYS]],
  cost:"Power $20 / Maximum $100，订阅跟随购买平台",
  risk:"材料筛不出地区资格：大陆仍未开放，港台已开放（2026-12-10 起），以 muse.ai 实时提示为准；邀请码只换新人奖励、注册后 48 小时内在设置兑换，不给使用资格"}
 ];
@@ -231,8 +216,15 @@ export const CAUTIONS = [
  cost:"邀请码本身是免费互助奖励，不该付费买",risk:"邀请码不给使用资格、地区不对填什么码都没用；不要为「代开通」交出 Meta 账号密码或验证码"}
 ];
 
-function triggered(c, selected, ais) {
-  const t = c.trigger;
+// 筛选规则的全部数据，不含代码。生成脚本把它写成 finder-rules.json，skills/useoverseas 的命令行只下载这份 JSON。
+// 命令行的匹配代码随 Skill 安装，不会跟着网站更新。所以改了数据结构、字段含义或 matchPlans 的匹配逻辑时，把 version 加一：
+// 已安装的旧命令行会停下来提示更新，而不是给出和网页不一致的结果。只改文案、路线、材料组合时不用动。
+export const RULES = {
+  version: 1, labels: LABELS, cards: CARDS, ecoSignals: ECO_SIGNALS, payNeeds: PAY_NEEDS, bridges: BRIDGES,
+  gapPosts: GAP_POSTS, plans: PLANS, cautions: CAUTIONS
+};
+
+function triggered(t, selected, ais) {
   if (t.alwaysMuse) return ais.includes("muse");
   if (t.museOnly && !(ais.length === 1 && ais[0] === "muse")) return false;
   if (t.all && !t.all.every(k => selected.has(k))) return false;
@@ -246,31 +238,30 @@ export const BOARD_PATHS = {claude:"claude",gpt:"gpt",gemini:"gemini",grok:"grok
 export const boardPath = board => "/" + BOARD_PATHS[board] + "/";
 export const postPath = (board, id) => boardPath(board) + id + "/";
 
-const hitLabels = hits => [...new Set(hits.map(key => LABELS[key]))].join(" / ");
-
-export function matchPlans(ais, have, confirmedFor = "") {
-  // 只认 LABELS 里的 12 个新键，其他值一律忽略。
-  const selected = new Set((have || []).filter(key => Object.hasOwn(LABELS, key)));
+export function matchPlans(ais, have, confirmedFor = "", rules = RULES) {
+  // 只认 labels 里的 12 个新键，其他值一律忽略。
+  const selected = new Set((have || []).filter(key => Object.hasOwn(rules.labels, key)));
   const groups = { confirmed: [], pending: [], missing: [], risks: [], notes: [] };
   if (!ais.length && !selected.size) return groups;
-  const hasCard = CARDS.some(key => selected.has(key));
-  const signal = eco => Boolean(eco) && ECO_SIGNALS[eco].some(key => selected.has(key));
+  const hasCard = rules.cards.some(key => selected.has(key));
+  const signal = eco => Boolean(eco) && rules.ecoSignals[eco].some(key => selected.has(key));
 
-  for (const plan of PLANS) {
+  for (const plan of rules.plans) {
     if (ais.length && !ais.includes(plan.ai)) continue;
     const matched = [], missing = [], bridges = {};
     let blocked = false, usesChannel = false;
-    for (const [label, alternatives] of plan.needs) {
-      const hits = typeof alternatives === "function" ? alternatives(selected) : alternatives.filter(key => selected.has(key));
+    for (const [label, ways] of plan.needs) {
+      const hits = [...new Set(ways.filter(way => way.every(key => selected.has(key))).flat())];
+      const isPay = rules.payNeeds.includes(label);
       if (hits.length) {
-        matched.push(hitLabels(hits));
-        if (PAY_NEEDS.has(label) && hits.some(key => !CARDS.includes(key))) usesChannel = true;
+        matched.push(hits.map(key => rules.labels[key]).join(" / "));
+        if (isPay && hits.some(key => !rules.cards.includes(key))) usesChannel = true;
         continue;
       }
       missing.push(label);
-      const bridge = BRIDGES[label]?.(selected);
-      if (bridge) bridges[label] = bridge;
-      else if (PAY_NEEDS.has(label) && hasCard) blocked = true;
+      const bridge = rules.bridges.find(item => item.need === label && triggered(item.trigger, selected, ais));
+      if (bridge) bridges[label] = bridge.text;
+      else if (isPay && hasCard) blocked = true;
     }
     // ecoFirst：用户在这条路线的生态里，且已勾的卡没有把它卡死（没勾卡、能直接付或可补齐）。
     const inEco = signal(plan.eco);
@@ -306,9 +297,9 @@ export function matchPlans(ais, have, confirmedFor = "") {
   const shown = new Set([...kept, ...extra]);
   groups.missing = groups.missing.filter(item => shown.has(item));
 
-  for (const plan of CAUTIONS) {
+  for (const plan of rules.cautions) {
     if (ais.length && !plan.ais.some(ai => ais.includes(ai))) continue;
-    if (!triggered(plan, selected, ais)) continue;
+    if (!triggered(plan.trigger, selected, ais)) continue;
     (plan.kind === "note" ? groups.notes : groups.risks).push({ plan });
   }
   return groups;
