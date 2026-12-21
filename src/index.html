@@ -1299,7 +1299,7 @@ async function resolveHash() {
   if (document.getElementById(hash) || !/^[\w-]+$/.test(hash)) return;
   try {
     const post = (await loadIndex()).find(item => item.id === hash || "post-" + item.n === hash);
-    if (post) location.replace(post.path);
+    if (post && location.hash.slice(1) === hash) location.replace(post.path);
   } catch (error) {
     console.warn("站内索引加载失败，旧链接无法跳转", error);
   }
@@ -1599,6 +1599,7 @@ query.addEventListener("input", async () => {
   try {
     index = await loadIndex();
   } catch (error) {
+    if (query.value.trim() !== text) return;
     console.warn("站内索引加载失败", error);
     hits.textContent = "搜索暂时不可用，请刷新页面重试。";
     return;
