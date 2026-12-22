@@ -69,7 +69,7 @@
 按类型写的文章在 `<article class="mini">` 上加 `data-type`（`howto` / `fix` / `price` / `compare` / `alert`），结构如下（以报错排查为例）：
 
 ```html
-<article class="mini" id="文章-slug" data-post="post-NN" data-short-title="短标题" data-type="fix" aria-labelledby="文章-slug-title">
+<article class="mini" id="文章-slug" data-post="post-NN" data-published="2026-12-22" data-short-title="短标题" data-type="fix" aria-labelledby="文章-slug-title">
   <div class="post-head"><span class="post-no">指南 NN</span><span class="post-meta"><time datetime="2026-12-20">2026-12-20</time> 核对</span></div>
   <h3 class="post-title" id="文章-slug-title"><a href="#文章-slug">标题</a></h3>
   <p class="digest-for"><b>写给：</b>……的人</p>
@@ -87,6 +87,7 @@
 </article>
 ```
 
+- **上线日期** `data-published` 写文章第一次上线的日期，之后不再改；重新核对只改 `<time>`。它和核对日期一起写进文章页的结构化数据，给搜索引擎看。
 - **小标题**必须和类型文档一致、顺序一致，可选的可以省略。生成脚本会检查，不符就报错，并指出该看哪份文档（规则在 `scripts/lib/content.mjs` 的 `TEMPLATES`）。
 - **表格**只写 `<thead>` 和 `<tbody>`。生成脚本会补上每个单元格的列名，宽屏是表格，手机上每行排成一张小卡片；每行的列数要和表头一致。
 - **编号步骤**用 `<ol>`，补充说明放在 `<span class="stuck">` 里，会显示成一行小字。

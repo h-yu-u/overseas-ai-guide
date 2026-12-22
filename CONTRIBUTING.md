@@ -32,7 +32,7 @@
 页面由源文件生成，改完要重新生成。需要 Node.js 22，不用安装其他依赖。
 
 ```text
-src/       首页（index.html）、主题与文章（guides/）、筛选规则（finder.mjs、finder-decision.mjs）
+src/       首页（index.html、home.mjs）、主题与文章（guides/）、筛选规则（finder.mjs、finder-decision.mjs）
 public/    发布到网站的全部文件。网页和数据由脚本生成；样式、图标、robots.txt、llms.txt、_headers 直接改
 scripts/   生成页面、来源核对、搜索引擎推送、分享图
 tests/     测试
@@ -44,7 +44,8 @@ docs/      研究、写作和部署文档，核对台账
 | --- | --- |
 | 文章正文 | `src/guides/<主题>/<编号>-<标识>.html`，一篇一个文件，`<主题>` 和网址里的目录名一致。文件名要和文章的 `id`、`data-post` 对应；已有文章的这两个值不要改，旧链接 `/#文章id`、`/#post-NN` 靠它们跳转 |
 | 主题要点 | `src/guides/<主题>/topic.html`。`<!--articles-->` 是放文章的位置，保留这一行 |
-| 首页的文字、筛选和搜索界面 | `src/index.html` |
+| 首页的文字和版面 | `src/index.html` |
+| 首页的交互：主题切换、搜索、筛选结果卡片 | `src/home.mjs`，改完要跑浏览器测试（见下文） |
 | 筛选规则、风险提示 | `src/finder.mjs`。规则只写数据、不写函数，同步脚本会导出成 `public/finder-rules.json`，并把 `src/` 里的 `finder.mjs`、`finder-decision.mjs` 复制到 `public/` 和 `skills/useoverseas/scripts/`，这些副本不要手改 |
 | 筛选结果链到哪篇指南 | `src/finder.mjs`。路线的 `guides` 是讲这条路线的指南，`payGuides` 按付款组合写指南，`GAP_POSTS` 按平台写缺材料时看哪篇。站内没有合适的就写 `[]` 或 `null`，不拿别的平台的文章顶替。新增付款类指南后，把编号补进对应的组合 |
 | 筛选的匹配逻辑、规则的数据结构 | `src/finder.mjs`，同时把 `RULES.version` 加一。命令行 Skill 的匹配代码装在用户电脑上，版本不同时它会提示更新 Skill |
@@ -71,15 +72,15 @@ node scripts/sync.mjs --check
 node --test tests/*.test.mjs
 ```
 
-`public/` 里的网页、`search.json`、`finder-rules.json`、`finder*.mjs`、`feed.xml`、`sitemap.xml` 和 `.well-known/agent-skills/` 都由 `scripts/sync.mjs` 生成，和源文件一起提交，不要手改。它们在 `.gitattributes` 里标为生成文件，PR 里默认折叠。本地预览：在仓库根目录运行 `python3 -m http.server 8000 --bind 127.0.0.1 --directory public`，打开 http://127.0.0.1:8000/ 。PR 会由 GitHub Actions 运行同样的检查。
+`public/` 里的网页、`search.json`、`finder-rules.json`、`home.mjs`、`finder*.mjs`、`feed.xml`、`sitemap.xml` 和 `.well-known/agent-skills/` 都由 `scripts/sync.mjs` 生成，和源文件一起提交，不要手改。它们在 `.gitattributes` 里标为生成文件，PR 里默认折叠。本地预览：在仓库根目录运行 `python3 -m http.server 8000 --bind 127.0.0.1 --directory public`，打开 http://127.0.0.1:8000/ 。PR 会由 GitHub Actions 运行同样的检查。
 
-若修改首页搜索或旧文章跳转，可另外运行 Chromium 浏览器回归测试。它使用生成后的首页和受控的索引响应，不访问线上站点，也不改变常规检查的零依赖要求：
+改了首页（`src/index.html`、`src/home.mjs`）、筛选规则或首页样式，还要跑浏览器测试。它用生成后的首页，不访问线上站点。CI 每次都会跑；Playwright 装在临时目录，仓库本身仍然没有依赖：
 
 ```bash
 pw_dir=$(mktemp -d)
-npm install --prefix "$pw_dir" playwright
+npm install --prefix "$pw_dir" playwright@1.61.1   # 版本和 .github/workflows/check.yml 一致
 "$pw_dir/node_modules/.bin/playwright" install chromium
-NODE_PATH="$pw_dir/node_modules" node --test tests/homepage-races.browser.cjs
+NODE_PATH="$pw_dir/node_modules" node --test tests/*.browser.cjs
 ```
 
 ### 来源核对

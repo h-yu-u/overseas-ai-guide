@@ -24,6 +24,7 @@ test("首页不让迟到的索引响应覆盖最新操作", { timeout: 30_000 },
     const { promise: release, resolve: reply } = Promise.withResolvers();
     const files = new Map([
       ["/", "index.html"],
+      ["/home.mjs", "home.mjs"],
       ["/finder.mjs", "finder.mjs"],
       ["/finder-decision.mjs", "finder-decision.mjs"],
       ["/assets/finder-decision.css", "assets/finder-decision.css"],

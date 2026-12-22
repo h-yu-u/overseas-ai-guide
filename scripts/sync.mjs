@@ -39,7 +39,8 @@ ${themeColor("dark")}
 <script src="/assets/site.js?v=${version("assets/site.js")}" defer></script>
 <link rel="alternate" type="application/rss+xml" title="${SITE} 更新" href="/feed.xml">`;
 // 分享卡片图由 scripts/og-images.mjs 生成：全站一张，每个主题一张，文章用所属主题的图。
-const shareTags = (key, alt) => `<meta property="og:image" content="${origin}/assets/og/${key}.png?v=${version(`assets/og/${key}.png`)}">
+const shareImage = key => `${origin}/assets/og/${key}.png?v=${version(`assets/og/${key}.png`)}`;
+const shareTags = (key, alt) => `<meta property="og:image" content="${shareImage(key)}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${escape(alt)}">
 <meta name="twitter:card" content="summary_large_image">`;
 
@@ -262,18 +263,8 @@ let home = source.replace(panelPattern, (section, key) => {
 });
 assert(!home.includes("<article "), "首页仍含文章正文");
 
-const list = entity("#posts-list");
-const old = new Map(list.itemListElement.map(({item}) => [item["@id"].split("#").pop(), item]));
-list.numberOfItems = posts.size;
-list.name = `全部指南（${posts.size} 篇）`;
-list.itemListElement = [...posts.values()].map((post, i) => {
-  const item = { ...old.get(post.id), "@type":"Article", "@id":origin+post.path, headline:post.title,
-    description:post.description, inLanguage:"zh-CN", articleSection:post.board.title,
-    mainEntityOfPage:origin+post.path };
-  if (post.date.length === 10) item.dateModified = post.date;
-  else delete item.dateModified;
-  return {"@type":"ListItem", position:i+1, url:origin+post.path, item};
-});
+// 首页的结构化数据只列主题。每个主题的文章清单在主题页，文章的作者和日期在文章页，不在首页重复。
+entity("#webpage").dateModified = lastUpdate;
 const topics = entity("#boards-list");
 const details = new Map(topics.itemListElement.map(item => [item.url.split("#").pop(), item]));
 topics.numberOfItems = boards.length;
@@ -296,14 +287,11 @@ pages.set("index.html", home);
 const agentHint = `<p class="agent-hint">用 AI Agent 查：<code>npx skills add ${origin}</code>，装好后可以按你已有的材料筛选方案。<a href="/#agent">查看用法</a></p>`;
 
 // 只有目录页进入站点地图并带规范链接；404 页可能在任意路径下返回，标 noindex。
-function page({title, shortTitle = title, description, path, date, board, current, inBoard, feedback, file = path.slice(1)+"index.html"}, body) {
+function page({title, shortTitle = title, description, path, current, inBoard, feedback, schema, file = path.slice(1)+"index.html"}, body) {
   const url = origin + path;
-  const schema = board && {"@context":"https://schema.org", "@type":"Article", headline:title,
-    description, inLanguage:"zh-CN", mainEntityOfPage:url, articleSection:board.title,
-    dateModified:date.length === 10 ? date : undefined};
   const meta = escape(description), label = escape(title);
   const indexing = file.endsWith("index.html")
-    ? `<link rel="canonical" href="${url}"><meta property="og:title" content="${label}"><meta property="og:description" content="${meta}"><meta property="og:url" content="${url}"><meta property="og:type" content="${board ? "article" : "website"}">
+    ? `<link rel="canonical" href="${url}"><meta property="og:title" content="${label}"><meta property="og:description" content="${meta}"><meta property="og:url" content="${url}"><meta property="og:type" content="${inBoard ? "article" : "website"}">
 ${current ? shareTags(current, `${boards.find(b => b.key === current).title} · ${SITE}`) : shareTags("site", `${SITE} · ${TAGLINE}`)}`
     : `<meta name="robots" content="noindex">`;
   pages.set(file, `<!DOCTYPE html>
@@ -320,12 +308,23 @@ ${siteFooter(false, feedback)}
 `);
 }
 
+const siteEntity = {"@type":"Organization", name:SITE, url:`${origin}/`};
+// 核对日期可能早于上线日期（资料先核对、后上线），修改日期取较晚的一个。只写到月份的核对日期不算。
+const articleSchema = post => ({"@context":"https://schema.org", "@type":"Article", headline:post.title,
+  description:post.description, inLanguage:"zh-CN", mainEntityOfPage:origin+post.path, articleSection:post.board.title,
+  image:shareImage(post.board.key), author:siteEntity, publisher:siteEntity,
+  datePublished:post.published, dateModified:latest([post.published, post.date.length === 10 ? post.date : ""])});
+const boardSchema = (board, description) => ({"@context":"https://schema.org", "@type":"CollectionPage", name:board.title,
+  description, inLanguage:"zh-CN", url:origin+board.path,
+  mainEntity:{"@type":"ItemList", numberOfItems:board.posts.length, itemListElement:newestFirst(board.posts).map((post, i) =>
+    ({"@type":"ListItem", position:i+1, name:post.title, url:origin+post.path}))}});
+
 for (const board of boards) {
   const {title, key, posts:items} = board;
   const description = `${title}：注册、充值、费用、失败案例与评论反馈整理，共${items.length}篇。`;
   // 主题页单栏阅读：原小标题升为 h2，保留 A/B 序号（正文里有「按 A/B 两栏走」的说法）。
   const rest = linkPostNumbers(linkify(board.rest, false)).replace(/<(\/?)h3>/g, "<$1h2>");
-  page({...board, description, current:key}, `<nav class="crumbs" aria-label="位置"><a href="/">首页</a><span aria-hidden="true">/</span><span>${board.name}</span></nav>
+  page({...board, description, current:key, schema:boardSchema(board, description)}, `<nav class="crumbs" aria-label="位置"><a href="/">首页</a><span aria-hidden="true">/</span><span>${board.name}</span></nav>
 <h1>${title}</h1>
 <p class="board-sub">${escape(board.sub)}</p>
 <div class="g-facts">${board.facts}</div>
@@ -354,7 +353,7 @@ ${rest}
       return `<h2${anchor}>${heading}</h2>\n${enhanceTables(content)}`;
     }).join("\n");
     const finder = finderLink(board, post);
-    page({...post, current:key, inBoard:true, feedback:issue}, linkify(`<nav class="crumbs" aria-label="位置"><a href="/">首页</a><span aria-hidden="true">/</span><a href="${board.path}">${board.title}</a><span aria-hidden="true">/</span><span>指南 ${post.number}</span></nav>
+    page({...post, current:key, inBoard:true, feedback:issue, schema:articleSchema(post)}, linkify(`<nav class="crumbs" aria-label="位置"><a href="/">首页</a><span aria-hidden="true">/</span><a href="${board.path}">${board.title}</a><span aria-hidden="true">/</span><span>指南 ${post.number}</span></nav>
 <article class="post" id="${post.id}" aria-labelledby="${post.id}-title">
 <h1 id="${post.id}-title">${post.titleHtml}</h1>
 <p class="byline"><span>指南 ${post.number}</span><span>${post.meta}</span><span>公开资料整理，本站未下单实测</span></p>
@@ -392,7 +391,8 @@ pages.set("search.json", JSON.stringify([...posts.values()].map(post => ({
 
 // 命令行 Skill：匹配代码随 Skill 一起安装，线上只提供规则数据，命令行不下载也不执行线上脚本。
 pages.set("finder-rules.json", JSON.stringify(RULES) + "\n");
-// 首页直接加载 /finder.mjs 和 /finder-decision.mjs，Skill 里也带一份，都从 src/ 复制。
+// 首页加载 /home.mjs，它再引用 /finder.mjs 和 /finder-decision.mjs；后两个 Skill 里也带一份，都从 src/ 复制。
+pages.set("home.mjs", read("src/home.mjs"));
 const skillCopies = new Map();
 for (const file of ["finder.mjs", "finder-decision.mjs"]) {
   pages.set(file, read(`src/${file}`));
