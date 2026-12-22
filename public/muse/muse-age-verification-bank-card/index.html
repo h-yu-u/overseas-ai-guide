@@ -8,10 +8,10 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5f6">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1215">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link rel="stylesheet" href="/assets/site.css?v=6fc97a2fc8">
+<link rel="stylesheet" href="/assets/site.css?v=0812100081">
 <script src="/assets/site.js?v=8a93480ee4" defer></script>
 <link rel="alternate" type="application/rss+xml" title="UseOverseas 更新" href="/feed.xml">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Muse 年龄验证不过：要本人银行卡做 $1 预授权，预付卡常被拒","description":"年龄验证走银行卡时，要填本人名下的卡，做 1 美元预授权冻结核验；这不是订阅扣费，5–7 个工作日退回，以页面为准。预付卡、礼品卡常常过不了，这也是成品号、代注册最容易出问题的一步。","inLanguage":"zh-CN","mainEntityOfPage":"https://useoverseas.com/muse/muse-age-verification-bank-card/","articleSection":"Muse 注册","image":"https://useoverseas.com/assets/og/muse.png?v=baf5cd074f","author":{"@type":"Organization","name":"UseOverseas","url":"https://useoverseas.com/"},"publisher":{"@type":"Organization","name":"UseOverseas","url":"https://useoverseas.com/"},"datePublished":"2026-12-20","dateModified":"2026-12-20"}</script></head><body id="top">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Muse 年龄验证不过：要本人银行卡做 $1 预授权，预付卡常被拒","description":"年龄验证走银行卡时，要填本人名下的卡，做 1 美元预授权冻结核验；这不是订阅扣费，5–7 个工作日退回，以页面为准。预付卡、礼品卡常常过不了，这也是成品号、代注册最容易出问题的一步。","inLanguage":"zh-CN","mainEntityOfPage":"https://useoverseas.com/muse/muse-age-verification-bank-card/","articleSection":"Muse 注册","image":"https://useoverseas.com/assets/og/muse.png?v=baf5cd074f","author":{"@type":"Organization","name":"UseOverseas","url":"https://useoverseas.com/"},"publisher":{"@type":"Organization","name":"UseOverseas","url":"https://useoverseas.com/"},"datePublished":"2026-12-20","dateModified":"2026-12-22"}</script></head><body id="top">
 <header class="top"><div class="top-inner">
 <a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true"><path d="M15 15.5V34a15.5 15.5 0 0 0 31 0" stroke-width="9.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46" cy="16" r="6.85" stroke-width="5.7"/></svg></span>UseOverseas</a>
 <nav class="nav" aria-label="主导航">
@@ -33,12 +33,14 @@
 <nav class="crumbs" aria-label="位置"><a href="/">首页</a><span aria-hidden="true">/</span><a href="/muse/">Muse 注册</a><span aria-hidden="true">/</span><span>指南 46</span></nav>
 <article class="post" id="muse-age-verification-bank-card" aria-labelledby="muse-age-verification-bank-card-title">
 <h1 id="muse-age-verification-bank-card-title">Muse 年龄验证不过：要本人银行卡做 $1 预授权，预付卡常被拒</h1>
-<p class="byline"><span>指南 46</span><span><time datetime="2026-12-20">2026-12-20</time> 核对 · 用户实测截至 12-11</span><span>公开资料整理，本站未下单实测</span></p>
+<p class="byline"><span>指南 46</span><span><time datetime="2026-12-22">2026-12-22</time> 核对 · 用户实测截至 12-11</span><span>公开资料整理，本站未下单实测</span></p>
+<p class="change"><b>2026-12-22 内容更正：</b>删掉没有依据的 Stripe 类比，标明验证细节只来自一篇实测</p>
 <p class="for-whom"><b>写给：</b>卡在 Muse 年龄验证，或被成品号、代注册报价吸引的人</p>
-<div class="verdict"><span class="verdict-label">先说结论</span>年龄验证走银行卡时，要填本人名下的卡，做 1 美元预授权冻结核验；这不是订阅扣费，5–7 个工作日退回，以页面为准。预付卡、礼品卡常常过不了，这也是成品号、代注册最容易出问题的一步。</div>
+<div class="verdict"><span class="verdict-label">先说结论</span>年龄验证走银行卡时，要填本人名下的卡，做 1 美元预授权冻结核验；这不是订阅扣费，5–7 个工作日退回，以页面为准。预付卡、礼品卡常常过不了，这也是成品号、代注册最容易出问题的一步。
+<ul class="basis" aria-label="结论的依据"><li><b>社区反馈</b><span>用本人名下的卡做 $1 预授权，5–7 个工作日退回。<a href="https://juejin.cn/post/7717852082158682122" target="_blank" rel="noopener">掘金实测（2026-12-11） ↗</a></span></li></ul></div>
 <a href="#next-step" class="finder-link">跳到排查步骤 ↓</a>
 <h2>先看是哪种失败</h2>
-<div class="tbl"><table><thead><tr><th>你看到的</th><th>多半是</th><th>怎么做</th></tr></thead><tbody><tr><td data-label="你看到的">用 U卡、礼品卡验证被拒</td><td data-label="多半是">预付卡 BIN 大概率被拒，和 Stripe 拒绝预付卡同理（见指南 <a href="/claude/claude-payment-failed-stripe-declined/" aria-label="指南 38 · Claude 付款失败：Stripe 拦截还是发卡行拒绝">38</a>）</td><td data-label="怎么做">换本人名下的银行卡</td></tr><tr><td data-label="你看到的">页面要求绑 Instagram 或 Facebook</td><td data-label="多半是">另一条年龄验证路径</td><td data-label="怎么做">按页面完成；验证路径以注册页实时显示为准</td></tr><tr><td data-label="你看到的">以为邀请码失效，其实注册不了</td><td data-label="多半是">地区资格问题</td><td data-label="怎么做">先查所在地区是否开放，见指南 <a href="/muse/muse-hong-kong-taiwan-registration-errors/" aria-label="指南 45 · Muse 港台注册报错对照：地区、邀请码、付费档">45</a></td></tr><tr><td data-label="你看到的">预授权的 $1 还没退回</td><td data-label="多半是">退回需要时间</td><td data-label="怎么做">等 5–7 个工作日，以页面显示为准</td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th>你看到的</th><th>多半是</th><th>怎么做</th></tr></thead><tbody><tr><td data-label="你看到的">用 U卡、礼品卡验证被拒</td><td data-label="多半是">预付卡、礼品卡常常过不了（用户实测，Meta 没写原因）</td><td data-label="怎么做">换本人名下的银行卡</td></tr><tr><td data-label="你看到的">页面要求绑 Instagram 或 Facebook</td><td data-label="多半是">另一条年龄验证路径</td><td data-label="怎么做">按页面完成；验证路径以注册页实时显示为准</td></tr><tr><td data-label="你看到的">以为邀请码失效，其实注册不了</td><td data-label="多半是">地区资格问题</td><td data-label="怎么做">先查所在地区是否开放，见指南 <a href="/muse/muse-hong-kong-taiwan-registration-errors/" aria-label="指南 45 · Muse 港台注册报错对照：地区、邀请码、付费档">45</a></td></tr><tr><td data-label="你看到的">预授权的 $1 还没退回</td><td data-label="多半是">退回需要时间</td><td data-label="怎么做">等 5–7 个工作日，以页面显示为准</td></tr></tbody></table></div>
 <h2 id="next-step">按顺序排查</h2>
 <ol><li>填出生日期后，按页面提示选验证路径：绑 Instagram / Facebook，或信用卡验证。</li><li>走信用卡验证时，用本人名下的银行卡，不用预付卡、礼品卡。</li><li>没有本人海外卡又卡住时，先确认所在市场是否提供其他验证路径。<span class="stuck">预授权退回时间和验证路径，不同市场可能不同。</span></li></ol>
 <h2>别做这些</h2>
@@ -51,14 +53,15 @@
 <section class="sources" aria-labelledby="muse-age-verification-bank-card-sources">
 <h2 id="muse-age-verification-bank-card-sources">来源与核对</h2>
 <p>付款前请核对平台支持地区与账号资格；用户反馈只代表对应日期与条件。</p>
-<p><span class="k">来源核对</span><a href="https://juejin.cn/post/7717852082158682122" target="_blank" rel="noopener">Muse 年龄验证与成品号提醒（2026-12-11） ↗</a></p>
-<p><span class="k">来源提醒</span>实测作者带邀请码，验证细节可采信。</p>
-
+<p class="src-head"><span class="k">来源核对 · 2 个</span></p>
+<ul class="src-list"><li><a href="https://juejin.cn/post/7717852082158682122" target="_blank" rel="noopener">Muse 年龄验证与成品号提醒（2026-12-11） ↗</a></li><li><a href="https://www.meta.com/help/subscriptions/1021145227643680/" target="_blank" rel="noopener">Meta 官方：Muse 订阅说明 ↗</a></li></ul>
+<p><span class="k">来源提醒</span>验证细节来自一篇掘金实测，作者带邀请码；Meta 官方页只写年龄和地区要求，没写预授权金额和退回时间。</p>
+<details><summary>核对记录 · 1 条</summary><ul><li><b>社区反馈 · 有效</b>　年龄验证走银行卡时做 $1 预授权，要用本人名下的卡，5–7 个工作日退回；预付卡和礼品卡常常过不了（2026-12-22） · 单一实测，Meta 官方页没写预授权金额和退回时间 · <a href="https://juejin.cn/post/7717852082158682122" target="_blank" rel="noopener">掘金年龄验证实测 ↗</a></li></ul></details>
 </section>
 </article>
 <section class="more" aria-labelledby="muse-age-verification-bank-card-more">
 <h2 id="muse-age-verification-bank-card-more">接着读</h2>
-<ol class="post-rows"><li><a href="/muse/muse-supported-regions-connectors/"><span class="pr-no">33</span><span><span class="pr-title">Muse 开放地区与付费档：约 50 个地区已开放，付费只买用量</span><span class="pr-verdict">截至 2026-12-15，Muse 已在约 50 个国家和地区开放：香港、台湾 12-10 开放，印度 12-15 开放（iPhone 先行），大陆仍未开放。所有档位功能相同，付费只买周用量、不买功能。</span></span><span class="pr-date">2026-12-20 核对</span></a></li><li><a href="/u-card/u-card-comparison-gate-okx-binance-redotpay/"><span class="pr-no">34</span><span><span class="pr-title">U卡核心卡全表：大陆新户能开哪张，Gate 蓝卡可开、OKX 等不可开</span><span class="pr-verdict">没有任何一张卡官方写明大陆居民可申请。社群有回报但条款受限的是 Bybit（指南 27）、Gate 蓝卡；存量可用、新户暂停的是 Bitget Wallet（指南 28）；官方排除大陆新户的是 OKX、Binance、RedotPay、Plasma One、Kast、ether.fi、Avici。</span><span class="pr-board">U卡 · 指南 34</span></span><span class="pr-date">2026-12-20 核对</span></a></li><li><a href="/gift-card/claude-ban-apple-gift-card-balance-refund/"><span class="pr-no">50</span><span><span class="pr-title">Claude 被封后：先取消 Apple 续费，余额和退款分开处理</span><span class="pr-verdict">先到 Apple 订阅设置检查续费状态，退款要另外申请。社区提到的 180 天解绑等待期尚未得到官方确认，别据此提前购买礼品卡。</span><span class="pr-board">礼品卡 · 指南 50</span></span><span class="pr-date">2026-12-20 核对</span></a></li></ol>
+<ol class="post-rows"><li><a href="/muse/muse-supported-regions-connectors/"><span class="pr-no">33</span><span><span class="pr-title">Muse 开放地区与付费档：约 50 个地区已开放，付费只买用量</span><span class="pr-verdict">截至 2026-12-15，Muse 已在约 50 个国家和地区开放（第三方统计，Meta 没公布总数）：香港、台湾 12-10 开放，印度 12-15 开放（iPhone 先行），大陆和澳门没有开放。付费买的是用量：每周 token 和每天的通话次数。</span></span><span class="pr-date">2026-12-22 核对</span></a></li><li><a href="/u-card/u-card-comparison-gate-okx-binance-redotpay/"><span class="pr-no">34</span><span><span class="pr-title">U卡核心卡全表：大陆新户能开哪张，Gate 蓝卡可开、OKX 等不可开</span><span class="pr-verdict">没有任何一张卡官方写明大陆居民可申请。社群有回报但条款受限的是 Bybit（指南 27）、Gate 蓝卡；存量可用、新户暂停的是 Bitget Wallet（指南 28）；官方排除大陆新户的是 OKX、Binance、RedotPay、Plasma One、Kast、ether.fi、Avici。</span><span class="pr-board">U卡 · 指南 34</span></span><span class="pr-date">2026-12-22 核对</span></a></li><li><a href="/gift-card/claude-ban-apple-gift-card-balance-refund/"><span class="pr-no">50</span><span><span class="pr-title">Claude 被封后：先取消 Apple 续费，余额和退款分开处理</span><span class="pr-verdict">先到 Apple 订阅设置检查续费状态，退款要另外申请。社区提到的 180 天解绑等待期尚未得到官方确认，别据此提前购买礼品卡。</span><span class="pr-board">礼品卡 · 指南 50</span></span><span class="pr-date">2026-12-20 核对</span></a></li></ol>
 </section>
 <p class="agent-hint">用 AI Agent 查：<code>npx skills add https://useoverseas.com</code>，装好后可以按你已有的材料筛选方案。<a href="/#agent">查看用法</a></p>
 </main>

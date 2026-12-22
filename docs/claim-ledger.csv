@@ -9,14 +9,14 @@ GPT,OpenAI 个人账号限创建者本人使用,有效,2026-12-20,2026-12-20,1,,
 GPT,ChatGPT 订阅和 API 平台分开计费,有效,2026-12-20,2026-12-20,1,,,API 额度归相应 API 组织,https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform,OpenAI 订阅与 API 计费,30 40,官方说明
 Claude,Anthropic 支持地区名单不含中国大陆、香港和澳门；人在不支持的地区使用也受限制,有效,2026-12-20,2026-12-22,1,,,持有手机号或付款成功都不能证明资格,https://www.anthropic.com/legal/supported-regions,Anthropic 支持地区,01 02 15 29 37,官方说明
 Gemini,更换 Play 地区后旧地区余额不能在新地区使用,有效,2026-12-20,2026-12-20,1,,,切回原地区后余额可再使用,https://support.google.com/googleplay/answer/7431675?hl=zh-Hans,Google Play 改区条件,06 14,官方说明
-Grok,The X Subscription 网页结账官方支付方式清单包含 Alipay 且未列 PayPal,有效,2026-12-20,2026-12-22,1,,,部分方式仅在特定国家可用，以结账页实际显示为准,https://docs.grok.com/x-subscription/payment-methods,Grok 官方支付方式清单,08 09 19 32 43,官方说明
+Grok,The X Subscription 网页结账官方支付方式清单包含 Alipay 且未列 PayPal,有效,2026-12-20,2026-12-22,1,,,部分方式仅在特定国家可用，以结账页实际显示为准,https://docs.grok.com/x-subscription/payment-methods,Grok 官方支付方式清单,08 09 19 32 43 44,官方说明
 Gemini,Google AI Plus 美国标价 $4.99/月、Google AI Pro $19.99/月,有效,2026-12-20,2026-12-20,1,,,其他地区价格以结算页为准,https://gemini.google/subscriptions/,Google AI 订阅方案,06 18 31,官方说明
 Gemini,免费 Google AI Pro 学生优惠面向美国 18 岁以上大学生,有效,2026-12-20,2026-12-20,1,,,大陆与香港在读不在适用范围,https://gemini.google/students/,Google AI 学生优惠,06,官方说明
-Gemini,订阅了 Google 付费服务的成员每 12 个月只能更换一次家人群组,有效,2026-12-20,2026-12-20,1,,,加入时还须与管理员同一国家或地区,https://support.google.com/families/answer/6317858?hl=zh-Hans,Google 家人群组规则,06,官方说明
-Gemini,管理员取消 Google One 后家庭成员失去共享的额外存储与会员福利,有效,2026-12-20,2026-12-20,1,,,成员保留各自 15 GB 免费空间,https://support.google.com/googleone/answer/9056360?hl=zh-Hans,取消 Google One,06,官方说明
+Gemini,订阅了 Google 付费服务的成员每 12 个月只能更换一次家人群组,有效,2026-12-20,2026-12-20,1,,,加入时还须与管理员同一国家或地区,https://support.google.com/families/answer/6317858?hl=zh-Hans,Google 家人群组规则,06 42,官方说明
+Gemini,管理员取消 Google One 后家庭成员失去共享的额外存储与会员福利,有效,2026-12-20,2026-12-20,1,,,成员保留各自 15 GB 免费空间,https://support.google.com/googleone/answer/9056360?hl=zh-Hans,取消 Google One,06 42,官方说明
 U卡,Bybit 卡非 VIP 用户月消费满 $3500 进入 Tier 3（返现 4%）；积分交易后 4 天转为可用,有效,2026-12-20,2026-12-20,1,,,帮助页靠脚本加载，需用浏览器打开核对,https://www.bybit.com/en/help-center/article/Introduction-to-Bybit-Card-Rewards,Bybit 卡返现档位,27,官方说明
 礼品卡,社区提到 Claude 被封后 Apple 账户解绑可能需等 180 天,存疑,2026-12-20,2026-12-20,,,,未确认有统一期限，退款与取消订阅说明不能证明解绑时长,https://claudeasy.com/gift-card,礼品卡退款与解绑案例,50,社区汇总
-手机卡,giffgaff 停用后 30 天内可申请 PAC 且签发后有效 30 天；剩余 credit 90 天内经客服申请可退，超期作废，不允许使用被停用者不退,有效,2026-12-20,2026-12-20,1,,,退款需账户有付款卡,https://help.giffgaff.com/en/articles/242797-understanding-why-your-number-has-been-deactivated,giffgaff 官方停用与退款说明,52,官方说明
+手机卡,giffgaff 停用后 30 天内可申请 PAC 且签发后有效 30 天；剩余 credit 90 天内经客服申请可退，超期作废，不允许使用被停用者不退,有效,2026-12-20,2026-12-20,1,,,退款需账户有付款卡,https://help.giffgaff.com/en/articles/242797-understanding-why-your-number-has-been-deactivated,giffgaff 官方停用与退款说明,26 52,官方说明
 Gemini,Antigravity 只在官方名单内的国家和地区提供；名单含香港、澳门、台湾，不含中国大陆；未满 18 岁不能用；独立版只给个人 Google 账号,有效,2026-12-20,2026-12-20,1,,,官方 FAQ 页面未标更新日期；账号国家与网络位置哪个说了算论坛回复说法不一,https://antigravity.google/docs/faq/,Antigravity 官方 FAQ,53 56,官方说明
 Gemini,不得在官方运行环境之外的第三方软件里直接使用 Antigravity 的权益或凭据（如 OAuth token），违规会停用 Antigravity 访问并可申诉恢复,有效,2026-12-20,2026-12-20,1,,,官方称不影响整个 Google 账号；每个账号只有一次申诉恢复机会出自论坛回复,https://antigravity.google/docs/faq/,Antigravity 官方 FAQ,54,官方说明
 Muse,ip-info.com 网页代理选香港节点（卡住换日本）可完成 Muse 注册，报错时点代理页面内的返回箭头,有效,2026-12-06,2026-12-21,5,,8,返回键与节点各来源说法不一，已按掘金口径统一；与「Muse 拦机房 IP」的说法冲突，原因不明,https://juejin.cn/post/7717134246784516123,ip-info 网页代理注册法,57,社区汇总
@@ -44,8 +44,45 @@ Claude,付款优先走商店内购；无门槛虚拟卡、U卡和国内双币卡
 礼品卡,2026-11 月中旬有用户转述 Apple 美区客服称 Claude 不再支持用礼品卡余额付款,存疑,2026-11-16,2026-12-22,1,2,,Apple 和 Anthropic 都没有公告；12-01 和 12-10 核对的两篇教程仍写可用；Linux.do 原帖已打不开，V2EX 同题帖有人机验证没有读取,https://www.80aj.com/2026/11/16/apple-claude-gift-card-payment/,八零转述的 Apple 客服说法,01 15,社区汇总
 Claude,在不支持的地区打开 Claude 会显示 App unavailable；认为误判的可联系客服,有效,2026-12-22,2026-12-22,1,,,,https://claude.com/app-unavailable-in-region,Claude 地区不可用提示,37,官方说明
 GPT,从不支持的国家或地区调用 API 返回 403 Country region or territory not supported,有效,2026-12-22,2026-12-22,1,,,社区有美国机房也报这个错的反馈，可能是 IP 归属地被认错,https://developers.openai.com/api/docs/guides/error-codes,OpenAI API 错误码,40,官方说明
-Claude,新账号都要用支持地区的手机号验证且不能跳过；验证后不能更换号码；一个号码最多验证 3 个账号,有效,2026-12-22,2026-12-22,1,,,社区有用 Google 邮箱注册没弹手机号的反馈,https://support.claude.com/en/articles/8287232-verify-your-phone-number,Claude 手机号验证,01 02 37,官方说明
+Claude,新账号都要用支持地区的手机号验证且不能跳过；验证后不能更换号码；一个号码最多验证 3 个账号,有效,2026-12-22,2026-12-22,1,,,社区有用 Google 邮箱注册没弹手机号的反馈,https://support.claude.com/en/articles/8287232-verify-your-phone-number,Claude 手机号验证,01 02 23 24 36 37,官方说明
 Claude,有用户用 Google 邮箱注册时没被要求验证手机号,存疑,2026-06-18,2026-12-22,1,2,,官方写明不能跳过；同月另一帖有人仍被要求验证,https://linux.do/t/topic/2425606,Linux.do Google 邮箱注册反馈,02,社区反馈
 Claude,短信两步验证要单独开启；收不到码时无法登录，客服也不能代为关闭,有效,2026-12-22,2026-12-22,1,,,和注册时的手机号验证是两回事,https://support.claude.com/en/articles/18927075-use-two-step-verification-by-text-message,Claude 短信两步验证,02,官方说明
 Claude,证件验证要用护照、驾照或身份证等实体原件；不收复印件、截图和电子证件,有效,2026-12-22,2026-12-22,1,,,可能要求手机自拍,https://support.claude.com/en/articles/14328960-identity-verification-on-claude,Claude 证件验证,02,官方说明
 Grok,换到 The X Subscription 时，App Store 订的 Grok、Grok Bot、X Premium 由官方取消并向 Apple 申请退款；Grok Build 要用户自己取消；Google Play 要用户自己检查,有效,2026-12-22,2026-12-22,1,,,退款由 Apple 决定,https://docs.grok.com/x-subscription/invoices-and-refunds,Grok 官方发票与退款,08 32,官方说明
+Gemini,活动号代充 ¥49/月起、平台自己提示有封号概率；官充 ¥198.88/月；退款只退到平台余额,有效,2026-12-03,2026-12-22,1,,,同一份对比里的两家报价，对比带平台优惠码；价格以平台页为准,https://www.bookai.top/docs/another-tutorial/ai-hezu-2026,BookAI 平台对比,07,社区汇总
+Muse,Muse 订阅要求人在开放地区，并满 18 岁或当地成年年龄；按月自动续费，目前是有限测试,有效,2026-12-22,2026-12-22,1,,,官方没有公布开放地区总数；脚本读不了，人工打开核对,https://www.meta.com/help/subscriptions/1021145227643680/,Meta 官方订阅说明,10 20 33 45,官方说明
+Muse,Power $20 每周 500M token、每天 10 次通话；Maximum $100 每周 3B token、每天 20 次通话,有效,2026-12-22,2026-12-22,1,,,免费档的限额官方没有写；脚本读不了，人工打开核对,https://www.meta.com/help/subscriptions/1021145227643680/,Meta 官方订阅说明,33,官方说明
+Muse,邀请码要在注册后 48 小时内兑换；每个账号只能兑一次，每个码最多 30 人用,有效,2026-12-22,2026-12-22,1,,,作者带自己的邀请码,https://juejin.cn/post/7720089213497376804,掘金注册实测,20 45,社区反馈
+Muse,年龄验证走银行卡时做 $1 预授权，要用本人名下的卡，5–7 个工作日退回；预付卡和礼品卡常常过不了,有效,2026-12-11,2026-12-22,1,,,单一实测，Meta 官方页没写预授权金额和退回时间,https://juejin.cn/post/7717852082158682122,掘金年龄验证实测,46,社区反馈
+U卡,OneKey 2025-01-31、Dupay 2025-11-30、NobePay 2026-01-15 停服；野卡暂停订阅 AI 的服务,有效,2026-12-10,2026-12-22,1,,,转述 Pink Card 团队的核对，Pink Card 自己卖虚拟卡,https://www.rangka.com/209.html,rangka 停服核对,11,社区汇总
+U卡,RedotPay 不支持中国大陆居民,有效,2026-12-22,2026-12-22,1,,,发卡限制名单另有一页，也列了中国大陆,https://helpcenter.redotpay.com/en/articles/10339263-unsupported-countries-regions,RedotPay 不支持的国家和地区,11 34,官方说明
+U卡,有 Roogoo 用户反馈退款和扣款失败都收费，欠费跨卡连扣，直到销卡,有效,2026-12-20,2026-12-20,1,,,只有个别用户帖，平台没有公告；2026-12-22 打不开原帖正文，没有复核,https://linux.do/t/topic/3376945,Linux.do Roogoo 扣费求助,21,社区反馈
+礼品卡,怀疑礼品卡来路不正或违规使用时，Apple 可以不退款作废卡片，并暂停或终止账户,有效,2026-12-22,2026-12-22,1,,,美国区条款,https://www.apple.com/legal/internet-services/itunes/giftcards/us/terms.html,Apple 礼品卡条款（美国）,22,官方说明
+礼品卡,社区认为只有官网电子卡和 Apple 实体店可信；支付宝境外频道也有人买到过黑卡,有效,2026-08-06,2026-12-22,1,,,单帖讨论，没有官方统计,https://www.v2ex.com/t/1232376,V2EX 黑卡讨论,22,社区反馈
+GPT,OpenAI 生成首个 API 密钥要验证手机号，有 Plus 的账号用 Codex 也可能要；只用短信或 WhatsApp，不收座机、VoIP 和 Google Voice,有效,2026-12-22,2026-12-22,1,,,WhatsApp 只在部分国家可用,https://help.openai.com/en/articles/8983040-what-does-phone-verification-look-like,OpenAI 手机验证说明,23 36 39,官方说明
+手机卡,HeroSMS 没收到码 20 分钟后自动退回余额；提现收 5%，离上次充值满 1、2、3 年分别收 15%、25%、35%,有效,2026-11-16,2026-12-22,1,,,来源带推广链接；SMS-Activate 停服公告没写年份,https://woaichuhai.com/blog/sms-verification-platforms/,52出海接码平台总表,23,社区汇总
+Claude,收不到验证码先等满 5 分钟再重试；提示发送出错就换一个号码,有效,2026-12-22,2026-12-22,1,,,不收 VoIP、Google Voice、App 生成的号和座机,https://support.claude.com/en/articles/8287232-verify-your-phone-number,Claude 手机号验证,24,官方说明
+手机卡,giffgaff 在欧盟和指定地区只限度假、短途这类短期出行，否则可以加收费用、暂停或停用,有效,2026-12-22,2026-12-22,1,,,条款 2.9；没有写具体天数,https://www.giffgaff.com/terms,giffgaff 服务条款,26,官方说明
+手机卡,giffgaff 号码 6 个月没用会停用；通话、短信、移动数据、充值或买套餐任一项都算使用,有效,2026-12-22,2026-12-22,1,,,停用满 30 天后号码收不回来,https://help.giffgaff.com/en/articles/242797-understanding-why-your-number-has-been-deactivated,giffgaff 官方停用说明,26,官方说明
+手机卡,giffgaff 停号后有用户拿回自充的 £15，赠送余额不退、号码没保住,有效,2026-11-20,2026-12-22,1,,,单一案例,https://www.v2ex.com/amp/t/1258413,V2EX 退款到账记录,26,社区反馈
+U卡,中国大陆用户目前无法申请新的 Bitget Wallet Card，现有用户不受影响,有效,2026-12-22,2026-12-22,1,,,官方返现说明仍列中国大陆,https://web3.bitget.com/zh/helpCenter/802,Bitget Wallet 帮助中心,28,官方说明
+U卡,交易所版 Bitget Card 自 2026-08-01 起停止新申请；已有的卡用到到期，不补发,有效,2026-12-22,2026-12-22,1,,,,https://www.bitget.com/support/articles/12560603890585,Bitget 停止新申请公告,28,官方说明
+U卡,Gate 蓝卡充值费 0.9%、非美元外汇 1.7%；AI 卡外汇 1.5%；退款收 2%、撤销收 $1,有效,2026-12-22,2026-12-22,1,,,签名卡外汇是 1%，不是同一张卡；脚本读不了，人工打开核对,https://www.gate.com/zh/help/gatecard/gc7/100745,Gate 官方费率页,34 48,官方说明
+U卡,Gate 蓝卡支持 Claude、ChatGPT、Gemini、Grok 订阅；AI 卡只支持 Google Pay,有效,2026-12-22,2026-12-22,1,,,账单地址国家要和 IP 国家一致；12 月有横评实测 Apple Pay 绑不上,https://www.gate.com/zh/help/gatecard/aisuscri/103126,Gate 官方 AI 订阅说明,34 47,官方说明
+U卡,Gate 开卡保证金 50 USDT，只收一次；销卡后连续 15 天没有扣款失败就退，最晚第 45 天,有效,2026-12-22,2026-12-22,1,,,适用蓝卡、AI 卡和金卡；每失败一次重新计算,https://www.gate.com/zh/help/gatecard/basics/102892,Gate 官方保证金规则,47,官方说明
+U卡,2026-12 有横评实测 Gate 卡 Apple Pay 暂不可用,有效,2026-12-22,2026-12-22,1,,,没写测的是哪张卡，官方写蓝卡支持；横评带邀请码,https://rinfinity.net/2026-virtual-card-tier-ranking/,25 张虚拟卡横评,47,社区汇总
+手机卡,港卡新卡须在香港激活：CMHK 自 2026-06-17、联通香港自 2026-08-01，电信蓝卡 2026 新版卡也一样,有效,2026-11-12,2026-12-22,1,,,+852 号码过不了 Claude 和 ChatGPT 的验证,https://web3life.dev/sim/hk-sim-cards/,港卡 7 张对比,36,社区汇总
+Gemini,2026-10 下旬至 12 月初，印度运营商、学生优惠、0 元活动等低价渠道开的 Pro、Ultra 陆续被取消,有效,2026-12-14,2026-12-22,1,,,内容截至 12-14；来源是代充市场统计,https://mozhenzhen.com/guides/gemini/buy,Gemini 买号避坑汇总,41,社区汇总
+Gemini,Ultra 家庭组车位中位价：20x 约 ¥737，5x 约 ¥187,有效,2026-12-14,2026-12-22,1,,,单一来源的在售样本，20x 跨度 ¥250–900，不是成交价,https://mozhenzhen.com/guides/gemini/buy,家庭组车位在售统计,42,社区汇总
+Gemini,Antigravity 条款禁止多人共享、拼池或转卖个人权益；违规会停用 Antigravity，可以申诉，不影响整个 Google 账号,有效,2026-12-22,2026-12-22,1,,,,https://antigravity.google/terms,Antigravity 官方条款,41 42,官方说明
+Gemini,Flow 和 Antigravity 的用量全家庭组共用一份；Colab 和 Pro 档的 YouTube Premium Lite 只给管理员,有效,2026-12-22,2026-12-22,1,,,成员要和管理员在同一国家,https://support.google.com/googleone/answer/9004015?hl=en,Google One 家庭共享,42,官方说明
+Gemini,Google AI Ultra 在部分国家含 YouTube Premium 家庭版，可以全组共享,有效,2026-12-22,2026-12-22,1,,,哪些国家可用以官方页为准,https://support.google.com/googleone/answer/16286513?hl=en,Google AI Ultra 权益,42,官方说明
+Grok,一家卡商统计 2026-09-12 至 12-12 被拒的 Grok 扣款，91% 是余额或额度不够，7% 是卡已注销,有效,2026-12-22,2026-12-22,1,,,卡商自己的数据，只代表它家的卡,https://www.pinkcard.cc/ai-tips/grok-supergrok-payment/,Pink Card 扣款统计,44,社区汇总
+Grok,换卡要先加新卡并设为默认，再删旧卡；支付宝代扣停掉后进入宽限期，补卡即可，别再买一份,有效,2026-12-22,2026-12-22,1,,,不补卡，宽限期结束后订阅自动停,https://docs.grok.com/x-subscription/payment-methods,Grok 官方付款方式,44,官方说明
+礼品卡,美区 Apple 礼品卡只限美国交易使用；不能转售、退款或换货,有效,2026-12-22,2026-12-22,1,,,法律另有规定的除外,https://www.apple.com/shop/gift-cards,Apple 礼品卡页（美国）,49 59,官方说明
+礼品卡,2026-12-05 前后第三方平台的美区礼品卡缺货，苹果官网照常卖,有效,2026-12-22,2026-12-22,1,,,Apple 没有公告；断货原因是社区说法；作者也卖自家服务,https://fanqiao.net/guide/us-apple-gift-card,帆桥渠道核对,49,社区汇总
+礼品卡,Apple Store App 切到美区后，用国内 Mastercard 加 Apple Pay 买 Email 礼品卡成功,有效,2026-12-14,2026-12-22,1,1,,也有国内卡被拒的反馈；帆桥称官网只收美国发行的卡,https://blog.zhengchentao.win/posts/us-apple-gift-card-mastercard-guide/,国内 Mastercard 实操记录,59,社区汇总
+Gemini,Antigravity 的 Gemini 组和 Claude 与 GPT 组分开计额度；同组共用每周和 5 小时限额,有效,2026-12-22,2026-12-22,1,,,App 在 Settings > Usage 查看，旧版叫 Models,https://antigravity.google/docs/cli/commands/usage/,Antigravity 官方额度文档,55 56,官方说明
+Gemini,额度 100% 仍报 Agent terminated 时，把本地 skills 目录改名或删掉后多位用户恢复,有效,2026-03-12,2026-12-22,4,,,社区经验，官方没有确认原因,https://discuss.ai.google.dev/t/bug-agent-terminated-due-to-error-on-all-gemini-models-despite-100-quota/131335,Google AI 开发者论坛,55,社区反馈
+GPT,预付卡不能购买 OpenAI API 额度，只收普通信用卡或借记卡,有效,2026-12-22,2026-12-22,1,,,发卡银行也要在支持地区,https://help.openai.com/en/articles/7232916-why-was-my-credit-card-declined,OpenAI 官方付款卡被拒的原因,40,官方说明
+GPT,酌情退款限扣款后 7 天内、当前账单周期，且没有大量使用、没有进行中的付款争议；重复退款有限制,有效,2026-12-22,2026-12-22,1,,,韩国、巴西等地另有规则,https://help.openai.com/en/articles/7232895-how-do-i-request-a-refund-for-my-chatgpt-subscription,OpenAI 官方申请退款,62,官方说明

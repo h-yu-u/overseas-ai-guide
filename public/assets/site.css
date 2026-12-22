@@ -193,7 +193,7 @@ html:has(#site-info[open]){overflow:hidden;scrollbar-gutter:stable}
 .read table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.65}
 .read th,.read td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .read th{font-size:13px;font-weight:600;color:var(--ink3);background:var(--s2)}
-.read td:first-child{font-weight:600}
+.read td:first-child{font-weight:600;overflow-wrap:break-word}
 .read ol li .stuck{display:block;margin-top:2px;font-size:14px;color:var(--ink3)}
 @media (max-width:640px){
   .read table,.read thead,.read tbody,.read tr,.read td{display:block;width:auto}
