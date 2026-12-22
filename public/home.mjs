@@ -308,7 +308,8 @@ function renderNext(ais, groups) {
   const names = boxes.filter(box => ais.includes(box.value) && box.name === "ai").map(box => box.getAttribute("aria-label"));
   const platform = names[0];
   const matched = groups.confirmed.length + groups.pending.length;
-  const gapCount = groups.missing[0]?.missing.length;
+  // 缺材料的方案先按生态排序，第一条不一定缺得最少，所以取最小值（issue #63）。
+  const gapCount = groups.missing.length ? Math.min(...groups.missing.map(item => item.missing.length)) : null;
   const state = finderDecision(ais, groups, confirmBox.checked);
   const copy = {
     choose: ["待选平台", "先选你想开通的平台", "这些材料可以用于不同平台。先选一个，再看它的资格和路线。", "回到平台选择"],
@@ -419,7 +420,7 @@ function renderFinder() {
     ["confirmed", GROUP_LABELS.matched + " · 资格已自行核对", "ok", "仅表示你自行确认了资格，仍须查看平台实际结账条件。"],
     ["pending", GROUP_LABELS.matched + " · 资格待核对", "mid", "请先查平台支持地区、账号验证要求和付款条件。来源存疑的方案会保留在这里。"],
     ["missing", GROUP_LABELS.missing + " · 较接近的方案", "mid", "仅列较接近的方案，具体缺口见卡片。先核对资格，避免提前买卡。"],
-    ["notes", GROUP_LABELS.notes + " · 按所选材料", "mid", "方案可用，但有地区、卡种或号段的条件，付款前逐条看完。"],
+    ["notes", GROUP_LABELS.notes + " · 按所选材料", "mid", matched ? "方案可用，但有地区、卡种或号段的条件，付款前逐条看完。" : "以下是按所选材料要留意的条件。现在还没有材料齐全的方案，补齐缺口后再逐条核对。"],
     ["risks", GROUP_LABELS.risks + " · 风险较高的做法", "no", "以下内容仅作风险说明。不要向第三方提供密码、验证码或登录凭据。"]
   ];
   for (const [key, title, style, desc] of sections) {
