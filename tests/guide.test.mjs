@@ -11,6 +11,7 @@ const read = path => readFileSync(new URL("../" + path, import.meta.url), "utf8"
 // src/index.html 和 src/guides/ 是正文来源；public/ 里的页面由 scripts/sync.mjs 生成。
 const source = readSource();
 const home = read("public/index.html");
+const homeScript = read("src/home.mjs");
 const index = JSON.parse(read("public/search.json"));
 const pages = [...read("public/sitemap.xml").matchAll(/<loc>https:\/\/useoverseas.com(\/[^<]*)<\/loc>/g)]
   .map(match => match[1]);
@@ -54,7 +55,7 @@ test("材料齐全、账号资格与风险提示相互独立", () => {
     assert(claude.risks.some(i => i.plan.title.includes("U 卡付 Claude") && i.plan.postLabel.includes("01")), have.join("+"));
   }
   assert(matchPlans(["claude"], ["overseas_card", "overseas_phone"], "claude").confirmed.some(i => i.plan.title.includes("官网")));
-  assert.doesNotMatch(home, /无，按帖子步骤走即可|不需要额外材料|现在就能走/);
+  assert.doesNotMatch(home + homeScript, /无，按帖子步骤走即可|不需要额外材料|现在就能走/);
 });
 
 test("只认 12 个新材料键，已移除的旧键不会命中任何路线或提示", () => {
@@ -154,7 +155,7 @@ test("缺几项相同时用上已勾材料的路线排前面，缺口链到相�
     }
   }
   // 搜索索引没到时先给出加载提示。
-  assert.match(home, /if \(!indexData\) hits\.textContent = "正在加载搜索…";\s*let index;\s*try \{\s*index = await loadIndex\(\)/);
+  assert.match(homeScript, /if \(!indexData\) hits\.textContent = "正在加载搜索…";\s*let index;\s*try \{\s*index = await loadIndex\(\)/);
 });
 
 // 用词与日期说明的约定见 docs/writing/README.md 第 4 节。
@@ -223,7 +224,7 @@ test("材料筛选按类别分行，选项不重不漏，没勾选时不占结�
   assert.deepEqual(rows.map(row => row.match(/^row-(\w+)/)[1]), ["ai", "account", "channel", "card", "phone"]);
   assert.equal(have.size, 12);
   assert.doesNotMatch(finder, /legacy-note/);
-  assert.doesNotMatch(home, /legacy-note|alipay_wechat/);
+  assert.doesNotMatch(home + homeScript, /legacy-note|alipay_wechat/);
   for (const row of rows) {
     const id = row.match(/^row-(\w+)/)[1];
     assert(row.includes(`id="items-${id}"`) && row.includes(`aria-labelledby="label-${id}"`), id);
@@ -364,12 +365,12 @@ test("指南目录、首页主题、结构化数据和搜索索引随内容同�
   const {boards, posts} = parseContent(source, read("docs/claim-ledger.csv"));
   const graph = JSON.parse(home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
   const topics = graph.find(item => item["@id"] === "#boards-list");
-  const guides = graph.find(item => item["@id"] === "#posts-list");
   assert.equal(topics.name, "指南目录");
   assert.equal(topics.numberOfItems, boards.length);
   assert.deepEqual(topics.itemListElement.map(item => new URL(item.url).pathname), boards.map(b => b.path));
-  assert.equal(guides.numberOfItems, posts.size);
-  assert.equal(guides.itemListElement.length, posts.size);
+  // 文章清单在各主题页，首页不重复列。以前首页有 66 KB 是全部文章的结构化数据。
+  assert.deepEqual(graph.map(item => item["@type"]), ["WebSite", "WebPage", "ItemList"]);
+  assert.equal(graph[1].dateModified, [...posts.values()].map(post => post.date).concat(graph[1].dateModified).sort().at(-1));
   assert(home.includes(" 更新 · " + posts.size + " 篇指南</p>"));
   assert(home.includes('<h2 id="boards-heading">按主题浏览</h2>'));
   const tabs = [...home.matchAll(/role="tab" id="tab-(\w+)" data-board="\1" aria-selected="(true|false)" aria-controls="panel-\1"/g)];
@@ -665,7 +666,7 @@ test("匹配结果按用户勾的付款方式给指南，没有就说明暂无",
   // Muse 卡等候名单的指南能从筛选器找到。
   assert(matchPlans(["muse"], ["google_account"]).notes.some(item => item.plan.postLabel === "指南 45 / 57 / 58"));
   // 页面和命令行都用匹配结果里的指南，不自己再查一遍。
-  assert.match(home, /if \(noPayGuide\) row\("付款指南", NO_GUIDE_TEXT\);/);
+  assert.match(homeScript, /if \(noPayGuide\) row\("付款指南", NO_GUIDE_TEXT\);/);
 });
 
 test("各主题的指南列表把新写的排在前面，首页显示最新 4 篇", () => {
@@ -714,7 +715,7 @@ test("整句提问也能找到指南，无关问题仍然没有结果（issue #5
 test("筛选里的礼品卡写清是能在 App Store 兑换的卡（issue #53）", () => {
   assert.equal(LABELS.apple_gift, "海外 App Store 礼品卡");
   assert(home.includes('value="apple_gift" aria-label="' + LABELS.apple_gift + '"'));
-  for (const text of [home, JSON.stringify(RULES), read("skills/useoverseas/SKILL.md"), read("public/llms.txt")]) assert.doesNotMatch(text, /Apple Store (<br>)?礼品卡/);
+  for (const text of [home, homeScript, JSON.stringify(RULES), read("skills/useoverseas/SKILL.md"), read("public/llms.txt")]) assert.doesNotMatch(text, /Apple Store (<br>)?礼品卡/);
   assert.match(CAUTIONS.find(item => item.title.startsWith(LABELS.apple_gift)).risk, /Apple Store 充值卡在 App Store 兑换不了/);
 });
 
@@ -809,4 +810,50 @@ test("地区限制和路线风险写在筛选结果里，和指南说法一致",
   for (const plan of PLANS) for (const [, group] of plan.risk.matchAll(/指南 (\d{2}(?: \/ \d{2})*)/g)) {
     for (const n of group.split(" / ")) assert(links[n], `${plan.aiName} · ${plan.title} 的风险引用了指南 ${n}`);
   }
+});
+
+const schemaOf = html => JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+
+test("文章页的结构化数据写明作者、上线日期、修改日期和配图，主题页列出本主题的文章", () => {
+  const {boards, posts} = parseContent(source, read("docs/claim-ledger.csv"));
+  for (const post of posts.values()) {
+    const html = read(file(post.path)), schema = schemaOf(html), name = `指南 ${post.number}`;
+    assert.equal(schema["@type"], "Article", name);
+    assert.equal(schema.headline, post.title, name);
+    for (const key of ["author", "publisher"]) assert.deepEqual(schema[key], {"@type":"Organization", name:"UseOverseas", url:"https://useoverseas.com/"}, name);
+    assert.equal(schema.datePublished, post.published, name);
+    assert.match(schema.dateModified, /^\d{4}-\d{2}-\d{2}$/, name);
+    // 资料可能先核对、后上线：修改日期不能早于上线日期。
+    assert(schema.dateModified >= schema.datePublished && schema.dateModified >= post.date, name);
+    assert(html.includes(`<meta property="og:image" content="${schema.image}">`), name);
+  }
+  for (const board of boards) {
+    const {mainEntity} = schemaOf(read(file(board.path)));
+    assert.equal(mainEntity.numberOfItems, board.posts.length, board.name);
+    assert.deepEqual(mainEntity.itemListElement.map(item => new URL(item.url).pathname).sort(), board.posts.map(post => post.path).sort(), board.name);
+  }
+  assert.throws(() => parseContent(source.replace(/ data-published="[^"]+"/, ""), read("docs/claim-ledger.csv")), /缺少 data-published/);
+});
+
+test("_headers 的每条规则都能匹配到实际发布的地址", () => {
+  // 网页按目录访问（/gpt/），不带 index.html。以前写的 /*.html 一个页面都匹配不到。
+  const urls = readdirSync(new URL("../public/", import.meta.url), {recursive: true})
+    .map(path => ("/" + path.replaceAll("\\", "/")).replace(/\/index\.html$/, "/")).filter(path => path !== "/404.html");
+  const rules = read("public/_headers").split("\n").filter(line => line.startsWith("/"));
+  assert(rules.length > 3);
+  for (const rule of rules) {
+    const pattern = new RegExp("^" + rule.split("*").map(part => part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join(".*") + "$");
+    assert(urls.some(url => pattern.test(url)), `${rule} 匹配不到任何地址`);
+  }
+});
+
+test("首页脚本是单独的文件，用到的元素首页里都有", () => {
+  assert(home.includes('<script type="module" src="/home.mjs"></script>'));
+  assert.equal(read("public/home.mjs"), homeScript);
+  // 预加载的地址要和脚本实际引用的一致，否则会下载两遍。
+  const preloads = [...home.matchAll(/<link rel="modulepreload" href="\/([\w-]+\.mjs)">/g)].map(match => match[1]);
+  assert.deepEqual(preloads, [...homeScript.matchAll(/^import .* from "\.\/([\w-]+\.mjs)";$/gm)].map(match => match[1]));
+  const ids = new Set([...homeScript.matchAll(/(?:byId|getElementById)\("([\w-]+)"\)/g)].map(match => match[1]));
+  assert(ids.size > 20);
+  for (const id of ids) assert(home.includes(`id="${id}"`), `首页没有 #${id}`);
 });

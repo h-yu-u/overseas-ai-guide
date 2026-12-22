@@ -134,7 +134,7 @@ evidence_score, conflict_note, source_urls, source_label, post_ids, source_type`
 
 ### 数据与代码边界
 - 数据源：`src/guides/`（文章一篇一个文件，主题要点在各文件夹的 `topic.html`；保留文章 id / data-post / data-short-title，写法见[写作基础第 5 节](writing/README.md)）、`docs/claim-ledger.csv`、`src/finder.mjs` 方案映射数据。
-- 禁止改 UI、构建与检查代码：`src/index.html`（首页界面）、`public/assets/`、`scripts/`（含 `sync.mjs`、`og-images.mjs`、`check-sources.mjs` 和 `lib/`）、`tests/`、`.github/`、`wrangler.jsonc`、`public/_headers`、`.gitignore`、`.gitattributes`。
+- 禁止改 UI、构建与检查代码：`src/index.html`、`src/home.mjs`（首页界面）、`public/assets/`、`scripts/`（含 `sync.mjs`、`og-images.mjs`、`check-sources.mjs` 和 `lib/`）、`tests/`、`.github/`、`wrangler.jsonc`、`public/_headers`、`.gitignore`、`.gitattributes`。
 - `public/` 里的首页、板块页、文章页、404、search.json、sitemap.xml、feed.xml 由 `node scripts/sync.mjs` 生成，不手改派生页。
 - 新增/改标题文章必须写 `data-short-title`（只用原标题已有事实）；分享图按所属板块自动引用。
 - 核对日期只在实质更新或重新核对时更新，改错字不更新日期，避免 RSS 重复推送。

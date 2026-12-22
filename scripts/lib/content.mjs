@@ -69,6 +69,9 @@ export function parseContent(source, ledgerCsv) {
     const [, verdict] = field(/<p class="digest-verdict"><b>先说结论：<\/b>(.*?)<\/p>/, "结论");
     const type = attrs.match(/ data-type="(\w+)"/)?.[1];
     assert(type, `指南 ${number} 缺少 data-type（文章类型），见 docs/writing/README.md`);
+    // 上线日期写进结构化数据，写一次就不再改；核对日期另记在 <time> 里。
+    const published = attrs.match(/ data-published="(\d{4}-\d{2}-\d{2})"/)?.[1];
+    assert(published, `指南 ${number} 缺少 data-published（上线日期，如 2026-12-22），见 docs/writing/README.md`);
     // 「写给」放在结论前，正文是若干 <div class="part"><h4>小标题</h4>内容</div>。
     // 不用 <section>：主题容器本身是 <section>，嵌套会让主题解析提前结束。
     const [, forWhom] = field(/<p class="digest-for"><b>写给：<\/b>(.*?)<\/p>/, "写给");
@@ -103,7 +106,7 @@ export function parseContent(source, ledgerCsv) {
     const title = plain(titleHtml);
     // 浏览器标签和搜索结果只显示约 30 个汉字：优先用 data-short-title，没写就取标题冒号前半句。
     const shortTitle = plain(attrs.match(/ data-short-title="([^"]+)"/)?.[1] ?? title.split("：")[0]);
-    return {id, number, board, type, title, shortTitle, titleHtml, meta, date, verdict, basis, change, description: plain(verdict),
+    return {id, number, board, type, title, shortTitle, titleHtml, meta, date, published, verdict, basis, change, description: plain(verdict),
       sections, feedback, forWhom, interest, sourceLabel, sourceLinks,
       related, path: postPath(board.key, id), text: plain(html).toLowerCase()};
   }

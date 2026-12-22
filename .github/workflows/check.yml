@@ -20,3 +20,21 @@ jobs:
         run: node scripts/sync.mjs --check
       - name: 运行测试
         run: node --test tests/*.test.mjs
+
+  # 首页的筛选、搜索和旧链接跳转要在真浏览器里跑。Playwright 只装在这个任务的临时目录，仓库仍然没有依赖。
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PLAYWRIGHT_VERSION: 1.61.1
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: 安装 Playwright 和 Chromium
+        run: |
+          npm install --no-save --no-package-lock --prefix "$RUNNER_TEMP/pw" "playwright@$PLAYWRIGHT_VERSION"
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps --only-shell chromium
+      - name: 运行浏览器测试
+        run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" node --test tests/*.browser.cjs
