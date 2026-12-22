@@ -559,7 +559,7 @@ const COMBOS = [
   {ai:"gpt", have:["apple_id","apple_pay","cn_card"], first:STORE, bridge:STORE},
   {ai:"gpt", have:["google_pay","ucard"], ok:[WEB], first:PLAY},
   {ai:"gemini", have:["google_account","cn_card"], ok:[PLAY]},
-  {ai:"grok", have:["paypal","cn_card"], first:WEB, notes:["结账页", "国内卡套 Google Play"]},
+  {ai:"grok", have:["paypal","cn_card"], first:WEB, notes:["结账页", "想用国内卡走 Google Play"]},
   {ai:"grok", have:["ucard"], ok:[WEB], notes:["用 U 卡"]},
   {ai:"muse", have:["apple_pay","ucard"], notes:["支付组合提示暂不适用", "邀请码"]},
   {ai:"muse", have:["apple_id"], ok:["官方注册"], hide:["支付组合提示暂不适用"]},
@@ -646,6 +646,20 @@ test("每个「需求 × 平台」都写明缺材料时看哪篇，不链到别�
   }
 });
 
+test("「已匹配」只列付得了款的最少材料，不把多勾的钱包写成必需", () => {
+  const web = (ai, have) => { const g = matchPlans(ai ? [ai] : [], have); return [...g.pending, ...g.missing].filter(item => /官网/.test(item.plan.title) && item.matched.length).map(item => item.matched.join("、")); };
+  for (const wallet of ["apple_pay", "google_pay", "paypal"]) {
+    const shown = web("", [wallet, "overseas_card"]);
+    assert(shown.length >= 3 && shown.every(text => text === "海外实体银行卡"), `${wallet}：${shown}`);
+  }
+  // 礼品卡和「Apple Pay + 海外卡」是两种各自成立的付法，都要列；单靠钱包付不了的组合照旧列全。
+  const apple = have => matchPlans(["gpt"], ["apple_id", ...have]).pending.find(item => item.plan.title.includes("App Store")).matched[1];
+  assert.equal(apple(["apple_pay", "overseas_card"]), "Apple Pay / 海外实体银行卡");
+  assert.equal(apple(["apple_gift", "apple_pay", "overseas_card"]).split(" / ").length, 3);
+  // 只影响显示：钱包对应的指南和保留的路线不变。
+  assert(matchPlans(["claude"], ["apple_pay", "overseas_card"]).missing.find(item => /官网/.test(item.plan.title)).guides.includes("38"));
+});
+
 test("匹配结果按用户勾的付款方式给指南，没有就说明暂无", () => {
   const route = (ai, have, title) => {
     const g = matchPlans([ai], have);
@@ -656,7 +670,8 @@ test("匹配结果按用户勾的付款方式给指南，没有就说明暂无",
   assert.deepEqual([gift.guides, gift.noPayGuide], [["03", "13", "30"], false]);
   assert.deepEqual([paypal.guides, paypal.noPayGuide], [["30"], true]);
   // 缺付款方式时按平台给指南。
-  assert.deepEqual(["claude", "gpt", "gemini", "grok"].map(ai => Object.entries(route(ai, ["passport"], "官网").gapGuides).find(([label]) => label.startsWith("官网"))[1]), ["15", "04", "18", "09"]);
+  assert.deepEqual(["claude", "gpt", "gemini", "grok"].map(ai => Object.entries(route(ai, ["passport"], "官网").gapGuides).find(([label]) => label.startsWith("官网"))[1]), ["01", "04", "18", "09"]);
+  assert.equal(route("claude", ["passport"], "Google Play").gapGuides[Object.keys(GAP_POSTS).find(label => label.startsWith("Google Play"))], "01");
   // Gemini 有 App Store 路线；Grok 没有，只给说明，不让用户为旧档买礼品卡。
   const gemini = matchPlans(["gemini"], ["apple_id", "apple_gift", "google_account"]);
   assert(gemini.pending.some(item => item.plan.title.includes("App Store")));

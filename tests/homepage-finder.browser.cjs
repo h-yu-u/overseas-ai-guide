@@ -77,6 +77,20 @@ test("首页筛选汇总", { timeout: 60_000 }, async t => {
     assert.match(await page.locator(".r-group").last().innerText(), /不推荐[\s\S]*用 U 卡付 Claude 官网订阅/);
   });
 
+  await t.test("最接近的路线取最小缺口；没有匹配方案时不写「方案可用」", async t => {
+    for (const have of ["apple_pay,overseas_card", "google_pay,overseas_card", "apple_pay,cn_card", "paypal,overseas_card"]) {
+      const page = await open(t, "?ai=claude&have=" + have);
+      const gaps = (await page.locator(".r-group", { hasText: "缺材料 ·" }).locator(".r-card").allTextContents()).map(text => Number(text.match(/还缺\s*(\d+)/)?.[1])).filter(Boolean);
+      const least = Number((await page.locator("#next-materials").textContent()).match(/还缺 (\d+) 项/)[1]);
+      assert(gaps.length, have + " 没有读到缺口卡片");
+      assert.equal(least, Math.min(...gaps), have);
+      const notes = page.locator(".r-group", { hasText: "注意 ·" }).locator("> p");
+      if (await notes.count()) assert.doesNotMatch(await notes.textContent(), /方案可用/, have);
+    }
+    const ready = await open(t, EXAMPLE);
+    assert.match(await ready.locator(".r-group", { hasText: "注意 ·" }).locator("> p").textContent(), /方案可用/);
+  });
+
   await t.test("各种宽度下计数条不溢出、不重叠", async t => {
     await Promise.all([320, 360, 390, 555, 700, 820, 1280].flatMap(width => [EXAMPLE, ALL].map(async query => {
       const page = await open(t, query, width);

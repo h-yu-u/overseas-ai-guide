@@ -39,9 +39,9 @@ export const GAP_POSTS = {
   [PHONE]: {claude: "25"},
   [GOOGLE]: {claude: null, gpt: null, gemini: "06"},
   [GOOGLE_ID]: {gemini: "31"},
-  [PLAY_PAY]: {claude: "15", gpt: "17", gemini: "18"},
+  [PLAY_PAY]: {claude: "01", gpt: "17", gemini: "18"},
   [WEB_PAY]: {gpt: "04", gemini: "18", grok: "09"},
-  [CLAUDE_WEB_PAY]: {claude: "15"},
+  [CLAUDE_WEB_PAY]: {claude: "01"},
   [MUSE_ACCOUNT]: {muse: "10"}
 };
 
@@ -232,7 +232,8 @@ export const CAUTIONS = [
 {kind:"risk",ais:["grok"],aiName:"Grok",board:"grok",post:"grok-x-subscription-pricing-plans",postLabel:"指南 08",title:"PayPal 是否可用需查看结账页",trigger:{any:["paypal"]},
  why:"你勾选了 PayPal，需核对实际结账选项",
  cost:"—",risk:"官方支付方式清单未列 PayPal，以你结账页为准；结账页没有就别在 PayPal 上耗时间，更不要为此预付第三方"},
-{kind:"risk",ais:["grok"],aiName:"Grok",board:"grok",post:"grok-card-declined-cooldown-alipay",postLabel:"指南 19",title:"国内卡套 Google Play 订阅（结果不稳定）",trigger:{any:["cn_card"]},
+{kind:"risk",ais:["grok"],aiName:"Grok",board:"grok",post:"grok-card-declined-cooldown-alipay",postLabel:"指南 19",title:"想用国内卡走 Google Play 订 Grok：结果不稳定",trigger:{any:["cn_card"]},
+ why:"你勾选了国内卡；这条只针对安卓手机的 Google Play 内购，不走这条路可以忽略",
  cost:"按 Play 内显示档位价",risk:"只有成功个例（农行 Visa），也有 OR-FGEMF-86 等报错个例，结果因账号而异；被拒后冷却 24 小时再试，别连环重试"},
 {kind:"risk",ais:["claude"],aiName:"Claude · U卡",board:"claude",post:"claude-register-phone-kyc-before-payment",postLabel:"指南 01 / 27",trigger:{any:["ucard"]},
  title:"用 U 卡付 Claude 官网订阅：有人成功，但不建议",
@@ -309,12 +310,14 @@ export function matchPlans(ais, have, confirmedFor = "", rules = RULES) {
     let blocked = false, usesChannel = false, payGuides = null;
     for (const [label, ways] of plan.needs) {
       const hitWays = ways.filter(way => way.every(key => selected.has(key)));
-      const hits = Object.keys(rules.labels).filter(key => hitWays.some(way => way.includes(key)));
+      // 「已匹配」只列付得了款的最少材料：海外实体卡自己就能直付时，不把同时勾的 Apple Pay / Google Pay 写成必需（issue #63）。
+      const leastWays = hitWays.filter(way => !hitWays.some(other => other.length < way.length && other.every(key => way.includes(key))));
+      const hits = Object.keys(rules.labels).filter(key => leastWays.some(way => way.includes(key)));
       const isPay = rules.payNeeds.includes(label);
       if (hits.length) {
         matched.push(hits.map(key => rules.labels[key]).join(" / "));
         if (isPay) payGuides = hitWays.flatMap(way => plan.payGuides[way.join("+")]);
-        if (isPay && hits.some(key => !rules.cards.includes(key))) usesChannel = true;
+        if (isPay && hitWays.flat().some(key => !rules.cards.includes(key))) usesChannel = true;
         continue;
       }
       missing.push(label);
