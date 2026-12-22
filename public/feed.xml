@@ -6,7 +6,39 @@
 <atom:link href="https://useoverseas.com/feed.xml" rel="self" type="application/rss+xml"/>
 <description>海外 AI 注册、订阅与报错整理：新文章与重新核对，按核对日期排列。</description>
 <language>zh-CN</language>
-<lastBuildDate>Sun, 20 Dec 2026 16:00:00 GMT</lastBuildDate>
+<lastBuildDate>Mon, 21 Dec 2026 16:00:00 GMT</lastBuildDate>
+<item>
+<title>Muse 注册：用 Grok Bot 的云端 Mac，验证码自己填</title>
+<link>https://useoverseas.com/muse/muse-grok-bot-cloud-mac-signup/</link>
+<guid isPermaLink="false">https://useoverseas.com/muse/muse-grok-bot-cloud-mac-signup/#2026-12-22</guid>
+<pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate>
+<category>Muse 注册</category>
+<description>内容更正：验证码别交给 Bot，按 Grok 官方说明自己接管云端电脑填写 Muse 要求人在开放地区，绕行注册的号可能被限制。仍要试的，让 Grok Bot 用云端 Mac 打开官网，到验证码这步自己接管电脑填写，别发给 Bot。截至 12-21 有用户反馈注册成功，未见截图。</description>
+</item>
+<item>
+<title>ChatGPT API 报 insufficient_quota：Plus 订阅不会给 API 充值</title>
+<link>https://useoverseas.com/gpt/chatgpt-plus-api-insufficient-quota/</link>
+<guid isPermaLink="false">https://useoverseas.com/gpt/chatgpt-plus-api-insufficient-quota/#2026-12-22</guid>
+<pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate>
+<category>ChatGPT 注册与订阅</category>
+<description>内容更正：补上 OpenAI 官方错误码：先看 error.code，分清余额用完还是到了上限 ChatGPT 订阅和 API 分开计费，续订 Plus 不会给 API 账户充值。遇到 429 insufficient_quota，先查 API 密钥属于哪个项目，再查对应组织的余额和支出上限。</description>
+</item>
+<item>
+<title>Claude 付款失败、卡被拒：先看银行 App 有没有记录</title>
+<link>https://useoverseas.com/claude/claude-payment-failed-stripe-declined/</link>
+<guid isPermaLink="false">https://useoverseas.com/claude/claude-payment-failed-stripe-declined/#2026-12-22</guid>
+<pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate>
+<category>Claude 注册与订阅</category>
+<description>内容更正：card_velocity_exceeded 是卡的额度或限额超了，先问发卡行 网页直付被拒，最多试 2 次。先打开发卡行 App 看有没有扣款失败记录：没有记录，多半是 Stripe 风控拦截，原地重试没用；有记录，是发卡行拒绝，去查 3DS 和境外扣款设置。</description>
+</item>
+<item>
+<title>Apple 礼品卡买卡兑换全流程：区服三一致，$20 美区卡约 ¥134–136</title>
+<link>https://useoverseas.com/gift-card/apple-gift-card-us-region-redeem/</link>
+<guid isPermaLink="false">https://useoverseas.com/gift-card/apple-gift-card-us-region-redeem/#2026-12-22</guid>
+<pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate>
+<category>礼品卡</category>
+<description>内容更正：纯色的 Apple Store 充值卡在 App Store 兑换不了，买卡前看清卡种 区服匹配是成败关键：Apple ID 是哪区就买哪区的卡。据第三方教程记录，支付宝买 $20 美区卡约 ¥134–136，兑换进美区 Apple ID 后在 App 内订阅。</description>
+</item>
 <item>
 <title>ChatGPT 账号被停用：申诉、停掉续费、退款要分开办</title>
 <link>https://useoverseas.com/gpt/chatgpt-account-deactivated-appeal-refund/</link>
@@ -38,14 +70,6 @@
 <pubDate>Sun, 20 Dec 2026 16:00:00 GMT</pubDate>
 <category>礼品卡</category>
 <description>不用退国区主号，也不用改 Apple ID 地区。只把 Apple Store App（购物袋图标）的商店地区切到 United States，选 Email 电子卡，用绑了国内卡的 Apple Pay 付款，兑换码发到邮箱，再到美区 ID 的 App Store 兑换。不是每张国内卡都过，首单先小额试。</description>
-</item>
-<item>
-<title>Muse 注册：让 Grok Bot 在云端 Mac 上代填邮箱和验证码</title>
-<link>https://useoverseas.com/muse/muse-grok-bot-cloud-mac-signup/</link>
-<guid isPermaLink="false">https://useoverseas.com/muse/muse-grok-bot-cloud-mac-signup/#2026-12-21</guid>
-<pubDate>Sun, 20 Dec 2026 16:00:00 GMT</pubDate>
-<category>Muse 注册</category>
-<description>让 Grok Bot 用自己的云端 Mac 在谷歌搜 muse.ai 进官网，邮箱用安全卡片输入，再把邮件验证码交给它，就能完成注册。截至 2026-12-21 有验证反馈称可行（暂无截图），前提是订阅里含 Grok Bot。</description>
 </item>
 <item>
 <title>Muse 卡等候名单：用 ip-info 网页代理选香港节点注册</title>
@@ -232,28 +256,12 @@
 <description>2026-10 月下旬起，经印度运营商、学生优惠、0 元 12 个月活动、Pixel/小米赠送和低价漏洞开的 Pro/Ultra 持续被成批取消或强制退款，11 月 24–28 日和 12 月初清退仍未停。明显低于官价的成品号和代充，默认按「随时清退」来看待。</description>
 </item>
 <item>
-<title>ChatGPT API 报 insufficient_quota：Plus 订阅不会给 API 充值</title>
-<link>https://useoverseas.com/gpt/chatgpt-plus-api-insufficient-quota/</link>
-<guid isPermaLink="false">https://useoverseas.com/gpt/chatgpt-plus-api-insufficient-quota/#2026-12-20</guid>
-<pubDate>Sat, 19 Dec 2026 16:00:00 GMT</pubDate>
-<category>ChatGPT 注册与订阅</category>
-<description>ChatGPT 订阅和 API 分开计费，续订 Plus 不会给 API 账户充值。遇到 429 insufficient_quota，先查 API 密钥属于哪个项目，再查对应组织的余额和支出上限。</description>
-</item>
-<item>
 <title>Codex 手机验证报错：无法发短信、不支持 VoIP、请求次数过多</title>
 <link>https://useoverseas.com/gpt/codex-phone-verification-errors/</link>
 <guid isPermaLink="false">https://useoverseas.com/gpt/codex-phone-verification-errors/#2026-12-20</guid>
 <pubDate>Sat, 19 Dec 2026 16:00:00 GMT</pubDate>
 <category>ChatGPT 注册与订阅</category>
 <description>12 月最常见的情况：老账号在浏览器里用 ChatGPT 一直正常，一启用 Codex 就要求绑手机号。三种报错在同一批虚拟号里继续试，只会拉长账号冷却；要换未被标记为 VoIP 的海外实体卡号段。</description>
-</item>
-<item>
-<title>Claude 付款失败、卡被拒：先看银行 App 有没有记录</title>
-<link>https://useoverseas.com/claude/claude-payment-failed-stripe-declined/</link>
-<guid isPermaLink="false">https://useoverseas.com/claude/claude-payment-failed-stripe-declined/#2026-12-20</guid>
-<pubDate>Sat, 19 Dec 2026 16:00:00 GMT</pubDate>
-<category>Claude 注册与订阅</category>
-<description>网页直付被拒，最多试 2 次。先打开发卡行 App 看有没有扣款失败记录：没有记录，多半是 Stripe 风控拦截，原地重试没用；有记录，是发卡行拒绝，去查 3DS 和境外扣款设置。</description>
 </item>
 <item>
 <title>Claude 注册失败、报错：先分清是哪一类，再动手</title>
@@ -422,14 +430,6 @@
 <pubDate>Sat, 19 Dec 2026 16:00:00 GMT</pubDate>
 <category>ChatGPT 注册与订阅</category>
 <description>四种方法里，最稳的自助路线是苹果礼品卡：自己的账号、自己续费。代充省事但售后窄，共享号最便宜但不推荐，虚拟卡旧教程里的平台已下线。这篇帮你先建立概念，具体平台信息已部分过时。</description>
-</item>
-<item>
-<title>Apple 礼品卡买卡兑换全流程：区服三一致，$20 美区卡约 ¥134–136</title>
-<link>https://useoverseas.com/gift-card/apple-gift-card-us-region-redeem/</link>
-<guid isPermaLink="false">https://useoverseas.com/gift-card/apple-gift-card-us-region-redeem/#2026-12-19</guid>
-<pubDate>Fri, 18 Dec 2026 16:00:00 GMT</pubDate>
-<category>礼品卡</category>
-<description>区服匹配是成败关键：Apple ID 是哪区就买哪区的卡。据第三方教程记录，支付宝买 $20 美区卡约 ¥134–136，兑换进美区 Apple ID 后在 App 内订阅。</description>
 </item>
 <item>
 <title>ChatGPT Plus 用美区 Apple 礼品卡：先查地区和订阅条件</title>

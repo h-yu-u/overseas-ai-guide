@@ -8,10 +8,10 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5f6">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1215">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link rel="stylesheet" href="/assets/site.css?v=c452e381c7">
+<link rel="stylesheet" href="/assets/site.css?v=0501e5dec8">
 <script src="/assets/site.js?v=8a93480ee4" defer></script>
 <link rel="alternate" type="application/rss+xml" title="UseOverseas 更新" href="/feed.xml">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claude 付款失败、卡被拒：先看银行 App 有没有记录","description":"网页直付被拒，最多试 2 次。先打开发卡行 App 看有没有扣款失败记录：没有记录，多半是 Stripe 风控拦截，原地重试没用；有记录，是发卡行拒绝，去查 3DS 和境外扣款设置。","inLanguage":"zh-CN","mainEntityOfPage":"https://useoverseas.com/claude/claude-payment-failed-stripe-declined/","articleSection":"Claude 注册与订阅","dateModified":"2026-12-20"}</script></head><body id="top">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claude 付款失败、卡被拒：先看银行 App 有没有记录","description":"网页直付被拒，最多试 2 次。先打开发卡行 App 看有没有扣款失败记录：没有记录，多半是 Stripe 风控拦截，原地重试没用；有记录，是发卡行拒绝，去查 3DS 和境外扣款设置。","inLanguage":"zh-CN","mainEntityOfPage":"https://useoverseas.com/claude/claude-payment-failed-stripe-declined/","articleSection":"Claude 注册与订阅","dateModified":"2026-12-22"}</script></head><body id="top">
 <header class="top"><div class="top-inner">
 <a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="16" stroke="currentColor" stroke-width="7"/><circle cx="32" cy="32" r="5" fill="currentColor"/></svg></span>UseOverseas</a>
 <nav class="nav" aria-label="主导航">
@@ -33,12 +33,14 @@
 <nav class="crumbs" aria-label="位置"><a href="/">首页</a><span aria-hidden="true">/</span><a href="/claude/">Claude 注册与订阅</a><span aria-hidden="true">/</span><span>指南 38</span></nav>
 <article class="post" id="claude-payment-failed-stripe-declined" aria-labelledby="claude-payment-failed-stripe-declined-title">
 <h1 id="claude-payment-failed-stripe-declined-title">Claude 付款失败、卡被拒：先看银行 App 有没有记录</h1>
-<p class="byline"><span>指南 38</span><span><time datetime="2026-12-20">2026-12-20</time> 核对 · 社区反馈截至 12-12</span><span>公开资料整理，本站未下单实测</span></p>
+<p class="byline"><span>指南 38</span><span><time datetime="2026-12-22">2026-12-22</time> 核对 · 社区反馈截至 12-12</span><span>公开资料整理，本站未下单实测</span></p>
+<p class="change"><b>2026-12-22 内容更正：</b>card_velocity_exceeded 是卡的额度或限额超了，先问发卡行</p>
 <p class="for-whom"><b>写给：</b>Claude 绑卡或订阅被拒、不知道该换卡还是等的人</p>
-<div class="verdict"><span class="verdict-label">先说结论</span>网页直付被拒，最多试 2 次。先打开发卡行 App 看有没有扣款失败记录：没有记录，多半是 Stripe 风控拦截，原地重试没用；有记录，是发卡行拒绝，去查 3DS 和境外扣款设置。</div>
+<div class="verdict"><span class="verdict-label">先说结论</span>网页直付被拒，最多试 2 次。先打开发卡行 App 看有没有扣款失败记录：没有记录，多半是 Stripe 风控拦截，原地重试没用；有记录，是发卡行拒绝，去查 3DS 和境外扣款设置。
+<ul class="basis" aria-label="结论的依据"><li><b>官方说明</b><span>发卡行拒绝和 Stripe 拦截是两类失败，处理方式不同。<a href="https://docs.stripe.com/declines/how-declines-work" target="_blank" rel="noopener">Stripe 文档 ↗</a></span></li><li><b>社区汇总</b><span>「最多试 2 次」和看银行 App 来判断，出自一篇第三方整理，没查到官方给出次数。<a href="https://claude403.com/guide/account/" target="_blank" rel="noopener">claude403（2026-12-11） ↗</a></span></li></ul></div>
 <a href="#next-step" class="finder-link">跳到排查步骤 ↓</a>
 <h2>先看是哪种失败</h2>
-<div class="tbl"><table><thead><tr><th>你看到的</th><th>多半是</th><th>怎么做</th></tr></thead><tbody><tr><td data-label="你看到的">银行 App 里没有任何记录</td><td data-label="多半是">Stripe 风控（Radar）直接拦截</td><td data-label="怎么做">别原地重试，改走 App Store / Google Play 内购</td></tr><tr><td data-label="你看到的">银行 App 里有失败记录</td><td data-label="多半是">发卡行拒绝</td><td data-label="怎么做">查 3DS 验证和境外循环扣款开关</td></tr><tr><td data-label="你看到的">报 Unable to authenticate</td><td data-label="多半是">3DS 弹窗被广告拦截插件挡住</td><td data-label="怎么做">关掉插件再付</td></tr><tr><td data-label="你看到的">iOS 报 purchase could not be completed</td><td data-label="多半是">多见于刚充大额礼品卡就订阅</td><td data-label="怎么做">停手等 24–72 小时，期间别反复付款（社区经验，非 Apple 官方说法；见指南 <a href="/gift-card/apple-gift-card-black-card-apple-id-ban/" aria-label="指南 22 · Apple 礼品卡最大的雷：黑卡封 Apple ID">22</a>）</td></tr><tr><td data-label="你看到的">报 card_velocity_exceeded</td><td data-label="多半是">短时间试太多次，真卡也会被频率拦截</td><td data-label="怎么做">停止尝试，等冷却</td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th>你看到的</th><th>多半是</th><th>怎么做</th></tr></thead><tbody><tr><td data-label="你看到的">银行 App 里没有任何记录</td><td data-label="多半是">Stripe 风控（Radar）直接拦截</td><td data-label="怎么做">别原地重试，改走 App Store / Google Play 内购</td></tr><tr><td data-label="你看到的">银行 App 里只有一笔待入账的预授权</td><td data-label="多半是">也可能是 Stripe 拦截，并没有真的扣款</td><td data-label="怎么做">等发卡行释放，一般要几天，期间别再付</td></tr><tr><td data-label="你看到的">银行 App 里有失败记录</td><td data-label="多半是">发卡行拒绝</td><td data-label="怎么做">查 3DS 验证和境外循环扣款开关</td></tr><tr><td data-label="你看到的">报 Unable to authenticate</td><td data-label="多半是">3DS 弹窗被广告拦截插件挡住</td><td data-label="怎么做">关掉插件再付</td></tr><tr><td data-label="你看到的">iOS 报 purchase could not be completed</td><td data-label="多半是">多见于刚充大额礼品卡就订阅</td><td data-label="怎么做">停手等 24–72 小时，期间别反复付款（社区经验，非 Apple 官方说法；见指南 <a href="/gift-card/apple-gift-card-black-card-apple-id-ban/" aria-label="指南 22 · Apple 礼品卡最大的雷：黑卡封 Apple ID">22</a>）</td></tr><tr><td data-label="你看到的">报 card_velocity_exceeded</td><td data-label="多半是">卡的余额、信用额度或交易限额超了（Stripe 官方释义）</td><td data-label="怎么做">先问发卡行，别接着试</td></tr></tbody></table></div>
 <h2 id="next-step">按顺序排查</h2>
 <ol><li>结账前关掉广告拦截插件，退出 Stripe Link。<span class="stuck">Stripe Link 会悄悄复用旧卡和旧资料。</span></li><li>付款被拒后，打开发卡行 App 看有没有失败记录，对照上表判断。</li><li>网页直付累计被拒 2 次就停手。</li><li>想继续网页付款，先处理发卡行那边（3DS、境外扣款开关）；不想折腾就改走内购。</li></ol>
 <h2>别做这些</h2>
@@ -46,13 +48,14 @@
 <h2>还是不行</h2>
 <ul><li><b>改走内购</b>：App Store / Google Play 由商店收款，卡片信息不经过 Stripe，这是内购排在前面的原因。网页上的 Apple Pay / Google Pay 仍走 Stripe 并受风控评估，不算内购。</li><li><b>已经被封</b>：网页订阅按条款通常不退款，内购退款由商店决定，见指南 <a href="/claude/claude-account-ban-appeal-refund/" aria-label="指南 16 · Claude 被封怎么办：先申诉，订阅记得手动取消">16</a>、<a href="/gift-card/claude-ban-apple-gift-card-balance-refund/" aria-label="指南 50 · Claude 被封后怎样处理 Apple 余额与订阅">50</a>。</li></ul>
 <h2>评论反馈</h2>
-<p>「先看银行 App 有没有记录」是目前最好操作的排查顺序；连续尝试触发 card_velocity_exceeded 后，真卡也会被频率拦截。（社区整理，2026-12 月）</p>
+<p>「先看银行 App 有没有记录」是目前最好操作的排查顺序；社区常把 card_velocity_exceeded 说成试太多次被限频，和 Stripe 官方释义不一致，以官方为准。（社区整理，2026-12 月）</p>
 <a href="/?ai=claude#finder" class="finder-link">按我的材料查 Claude 开通条件 →</a>
 <section class="sources" aria-labelledby="claude-payment-failed-stripe-declined-sources">
 <h2 id="claude-payment-failed-stripe-declined-sources">来源与核对</h2>
 <p>付款前请核对平台支持地区与账号资格；用户反馈只代表对应日期与条件。</p>
-<p><span class="k">来源核对</span><a href="https://claude403.com/guide/account/" target="_blank" rel="noopener">Claude 付款失败归因与续费退款整理（2026-12-11 更新） ↗</a></p>
-
+<p class="src-head"><span class="k">来源核对 · 3 个</span></p>
+<ul class="src-list"><li><a href="https://claude403.com/guide/account/" target="_blank" rel="noopener">Claude 付款失败归因与续费退款整理（2026-12-11 更新） ↗</a></li><li><a href="https://docs.stripe.com/declines/how-declines-work" target="_blank" rel="noopener">Stripe：付款失败的三种情况 ↗</a></li><li><a href="https://docs.stripe.com/declines/codes" target="_blank" rel="noopener">Stripe：拒付代码释义 ↗</a></li></ul>
+<details><summary>核对记录 · 3 条</summary><ul><li><b>官方说明 · 有效</b>　付款失败分发卡行拒绝、Stripe 拦截和无效请求；被 Stripe 拦截的付款也可能在账单上显示预授权，发卡行一般几天内释放（2026-12-22） · Claude 没有说明自己的拦截规则 · <a href="https://docs.stripe.com/declines/how-declines-work" target="_blank" rel="noopener">Stripe 付款失败说明 ↗</a></li><li><b>官方说明 · 有效</b>　card_velocity_exceeded 指卡的余额、信用额度或交易限额超了，应联系发卡行（2026-12-22） · 社区常说成短时间试太多次被限频，与官方释义不一致 · <a href="https://docs.stripe.com/declines/codes" target="_blank" rel="noopener">Stripe 拒付代码 ↗</a></li><li><b>社区汇总 · 有效</b>　网页付款被拒最多试 2 次；看发卡行 App 有没有失败记录来判断是 Stripe 拦截还是发卡行拒绝（2026-12-22） · 只有一篇第三方整理，没查到官方给出次数 · <a href="https://claude403.com/guide/account/" target="_blank" rel="noopener">Claude 付款失败归因整理 ↗</a></li></ul></details>
 </section>
 </article>
 <section class="more" aria-labelledby="claude-payment-failed-stripe-declined-more">

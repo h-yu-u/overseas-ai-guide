@@ -12,6 +12,12 @@
 .next-evidence-body,.next-note{font-size:14px;margin:8px 0 0;line-height:1.55}
 .next-note{color:var(--ink3)}
 .next-evidence #eligibility{margin-bottom:4px}
+.finder-share{margin:14px 0 18px;font-size:14px;line-height:1.6;color:var(--ink2)}
+.finder-share summary{min-height:32px;color:var(--accent);cursor:pointer;font-weight:650}
+.finder-share label,.finder-share p{display:block;margin:4px 0 8px}
+.finder-share textarea{display:block;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px;resize:vertical}
+.finder-share div{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:8px}
+.finder-share button{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--accent);cursor:pointer;font:inherit;font-weight:650}
 #finder-results{scroll-margin-top:calc(var(--rail-h) + 12px)}
 @media (max-width:680px){
   .finder-next{padding:14px 13px;margin:9px 0 14px}

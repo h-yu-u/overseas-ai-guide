@@ -2,14 +2,15 @@
 // 2026-12 改版：5 组 26 项 → 4 组 12 项。支付通道（Apple Pay / Google Pay / PayPal / 礼品卡）
 // 与银行卡类型（海外实体卡 / U 卡 / 国内 Visa、Mastercard）分开勾选，可自由组合。
 // 地区、卡种、号段差异（美区与港日区 Apple ID、香港号、giffgaff 保号、接码回收、Bybit/Bitget/Gate 差异）
-// 不再做成勾选项，改为结果里的「补充说明 / 风险提示」。
+// 不再做成勾选项，改为结果里的「注意 / 不推荐」。
 export const LABELS = {
   apple_id: "海外 Apple ID",
   google_account: "海外 Google 账号",
   apple_pay: "Apple Pay",
   google_pay: "Google Pay",
   paypal: "PayPal",
-  apple_gift: "海外 Apple Store 礼品卡",
+  // Apple 官方把卡分三种：Apple Gift Card 和 App Store 充值卡能在 App Store 兑换，Apple Store 充值卡不能（issue #53）。
+  apple_gift: "海外 App Store 礼品卡",
   overseas_card: "海外实体银行卡",
   ucard: "U 卡（Bybit / Bitget 等）",
   cn_card: "国内 Visa / Mastercard",
@@ -22,7 +23,7 @@ export const LABELS = {
 const APPLE_ID = "海外 Apple ID";
 const GOOGLE = "海外 Google 账号（先确认 Play 区）";
 const GOOGLE_ID = "海外 Google 账号（个人账号）";
-const APPLE_FUND = "海外 Apple Store 礼品卡，或绑海外卡的 Apple Pay / PayPal（国内卡请先买礼品卡）";
+const APPLE_FUND = "海外 App Store 礼品卡，或绑海外卡的 Apple Pay / PayPal（国内卡请先买礼品卡）";
 const PHONE = "海外手机号（支持地区的长期号，仍需核对验证状态）";
 const PLAY_PAY = "Google Play 可用的付款方式（国内 / 海外卡、U 卡，或绑定了卡的 Google Pay）";
 const WEB_PAY = "官网可用的付款方式（海外实体卡、U 卡，或绑定了海外卡 / U 卡的 Apple Pay / Google Pay）";
@@ -144,11 +145,11 @@ export const planGuides = plan => [...new Set([...plan.guides, ...Object.values(
 
 // 提示卡片。trigger 为对象：
 //   all: 这些键都要勾选    any: 这些键至少一个    none: 这些键一个都不能勾选    alwaysMuse: 选中 Muse 时显示
-// kind: "risk" 进「风险提示 · 不推荐」并计入风险数；"note" 是补充说明，放在 groups.notes，不算风险。
+// kind: "risk" 进「不推荐」；"note" 是方案可用但有条件，进「注意」。两组在计数条里分开计数。
 const AI4 = ["claude","gpt","gemini","grok"];
 const APPLE_AIS = ["claude","gpt","gemini"];
 export const CAUTIONS = [
-// ---------- 补充说明 ----------
+// ---------- 注意 ----------
 {kind:"note",ais:AI4,aiName:"手机号",board:"sim",post:"overseas-sim-giffgaff-tello-hong-kong-card",postLabel:"指南 25 / 02",title:"海外手机号：确认号段和是否自持",trigger:{any:["overseas_phone"]},
  why:"你勾选了海外手机号，但不同号段差别很大",
  cost:"giffgaff 首充 £10 后每 6 个月至少用一次保号；Tello 保号档约 $5/月",
@@ -157,10 +158,10 @@ export const CAUTIONS = [
  why:"你有护照，这是 Bybit / Bitget 等卡的常见 KYC 材料，但不是全部",
  cost:"开卡本身多为免费，贵的是地址证明与停卡损失",
  risk:"多数核心卡卡在居住地与地址证明：OKX、Binance、Plasma One、Kast、ether.fi、Avici 官方均排除大陆新户；Bybit / Gate 属条款受限但社群有回报；Gate 自 2026-11-20 起开卡须冻结 50 USDT 保证金。填假居住地是关户理由，反复 KYC 还可能被 Sumsub 标记连带其他卡"},
-{kind:"note",ais:APPLE_AIS,aiName:"礼品卡",board:"gift",post:"apple-gift-card-us-region-redeem",postLabel:"指南 13 / 22",title:"海外 Apple Store 礼品卡：地区要和 Apple ID 一致",trigger:{any:["apple_gift"]},
- why:"礼品卡只能在同一地区的 Apple ID 兑换",
+{kind:"note",ais:APPLE_AIS,aiName:"礼品卡",board:"gift",post:"apple-gift-card-us-region-redeem",postLabel:"指南 13 / 22",title:"海外 App Store 礼品卡：看清卡种，地区要和 Apple ID 一致",trigger:{any:["apple_gift"]},
+ why:"App Store 能兑换的是 Apple Gift Card 和 App Store 充值卡，而且只能在购买地区兑换",
  cost:"美区 $20 卡约 ¥134–136",
- risk:"区服三一致是铁律：商店区、礼品卡区、App 下载区不一致，余额充不进去且不可跨区退款；港区 / 日区 Apple ID 充不了美区卡；低价黑卡会连坐封 Apple ID"},
+ risk:"纯色（灰、白、银、金）的 Apple Store 充值卡在 App Store 兑换不了，别买错；区服三一致是铁律：商店区、礼品卡区、App 下载区不一致，余额充不进去且不可跨区退款；港区 / 日区 Apple ID 充不了美区卡；低价黑卡会连坐封 Apple ID"},
 {kind:"note",ais:AI4,aiName:"Google Pay",board:"gemini",post:"gemini-google-play-china-mastercard",postLabel:"指南 18 / 17",title:"Google Pay 本身不是资金来源，关键看里面绑的卡",trigger:{any:["google_pay"]},
  why:"Google Pay 只是把已绑定的卡用于付款",
  cost:"按订阅价",
@@ -176,7 +177,7 @@ export const CAUTIONS = [
 {kind:"risk",ais:AI4,aiName:"Apple Pay",board:"gift",post:"apple-store-app-us-gift-card-china-card",postLabel:"指南 59 / 49 / 38",title:"Apple Pay 绑国内卡：纯银联不行，多币种 Visa / Mastercard 也看发卡行",trigger:{all:["apple_pay","cn_card"],none:OVERSEAS_CARDS},
  why:"Apple Pay 扣的是绑定的国内卡",
  cost:"—",
- risk:"纯银联卡过不了海外结账；国内多币种 Visa 用 Apple Pay 在 Apple Store App 买美区 Email 礼品卡有社区成功记录（指南 59），但官网订阅仍走 Stripe 风控；被拒先问发卡行，别连续重试。更稳的是先买海外 Apple Store 礼品卡再内购"},
+ risk:"纯银联卡过不了海外结账；国内多币种 Visa 用 Apple Pay 在 Apple Store App 买美区 Email 礼品卡有社区成功记录（指南 59），但官网订阅仍走 Stripe 风控；被拒先问发卡行，别连续重试。更稳的是先买海外 App Store 礼品卡再内购"},
 {kind:"risk",ais:AI4,aiName:"U卡 · Apple Pay",board:"ucard",post:"bybit-card-china-registration-subscription",postLabel:"指南 27 / 28 / 34",title:"Apple Pay 绑 U 卡：多数大陆可开的 U 卡暂不支持 Apple Pay",trigger:{all:["apple_pay","ucard"]},
  why:"U 卡能否加入 Apple Pay 取决于发卡区和卡组织",
  cost:"—",
@@ -240,7 +241,7 @@ export const CAUTIONS = [
 {kind:"note",ais:["muse"],aiName:"Muse · 地区",board:"muse",post:"muse-hong-kong-taiwan-registration-errors",postLabel:"指南 45 / 57 / 58",title:"卡在等候名单或提示地区不符：材料齐了也可能遇到",trigger:{alwaysMuse:true},
  why:"Muse 看的是商店地区、账号地区和网络，和付款材料无关",
  cost:"港台 2026-12-10 起开放，大陆仍未开放",
- risk:"港台用户先把商店地区、账号地区和网络对齐（指南 45）；未开放地区有用户用网页代理或 Grok Bot 绕行注册成功（指南 57 / 58），但账号可能被限制，方法随时可能失效；免费网页代理会经手验证码和登录状态，只用新邮箱"},
+ risk:"港台用户先把商店地区、账号地区和网络对齐（指南 45）；未开放地区有用户用网页代理或 Grok Bot 绕行注册成功（指南 57 / 58），但账号可能被限制，方法随时可能失效；验证码和年龄验证都自己填，别交给 Bot 或别人；免费网页代理会经手登录状态，只用新邮箱"},
 {kind:"note",ais:["muse"],aiName:"Muse",board:"muse",post:"muse-registration-meta-account-regions",postLabel:"指南 10 / 20",
  trigger:{museOnly:true,any:["apple_pay","google_pay","paypal","apple_gift","overseas_card","ucard","cn_card"]},
  title:"Muse 主要看开放地区和邀请码，支付组合提示暂不适用",why:"你只选了 Muse，并勾选了支付通道或银行卡",
@@ -384,10 +385,13 @@ const SYNONYMS = [
   ["银行卡被拒", "银行卡被拒绝", "绑卡被拒", "发卡行拒绝", "卡被拒", "拒付", "card_declined"],
   ["付款失败", "支付失败", "绑卡失败", "扣款失败"],
   ["注册失败", "注册报错", "注册成功与失败", "注册错误"],
-  ["封号", "被封", "封禁"]
+  ["封号", "被封", "封禁"],
+  ["多少钱", "价格", "定价", "费用"],
+  ["香港号", "香港手机号", "港卡", "+852"],
+  ["u卡"]
 ];
 
-export function searchArticles(posts, query) {
+function strictSearch(posts, query) {
   const text = query.normalize("NFKC").toLowerCase().trim().replace(/[?!.。]+$/u, "");
   // 先把材料短语抽成标签，剩下的词再走全文匹配。
   const tags = [];
@@ -424,3 +428,58 @@ export function searchArticles(posts, query) {
   return matches.sort((a, b) => b.phrase - a.phrase || b.related - a.related || b.exact - a.exact)
     .map(item => item.post);
 }
+
+// 整句提问常常一个字都对不上（「Claude 封号怎么申诉」），严格匹配为空时再放宽一次：去掉虚词，剩下的中文拆成两字词片，
+// 看问题里有多少个字能在文章里找到。平台名必须对上，其余的字要对上六成，所以和本站无关的问题仍然没有结果。
+// 排序时，站内少见的词片权重高，出现在标题里的再乘三。
+const PLATFORM_WORDS = ["chatgpt", "claude", "gemini", "grok", "muse", "codex", "gpt"];
+const FILLER = /怎么办|怎么回事|怎么样|怎么|怎样|如何|为什么|为啥|为何|咋办|咋|是什么|什么|哪个|哪种|哪里|哪些|请问|是不是|能不能|会不会|可不可以|有没有|可以|还是|还能|一直|总是|老是|突然|已经|现在|需要|一个月|[我你您吗呢吧啊呀嘛]/gu;
+const contentOf = query => normalize(query).replace(FILLER, " ").replace(/(?<=\p{Script=Han})[的了得着](?=\p{Script=Han})/gu, "").replace(/u 卡/g, "u卡");
+
+function looseSearch(posts, query) {
+  let rest = contentOf(query);
+  const platforms = PLATFORM_WORDS.filter(word => {
+    const found = new RegExp(`(?<![a-z0-9])${word}(?![a-z0-9])`).test(rest);
+    if (found) rest = rest.replaceAll(word, " ");
+    return found;
+  });
+  // 每一项是 [等价写法, 占几个字, 起始位置]；先认同义词，再认英文和报错代码，最后拆中文。
+  const terms = [];
+  for (const group of SYNONYMS) {
+    const hit = group.filter(term => rest.includes(term)).sort((a, b) => b.length - a.length)[0];
+    if (!hit) continue;
+    terms.push({group, chars: [...hit].map((_, i) => `${hit}#${i}`)});
+    rest = rest.replaceAll(hit, " ");
+  }
+  for (const {0: part, index} of rest.matchAll(/[a-z0-9][a-z0-9._-]*[a-z0-9]|\p{Script=Han}{2,}/gu)) {
+    if (/^[a-z0-9]/.test(part)) terms.push({group: [part], chars: [0, 1, 2].map(i => `${index}#${i}`)});
+    else for (let i = 0; i < part.length - 1; i++) terms.push({group: [part.slice(i, i + 2)], chars: [index + i, index + i + 1]});
+  }
+  if (!terms.length) return [];
+  const has = (text, group) => group.some(term => text.includes(term));
+  for (const term of terms) term.weight = Math.log(posts.length / (1 + posts.filter(post => has(post.text, term.group)).length) + 1);
+  const total = new Set(terms.flatMap(term => term.chars)).size;
+  const matches = [];
+  for (const post of posts) {
+    if (!platforms.every(word => post.text.includes(word))) continue;
+    const title = post.title.toLowerCase();
+    const hits = terms.filter(term => has(post.text, term.group));
+    if (new Set(hits.flatMap(term => term.chars)).size < total * 0.6) continue;
+    const score = platforms.filter(word => title.includes(word)).length * 2 +
+      hits.reduce((sum, term) => sum + term.weight * (has(title, term.group) ? 3 : 1), 0);
+    matches.push({post, score});
+  }
+  matches.sort((a, b) => b.score - a.score);
+  // 只留和第一条差不多相关的，最多 8 篇，免得把沾边的都列出来。
+  return matches.filter(item => item.score >= matches[0].score / 2).slice(0, 8).map(item => item.post);
+}
+
+// 网页和命令行共用。loose 为真说明没有完全对上的文章，结果是按关键词找到的相近内容，界面要照实说明。
+export function findArticles(posts, query) {
+  if (!contentOf(query).trim()) return {posts: [], loose: false}; // 只写了「怎么办」这类虚词
+  const strict = strictSearch(posts, query);
+  if (strict.length) return {posts: strict, loose: false};
+  const loose = looseSearch(posts, query);
+  return {posts: loose, loose: loose.length > 0};
+}
+export const searchArticles = (posts, query) => findArticles(posts, query).posts;

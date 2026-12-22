@@ -16,6 +16,13 @@ export const TEMPLATES = {
   compare: {name: "方案对比", doc: "docs/writing/compare.md", sections: [["按什么假设算", false], [/^.{1,12}对比$/, true], ["怎么选", true], ["各自的坑", true]]},
   alert:   {name: "风险与应急", doc: "docs/writing/alert.md", sections: [["发生了什么", true], ["影响谁", true], ["现在该做什么", true], ["还没确定的", false]]}
 };
+// 结论下面的「依据」和文章的更新说明（issue #57、#58）。官方说明、社区反馈、社区汇总都要能对上台账里的来源，
+// 本站自己的建议没有来源，单独标明；这样依据的标签不会比台账写得更高。
+const SITE_ADVICE = "本站建议";
+export const BASIS_KINDS = ["官方说明", "社区反馈", "社区汇总", SITE_ADVICE];
+export const CHANGE_KINDS = ["新文章", "规则变化", "内容更正", "核对无变化"];
+// 从这天起，改了核对日期就要写更新说明；更早的文章没有记录，不去猜当时改了什么。
+export const CHANGES_SINCE = "2026-12-22";
 const matches = (spec, heading) => typeof spec === "string" ? spec === heading : spec.test(heading);
 
 // 按模板逐个对齐小标题：返回问题描述，没有问题返回 ""。
@@ -77,10 +84,26 @@ export function parseContent(source, ledgerCsv) {
     const related = [...(field(/<div class="related">(.*?)<\/div>/, "接着读", true)?.[1] ?? "")
       .matchAll(/data-goto-post="([\w-]+)"/g)].map(match => match[1]);
     const date = meta.match(/<time datetime="([^"]+)"/)[1];
+    const basis = [...(field(/<ul class="digest-basis">([\s\S]*?)<\/ul>/, "依据", true)?.[1] ?? "")
+      .matchAll(/<li><b>(.*?)<\/b>(.*?)<\/li>/g)].map(([, kind, text]) => {
+      assert(BASIS_KINDS.includes(kind), `指南 ${number} 的依据「${kind}」不在约定的几种里：${BASIS_KINDS.join("、")}`);
+      const urls = [...text.matchAll(/ href="([^"]+)"/g)].map(match => match[1]);
+      if (kind === SITE_ADVICE) assert(!urls.length, `指南 ${number} 的「${SITE_ADVICE}」不挂来源链接；有来源就写对应的依据`);
+      else assert(urls.length === 1 && claims.some(record => record.ids.includes(number) && record.source_type === kind && record.source_urls === urls[0]),
+        `指南 ${number} 的依据「${kind}」要带一个来源链接，并在台账里有同一篇、同一类型、同一链接的记录`);
+      return {kind, text};
+    });
+    const update = field(/<p class="digest-change" data-date="([\d-]+)" data-kind="(.*?)">(.*?)<\/p>/, "更新说明", date < CHANGES_SINCE);
+    const change = update && {kind: update[2], text: update[3]};
+    if (change) {
+      assert.equal(update[1], date, `指南 ${number} 的更新说明还是 ${update[1]} 的，核对日期已经是 ${date}，请改写这次改了什么`);
+      assert(CHANGE_KINDS.includes(change.kind), `指南 ${number} 的更新类型「${change.kind}」不在约定的几种里：${CHANGE_KINDS.join("、")}`);
+      assert(plain(change.text).length <= 60 && !change.text.includes("<"), `指南 ${number} 的更新说明写成一句纯文字，60 字以内`);
+    }
     const title = plain(titleHtml);
     // 浏览器标签和搜索结果只显示约 30 个汉字：优先用 data-short-title，没写就取标题冒号前半句。
     const shortTitle = plain(attrs.match(/ data-short-title="([^"]+)"/)?.[1] ?? title.split("：")[0]);
-    return {id, number, board, type, title, shortTitle, titleHtml, meta, date, verdict, description: plain(verdict),
+    return {id, number, board, type, title, shortTitle, titleHtml, meta, date, verdict, basis, change, description: plain(verdict),
       sections, feedback, forWhom, interest, sourceLabel, sourceLinks,
       related, path: postPath(board.key, id), text: plain(html).toLowerCase()};
   }
