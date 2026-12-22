@@ -27,6 +27,8 @@ const APPLE_FUND = "海外 App Store 礼品卡，或绑海外卡的 Apple Pay / 
 const PHONE = "海外手机号（支持地区的长期号，仍需核对验证状态）";
 const PLAY_PAY = "Google Play 可用的付款方式（国内 / 海外卡、U 卡，或绑定了卡的 Google Pay）";
 const WEB_PAY = "官网可用的付款方式（海外实体卡、U 卡，或绑定了海外卡 / U 卡的 Apple Pay / Google Pay）";
+// Claude 官网付款不把 U 卡算作可用：指南 01 / 15 的来源把 U 卡列为要避开的方式，评论里有多例虚拟卡付款后很快被封。
+const CLAUDE_WEB_PAY = "官网可用的付款方式（海外实体卡，或绑定了海外实体卡的 Apple Pay / Google Pay）";
 const MUSE_ACCOUNT = "注册账号（海外 Apple ID / 海外 Google 账号）";
 
 // 「还缺」的材料去哪篇看：需求名 → { 平台: 指南编号 }。同一项材料在不同平台指向不同的指南，不能把 Grok 用户带到 ChatGPT 的文章。
@@ -38,7 +40,8 @@ export const GAP_POSTS = {
   [GOOGLE]: {claude: null, gpt: null, gemini: "06"},
   [GOOGLE_ID]: {gemini: "31"},
   [PLAY_PAY]: {claude: "15", gpt: "17", gemini: "18"},
-  [WEB_PAY]: {claude: "15", gpt: "04", gemini: "18", grok: "09"},
+  [WEB_PAY]: {gpt: "04", gemini: "18", grok: "09"},
+  [CLAUDE_WEB_PAY]: {claude: "15"},
   [MUSE_ACCOUNT]: {muse: "10"}
 };
 
@@ -56,6 +59,7 @@ const PLAY_PAY_WAYS = [...CARDS.map(card => [card]), ...CARDS.map(card => ["goog
 // Apple Pay 只在绑海外实体卡时计入官网路线：Bybit / Bitget 亚太卡、Gate 蓝卡多不支持 Apple Pay。
 // Google Pay 在 Bybit / Bitget 亚太卡上可用，绑 U 卡时也计入。
 const WEB_PAY_WAYS = [...OVERSEAS_CARDS.map(card => [card]), ["apple_pay", "overseas_card"], ...OVERSEAS_CARDS.map(card => ["google_pay", card])];
+const CLAUDE_WEB_PAY_WAYS = WEB_PAY_WAYS.filter(way => !way.includes("ucard"));
 const MUSE_ACCOUNT_WAYS = [["apple_id"], ["google_account"]];
 
 // 每条路线对应哪些指南：
@@ -77,52 +81,53 @@ const BRIDGES = [
 // 生成脚本据此导出「可补齐」里引用的文章链接。
 export const BRIDGE_TEXTS = BRIDGES.map(bridge => bridge.text);
 // 付款类需求：已勾了卡却满足不了、也补不齐，说明这条路线被卡住，不再按生态信号提前。
-const PAY_NEEDS = [APPLE_FUND, PLAY_PAY, WEB_PAY];
+const PAY_NEEDS = [APPLE_FUND, PLAY_PAY, WEB_PAY, CLAUDE_WEB_PAY];
 
 const APPLE_NOTE = "需 iPhone / iPad；Apple ID 须为海外区，礼品卡地区要和 Apple ID 一致（美区优先），港区 / 日区 Apple ID 充不了美区卡（指南 13 / 22）";
 const PHONE_NOTE = "先过手机号 / KYC 再付款；香港号过不了验证，接码平台号码可能被回收，长期用请自持海外号（指南 02 / 25）";
 
+// risk 用「；」或「。」分句。网页的路线卡片直接显示第一句，其余收起，所以第一句写最影响付款决定的那条。
 export const PLANS = [
 {ai:"claude",aiName:"Claude",board:"claude",eco:"apple",title:"海外 App Store 内购（Apple 礼品卡 / Apple Pay / PayPal）",
  needs:[[APPLE_ID,[["apple_id"]]],[APPLE_FUND,APPLE_FUND_WAYS],[PHONE,[["overseas_phone"]]]],
  guides:["01"],payGuides:{apple_gift:["01","15","13"],"apple_pay+overseas_card":[],"paypal+overseas_card":[],"paypal+ucard":[]},
  cost:"内购价高于网页价，如 Max 网页 $100、iOS 内购约 $125",
- risk:APPLE_NOTE + "。" + PHONE_NOTE + "；2026-11 月起纯余额无备用付款方式的首订频繁被风控拦截，续费相对顺畅；被封可向 Apple 申请退款（是否获批由商店定）；社区提到的 180 天解绑等待期尚未确认适用于所有账号"},
+ risk:"首次订阅别只靠礼品卡余额：2026-11 月中旬起有多名用户反馈被拦，官方没有说明，续费相对顺畅（指南 15）；" + APPLE_NOTE + "。" + PHONE_NOTE + "；被封可向 Apple 申请退款（是否获批由商店定）；社区提到的 180 天解绑等待期尚未确认适用于所有账号"},
 {ai:"claude",aiName:"Claude",board:"gift",eco:"google",title:"Google Play 内购（安卓）",
  needs:[[GOOGLE,[["google_account"]]],[PLAY_PAY,PLAY_PAY_WAYS],[PHONE,[["overseas_phone"]]]],
  guides:["01","15"],payGuides:{overseas_card:[],ucard:[],cn_card:[],"google_pay+overseas_card":[],"google_pay+ucard":[],"google_pay+cn_card":[]},
  cost:"按 Play 内购价扣款，面额按内购价算、别按网页价",
- risk:"需安卓手机；用 Google Play 礼品卡时须在购卡国家或地区兑换，并核对 Play 区和币种（指南 14）；Claude 的 Play 绑卡成功记录少于 ChatGPT / Gemini，先小额验证。" + PHONE_NOTE},
-{ai:"claude",aiName:"Claude",board:"claude",title:"海外实体卡 / U 卡官网网页直付",
- needs:[[WEB_PAY,WEB_PAY_WAYS],[PHONE,[["overseas_phone"]]]],
- guides:["01"],payGuides:{overseas_card:["01","15"],ucard:["01"],"apple_pay+overseas_card":["38"],"google_pay+overseas_card":["38"],"google_pay+ucard":["38"]},
+ risk:"Claude 的 Play 绑卡成功记录少于 ChatGPT / Gemini，先小额验证；需安卓手机；用 Google Play 礼品卡时须在购卡国家或地区兑换，并核对 Play 区和币种（指南 14）。" + PHONE_NOTE},
+{ai:"claude",aiName:"Claude",board:"claude",title:"海外实体卡官网网页直付",
+ needs:[[CLAUDE_WEB_PAY,CLAUDE_WEB_PAY_WAYS],[PHONE,[["overseas_phone"]]]],
+ guides:["01"],payGuides:{overseas_card:["01","15"],"apple_pay+overseas_card":["38"],"google_pay+overseas_card":["38"]},
  cost:"官网价、无内购溢价",
- risk:"U 卡有停卡与地区条款风险，见下方提示；网页上的 Apple Pay / Google Pay 仍走 Stripe 并受风控评估，不算内购。被封通常不退款；付款解决不了地区资格，KYC 通过也不等于不会被封。" + PHONE_NOTE},
+ risk:"被封通常不退款；付款解决不了地区资格，KYC 通过也不等于不会被封；网页上的 Apple Pay / Google Pay 仍走 Stripe 并受风控评估，不算内购。" + PHONE_NOTE},
 {ai:"gpt",aiName:"ChatGPT",board:"gpt",eco:"apple",title:"海外 App Store 内购开 Plus（Apple 礼品卡 / Apple Pay / PayPal）",
  needs:[[APPLE_ID,[["apple_id"]]],[APPLE_FUND,APPLE_FUND_WAYS]],
  guides:["30"],payGuides:{apple_gift:["03","13"],"apple_pay+overseas_card":[],"paypal+overseas_card":[],"paypal+ucard":[]},
  cost:"Plus $20/月；第三方教程记录 $20 美区卡约 ¥134–136",
- risk:"需 iPhone / iPad；区服三一致（商店区 = 卡区 = App 下载区）；余额不可跨区、不可退款，低价黑卡会连坐封 Apple ID"},
+ risk:"商店区、礼品卡区和 App 下载区要一致，余额不可跨区、不可退款；低价黑卡会连坐封 Apple ID；需 iPhone / iPad"},
 {ai:"gpt",aiName:"ChatGPT",board:"gpt",eco:"google",title:"Google Play 绑卡 / Google Pay 内购",
  needs:[[GOOGLE,[["google_account"]]],[PLAY_PAY,PLAY_PAY_WAYS]],
  guides:["17"],payGuides:{overseas_card:[],ucard:[],cn_card:["17"],"google_pay+overseas_card":[],"google_pay+ucard":[],"google_pay+cn_card":["61"]},
  cost:"Plus $20/月，Play 内自动续费",
- risk:"需安卓手机；国内 Visa / 万事达绑 Play 有社区续费成功记录，未验证普遍适用性；先核对地区、账号和结算条件"},
+ risk:"国内 Visa / 万事达绑 Play 有社区续费成功记录，未验证普遍适用性；先核对地区、账号和结算条件；需安卓手机"},
 {ai:"gpt",aiName:"ChatGPT",board:"gpt",title:"海外实体卡 / U 卡官网直付",
  needs:[[WEB_PAY,WEB_PAY_WAYS]],
  guides:["30"],payGuides:{overseas_card:["61"],ucard:["61","17","12"],"apple_pay+overseas_card":["61"],"google_pay+overseas_card":["61"],"google_pay+ucard":["61"]},
  cost:"Plus $20/月，官网价无溢价",
- risk:"U 卡有停卡与地区条款风险，见下方提示；官网订阅退款被拒的反馈在增加；商店内购退款相对顺畅"},
+ risk:"付款卡要由 OpenAI 支持地区的银行发行，名单不含中国大陆、香港和澳门（指南 61）；官网订阅退款被拒的反馈在增加，商店内购退款相对顺畅；用 U 卡时另有停卡与地区条款风险，见下方提示"},
 {ai:"gemini",aiName:"Gemini",board:"gemini",eco:"google",title:"Google Play 绑卡 / Google Pay 订阅",
  needs:[[GOOGLE,[["google_account"]]],[PLAY_PAY,PLAY_PAY_WAYS]],
  guides:["18"],payGuides:{overseas_card:[],ucard:[],cn_card:["18"],"google_pay+overseas_card":[],"google_pay+ucard":[],"google_pay+cn_card":[]},
  cost:"Plus $4.99 / Pro $19.99（现名 Google AI Pro）",
- risk:"需安卓手机（手机端 Play 商店内订阅，网页端绑卡失败的反馈多）；社区有招行万事达成功案例，样本有限；权益认付款地区不认账号地区，港币支付买到的 Pro 部分功能用不了"},
+ risk:"权益认付款地区不认账号地区，港币支付买到的 Pro 部分功能用不了；在安卓手机的 Play 商店里订阅，网页端绑卡失败的反馈多；社区有招行万事达成功案例，样本有限"},
 {ai:"gemini",aiName:"Gemini",board:"gemini",eco:"apple",title:"海外 App Store 内购（Apple 礼品卡 / Apple Pay / PayPal）",
  needs:[[APPLE_ID,[["apple_id"]]],[APPLE_FUND,APPLE_FUND_WAYS],[GOOGLE_ID,[["google_account"]]]],
  guides:["18","31"],payGuides:{apple_gift:["18","13"],"apple_pay+overseas_card":["18"],"paypal+overseas_card":["18"],"paypal+ucard":["18"]},
  cost:"美区 App Store 列价 Plus $4.99 / Pro $19.99",
- risk:"需 iPhone / iPad，在 Gemini 或 Google One App 里订阅、由 Apple 扣款；一个 Apple 账户只能关联一个 Google 账号；之前在网页或安卓上订过 Google One 的，可能没法在 iPhone 上升级；部分购买即使用余额付，也要求账户里留一张银行卡；礼品卡地区要和 Apple ID 一致"},
+ risk:"部分购买即使用余额付，也要求账户里留一张银行卡；一个 Apple 账户只能关联一个 Google 账号；之前在网页或安卓上订过 Google One 的，可能没法在 iPhone 上升级；礼品卡地区要和 Apple ID 一致；需 iPhone / iPad，在 Gemini 或 Google One App 里订阅、由 Apple 扣款"},
 {ai:"gemini",aiName:"Gemini",board:"gemini",eco:"google",title:"海外实体卡 / U 卡官网 / Play 直付",
  needs:[[GOOGLE,[["google_account"]]],[WEB_PAY,WEB_PAY_WAYS]],
  guides:["18","31"],payGuides:{overseas_card:[],ucard:[],"apple_pay+overseas_card":[],"google_pay+overseas_card":[],"google_pay+ucard":[]},
@@ -229,6 +234,11 @@ export const CAUTIONS = [
  cost:"—",risk:"官方支付方式清单未列 PayPal，以你结账页为准；结账页没有就别在 PayPal 上耗时间，更不要为此预付第三方"},
 {kind:"risk",ais:["grok"],aiName:"Grok",board:"grok",post:"grok-card-declined-cooldown-alipay",postLabel:"指南 19",title:"国内卡套 Google Play 订阅（结果不稳定）",trigger:{any:["cn_card"]},
  cost:"按 Play 内显示档位价",risk:"只有成功个例（农行 Visa），也有 OR-FGEMF-86 等报错个例，结果因账号而异；被拒后冷却 24 小时再试，别连环重试"},
+{kind:"risk",ais:["claude"],aiName:"Claude · U卡",board:"claude",post:"claude-register-phone-kyc-before-payment",postLabel:"指南 01 / 27",trigger:{any:["ucard"]},
+ title:"用 U 卡付 Claude 官网订阅：有人成功，但不建议",
+ why:"你勾选了 U 卡，它不计入 Claude 官网可用的付款方式",
+ cost:"官网付款被封后通常不退款",
+ risk:"评论里有多例虚拟卡付款后很快被封，第三方整理也把 U 卡列为要避开的方式（指南 01）；Bybit 有开卡和订阅成功的反馈，但官方条款排除中国大陆（指南 27）"},
 {kind:"risk",ais:AI4,aiName:"U卡 · 通用",board:"ucard",post:"bybit-card-china-registration-subscription",postLabel:"指南 27 / 28 / 34 / 11 / 21",trigger:{any:["ucard"]},
  title:"用 U 卡（Bybit / Bitget 等）绑卡订阅：留意停服、停卡与余额风险",
  why:"U 卡在本站的定位是降级方案",
@@ -251,12 +261,24 @@ export const CAUTIONS = [
  cost:"邀请码本身是免费互助奖励，不该付费买",risk:"邀请码不给使用资格、地区不对填什么码都没用；不要为「代开通」交出 Meta 账号密码或验证码"}
 ];
 
+// 各平台官方的地区限制，选了平台就显示在结果最前面。材料再齐也绕不过这一条，只让读者自己去查等于没说。
+// 2026-12-22 核对：claude https://www.anthropic.com/legal/supported-regions
+//   gemini https://support.google.com/gemini/answer/13575153?hl=zh-Hans   grok https://docs.grok.com/x-subscription/pricing
+// 2026-12-21 核对：gpt 见台账指南 61、62；muse 见指南 10、45。名单有变化时改这里，并核对相关指南。
+export const REGIONS = {
+  claude: "官方支持地区不含中国大陆、香港和澳门。",
+  gpt: "官方支持地区不含中国大陆、香港和澳门。",
+  gemini: "网页版在中国大陆只对 Workspace 账号开放；香港、澳门和台湾在支持名单里。",
+  grok: "官方定价页没有列出支持地区，以注册和结账页的提示为准。",
+  muse: "中国大陆没有开放；香港和台湾从 2026-12-10 起开放。"
+};
+
 // 筛选规则的全部数据，不含代码。生成脚本把它写成 finder-rules.json，skills/useoverseas 的命令行只下载这份 JSON。
 // 命令行的匹配代码随 Skill 安装，不会跟着网站更新。所以改了数据结构、字段含义或 matchPlans 的匹配逻辑时，把 version 加一：
-// 已安装的旧命令行会停下来提示更新，而不是给出和网页不一致的结果。只改文案、路线、材料组合时不用动。
+// 已安装的旧命令行会停下来提示更新，而不是给出和网页不一致的结果。只改文案、路线、材料组合，或者新增旧命令行会忽略的字段（如 regions）时不用动。
 export const RULES = {
   version: 2, labels: LABELS, cards: CARDS, ecoSignals: ECO_SIGNALS, payNeeds: PAY_NEEDS, bridges: BRIDGES,
-  gapPosts: GAP_POSTS, plans: PLANS, cautions: CAUTIONS
+  gapPosts: GAP_POSTS, plans: PLANS, cautions: CAUTIONS, regions: REGIONS
 };
 
 function triggered(t, selected, ais) {
@@ -383,13 +405,38 @@ export function materialTags(text, id = "") {
 const SYNONYMS = [
   ["收不到码", "收不到验证码", "验证码收不到", "手机收不到验证码", "短信收不到", "收不到短信", "收不到验证短信", "收不到短信验证码"],
   ["银行卡被拒", "银行卡被拒绝", "绑卡被拒", "发卡行拒绝", "卡被拒", "拒付", "card_declined"],
-  ["付款失败", "支付失败", "绑卡失败", "扣款失败"],
+  ["付款失败", "支付失败", "绑卡失败", "扣款失败", "付款被拒", "支付被拒"],
   ["注册失败", "注册报错", "注册成功与失败", "注册错误"],
-  ["封号", "被封", "封禁"],
+  ["封号", "被封", "封禁", "停用", "被停用", "停号"],
   ["多少钱", "价格", "定价", "费用"],
   ["香港号", "香港手机号", "港卡", "+852"],
-  ["u卡"]
+  ["u卡"],
+  ["gpt", "chatgpt"]
 ];
+// 放宽的词：查这个词时，正文里有任一种说法都算；排序看 rank 里的词在不在标题里。
+// 「开通」放宽到订阅、充值，但只有标题里写着「开通」才加分：否则标题带「订阅」的被封、续费类文章
+// 会排到注册付款前面（「怎么开通 Claude」第一条曾是被封申诉）。
+// 「充值」放宽到内购、付款：Claude 的付款文章都不写「充值」，搜「claude 充值」曾经一篇都找不到。
+const WIDEN = {
+  开通: {match: ["开通", "订阅", "充值"], rank: ["开通"]},
+  充值: {match: ["充值", "内购", "付款"], rank: ["充值", "内购", "付款"]}
+};
+
+// 英文和数字按整词找：「ip」不该命中 iphone、stripe，「cli」不该命中 declined。
+// 一篇都没有整词时改按词头找，这样还没打完的「byb」也能找到 Bybit。中文没有词界，照旧按子串找。
+// 返回 (文本, 词) => 是否出现；文本要先转小写。
+function termFinder(posts) {
+  const cache = new Map();
+  return (text, term) => {
+    if (!/^[a-z0-9][a-z0-9._-]*$/.test(term)) return text.includes(term);
+    if (!cache.has(term)) {
+      const head = "(?<![a-z0-9])" + term.replace(/[.]/g, "\\.");
+      const whole = new RegExp(head + "(?![a-z0-9])");
+      cache.set(term, posts.some(post => whole.test(post.text)) ? whole : new RegExp(head));
+    }
+    return cache.get(term).test(text);
+  };
+}
 
 function strictSearch(posts, query) {
   const text = query.normalize("NFKC").toLowerCase().trim().replace(/[?!.。]+$/u, "");
@@ -409,19 +456,17 @@ function strictSearch(posts, query) {
     .replace(/(^|\s)(?:如何|怎么|怎样|请问)\s*/g, "$1")
     .split(/\s+/).filter(Boolean);
   if (!words.length && !tags.length) return [];
-  // 「开通」放宽到订阅、充值，但只有标题里写着「开通」才加分：否则标题带「订阅」的被封、续费类文章
-  // 会排到注册付款前面（「怎么开通 Claude」第一条曾是被封申诉）。
-  const terms = words.map(word => word === "开通" ? ["开通", "订阅", "充值"] :
-    SYNONYMS.find(group => group.includes(word)) || [word]);
-  const ranked = terms.map((group, i) => words[i] === "开通" ? ["开通"] : group);
+  const has = termFinder(posts);
+  const terms = words.map(word => WIDEN[word]?.match || SYNONYMS.find(group => group.includes(word)) || [word]);
+  const ranked = terms.map((group, i) => WIDEN[words[i]]?.rank || group);
   const matches = [];
   for (const post of posts) {
     if (!tags.every(key => (post.tags || []).includes(key))) continue;
-    if (!terms.every(group => group.some(term => post.text.includes(term)))) continue;
+    if (!terms.every(group => group.some(term => has(post.text, term)))) continue;
     const title = post.title.toLowerCase();
     const titleTags = tags.filter(key => materialTags(post.title).includes(key)).length;
-    const exact = words.filter(word => title.includes(word)).length + titleTags;
-    const related = ranked.filter(group => group.some(term => title.includes(term))).length + titleTags;
+    const exact = words.filter(word => has(title, word)).length + titleTags;
+    const related = ranked.filter(group => group.some(term => has(title, term))).length + titleTags;
     // 完整短语优先，其次看标题覆盖了多少个查询条件，同分保留站内顺序。
     matches.push({post, phrase: Number(title.includes(text)), related, exact});
   }
@@ -456,7 +501,8 @@ function looseSearch(posts, query) {
     else for (let i = 0; i < part.length - 1; i++) terms.push({group: [part.slice(i, i + 2)], chars: [index + i, index + i + 1]});
   }
   if (!terms.length) return [];
-  const has = (text, group) => group.some(term => text.includes(term));
+  const find = termFinder(posts);
+  const has = (text, group) => group.some(term => find(text, term));
   for (const term of terms) term.weight = Math.log(posts.length / (1 + posts.filter(post => has(post.text, term.group)).length) + 1);
   const total = new Set(terms.flatMap(term => term.chars)).size;
   const matches = [];

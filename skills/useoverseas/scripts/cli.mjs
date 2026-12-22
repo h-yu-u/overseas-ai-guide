@@ -8,7 +8,7 @@ import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { NO_GUIDE_TEXT, RULES, findArticles, matchPlans } from "./finder.mjs";
-import { GROUP_LABELS, finderDecision, resultSummary } from "./finder-decision.mjs";
+import { GROUP_LABELS, finderDecision, resultSummary, riskPoints } from "./finder-decision.mjs";
 
 const ORIGIN = "https://useoverseas.com";
 const RULES_FILE = "finder-rules.json", SEARCH_FILE = "search.json";
@@ -194,7 +194,8 @@ function parseData(texts) {
     isMap(rules.gapPosts, byAi => isMap(byAi, n => n === null || isText(n))) && isList(rules.bridges, item => hasTexts(item, ["need", "text"]) && isTrigger(item.trigger)) &&
     isList(rules.plans, plan => hasTexts(plan, ["ai", "aiName", "board", "title", "cost", "risk"]) && isList(plan.needs, isNeed) && hasGuides(plan, rules) &&
       (plan.eco === undefined || Object.hasOwn(rules.ecoSignals, plan.eco))) && rules.plans.length > 0 &&
-    isList(rules.cautions, plan => hasTexts(plan, ["title", "risk", "postLabel"]) && isKeys(plan.ais) && isTrigger(plan.trigger));
+    isList(rules.cautions, plan => hasTexts(plan, ["title", "risk", "postLabel"]) && isKeys(plan.ais) && isTrigger(plan.trigger)) &&
+    (rules.regions === undefined || isMap(rules.regions, isText));
   if (!rulesOk) throw new Error(`${RULES_FILE} 格式不对`);
   const posts = JSON.parse(texts[SEARCH_FILE]);
   // path 会拼进给用户的链接，只收站内的「/主题/文章/」。
@@ -281,9 +282,8 @@ function routeItem(item, guides) {
       if (item.bridges?.[need]) gap.bridge = item.bridges[need];
       return gap;
     });
-  } else {
-    out.risk = plan.risk;
   }
+  out.risk = plan.risk;
   return out;
 }
 
@@ -349,6 +349,8 @@ function runFilter(opts, { rules, posts, source, cacheStale }) {
     decision: state,
     decisionText: DECISION_TEXT[state] || "",
     summary: resultSummary(ais, groups, opts.selfChecked).text,
+    // 旧缓存里的规则可能还没有 regions。
+    regions: ais.filter(id => rules.regions?.[id]).map(id => ({ ai: id, name: platforms(rules.plans).find(a => a.id === id).name, text: rules.regions[id] })),
     webUrl: url,
     ais,
     have,
@@ -369,6 +371,7 @@ function runFilter(opts, { rules, posts, source, cacheStale }) {
   const lines = [];
   lines.push(`平台：${ais.length ? ais.map(aiName).join("、") : "全部平台"}｜材料：${have.length ? have.map(label).join("、") : "未选"}`);
   lines.push(`结论：${result.decisionText}`, `汇总：${result.summary}`);
+  for (const region of result.regions) lines.push(`地区：${region.name} ${region.text}`);
   const section = (title, items, gap) => {
     if (!items.length) return;
     lines.push("", `${title}（${items.length} 条）`);
@@ -381,6 +384,7 @@ function runFilter(opts, { rules, posts, source, cacheStale }) {
       }
       if (!gap && item.guides.length) lines.push(`   指南：${item.guides.map(g => `${g.number} ${g.url}`).join("；")}`);
       if (!gap && item.guideNote) lines.push(`   ${item.guideNote}`);
+      if (item.risk) lines.push(`   要注意：${gap ? riskPoints(item.risk)[0] : item.risk}`);
     });
   };
   section(`${GROUP_LABELS.matched} · 资格已自行核对`, confirmed);

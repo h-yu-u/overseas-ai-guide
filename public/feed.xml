@@ -32,12 +32,36 @@
 <description>内容更正：card_velocity_exceeded 是卡的额度或限额超了，先问发卡行 网页直付被拒，最多试 2 次。先打开发卡行 App 看有没有扣款失败记录：没有记录，多半是 Stripe 风控拦截，原地重试没用；有记录，是发卡行拒绝，去查 3DS 和境外扣款设置。</description>
 </item>
 <item>
+<title>Claude 注册失败、报错：先分清是哪一类，再动手</title>
+<link>https://useoverseas.com/claude/claude-registration-errors-google-login/</link>
+<guid isPermaLink="false">https://useoverseas.com/claude/claude-registration-errors-google-login/#2026-12-22</guid>
+<pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate>
+<category>Claude 注册与订阅</category>
+<description>内容更正：补上地区报错 App unavailable：先核对所在地是否在支持名单 注册不一定要手机号：网络环境干净、用常用的 Google 账号登录时，有时不弹手机号验证；弹了再办支持地区的自持号也来得及。报错时先分清是人机验证、登录二次确认、证件验证（KYC），还是账号已被停用，四类处理方法完全不同，混着修只会越试越乱。</description>
+</item>
+<item>
+<title>Claude 用礼品卡内购划算吗：Max 内购约 $125，先过验证再买卡</title>
+<link>https://useoverseas.com/gift-card/claude-pro-apple-gift-card-in-app-purchase/</link>
+<guid isPermaLink="false">https://useoverseas.com/gift-card/claude-pro-apple-gift-card-in-app-purchase/#2026-12-22</guid>
+<pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate>
+<category>礼品卡</category>
+<description>内容更正：首次订阅别只靠礼品卡余额；补上 Pro 月付内购和网页同价、差价从 Max 开始 续费可以用，首次订阅别只靠礼品卡余额：11 月中旬起有多名用户反馈被拦，官方没有说明。先过手机号和证件验证，再给 Apple ID 加一个可用的付款方式，最后才买卡。Max 内购每月贵约 $25，换来被封后可以找商店申请退款。</description>
+</item>
+<item>
 <title>Apple 礼品卡买卡兑换全流程：区服三一致，$20 美区卡约 ¥134–136</title>
 <link>https://useoverseas.com/gift-card/apple-gift-card-us-region-redeem/</link>
 <guid isPermaLink="false">https://useoverseas.com/gift-card/apple-gift-card-us-region-redeem/#2026-12-22</guid>
 <pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate>
 <category>礼品卡</category>
 <description>内容更正：纯色的 Apple Store 充值卡在 App Store 兑换不了，买卡前看清卡种 区服匹配是成败关键：Apple ID 是哪区就买哪区的卡。据第三方教程记录，支付宝买 $20 美区卡约 ¥134–136，兑换进美区 Apple ID 后在 App 内订阅。</description>
+</item>
+<item>
+<title>Claude 注册别先买卡：先过手机号和证件验证，最后再付款</title>
+<link>https://useoverseas.com/claude/claude-register-phone-kyc-before-payment/</link>
+<guid isPermaLink="false">https://useoverseas.com/claude/claude-register-phone-kyc-before-payment/#2026-12-22</guid>
+<pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate>
+<category>Claude 注册与订阅</category>
+<description>内容更正：首次订阅别只靠礼品卡余额；写明大陆、香港、澳门不在支持地区，U卡也不推荐 中国大陆、香港和澳门不在 Claude 支持地区，付款成功也不代表有资格。先过注册验证，最后再付款。首次订阅别只靠礼品卡余额，11 月中旬起有多名用户反馈被拦。代充、虚拟卡（含 U卡）、成品号都不推荐。</description>
 </item>
 <item>
 <title>ChatGPT 账号被停用：申诉、停掉续费、退款要分开办</title>
@@ -264,14 +288,6 @@
 <description>12 月最常见的情况：老账号在浏览器里用 ChatGPT 一直正常，一启用 Codex 就要求绑手机号。三种报错在同一批虚拟号里继续试，只会拉长账号冷却；要换未被标记为 VoIP 的海外实体卡号段。</description>
 </item>
 <item>
-<title>Claude 注册失败、报错：先分清是哪一类，再动手</title>
-<link>https://useoverseas.com/claude/claude-registration-errors-google-login/</link>
-<guid isPermaLink="false">https://useoverseas.com/claude/claude-registration-errors-google-login/#2026-12-20</guid>
-<pubDate>Sat, 19 Dec 2026 16:00:00 GMT</pubDate>
-<category>Claude 注册与订阅</category>
-<description>注册不一定要手机号：网络环境干净、用常用的 Google 账号登录时，有时不弹手机号验证；弹了再办支持地区的自持号也来得及。报错时先分清是人机验证、登录二次确认、证件验证（KYC），还是账号已被停用，四类处理方法完全不同，混着修只会越试越乱。</description>
-</item>
-<item>
 <title>接码平台与港卡全表：现存平台、港卡保号，五家 AI 验证要什么号</title>
 <link>https://useoverseas.com/sim-card/sms-platforms-and-overseas-sim-comparison/</link>
 <guid isPermaLink="false">https://useoverseas.com/sim-card/sms-platforms-and-overseas-sim-comparison/#2026-12-20</guid>
@@ -438,22 +454,6 @@
 <pubDate>Fri, 18 Dec 2026 16:00:00 GMT</pubDate>
 <category>ChatGPT 注册与订阅</category>
 <description>先核对 OpenAI 支持地区和 App 内的订阅条件：商店能兑换，不代表账号有使用资格。路线是美区 Apple ID + 美区礼品卡余额，在 iOS 版 ChatGPT 里订阅 Plus。下方价格来自第三方教程，本站未下单。</description>
-</item>
-<item>
-<title>Claude 用礼品卡内购划算吗：Max 内购约 $125，先过验证再买卡</title>
-<link>https://useoverseas.com/gift-card/claude-pro-apple-gift-card-in-app-purchase/</link>
-<guid isPermaLink="false">https://useoverseas.com/gift-card/claude-pro-apple-gift-card-in-app-purchase/#2026-12-11</guid>
-<pubDate>Thu, 10 Dec 2026 16:00:00 GMT</pubDate>
-<category>礼品卡</category>
-<description>Claude 的付款排序：iPhone 美区内购第一、Google Play 第二、海外实体卡第三。内购有价差，但多一层商店退款的可能；先过手机号和 KYC 验证，再买卡。</description>
-</item>
-<item>
-<title>Claude 注册别先买卡：先过手机号和证件验证，最后再付款</title>
-<link>https://useoverseas.com/claude/claude-register-phone-kyc-before-payment/</link>
-<guid isPermaLink="false">https://useoverseas.com/claude/claude-register-phone-kyc-before-payment/#2026-12-11</guid>
-<pubDate>Thu, 10 Dec 2026 16:00:00 GMT</pubDate>
-<category>Claude 注册与订阅</category>
-<description>先过注册验证，再考虑付款。付款优先级：iPhone 美区内购 ＞ Google Play 内购 ＞ 海外实体卡网页直付。代充、虚拟卡、成品号都不推荐。</description>
 </item>
 <item>
 <title>已停服虚拟卡清单：野卡、OneKey、Dupay、NobePay 已停，别再充钱</title>

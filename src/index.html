@@ -127,7 +127,7 @@
       <div class="f-side-head"><h3 class="f-side-title">筛选结果</h3><span class="f-count" id="finder-count"></span></div>
       <section class="finder-next" id="finder-next" aria-label="优先行动">
         <div class="next-top"><span>优先行动</span><span id="next-status" class="next-status"></span></div>
-        <div id="next-live" aria-live="polite"><h4 id="next-title"></h4><p id="next-message"></p></div>
+        <div id="next-live" aria-live="polite"><h4 id="next-title"></h4><ul id="next-regions" class="next-regions" role="list" hidden></ul><p id="next-message"></p></div>
         <p id="next-materials" class="next-materials" hidden></p>
         <div class="next-controls">
           <button type="button" class="next-primary" id="next-primary"></button>
@@ -211,7 +211,7 @@
 <!--site-footer-->
 <!--finder-posts-->
 <script type="module">
-import { matchPlans, selectionURL, findArticles, NO_GUIDE_TEXT } from "./finder.mjs";
+import { matchPlans, selectionURL, findArticles, NO_GUIDE_TEXT, REGIONS } from "./finder.mjs";
 import { GROUP_LABELS, finderDecision, resultSummary, shareText, riskPoints, guideReferenceParts } from "./finder-decision.mjs";
 
 /* ---------- 按主题浏览 ---------- */
@@ -427,7 +427,26 @@ function card({ plan, matched, missing, bridges = {}, gapGuides = {}, guides, no
       }
     }
   }
-  // 方案卡片不再罗列付款前核对，细节看指南；「仍缺材料」卡片只保留缺口旁的文章链接。
+  // 路线自带的风险：第一句直接显示，其余收起。缺材料的路线也显示，免得读者照着缺口先去买卡。
+  if (!caution && plan.risk) {
+    const [first, ...rest] = riskPoints(plan.risk);
+    appendGuideReferences(row("要注意", ""), first);
+    if (rest.length) {
+      const more = document.createElement("details"), summary = document.createElement("summary"), list = document.createElement("ul");
+      more.className = "r-more";
+      summary.textContent = "还有 " + rest.length + " 条要注意的";
+      list.className = "r-risk-points";
+      list.setAttribute("role", "list");
+      for (const point of rest) {
+        const item = document.createElement("li");
+        appendGuideReferences(item, point);
+        list.append(item);
+      }
+      more.append(summary, list);
+      el.querySelector("dl").after(more);
+    }
+  }
+  // 付款前核对不在卡片里罗列，细节看指南；「仍缺材料」卡片只保留缺口旁的文章链接。
   if (!caution && missing.length) { el.querySelector(".r-go").remove(); return el; }
   if (noPayGuide) row("付款指南", NO_GUIDE_TEXT);
   for (const n of guides || plan.postLabel.match(/\d+/g)) {
@@ -516,6 +535,15 @@ function renderNext(ais, groups) {
   nextState = state;
   nextCard.dataset.state = state;
   ["next-status", "next-title", "next-message", "next-primary"].forEach((id, i) => byId(id).textContent = copy[i]);
+  // 地区限制先于材料：选了平台就写明，不等读者自己点开官方名单。
+  const regions = byId("next-regions");
+  regions.replaceChildren(...ais.filter(ai => REGIONS[ai]).map(ai => {
+    const item = document.createElement("li"), name = document.createElement("b");
+    name.textContent = boxes.find(box => box.value === ai).getAttribute("aria-label");
+    item.append(name, " " + REGIONS[ai]);
+    return item;
+  }));
+  regions.hidden = !regions.children.length;
   const line = byId("next-materials");
   line.hidden = state === "choose" || !matched && gapCount == null;
   line.textContent = matched ? "材料匹配 " + matched + " 条（不等于已通过资格）"

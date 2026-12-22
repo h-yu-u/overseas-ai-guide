@@ -70,11 +70,12 @@ for (const caution of CAUTIONS) {
     }
   }
 }
-for (const text of BRIDGE_TEXTS) {
+// 「可补齐」提示和路线风险里写的「指南 NN」也要能点开。
+for (const text of [...BRIDGE_TEXTS, ...PLANS.map(plan => plan.risk)]) {
   for (const {number} of guideReferenceParts(text)) {
     if (!number) continue;
     const post = byNumber.get(number);
-    assert(post, `「可补齐」引用未知文章 ${number}`);
+    assert(post, `「可补齐」或路线风险引用未知文章 ${number}`);
     finderPosts[number] = {path:post.path, title:post.shortTitle};
   }
 }

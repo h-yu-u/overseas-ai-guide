@@ -7,7 +7,7 @@ Gemini,首次设置和每次改区后至少等待 90 天，需身处新地区并
 GPT,从支持地区以外访问 ChatGPT 或 API 可能导致账号受限,有效,2026-12-20,2026-12-20,1,,,付款成功不能证明地区资格,https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories,OpenAI 支持地区,03 04 12 17,官方说明
 GPT,OpenAI 个人账号限创建者本人使用,有效,2026-12-20,2026-12-20,1,,,同一用户多设备与多人共用不同,https://help.openai.com/en/articles/10471989-openai-account-sharing-policy,OpenAI 账号使用规则,04 05,官方说明
 GPT,ChatGPT 订阅和 API 平台分开计费,有效,2026-12-20,2026-12-20,1,,,API 额度归相应 API 组织,https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform,OpenAI 订阅与 API 计费,30 40,官方说明
-Claude,Anthropic 支持地区政策包含对实际使用地点的限制,有效,2026-12-20,2026-12-20,1,,,持有手机号不能证明资格,https://www.anthropic.com/legal/supported-regions,Anthropic 支持地区,01 02 29,官方说明
+Claude,Anthropic 支持地区名单不含中国大陆、香港和澳门；人在不支持的地区使用也受限制,有效,2026-12-20,2026-12-22,1,,,持有手机号或付款成功都不能证明资格,https://www.anthropic.com/legal/supported-regions,Anthropic 支持地区,01 02 15 29 37,官方说明
 Gemini,更换 Play 地区后旧地区余额不能在新地区使用,有效,2026-12-20,2026-12-20,1,,,切回原地区后余额可再使用,https://support.google.com/googleplay/answer/7431675?hl=zh-Hans,Google Play 改区条件,06 14,官方说明
 Grok,The X Subscription 网页结账官方支付方式清单包含 Alipay 且未列 PayPal,有效,2026-12-20,2026-12-20,1,,,部分方式仅在特定国家可用，以结账页实际显示为准,https://docs.grok.com/x-subscription/payment-methods,Grok 官方支付方式清单,08 09 19 32 43,官方说明
 Gemini,Google AI Plus 美国标价 $4.99/月、Google AI Pro $19.99/月,有效,2026-12-20,2026-12-20,1,,,其他地区价格以结算页为准,https://gemini.google/subscriptions/,Google AI 订阅方案,06 18 31,官方说明
@@ -40,3 +40,7 @@ Claude,付款失败分发卡行拒绝、Stripe 拦截和无效请求；被 Strip
 Claude,card_velocity_exceeded 指卡的余额、信用额度或交易限额超了，应联系发卡行,有效,2026-12-22,2026-12-22,1,,,社区常说成短时间试太多次被限频，与官方释义不一致,https://docs.stripe.com/declines/codes,Stripe 拒付代码,38,官方说明
 Claude,网页付款被拒最多试 2 次；看发卡行 App 有没有失败记录来判断是 Stripe 拦截还是发卡行拒绝,有效,2026-12-11,2026-12-22,1,,,只有一篇第三方整理，没查到官方给出次数,https://claude403.com/guide/account/,Claude 付款失败归因整理,38,社区汇总
 GPT,API 余额用完或到了组织、项目、密钥的支出上限都会返回 429；具体原因看 error.code，重试不会恢复,有效,2026-12-22,2026-12-22,1,,,error.type 可能仍写 insufficient_quota,https://developers.openai.com/api/docs/guides/error-codes,OpenAI API 错误码,40,官方说明
+Claude,付款优先走商店内购；无门槛虚拟卡、U卡和国内双币卡直接在网页付款列为要避开的方式,有效,2026-12-11,2026-12-22,1,,,单一第三方整理，官方没有公布付款方式的风控规则,https://claude403.com/guide/account/,Claude403 支付与订阅整理,01 15,社区汇总
+礼品卡,2026-11 月中旬有用户转述 Apple 美区客服称 Claude 不再支持用礼品卡余额付款,存疑,2026-11-16,2026-12-22,1,2,,Apple 和 Anthropic 都没有公告；12-01 和 12-10 核对的两篇教程仍写可用；Linux.do 原帖已打不开，V2EX 同题帖有人机验证没有读取,https://www.80aj.com/2026/11/16/apple-claude-gift-card-payment/,八零转述的 Apple 客服说法,01 15,社区汇总
+Claude,在不支持的地区打开 Claude 会显示 App unavailable；认为误判的可联系客服,有效,2026-12-22,2026-12-22,1,,,,https://claude.com/app-unavailable-in-region,Claude 地区不可用提示,37,官方说明
+GPT,从不支持的国家或地区调用 API 返回 403 Country region or territory not supported,有效,2026-12-22,2026-12-22,1,,,社区有美国机房也报这个错的反馈，可能是 IP 归属地被认错,https://developers.openai.com/api/docs/guides/error-codes,OpenAI API 错误码,40,官方说明
