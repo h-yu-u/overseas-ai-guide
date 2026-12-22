@@ -176,7 +176,7 @@ export const CAUTIONS = [
 {kind:"risk",ais:["claude","gpt"],aiName:"手机卡",board:"claude",post:"claude-phone-verification-sms-vs-overseas-sim",postLabel:"指南 02 / 25",title:"只有国内手机号：Claude / ChatGPT 注册验证需要海外号",trigger:{any:["cn_phone"],none:["overseas_phone"]},
  why:"+86 国内号不在 Claude / ChatGPT 的手机验证支持范围",
  cost:"海外自持号成本见指南 25",
- risk:"可先试 Google 账号登录，有机会免手机号验证（指南 02）；长期使用请准备自己持有的海外号，别用接码平台一次性号绑长期账号"},
+ risk:"Claude 官方要求新账号都验证手机号，验证后不能换号（指南 02）；长期使用请准备自己持有的海外号，别用接码平台一次性号绑长期账号"},
 
 // ---------- Apple Pay 与卡的组合 ----------
 {kind:"risk",ais:AI4,aiName:"Apple Pay",board:"gift",post:"apple-store-app-us-gift-card-china-card",postLabel:"指南 59 / 49 / 38",title:"Apple Pay 绑国内卡：纯银联不行，多币种 Visa / Mastercard 也看发卡行",trigger:{all:["apple_pay","cn_card"],none:OVERSEAS_CARDS},
@@ -247,7 +247,7 @@ export const CAUTIONS = [
 {kind:"note",ais:["grok"],aiName:"Grok · App Store",board:"grok",post:"grok-x-premium-subscription-api",postLabel:"指南 32",title:"Grok 的 App Store 内购：商店里挂的是旧档，先别为它买礼品卡",trigger:{any:["apple_id","apple_gift"]},
  why:"你有海外 Apple ID 或礼品卡，但官方现在只向新用户卖 The X Subscription，付款页只列了网页付款方式",
  cost:"美区 App Store 仍列旧档 SuperGrok $30/月",
- risk:"新用户还能不能在 App Store 里订旧档、买到什么权益，尚未核实；已经在 App Store 订的可以继续用，换到新订阅后要自己去 Apple 取消旧订阅，否则两边都扣费"},
+ risk:"新用户还能不能在 App Store 里订旧档、买到什么权益，尚未核实；已经在 App Store 订的可以继续用；换到新订阅时，Grok 由官方取消并向 Apple 申请退款，Grok Build 要自己去 Apple 取消，否则两边都扣费（指南 32）"},
 {kind:"note",ais:["muse"],aiName:"Muse · 地区",board:"muse",post:"muse-hong-kong-taiwan-registration-errors",postLabel:"指南 45 / 57 / 58",title:"卡在等候名单或提示地区不符：材料齐了也可能遇到",trigger:{alwaysMuse:true},
  why:"Muse 看的是商店地区、账号地区和网络，和付款材料无关",
  cost:"港台 2026-12-10 起开放，大陆仍未开放",
