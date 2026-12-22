@@ -9,7 +9,7 @@ import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, uti
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { LABELS, NO_GUIDE_TEXT, PLANS, RULES, matchPlans, searchArticles } from "../src/finder.mjs";
+import { LABELS, NO_GUIDE_TEXT, PLANS, REGIONS, RULES, matchPlans, searchArticles } from "../src/finder.mjs";
 import { finderDecision } from "../src/finder-decision.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -97,6 +97,9 @@ test("filter 的分组、decision 和链接与首页逻辑一致", () => {
       assert.deepEqual(out[key].map(i => i.guides.map(g => g.number)), items.map(i => i.guides));
       assert.deepEqual(out[key].map(i => i.guideNote), items.map(i => i.noPayGuide ? NO_GUIDE_TEXT : undefined));
     }
+    // 地区限制和路线风险跟网页一样给出，缺材料的路线也带风险。
+    assert.deepEqual(out.regions.map(r => [r.ai, r.text]), ais.map(ai => [ai, REGIONS[ai]]));
+    assert.deepEqual([...out.matched, ...out.missing].map(i => i.risk), [...groups.confirmed, ...groups.pending, ...groups.missing].map(i => i.plan.risk));
     for (const [i, item] of groups.missing.entries()) {
       assert.deepEqual(out.missing[i].gaps.map(g => g.need), item.missing);
       for (const gap of out.missing[i].gaps) {

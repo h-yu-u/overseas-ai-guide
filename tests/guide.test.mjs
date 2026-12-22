@@ -3,7 +3,7 @@ import "./finder-decision.test.mjs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
-import { PLANS, CAUTIONS, LABELS, RULES, BOARD_PATHS, GAP_POSTS, boardPath, findArticles, matchPlans, planGuides, searchArticles, selectionURL, materialTags, MATERIAL_TERMS } from "../src/finder.mjs";
+import { PLANS, CAUTIONS, LABELS, RULES, BOARD_PATHS, GAP_POSTS, REGIONS, boardPath, findArticles, matchPlans, planGuides, searchArticles, selectionURL, materialTags, MATERIAL_TERMS } from "../src/finder.mjs";
 import { TEMPLATES, checkSections, parseContent } from "../scripts/lib/content.mjs";
 import { readSource } from "../scripts/lib/guide-files.mjs";
 
@@ -45,8 +45,15 @@ test("材料齐全、账号资格与风险提示相互独立", () => {
   assert(!matchPlans(["gpt"], all, "claude").confirmed.length);
   assert(!PLANS.some(p => /代充|共享|第三方|拼车/.test(p.title) || p.board === "ucard"));
   // 风险提示不影响路线匹配：U 卡风险卡出现时，官网直付路线仍按材料匹配展示。
-  const claude = matchPlans(["claude"], ["ucard", "overseas_phone"], "claude");
-  assert(claude.confirmed.some(i => i.plan.title.includes("官网")) && claude.risks.some(i => i.plan.title.includes("U 卡")));
+  const gpt = matchPlans(["gpt"], ["ucard"], "gpt");
+  assert(gpt.confirmed.some(i => i.plan.title.includes("官网")) && gpt.risks.some(i => i.plan.title.includes("U 卡")));
+  // Claude 例外：指南 01 写着别用 U 卡付款，筛选就不能把它算成材料匹配，要进「不推荐」。
+  for (const have of [["ucard", "overseas_phone"], ["ucard", "google_pay", "overseas_phone"]]) {
+    const claude = matchPlans(["claude"], have, "claude");
+    assert(![...claude.confirmed, ...claude.pending].some(i => i.plan.title.includes("官网")), have.join("+"));
+    assert(claude.risks.some(i => i.plan.title.includes("U 卡付 Claude") && i.plan.postLabel.includes("01")), have.join("+"));
+  }
+  assert(matchPlans(["claude"], ["overseas_card", "overseas_phone"], "claude").confirmed.some(i => i.plan.title.includes("官网")));
   assert.doesNotMatch(home, /无，按帖子步骤走即可|不需要额外材料|现在就能走/);
 });
 
@@ -542,9 +549,9 @@ const COMBOS = [
   {ai:"claude", have:["apple_id","apple_gift","overseas_phone"], ok:[STORE]},
   {ai:"claude", have:["apple_pay","cn_card"], first:STORE, bridge:STORE, show:[PLAY, WEB], notes:["Apple Pay 绑国内卡"], hide:["可以用 Apple Pay"]},
   {ai:"claude", have:["apple_id","apple_pay","cn_card","overseas_phone"], first:STORE, bridge:STORE},
-  {ai:"claude", have:["apple_id","apple_pay","ucard"], first:WEB, show:[STORE], notes:["Apple Pay 绑 U 卡"], hide:["可以用 Apple Pay", "Apple 账户能添加"]},
+  {ai:"claude", have:["apple_id","apple_pay","ucard"], first:STORE, show:[WEB], notes:["Apple Pay 绑 U 卡", "U 卡付 Claude"], hide:["可以用 Apple Pay", "Apple 账户能添加"]},
   {ai:"claude", have:["apple_id","apple_pay","overseas_card","overseas_phone"], ok:[STORE, WEB], notes:["Apple Pay 绑海外实体卡"], hide:["Apple 账户能添加"]},
-  {ai:"claude", have:["paypal","ucard"], first:WEB, show:[STORE], paypal:1},
+  {ai:"claude", have:["paypal","ucard"], first:STORE, notes:["U 卡付 Claude"], paypal:1},
   {ai:"claude", have:["paypal","cn_card"], first:PLAY, show:[WEB, STORE], paypal:1},
   {ai:"claude", have:["google_account","google_pay","cn_card","overseas_phone"], ok:[PLAY]},
   {ai:"claude", have:["cn_card","cn_phone"], first:PLAY, notes:["只有国内手机号"]},
@@ -765,4 +772,41 @@ test("顶栏、页脚和网页图标用同一个 logo，图标文件是真正的
   assert.deepEqual([ico.readUInt16LE(0), ico.readUInt16LE(2), ico.readUInt16LE(4)], [0, 1, 3]);
   assert.deepEqual([0, 1, 2].map(i => ico[6 + i * 16]), [16, 32, 48]);
   for (const i of [0, 1, 2]) assert.equal(ico.subarray(ico.readUInt32LE(6 + i * 16 + 12)).subarray(1, 4).toString(), "PNG");
+});
+
+test("常搜的词先给对的指南，英文按整词找", () => {
+  const found = q => findArticles(index, q);
+  // 每行：查询、应该排第一的指南。
+  for (const [q, first] of [["claude 充值", "01"], ["Claude怎么充值", "01"], ["chatgpt 被封", "62"], ["gpt 封号", "62"], ["ChatGPT 付款失败", "61"], ["chatgpt 充值", "04"],
+    ["unsupported_country_region_territory", "40"], ["unsupported country", "40"], ["App unavailable", "37"]]) {
+    assert.equal(found(q).posts[0]?.n, first, `「${q}」`);
+    assert.equal(found(q).loose, false, q);
+  }
+  assert(found("claude 充值").posts.slice(0, 3).some(post => post.n === "15"));
+  // iphone、stripe 里有 ip，declined 里有 cli，都不算命中。
+  for (const [q, word] of [["ip 被封", "ip"], ["gemini cli", "cli"], ["claude pro", "pro"]]) {
+    const {posts} = found(q);
+    assert(posts.length && posts.every(post => new RegExp(`(?<![a-z0-9])${word}(?![a-z0-9])`).test(post.text)), q);
+  }
+  // 还没打完的词按词头找，找到的和打完后一样。
+  assert.deepEqual(found("byb").posts.map(post => post.n).sort(), found("bybit").posts.map(post => post.n).sort());
+  assert.deepEqual(found("nsupported").posts, []);
+});
+
+test("地区限制和路线风险写在筛选结果里，和指南说法一致", () => {
+  assert.deepEqual(Object.keys(REGIONS).sort(), [...new Set(PLANS.map(plan => plan.ai))].sort());
+  assert.deepEqual(RULES.regions, REGIONS);
+  const {posts} = parseContent(source, read("docs/claim-ledger.csv"));
+  const by = n => [...posts.values()].find(post => post.number === n);
+  for (const ai of ["claude", "gpt"]) assert.match(REGIONS[ai], /不含中国大陆、香港和澳门/);
+  for (const n of ["01", "15", "29", "37", "40", "62"]) assert.match(index.find(post => post.n === n).text, /不(?:含|在).*(?:大陆|香港)|(?:大陆|香港).*不在|没有中国大陆/, `指南 ${n}`);
+  // 指南 01、15 的结论、筛选的第一句风险说的是同一件事。
+  const store = PLANS.find(plan => plan.ai === "claude" && plan.title.includes("App Store"));
+  for (const text of [by("01").verdict, by("15").verdict, store.risk.split("；")[0]]) assert.match(text, /首次订阅别只靠礼品卡余额/);
+  assert.match(by("01").verdict, /U卡/);
+  // 风险里写的「指南 NN」在首页有对应链接，点得开。
+  const links = JSON.parse(home.match(/<script type="application\/json" id="finder-posts">(.+?)<\/script>/)[1]);
+  for (const plan of PLANS) for (const [, group] of plan.risk.matchAll(/指南 (\d{2}(?: \/ \d{2})*)/g)) {
+    for (const n of group.split(" / ")) assert(links[n], `${plan.aiName} · ${plan.title} 的风险引用了指南 ${n}`);
+  }
 });

@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=6fc97a2fc8">
 <script src="/assets/site.js?v=8a93480ee4" defer></script>
 <link rel="alternate" type="application/rss+xml" title="UseOverseas 更新" href="/feed.xml">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claude 注册失败、报错：先分清是哪一类，再动手","description":"注册不一定要手机号：网络环境干净、用常用的 Google 账号登录时，有时不弹手机号验证；弹了再办支持地区的自持号也来得及。报错时先分清是人机验证、登录二次确认、证件验证（KYC），还是账号已被停用，四类处理方法完全不同，混着修只会越试越乱。","inLanguage":"zh-CN","mainEntityOfPage":"https://useoverseas.com/claude/claude-registration-errors-google-login/","articleSection":"Claude 注册与订阅","dateModified":"2026-12-20"}</script></head><body id="top">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claude 注册失败、报错：先分清是哪一类，再动手","description":"注册不一定要手机号：网络环境干净、用常用的 Google 账号登录时，有时不弹手机号验证；弹了再办支持地区的自持号也来得及。报错时先分清是人机验证、登录二次确认、证件验证（KYC），还是账号已被停用，四类处理方法完全不同，混着修只会越试越乱。","inLanguage":"zh-CN","mainEntityOfPage":"https://useoverseas.com/claude/claude-registration-errors-google-login/","articleSection":"Claude 注册与订阅","dateModified":"2026-12-22"}</script></head><body id="top">
 <header class="top"><div class="top-inner">
 <a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true"><path d="M15 15.5V34a15.5 15.5 0 0 0 31 0" stroke-width="9.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46" cy="16" r="6.85" stroke-width="5.7"/></svg></span>UseOverseas</a>
 <nav class="nav" aria-label="主导航">
@@ -33,12 +33,13 @@
 <nav class="crumbs" aria-label="位置"><a href="/">首页</a><span aria-hidden="true">/</span><a href="/claude/">Claude 注册与订阅</a><span aria-hidden="true">/</span><span>指南 37</span></nav>
 <article class="post" id="claude-registration-errors-google-login" aria-labelledby="claude-registration-errors-google-login-title">
 <h1 id="claude-registration-errors-google-login-title">Claude 注册失败、报错：先分清是哪一类，再动手</h1>
-<p class="byline"><span>指南 37</span><span><time datetime="2026-12-20">2026-12-20</time> 核对 · 社区反馈截至 12-12</span><span>公开资料整理，本站未下单实测</span></p>
+<p class="byline"><span>指南 37</span><span><time datetime="2026-12-22">2026-12-22</time> 核对 · 社区反馈截至 12-12</span><span>公开资料整理，本站未下单实测</span></p>
+<p class="change"><b>2026-12-22 内容更正：</b>补上地区报错 App unavailable：先核对所在地是否在支持名单</p>
 <p class="for-whom"><b>写给：</b>正在注册 Claude、被各种弹窗和报错卡住的人</p>
 <div class="verdict"><span class="verdict-label">先说结论</span>注册不一定要手机号：网络环境干净、用常用的 Google 账号登录时，有时不弹手机号验证；弹了再办支持地区的自持号也来得及。报错时先分清是人机验证、登录二次确认、证件验证（KYC），还是账号已被停用，四类处理方法完全不同，混着修只会越试越乱。</div>
 <a href="#next-step" class="finder-link">跳到排查步骤 ↓</a>
 <h2>先看是哪种失败</h2>
-<div class="tbl"><table><thead><tr><th>你看到的</th><th>多半是</th><th>怎么做</th></tr></thead><tbody><tr><td data-label="你看到的">Cloudflare 人机验证反复过不去</td><td data-label="多半是">网络环境被判为可疑</td><td data-label="怎么做">查出口是否独享、不轮换，IP 评分，DNS、WebRTC、IPv6 是否泄漏，验证、KYC、支付是否走了不同出口</td></tr><tr><td data-label="你看到的">Please verify your identity</td><td data-label="多半是">多为正常的登录二次确认</td><td data-label="怎么做">登录邮件在电脑登录用的浏览器里打开，手机上填 6 位码；别点「Sign in here instead」</td></tr><tr><td data-label="你看到的">Persona 要求证件和自拍</td><td data-label="多半是">证件验证（KYC）</td><td data-label="怎么做">只在官方页面完成，见指南 <a href="/claude/claude-phone-verification-sms-vs-overseas-sim/" aria-label="指南 02 · Claude 手机号验证：接码只适合体验，长期用真号">02</a></td></tr><tr><td data-label="你看到的">suspicious activity，或账号显示 Disabled</td><td data-label="多半是">账号已被停用，不是验证问题</td><td data-label="怎么做">直接走申诉，并取消续费，见指南 <a href="/claude/claude-account-ban-appeal-refund/" aria-label="指南 16 · Claude 被封怎么办：先申诉，订阅记得手动取消">16</a></td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th>你看到的</th><th>多半是</th><th>怎么做</th></tr></thead><tbody><tr><td data-label="你看到的">App unavailable，Claude is only available in certain regions right now</td><td data-label="多半是">所在位置不在支持地区</td><td data-label="怎么做">先查官方名单，中国大陆、香港和澳门不在里面。人在支持地区仍然出现，联系 Claude 客服</td></tr><tr><td data-label="你看到的">Cloudflare 人机验证反复过不去</td><td data-label="多半是">网络环境被判为可疑</td><td data-label="怎么做">查出口是否独享、不轮换，IP 评分，DNS、WebRTC、IPv6 是否泄漏，验证、KYC、支付是否走了不同出口</td></tr><tr><td data-label="你看到的">Please verify your identity</td><td data-label="多半是">多为正常的登录二次确认</td><td data-label="怎么做">登录邮件在电脑登录用的浏览器里打开，手机上填 6 位码；别点「Sign in here instead」</td></tr><tr><td data-label="你看到的">Persona 要求证件和自拍</td><td data-label="多半是">证件验证（KYC）</td><td data-label="怎么做">只在官方页面完成，见指南 <a href="/claude/claude-phone-verification-sms-vs-overseas-sim/" aria-label="指南 02 · Claude 手机号验证：接码只适合体验，长期用真号">02</a></td></tr><tr><td data-label="你看到的">suspicious activity，或账号显示 Disabled</td><td data-label="多半是">账号已被停用，不是验证问题</td><td data-label="怎么做">直接走申诉，并取消续费，见指南 <a href="/claude/claude-account-ban-appeal-refund/" aria-label="指南 16 · Claude 被封怎么办：先申诉，订阅记得手动取消">16</a></td></tr></tbody></table></div>
 <h2 id="next-step">按顺序排查</h2>
 <ol><li>用长期使用的主流邮箱（Gmail、Outlook）或 Google 账号登录。<span class="stuck">别用临时邮箱：邮箱失效后，登录和找回全断。</span></li><li>遇到报错，对照上表分清是哪一类，只修对应的那一类。</li><li>人机验证、手机验证频繁弹出，先复查网络环境再试。<span class="stuck">过了一次不代表以后不再弹。</span></li><li>注册成功后先确认免费档能用，再选订阅渠道。<span class="stuck">iPhone 美区内购优先，见指南 <a href="/claude/claude-register-phone-kyc-before-payment/" aria-label="指南 01 · Claude 注册顺序：先过手机号和 KYC，付款排最后">01</a>、<a href="/gift-card/claude-pro-apple-gift-card-in-app-purchase/" aria-label="指南 15 · Claude 用 Apple 礼品卡内购划算吗">15</a>。</span></li></ol>
 <h2>别做这些</h2>
@@ -51,8 +52,9 @@
 <section class="sources" aria-labelledby="claude-registration-errors-google-login-sources">
 <h2 id="claude-registration-errors-google-login-sources">来源与核对</h2>
 <p>付款前请核对平台支持地区与账号资格；用户反馈只代表对应日期与条件。</p>
-<p><span class="k">来源核对</span><a href="https://claude403.com/guide/account/" target="_blank" rel="noopener">Claude 注册/验证/付款报错对照整理（2026-12-11 更新） ↗</a></p>
-
+<p class="src-head"><span class="k">来源核对 · 3 个</span></p>
+<ul class="src-list"><li><a href="https://claude.com/app-unavailable-in-region" target="_blank" rel="noopener">Claude 官方：地区不可用提示 ↗</a></li><li><a href="https://www.anthropic.com/legal/supported-regions" target="_blank" rel="noopener">Anthropic 官方：支持地区 ↗</a></li><li><a href="https://claude403.com/guide/account/" target="_blank" rel="noopener">Claude 注册/验证/付款报错对照整理（2026-12-11 更新） ↗</a></li></ul>
+<details><summary>核对记录 · 2 条</summary><ul><li><b>官方说明 · 有效</b>　Anthropic 支持地区名单不含中国大陆、香港和澳门；人在不支持的地区使用也受限制（2026-12-22） · 持有手机号或付款成功都不能证明资格 · <a href="https://www.anthropic.com/legal/supported-regions" target="_blank" rel="noopener">Anthropic 支持地区 ↗</a></li><li><b>官方说明 · 有效</b>　在不支持的地区打开 Claude 会显示 App unavailable；认为误判的可联系客服（2026-12-22） · <a href="https://claude.com/app-unavailable-in-region" target="_blank" rel="noopener">Claude 地区不可用提示 ↗</a></li></ul></details>
 </section>
 </article>
 <section class="more" aria-labelledby="claude-registration-errors-google-login-more">

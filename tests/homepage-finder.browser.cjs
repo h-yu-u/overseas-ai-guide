@@ -55,6 +55,28 @@ test("首页筛选汇总", { timeout: 60_000 }, async t => {
     assert.equal(await page.locator("#finder-share").isVisible(), false);
   });
 
+  await t.test("选了平台就写明地区限制，路线卡片直接显示最要紧的风险", async t => {
+    const page = await open(t, EXAMPLE);
+    assert.deepEqual(await page.locator("#next-regions li").allTextContents(), ["Claude 官方支持地区不含中国大陆、香港和澳门。"]);
+    // 不用展开就看得到首次订阅的提醒；其余几条收起，点开后指南编号能跳转。
+    const card = page.locator(".r-card").first();
+    assert.match(await card.locator("dl").innerText(), /要注意\s*首次订阅别只靠礼品卡余额/);
+    assert.equal(await card.locator(".r-risk-points").isVisible(), false);
+    await card.locator(".r-more summary").click();
+    assert.equal(await card.locator('.r-risk-points a[href="/sim-card/overseas-sim-giffgaff-tello-hong-kong-card/"]').isVisible(), true);
+    await page.check('input[value="gemini"]', { force: true });
+    assert.equal(await page.locator("#next-regions li").count(), 2);
+    await page.click("#finder-clear");
+    await page.check('input[value="passport"]', { force: true });
+    assert.equal(await page.locator("#next-regions").isVisible(), false);
+  });
+
+  await t.test("Claude + U 卡不算材料匹配，写进不推荐", async t => {
+    const page = await open(t, "?ai=claude&have=ucard,overseas_phone");
+    assert.match(await spoken(page), /^材料匹配0 /);
+    assert.match(await page.locator(".r-group").last().innerText(), /不推荐[\s\S]*用 U 卡付 Claude 官网订阅/);
+  });
+
   await t.test("各种宽度下计数条不溢出、不重叠", async t => {
     await Promise.all([320, 360, 390, 555, 700, 820, 1280].flatMap(width => [EXAMPLE, ALL].map(async query => {
       const page = await open(t, query, width);
