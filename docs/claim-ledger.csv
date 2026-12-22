@@ -9,7 +9,7 @@ GPT,OpenAI 个人账号限创建者本人使用,有效,2026-12-20,2026-12-20,1,,
 GPT,ChatGPT 订阅和 API 平台分开计费,有效,2026-12-20,2026-12-20,1,,,API 额度归相应 API 组织,https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform,OpenAI 订阅与 API 计费,30 40,官方说明
 Claude,Anthropic 支持地区名单不含中国大陆、香港和澳门；人在不支持的地区使用也受限制,有效,2026-12-20,2026-12-22,1,,,持有手机号或付款成功都不能证明资格,https://www.anthropic.com/legal/supported-regions,Anthropic 支持地区,01 02 15 29 37,官方说明
 Gemini,更换 Play 地区后旧地区余额不能在新地区使用,有效,2026-12-20,2026-12-20,1,,,切回原地区后余额可再使用,https://support.google.com/googleplay/answer/7431675?hl=zh-Hans,Google Play 改区条件,06 14,官方说明
-Grok,The X Subscription 网页结账官方支付方式清单包含 Alipay 且未列 PayPal,有效,2026-12-20,2026-12-20,1,,,部分方式仅在特定国家可用，以结账页实际显示为准,https://docs.grok.com/x-subscription/payment-methods,Grok 官方支付方式清单,08 09 19 32 43,官方说明
+Grok,The X Subscription 网页结账官方支付方式清单包含 Alipay 且未列 PayPal,有效,2026-12-20,2026-12-22,1,,,部分方式仅在特定国家可用，以结账页实际显示为准,https://docs.grok.com/x-subscription/payment-methods,Grok 官方支付方式清单,08 09 19 32 43,官方说明
 Gemini,Google AI Plus 美国标价 $4.99/月、Google AI Pro $19.99/月,有效,2026-12-20,2026-12-20,1,,,其他地区价格以结算页为准,https://gemini.google/subscriptions/,Google AI 订阅方案,06 18 31,官方说明
 Gemini,免费 Google AI Pro 学生优惠面向美国 18 岁以上大学生,有效,2026-12-20,2026-12-20,1,,,大陆与香港在读不在适用范围,https://gemini.google/students/,Google AI 学生优惠,06,官方说明
 Gemini,订阅了 Google 付费服务的成员每 12 个月只能更换一次家人群组,有效,2026-12-20,2026-12-20,1,,,加入时还须与管理员同一国家或地区,https://support.google.com/families/answer/6317858?hl=zh-Hans,Google 家人群组规则,06,官方说明
@@ -25,7 +25,7 @@ Muse,有用户反馈让 Grok Bot 用云端 Mac 打开 muse.ai 完成了 Muse 注
 U卡,Gate 积分结算后 1 天内到账、自授权起一般 1–5 天、广告航空类最长 30 天,有效,2026-12-21,2026-12-21,1,,,官方 FAQ 2026-12-04 更新，脚本被拦截，人工打开核对,https://www.gate.com/help/gatecard/benefits/49985,Gate 官方返现 FAQ,48,官方说明
 Claude,2026-12-20 社区仍有新封号案例且申诉成败分化,有效,2026-12-21,2026-12-21,2,,,V2EX 一手帖与评论，Linux.do 帖脚本被拦截,https://www.v2ex.com/t/1266022,V2EX 封号与申诉案例,16,社区汇总
 Gemini,Google AI Pro 可在 iPhone 的 Gemini 或 Google One App 内订阅；一个 Apple 账户只能关联一个 Google 账号,有效,2026-12-21,2026-12-21,1,,,在网页或安卓上订过 Google One 的可能没法在 iPhone 上升级；礼品卡余额能否付这笔订阅未实测,https://support.google.com/googleone/answer/16476811?hl=en&co=GENIE.Platform%3DiOS,Google 官方：在 iPhone 上订阅 Google AI Pro,18,官方说明
-Grok,在售的新订阅只有 The X Subscription；官方付款方式页只列网页付款方式,有效,2026-12-21,2026-12-21,1,,,美区 App Store 仍列旧档 SuperGrok；新用户能否在商店订旧档未核实,https://docs.grok.com/x-subscription/pricing,Grok 官方价格与在售档位,32,官方说明
+Grok,在售的新订阅只有 The X Subscription；月费 Plus $8、Premium $30、Super $100、Ultra $200，不含税；官方付款方式页只列网页付款方式,有效,2026-12-21,2026-12-22,1,,,美区 App Store 仍列旧档 SuperGrok；新用户能否在商店订旧档未核实,https://docs.grok.com/x-subscription/pricing,Grok 官方价格与在售档位,08 32,官方说明
 礼品卡,2027-01-21 起 Apple 账户从中国大陆改到其他地区后须等 90 天才能改回中国大陆,有效,2026-12-21,2026-12-21,1,,,等待期内仍可改到其他国家或地区；家人共享组织者改区影响全组,https://support.apple.com/en-us/118283,Apple 官方更改国家或地区,60,官方说明
 礼品卡,Apple 账户改到中国大陆须关联 +86 手机号并验证，改入后 90 天内不能再改,有效,2026-12-21,2026-12-21,1,,,Apple 客服不能缩短等待期,https://support.apple.com/en-us/118283,Apple 官方更改国家或地区,60,官方说明
 礼品卡,在苹果设备的 App Store 等入口创建 Apple 账户时付款方式可以选无,有效,2026-12-21,2026-12-21,1,,,社区有页面不出现该选项的反馈，与改区和网络有关的说法未经官方证实,https://support.apple.com/en-us/108647,Apple 官方创建 Apple 账户,60,官方说明
@@ -44,3 +44,8 @@ Claude,付款优先走商店内购；无门槛虚拟卡、U卡和国内双币卡
 礼品卡,2026-11 月中旬有用户转述 Apple 美区客服称 Claude 不再支持用礼品卡余额付款,存疑,2026-11-16,2026-12-22,1,2,,Apple 和 Anthropic 都没有公告；12-01 和 12-10 核对的两篇教程仍写可用；Linux.do 原帖已打不开，V2EX 同题帖有人机验证没有读取,https://www.80aj.com/2026/11/16/apple-claude-gift-card-payment/,八零转述的 Apple 客服说法,01 15,社区汇总
 Claude,在不支持的地区打开 Claude 会显示 App unavailable；认为误判的可联系客服,有效,2026-12-22,2026-12-22,1,,,,https://claude.com/app-unavailable-in-region,Claude 地区不可用提示,37,官方说明
 GPT,从不支持的国家或地区调用 API 返回 403 Country region or territory not supported,有效,2026-12-22,2026-12-22,1,,,社区有美国机房也报这个错的反馈，可能是 IP 归属地被认错,https://developers.openai.com/api/docs/guides/error-codes,OpenAI API 错误码,40,官方说明
+Claude,新账号都要用支持地区的手机号验证且不能跳过；验证后不能更换号码；一个号码最多验证 3 个账号,有效,2026-12-22,2026-12-22,1,,,社区有用 Google 邮箱注册没弹手机号的反馈,https://support.claude.com/en/articles/8287232-verify-your-phone-number,Claude 手机号验证,01 02 37,官方说明
+Claude,有用户用 Google 邮箱注册时没被要求验证手机号,存疑,2026-06-18,2026-12-22,1,2,,官方写明不能跳过；同月另一帖有人仍被要求验证,https://linux.do/t/topic/2425606,Linux.do Google 邮箱注册反馈,02,社区反馈
+Claude,短信两步验证要单独开启；收不到码时无法登录，客服也不能代为关闭,有效,2026-12-22,2026-12-22,1,,,和注册时的手机号验证是两回事,https://support.claude.com/en/articles/18927075-use-two-step-verification-by-text-message,Claude 短信两步验证,02,官方说明
+Claude,证件验证要用护照、驾照或身份证等实体原件；不收复印件、截图和电子证件,有效,2026-12-22,2026-12-22,1,,,可能要求手机自拍,https://support.claude.com/en/articles/14328960-identity-verification-on-claude,Claude 证件验证,02,官方说明
+Grok,换到 The X Subscription 时，App Store 订的 Grok、Grok Bot、X Premium 由官方取消并向 Apple 申请退款；Grok Build 要用户自己取消；Google Play 要用户自己检查,有效,2026-12-22,2026-12-22,1,,,退款由 Apple 决定,https://docs.grok.com/x-subscription/invoices-and-refunds,Grok 官方发票与退款,08 32,官方说明
