@@ -9,6 +9,7 @@ import assert from "node:assert/strict";
 import { panelPattern, parseContent } from "./lib/content.mjs";
 import { readSource } from "./lib/guide-files.mjs";
 import { storedZip } from "./lib/zip.mjs";
+import { LOGO_GLYPH } from "./lib/brand.mjs";
 import { PLANS, CAUTIONS, GAP_POSTS, BRIDGE_TEXTS, RULES, materialTags, planGuides } from "../src/finder.mjs";
 import { guideReferenceParts } from "../src/finder-decision.mjs";
 
@@ -159,7 +160,8 @@ function recentChanges() {
 }
 
 const icons = {
-  mark: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="16" stroke="currentColor" stroke-width="7"/><circle cx="32" cy="32" r="5" fill="currentColor"/></svg>`,
+  // logo 图形，底色由外面的 .brand-mark 按浅色 / 深色外观给。
+  mark: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true">${LOGO_GLYPH}</svg>`,
   search: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`,
   theme: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>`,
   // 手机端切换按钮按当前外观显示三种图标：半圆 = 跟随系统，太阳 = 浅色，月亮 = 深色。

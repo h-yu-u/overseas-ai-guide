@@ -752,3 +752,17 @@ test("依据要能对上台账，更新说明要跟着核对日期走（issue #5
     assert(read("public" + post.path + "index.html").includes(`${post.change.kind}：</b>${post.change.text}`));
   }
 });
+
+test("顶栏、页脚和网页图标用同一个 logo，图标文件是真正的图片", async () => {
+  const { LOGO_GLYPH } = await import("../scripts/lib/brand.mjs");
+  assert.equal(home.split(LOGO_GLYPH).length - 1, 2, "顶栏和页脚各一处");
+  assert(read("public/favicon.svg").includes(LOGO_GLYPH));
+  // 曾经误存成 base64 文本，浏览器拿到的不是图片。
+  const png = readFileSync(new URL("../public/favicon.png", import.meta.url));
+  assert.equal(png.subarray(1, 4).toString(), "PNG");
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [192, 192]);
+  const ico = readFileSync(new URL("../public/favicon.ico", import.meta.url));
+  assert.deepEqual([ico.readUInt16LE(0), ico.readUInt16LE(2), ico.readUInt16LE(4)], [0, 1, 3]);
+  assert.deepEqual([0, 1, 2].map(i => ico[6 + i * 16]), [16, 32, 48]);
+  for (const i of [0, 1, 2]) assert.equal(ico.subarray(ico.readUInt32LE(6 + i * 16 + 12)).subarray(1, 4).toString(), "PNG");
+});
