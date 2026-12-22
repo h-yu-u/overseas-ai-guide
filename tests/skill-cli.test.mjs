@@ -127,6 +127,7 @@ test("filter：--self-checked 进入已核对分组，--url-only 只输出链接
   const text = run(["filter", "--ai", "claude", "--have", "apple_id"]);
   assert.equal(text.status, 0);
   assert.match(text.stdout, /在官网查看：https:\/\/useoverseas\.com\//);
+  assert.match(text.stdout, /^汇总：材料匹配 \d+ 条 · /m);
 });
 
 test("filter：无效的 --ai / --have 退出码 1，并列出可用 ID", () => {
@@ -158,6 +159,11 @@ test("search 复用站内搜索，返回编号、标题、摘要和链接", () =
     assert.ok(item.summary.length > 0);
   }
   assert.equal(run(["search", "Apple Pay", "--limit", "2", "--json"]).json().results.length, Math.min(2, expected.length));
+  assert.equal(out.loose, false);
+  const question = run(["search", "Claude 封号怎么申诉", "--json"]).json();
+  assert.equal(question.loose, true);
+  assert.equal(question.results[0].number, "16");
+  assert.match(run(["search", "Claude 封号怎么申诉"]).stdout, /^没有完全对上的指南/);
   const none = run(["search", "zzzzqqq", "--json"]);
   assert.equal(none.status, 0);
   assert.deepEqual(none.json().results, []);

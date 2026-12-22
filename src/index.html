@@ -39,7 +39,7 @@
 <div class="hero">
   <p class="edition"><!--edition--></p>
   <h1>海外 AI 开通指南</h1>
-  <p class="lede">开通海外 AI 还缺什么？按已有材料查方案和风险，或直接搜索报错。</p>
+  <p class="lede">付款前先查条件：选平台，勾上已有的账号、卡和手机号，看看还缺什么。报错可以直接搜。</p>
   <div role="search" id="lookup">
     <label for="query" class="sr-only">搜索站内文章和报错</label>
     <div class="searchbox"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="query" type="search" autocomplete="off" maxlength="160" placeholder="搜索平台、付款问题或报错代码"></div>
@@ -54,17 +54,15 @@
   </details>
 </div>
 
-<aside id="changes" aria-label="近期核对">
-  <b>近期核对</b>
-  <a href="#antigravity-login-not-eligible">Antigravity 登录排错</a>
-  <a href="#google-play-gift-card-gemini-region">Play 改区与兑换条件</a>
-  <a href="#chatgpt-plus-api-insufficient-quota">Plus 与 API 账单</a>
+<aside id="changes" aria-labelledby="changes-heading">
+  <h2 id="changes-heading">最近更新</h2>
+  <!--changes-->
 </aside>
 
 <section class="finder" id="finder" aria-labelledby="finder-heading">
   <div class="finder-head">
     <h2 id="finder-heading">按已有材料筛选</h2>
-    <button type="button" id="finder-example" title="想开通 Claude，已有海外 Apple ID、海外 Apple Store 礼品卡和海外手机号"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8m-6 0v6l-6 10a1.5 1.5 0 0 0 1 2h14a1.5 1.5 0 0 0 1-2L14 9V3M7 15h10"/></svg>填入示例</button>
+    <button type="button" id="finder-example" title="想开通 Claude，已有海外 Apple ID、海外 App Store 礼品卡和海外手机号"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8m-6 0v6l-6 10a1.5 1.5 0 0 0 1 2h14a1.5 1.5 0 0 0 1-2L14 9V3M7 15h10"/></svg>填入示例</button>
     <button type="button" id="finder-clear" hidden><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>清空筛选</button>
     <p>勾选想用的平台和手头已有的材料，结果会告诉你先核对什么。</p>
   </div>
@@ -96,7 +94,7 @@
           <label class="chip"><input type="checkbox" name="have" value="apple_pay" aria-label="Apple Pay">Apple Pay</label>
           <label class="chip"><input type="checkbox" name="have" value="google_pay" aria-label="Google Pay">Google Pay</label>
           <label class="chip"><input type="checkbox" name="have" value="paypal" aria-label="PayPal">PayPal</label>
-          <label class="chip"><input type="checkbox" name="have" value="apple_gift" aria-label="海外 Apple Store 礼品卡"><span>海外 Apple Store <br>礼品卡</span></label>
+          <label class="chip"><input type="checkbox" name="have" value="apple_gift" aria-label="海外 App Store 礼品卡"><span>海外 App Store <br>礼品卡</span></label>
         </div>
       </div>
       <div class="material-row row-card" role="group" aria-labelledby="label-card">
@@ -120,9 +118,9 @@
       <p class="f-privacy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3 9 8 11 5-2 8-6 8-11V5Z"/><path d="m9 12 2 2 4-4"/></svg><span>仅在本地筛选，无需填写卡号、密码或验证码。分享网址会带上已选平台和材料。</span></p>
     </form>
     <div class="result-strip" hidden>
-      <div class="result-stats" role="status" aria-atomic="true"><span>匹配<b></b></span><span>缺材料<b></b></span><span>风险<b></b></span></div>
+      <div class="result-stats" role="status" aria-atomic="true"><span data-count="matched">材料匹配<b></b></span><span class="result-state"></span><span data-count="missing">缺材料<b></b></span><span data-count="notes">注意<b></b></span><span data-count="risks">不推荐<b></b></span></div>
       <button class="result-clear" type="button" hidden>清空筛选</button>
-      <button class="result-action" type="button"><span>查看结果</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+      <button class="result-action" type="button"><span>查看结果</span><small aria-hidden="true"></small><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
     </div>
     <span id="finder-result-slot" hidden></span>
     <div class="f-side" id="finder-side" hidden>
@@ -155,6 +153,13 @@
           <p class="next-note" id="next-note">官方条件以官方说明为准；社区反馈只是个案。本站的材料匹配不保证订阅成功。</p>
         </details>
       </section>
+      <details id="finder-share" class="finder-share" hidden>
+        <summary>复制要点发给别人</summary>
+        <label for="share-text">可以先改再复制。里面没有你勾选的材料，也没有资格核对状态。</label>
+        <textarea id="share-text" rows="9" spellcheck="false"></textarea>
+        <div><button type="button" id="share-copy">复制</button><span id="share-status" role="status"></span></div>
+        <p>别直接转发地址栏里的网址：它带着你选的平台和材料。</p>
+      </details>
       <div class="f-results" id="finder-results" tabindex="-1" role="region" aria-label="方案与风险详情"></div>
     </div>
   </div>
@@ -206,8 +211,8 @@
 <!--site-footer-->
 <!--finder-posts-->
 <script type="module">
-import { matchPlans, selectionURL, searchArticles, NO_GUIDE_TEXT } from "./finder.mjs";
-import { finderDecision, riskPoints, guideReferenceParts } from "./finder-decision.mjs";
+import { matchPlans, selectionURL, findArticles, NO_GUIDE_TEXT } from "./finder.mjs";
+import { GROUP_LABELS, finderDecision, resultSummary, shareText, riskPoints, guideReferenceParts } from "./finder-decision.mjs";
 
 /* ---------- 按主题浏览 ---------- */
 const tabs = [...document.querySelectorAll(".board-btn")];
@@ -298,9 +303,12 @@ const finderPosts = JSON.parse(document.getElementById("finder-posts").textConte
 const boxes = [...form.querySelectorAll("input[name]")];
 // 计数条：勾选后出现，滚动时吸附，按钮在「查看结果」和「修改筛选」之间切换。
 const strip = finder.querySelector(".result-strip");
-const counters = strip.querySelectorAll("b");
+const counters = [...strip.querySelectorAll("[data-count]")];
 const action = strip.querySelector(".result-action");
 const resetAction = strip.querySelector(".result-clear");
+// 复制出去的网址固定用正式域名，在预览站上复制也一样。
+const siteOrigin = new URL(document.querySelector('link[rel="canonical"]').href).origin;
+const share = byId("finder-share"), shareBox = byId("share-text"), shareStatus = byId("share-status");
 // 手机上材料按类别收起，每类一个展开按钮；更宽的窗口用 CSS 直接铺开全部选项。
 const phone = matchMedia("(max-width: 680px)");
 const toggles = [...form.querySelectorAll(".material-toggle")].map(button => ({
@@ -357,13 +365,14 @@ function appendGuideReferences(target, text) {
   }
 }
 
-function card({ plan, matched, missing, bridges = {}, gapGuides = {}, guides, noPayGuide }, risk) {
+// caution 为空时是路线卡；注意事项和不推荐的做法传各自的说明栏名称。
+function card({ plan, matched, missing, bridges = {}, gapGuides = {}, guides, noPayGuide }, caution) {
   const el = document.createElement("div");
   el.className = "r-card";
   el.innerHTML = '<div class="r-tags"><span class="r-tag"></span><span class="r-tag cost"></span></div><h4></h4><dl></dl><div class="r-go"></div>';
   el.querySelector(".r-tag").textContent = plan.aiName;
   const cost = el.querySelector(".cost");
-  if (risk) appendGuideReferences(cost, plan.cost);
+  if (caution) appendGuideReferences(cost, plan.cost);
   else cost.textContent = plan.cost;
   el.querySelector("h4").textContent = plan.title;
   function row(label, text) {
@@ -373,10 +382,10 @@ function card({ plan, matched, missing, bridges = {}, gapGuides = {}, guides, no
     el.querySelector("dl").append(dt, dd);
     return dd;
   }
-  if (risk) {
+  if (caution) {
     if (plan.why) appendGuideReferences(row("与所选材料的关系", ""), plan.why);
     const points = riskPoints(plan.risk);
-    if (points.length === 1) appendGuideReferences(row("风险说明", ""), points[0]);
+    if (points.length === 1) appendGuideReferences(row(caution, ""), points[0]);
     else if (points.length > 1) {
       const list = document.createElement("ul");
       list.className = "r-risk-points";
@@ -386,7 +395,7 @@ function card({ plan, matched, missing, bridges = {}, gapGuides = {}, guides, no
         appendGuideReferences(item, point);
         list.append(item);
       }
-      row("风险说明", "").append(list);
+      row(caution, "").append(list);
     }
   } else {
     if (matched.length) row("已匹配", matched.join("、"));
@@ -419,7 +428,7 @@ function card({ plan, matched, missing, bridges = {}, gapGuides = {}, guides, no
     }
   }
   // 方案卡片不再罗列付款前核对，细节看指南；「仍缺材料」卡片只保留缺口旁的文章链接。
-  if (!risk && missing.length) { el.querySelector(".r-go").remove(); return el; }
+  if (!caution && missing.length) { el.querySelector(".r-go").remove(); return el; }
   if (noPayGuide) row("付款指南", NO_GUIDE_TEXT);
   for (const n of guides || plan.postLabel.match(/\d+/g)) {
     const post = finderPosts[n];
@@ -539,6 +548,28 @@ primary.addEventListener("click", () => {
 
 confirmBox.addEventListener("change", () => renderFinder());
 
+// 要点先显示在文本框里，看过、改过再复制；浏览器不给剪贴板权限时选中文字，让用户自己复制。
+function renderShare(ais, groups) {
+  const platforms = ais.map(id => ({
+    id, name: boxes.find(box => box.value === id).getAttribute("aria-label"),
+    official: eligibility.querySelector(`[data-ai="${id}"]`).href
+  }));
+  const guides = Object.fromEntries(Object.entries(finderPosts).map(([n, post]) => [n, {title: post.title, url: siteOrigin + post.path}]));
+  shareBox.value = shareText(platforms, groups, guides, siteOrigin);
+  share.hidden = !shareBox.value;
+  shareStatus.textContent = "";
+}
+byId("share-copy").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(shareBox.value);
+    shareStatus.textContent = "已复制";
+  } catch {
+    shareBox.focus();
+    shareBox.select();
+    shareStatus.textContent = "没能自动复制，文字已选中，请手动复制";
+  }
+});
+
 function renderFinder() {
   const ais = selected("ai"), have = selected("have");
   const active = Boolean(ais.length || have.length);
@@ -556,17 +587,24 @@ function renderFinder() {
   const groups = matchPlans(ais, have, confirmBox.checked ? ais[0] : "");
   renderNext(ais, groups);
   const matched = groups.confirmed.length + groups.pending.length;
-  [matched, groups.missing.length, groups.risks.length].forEach((n, i) => {
-    counters[i].textContent = n;
-    counters[i].parentElement.classList.toggle("positive", n > 0);
-  });
+  // 没有的项不显示，写「0」会让人以为没有要注意的地方。
+  const summary = resultSummary(ais, groups, confirmBox.checked);
+  for (const counter of counters) {
+    const item = summary.counts.find(({ key }) => key === counter.dataset.count);
+    counter.hidden = !item;
+    counter.querySelector("b").textContent = item ? item.count : "";
+    counter.classList.toggle("positive", Boolean(item?.count));
+  }
+  // 资格状态在宽屏写进计数条，手机上写在「查看结果」按钮里。
+  strip.querySelector(".result-state").textContent = action.querySelector("small").textContent = summary.eligibility;
+  renderShare(ais, groups);
   let total = 0;
   const sections = [
-    ["confirmed", "材料匹配 · 资格已自行核对", "ok", "仅表示你自行确认了资格，仍须查看平台实际结账条件。"],
-    ["pending", "材料匹配 · 资格待核对", "mid", "请先查平台支持地区、账号验证要求和付款条件。来源存疑的方案会保留在这里。"],
-    ["missing", "仍缺材料", "mid", "仅列较接近的方案，具体缺口见卡片。先核对资格，避免提前买卡。"],
-    ["notes", "补充说明 · 按所选材料", "mid", "地区、卡种、号段的差异放在这里，不代表方案不可用。"],
-    ["risks", "风险提示 · 不推荐", "no", "以下内容仅作风险说明。不要向第三方提供密码、验证码或登录凭据。"]
+    ["confirmed", GROUP_LABELS.matched + " · 资格已自行核对", "ok", "仅表示你自行确认了资格，仍须查看平台实际结账条件。"],
+    ["pending", GROUP_LABELS.matched + " · 资格待核对", "mid", "请先查平台支持地区、账号验证要求和付款条件。来源存疑的方案会保留在这里。"],
+    ["missing", GROUP_LABELS.missing + " · 较接近的方案", "mid", "仅列较接近的方案，具体缺口见卡片。先核对资格，避免提前买卡。"],
+    ["notes", GROUP_LABELS.notes + " · 按所选材料", "mid", "方案可用，但有地区、卡种或号段的条件，付款前逐条看完。"],
+    ["risks", GROUP_LABELS.risks + " · 风险较高的做法", "no", "以下内容仅作风险说明。不要向第三方提供密码、验证码或登录凭据。"]
   ];
   for (const [key, title, style, desc] of sections) {
     if (!groups[key].length) continue;
@@ -579,7 +617,7 @@ function renderFinder() {
     pill.textContent = groups[key].length + " 条";
     section.querySelector("h3").append(title, pill);
     section.querySelector("p").textContent = desc;
-    const cards = groups[key].map(item => card(item, key === "risks" || key === "notes"));
+    const cards = groups[key].map(item => card(item, {notes: "要注意", risks: "风险"}[key]));
     section.lastElementChild.append(...cards);
     if (key === "missing") limitList(section, cards, 2, "条缺材料的方案");
     results.append(section);
@@ -589,7 +627,7 @@ function renderFinder() {
   } else {
     const intro = document.createElement("p");
     intro.className = "f-summary";
-    intro.textContent = matched ? "有 " + matched + " 条方案材料匹配，仍需核对资格和结账条件" : "暂无材料齐全的方案";
+    intro.textContent = matched ? "有 " + matched + " 条方案材料匹配，仍需核对" + (groups.confirmed.length ? "结账条件" : "资格和结账条件") : "暂无材料齐全的方案";
     results.prepend(intro);
   }
   updateAction();
@@ -709,8 +747,9 @@ query.addEventListener("input", async () => {
     return;
   }
   if (query.value.trim() !== text) return;
-  const matches = searchArticles(index, text);
-  hits.textContent = matches.length ? "找到 " + matches.length + " 篇" : "没有找到，试试这些关键词";
+  const {posts: matches, loose} = findArticles(index, text);
+  hits.textContent = loose ? "没有完全对上的，先看这 " + matches.length + " 篇相近的"
+    : matches.length ? "找到 " + matches.length + " 篇" : "没有找到，试试这些关键词";
   if (!matches.length) {
     for (const term of ["收不到码", "付款失败", "封号", "insufficient_quota"]) {
       const button = document.createElement("button");

@@ -9,6 +9,7 @@ import assert from "node:assert/strict";
 import { panelPattern, parseContent } from "./lib/content.mjs";
 import { readSource } from "./lib/guide-files.mjs";
 import { storedZip } from "./lib/zip.mjs";
+import { LOGO_GLYPH } from "./lib/brand.mjs";
 import { PLANS, CAUTIONS, GAP_POSTS, BRIDGE_TEXTS, RULES, materialTags, planGuides } from "../src/finder.mjs";
 import { guideReferenceParts } from "../src/finder-decision.mjs";
 
@@ -151,8 +152,16 @@ function linkify(html, onHome) {
   });
 }
 
+// 首页「最近更新」：取各篇的更新说明，和 RSS、文章页是同一份记录。核对无变化的不占首页位置。
+function recentChanges() {
+  return [...posts.values()].filter(post => post.change && post.change.kind !== "核对无变化")
+    .sort((a, b) => b.date.localeCompare(a.date) || b.number - a.number).slice(0, 3)
+    .map(post => `<a href="${post.path}"><small><time datetime="${post.date}">${post.date.slice(5)}</time> · ${escape(post.board.name)} · ${post.change.kind}</small>${escape(post.change.text)}</a>`).join("\n  ");
+}
+
 const icons = {
-  mark: `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="16" stroke="currentColor" stroke-width="7"/><circle cx="32" cy="32" r="5" fill="currentColor"/></svg>`,
+  // logo 图形，底色由外面的 .brand-mark 按浅色 / 深色外观给。
+  mark: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true">${LOGO_GLYPH}</svg>`,
   search: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`,
   theme: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>`,
   // 手机端切换按钮按当前外观显示三种图标：半圆 = 跟随系统，太阳 = 浅色，月亮 = 深色。
@@ -278,6 +287,7 @@ home = linkify(home, true)
   .replace("<!--site-header-->", () => siteHeader("home"))
   .replace("<!--site-footer-->", () => siteFooter(true))
   .replace("<!--topic-tabs-->", topicTabs)
+  .replace("<!--changes-->", recentChanges)
   .replace("<!--edition-->", `${lastUpdate.slice(0, 7).replace("-", ".")} 更新 · ${posts.size} 篇指南`);
 pages.set("index.html", home);
 
@@ -347,7 +357,8 @@ ${rest}
 <article class="post" id="${post.id}" aria-labelledby="${post.id}-title">
 <h1 id="${post.id}-title">${post.titleHtml}</h1>
 <p class="byline"><span>指南 ${post.number}</span><span>${post.meta}</span><span>公开资料整理，本站未下单实测</span></p>
-${post.forWhom ? `<p class="for-whom"><b>写给：</b>${linkPostNumbers(post.forWhom)}</p>\n` : ""}<div class="verdict"><span class="verdict-label">先说结论</span>${linkPostNumbers(post.verdict)}</div>
+${post.change ? `<p class="change"><b>${post.date} ${post.change.kind}：</b>${escape(post.change.text)}</p>\n` : ""}${post.forWhom ? `<p class="for-whom"><b>写给：</b>${linkPostNumbers(post.forWhom)}</p>\n` : ""}<div class="verdict"><span class="verdict-label">先说结论</span>${linkPostNumbers(post.verdict)}${post.basis.length ? `
+<ul class="basis" aria-label="结论的依据">${post.basis.map(({kind, text}) => `<li><b>${kind}</b><span>${text}</span></li>`).join("")}</ul>` : ""}</div>
 ${action ? `<a href="#next-step" class="finder-link">${action[1]} ↓</a>` : finder}
 ${linkPostNumbers(sections)}
 <h2>评论反馈</h2>
@@ -425,7 +436,7 @@ ${feed.map(post => `<item>
 <guid isPermaLink="false">${origin}${post.path}#${feedDate(post.date)}</guid>
 <pubDate>${rfc822(post.date)}</pubDate>
 <category>${xml(post.board.title)}</category>
-<description>${xml(post.description)}</description>
+<description>${xml((post.change ? `${post.change.kind}：${post.change.text} ` : "") + post.description)}</description>
 </item>`).join("\n")}
 </channel>
 </rss>

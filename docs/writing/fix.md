@@ -38,7 +38,7 @@
 > | 银行 App 里有失败记录 | 发卡行拒绝 | 查 3DS 验证和境外循环扣款开关 |
 > | 报 `Unable to authenticate` | 3DS 弹窗被广告拦截插件挡住 | 关掉插件再付 |
 > | iOS 报 `purchase could not be completed` | 多见于刚充大额礼品卡就订阅 | 停手等 24–72 小时，期间别反复付款（社区经验，非 Apple 官方说法） |
-> | 报 `card_velocity_exceeded` | 短时间试太多次，真卡也会被频率拦截 | 停止尝试，等冷却 |
+> | 报 `card_velocity_exceeded` | 卡的余额、信用额度或交易限额超了（Stripe 官方释义） | 先问发卡行，别接着试 |
 >
 > **按顺序排查**
 >

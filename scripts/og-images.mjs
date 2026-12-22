@@ -1,6 +1,7 @@
 // 生成分享卡片图（1200×630）：public/assets/og/site.png 给首页，每个主题一张给主题页和文章页。
+// 同时生成网页图标 public/favicon.svg、favicon.png（192×192）和 favicon.ico（16、32、48），logo 取自 scripts/lib/brand.mjs。
 // 主题图的说明取自 llms.txt 的主题列表（覆盖范围，不含日期，少变动），不用主题页里常更新的简介。
-// 需要本机 Chrome，不进 CI。改了主题名称、llms.txt 的主题说明或配色后运行本脚本，再运行 sync.mjs 更新图片地址里的哈希。
+// 需要本机 Chrome，不进 CI。改了主题名称、llms.txt 的主题说明、配色或 logo 后运行本脚本，再运行 sync.mjs 更新图片地址里的哈希。
 // 用法：node scripts/og-images.mjs（Chrome 不在默认位置时用 CHROME=/path/to/chrome 指定）
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -9,6 +10,7 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseContent } from "./lib/content.mjs";
 import { readSource } from "./lib/guide-files.mjs";
+import { icoFile, logoSvg } from "./lib/brand.mjs";
 
 process.chdir(fileURLToPath(new URL("../", import.meta.url)));
 const chrome = [process.env.CHROME, "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
@@ -28,7 +30,7 @@ const boards = topics.map(({key, path, name, title}) => {
   return {key, name, title, color: color(key), sub: row.split("): ")[1]};
 });
 
-const mark = `<svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="14" fill="${color("accent")}"/><circle cx="32" cy="32" r="15" stroke="#fff" stroke-width="5"/><circle cx="32" cy="32" r="4" fill="#fff"/></svg>`;
+const mark = logoSvg(color("accent"));
 const card = ({title, sub, accent, current}) => `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><style>
 *{margin:0;box-sizing:border-box}
 html,body{width:1200px;height:630px;overflow:hidden}
@@ -59,15 +61,26 @@ const cards = [
 ];
 const temp = mkdtempSync(join(tmpdir(), "og-"));
 mkdirSync("public/assets/og", {recursive: true});
+// 无头 Chrome 的视口可能比窗口大，所以页面元素写死像素尺寸，截图从左上角取窗口大小。
+const shoot = (name, html, width, height, transparent) => {
+  const file = join(temp, `${name}.html`);
+  writeFileSync(file, html);
+  execFileSync(chrome, ["--headless=new", `--user-data-dir=${join(temp, "profile")}`, "--no-first-run", "--disable-gpu",
+    "--hide-scrollbars", "--force-device-scale-factor=1", `--window-size=${width},${height}`,
+    ...(transparent ? ["--default-background-color=00000000"] : []),
+    `--screenshot=${join(temp, `${name}.png`)}`, `file://${file}`], {stdio: "ignore"});
+  return readFileSync(join(temp, `${name}.png`));
+};
+const icon = size => shoot(`icon-${size}`, `<!DOCTYPE html><style>html,body{margin:0;background:transparent}svg{display:block;width:${size}px;height:${size}px}</style>${mark}`, size, size, true);
 try {
   for (const item of cards) {
-    const html = join(temp, `${item.file}.html`);
-    writeFileSync(html, card(item));
-    execFileSync(chrome, ["--headless=new", `--user-data-dir=${join(temp, "profile")}`, "--no-first-run", "--disable-gpu",
-      "--hide-scrollbars", "--force-device-scale-factor=1", "--window-size=1200,630",
-      `--screenshot=${resolve(`public/assets/og/${item.file}.png`)}`, `file://${html}`], {stdio: "ignore"});
+    writeFileSync(`public/assets/og/${item.file}.png`, shoot(item.file, card(item), 1200, 630));
     console.log(`public/assets/og/${item.file}.png`);
   }
+  writeFileSync("public/favicon.svg", mark + "\n");
+  writeFileSync("public/favicon.png", icon(192));
+  writeFileSync("public/favicon.ico", icoFile([16, 32, 48].map(size => [size, icon(size)])));
+  console.log("public/favicon.svg、favicon.png、favicon.ico");
 } finally {
   rmSync(temp, {recursive: true, force: true});
 }

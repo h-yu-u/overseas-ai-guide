@@ -3,7 +3,7 @@ import "./finder-decision.test.mjs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
-import { PLANS, CAUTIONS, LABELS, RULES, BOARD_PATHS, GAP_POSTS, boardPath, matchPlans, planGuides, searchArticles, selectionURL, materialTags, MATERIAL_TERMS } from "../src/finder.mjs";
+import { PLANS, CAUTIONS, LABELS, RULES, BOARD_PATHS, GAP_POSTS, boardPath, findArticles, matchPlans, planGuides, searchArticles, selectionURL, materialTags, MATERIAL_TERMS } from "../src/finder.mjs";
 import { TEMPLATES, checkSections, parseContent } from "../scripts/lib/content.mjs";
 import { readSource } from "../scripts/lib/guide-files.mjs";
 
@@ -682,4 +682,87 @@ test("首页、主题页和文章页正文都写明 Skill 安装命令，每页�
     assert.match(html, /<a href="\/#agent">Agent Skill<\/a>/, path);
     assert(html.match(/<main[\s\S]*<\/main>/)[0].includes(`<code>${command}</code>`), path);
   }
+});
+
+test("整句提问也能找到指南，无关问题仍然没有结果（issue #56）", () => {
+  const top = q => searchArticles(index, q).slice(0, 3).map(post => Number(post.n));
+  for (const [q, wanted] of [
+    ["ChatGPT 付款被拒怎么办？", [61]], ["Claude封号怎么申诉", [16]], ["Claude 为啥收不到验证码", [1, 2]], ["Plus 买了为什么 API 还是 429", [40]],
+    ["Claude 付款一直失败怎么办", [38]], ["国区 Apple ID 可以改美区吗", [60]], ["Grok 银行卡被拒怎么办", [19]], ["muse 年龄验证过不去", [46]],
+    ["Google Play 礼品卡兑换不了", [14]], ["claude 被封了能退款吗", [50]], ["u卡哪个好", [34]], ["香港号能不能注册 Claude", [25]]
+  ]) {
+    assert(wanted.some(n => top(q).includes(n)), `「${q}」前三条是 ${top(q)}，应有 ${wanted}`);
+    assert.equal(findArticles(index, q).loose, true, `「${q}」是放宽后的结果，要标出来`);
+  }
+  // 能严格匹配的照旧，不走放宽。
+  for (const [q, first] of [["insufficient_quota", 40], ["Your card was declined.", 38], ["Apple Pay", 59], ["PayPal", 1]]) {
+    assert.equal(top(q)[0], first, q);
+    assert.equal(findArticles(index, q).loose, false, q);
+  }
+  for (const q of ["今天天气怎么样", "红烧肉怎么做", "北京到上海的高铁多少钱", "Claude 会做饭吗", "ChatGPT 能写小说吗", "iPhone 屏幕碎了怎么修", "kubernetes pod 重启", "怎么办", "？？？"]) {
+    assert.deepEqual(findArticles(index, q), {posts: [], loose: false}, q);
+  }
+});
+
+test("筛选里的礼品卡写清是能在 App Store 兑换的卡（issue #53）", () => {
+  assert.equal(LABELS.apple_gift, "海外 App Store 礼品卡");
+  assert(home.includes('value="apple_gift" aria-label="' + LABELS.apple_gift + '"'));
+  for (const text of [home, JSON.stringify(RULES), read("skills/useoverseas/SKILL.md"), read("public/llms.txt")]) assert.doesNotMatch(text, /Apple Store (<br>)?礼品卡/);
+  assert.match(CAUTIONS.find(item => item.title.startsWith(LABELS.apple_gift)).risk, /Apple Store 充值卡在 App Store 兑换不了/);
+});
+
+test("指南 58 不再让读者把验证码交给 Bot（issue #54）", () => {
+  const {posts} = parseContent(source, read("docs/claim-ledger.csv"));
+  const post = posts.get("muse-grok-bot-cloud-mac-signup");
+  assert.match(post.title + post.verdict, /验证码自己填.*自己接管/s);
+  const steps = post.sections.find(([heading]) => heading === "步骤")[1];
+  assert.doesNotMatch(steps, /验证码交给|代填/);
+  assert.match(steps, /Take control.*无法亲自接管时，停在这一步/s);
+  assert.match(post.sections[0][1], /^<ul><li><b>所在地和账号资格/, "地区资格写在最前面");
+  for (const page of [home, read("public/muse/index.html"), read("public/feed.xml"), JSON.stringify(RULES)]) assert.doesNotMatch(page, /代填邮箱|把邮件验证码交给/);
+});
+
+test("依据要能对上台账，更新说明要跟着核对日期走（issue #57、#58）", () => {
+  const ledger = read("docs/claim-ledger.csv");
+  const {posts} = parseContent(source, ledger);
+  const by = n => [...posts.values()].find(post => post.number === n);
+  assert.deepEqual(by("38").basis.map(item => item.kind), ["官方说明", "社区汇总"]);
+  assert.deepEqual(by("40").basis.map(item => item.kind), ["官方说明", "官方说明", "本站建议"]);
+  for (const n of ["38", "40"]) {
+    const html = read("public" + by(n).path + "index.html");
+    const verdict = html.match(/<div class="verdict">[\s\S]*?<\/ul><\/div>/)[0];
+    for (const {kind} of by(n).basis) assert(verdict.includes(`<li><b>${kind}</b>`), `指南 ${n} 的依据写在结论里`);
+  }
+  assert.doesNotMatch(read("public" + by("61").path + "index.html"), /class="basis"/, "没标依据的文章不自动推断");
+
+  const broken = (from, to) => { assert(source.includes(from), from); return () => parseContent(source.replace(from, to), ledger); };
+  assert.throws(broken("<li><b>社区汇总</b>「最多试 2 次」", "<li><b>官方说明</b>「最多试 2 次」"), /指南 38 的依据「官方说明」要带一个来源链接/);
+  assert.throws(broken("<li><b>本站建议</b>先查密钥", "<li><b>官方认证</b>先查密钥"), /不在约定的几种里/);
+  assert.throws(broken('data-date="2026-12-22" data-kind="内容更正">补上 OpenAI', 'data-date="2026-12-21" data-kind="内容更正">补上 OpenAI'), /指南 40 的更新说明还是 2026-12-21 的/);
+  const line = source.match(/<p class="digest-change"[^>]*>补上 OpenAI.*?<\/p>/)[0];
+  assert.throws(broken(line, ""), /指南 40 缺少更新说明/);
+
+  // 首页、RSS 和文章页用同一句话。
+  const recent = home.match(/<aside id="changes"[\s\S]*?<\/aside>/)[0];
+  const listed = [...posts.values()].filter(post => recent.includes(`href="${post.path}"`));
+  assert.equal(listed.length, 3);
+  for (const post of listed) {
+    assert(recent.includes(`<time datetime="${post.date}">`) && recent.includes(post.change.kind) && recent.includes(post.change.text));
+    assert(read("public/feed.xml").includes(`${post.change.kind}：${post.change.text}`));
+    assert(read("public" + post.path + "index.html").includes(`${post.change.kind}：</b>${post.change.text}`));
+  }
+});
+
+test("顶栏、页脚和网页图标用同一个 logo，图标文件是真正的图片", async () => {
+  const { LOGO_GLYPH } = await import("../scripts/lib/brand.mjs");
+  assert.equal(home.split(LOGO_GLYPH).length - 1, 2, "顶栏和页脚各一处");
+  assert(read("public/favicon.svg").includes(LOGO_GLYPH));
+  // 曾经误存成 base64 文本，浏览器拿到的不是图片。
+  const png = readFileSync(new URL("../public/favicon.png", import.meta.url));
+  assert.equal(png.subarray(1, 4).toString(), "PNG");
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [192, 192]);
+  const ico = readFileSync(new URL("../public/favicon.ico", import.meta.url));
+  assert.deepEqual([ico.readUInt16LE(0), ico.readUInt16LE(2), ico.readUInt16LE(4)], [0, 1, 3]);
+  assert.deepEqual([0, 1, 2].map(i => ico[6 + i * 16]), [16, 32, 48]);
+  for (const i of [0, 1, 2]) assert.equal(ico.subarray(ico.readUInt32LE(6 + i * 16 + 12)).subarray(1, 4).toString(), "PNG");
 });

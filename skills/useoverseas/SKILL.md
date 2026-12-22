@@ -35,6 +35,7 @@ node <skill_dir>/scripts/cli.mjs list --json
 node <skill_dir>/scripts/cli.mjs filter --ai claude --have apple_id --url-only
 ```
 
+- `search` 可以直接传用户的原话。返回里 `loose: true` 表示没有完全对上的指南，结果是按关键词找到的相近内容，回答时要说明。
 - `--ai` 可省略（比较全部平台）、可多选，逗号分隔或重复传入。
 - `--have` 可多选，逗号分隔或重复传入。
 - `--refresh` 强制重新拉取线上规则；`--offline` 只用本地缓存。返回里 `cacheStale: true` 表示线上暂时取不到、用的是旧缓存，回答时可以说明规则可能不是最新。
@@ -62,7 +63,7 @@ node <skill_dir>/scripts/cli.mjs filter --ai claude --have apple_id --url-only
 | Apple Pay | `apple_pay` |
 | Google Pay | `google_pay` |
 | PayPal | `paypal` |
-| 海外 Apple Store 礼品卡（美区礼品卡等） | `apple_gift` |
+| 海外 App Store 礼品卡（美区 Apple Gift Card、App Store 充值卡；只能在 Apple Store 买硬件的纯色充值卡不算） | `apple_gift` |
 | 海外实体银行卡（汇丰、港卡、美国银行卡等） | `overseas_card` |
 | U 卡（Bybit / Bitget / Gate 等加密卡） | `ucard` |
 | 国内 Visa / Mastercard（招行、中行等双币卡） | `cn_card` |
@@ -77,9 +78,10 @@ node <skill_dir>/scripts/cli.mjs filter --ai claude --have apple_id --url-only
 `filter --json` 返回：
 
 - `decision`：当前建议先做的一步。`choose` 先选平台；`compare` 多平台逐个核对；`eligibility` 先核对地区与账号资格；`checkout` 材料匹配且已自行核对资格，去看结算页；`verify-route` 材料匹配但路线待核实；`missing` 已核对资格但没有材料齐全的路线；`no-route` 暂无匹配路线。`decisionText` 是对应的中文说明。
+- `summary`：一行汇总，和官网结果条一致，如「材料匹配 1 条 · 资格待核对 · 注意 2 条」。有「注意」或「不推荐」时，回答里要提到，不要说成没有风险。
 - `matched`：材料齐全的路线（`confirmed` 为已自行核对资格，`pending` 为资格待核对），每条含平台、路线名、费用、已匹配材料、风险说明和指南链接 `guideUrl` / `guides`（按用户勾的付款方式给，最相关的在前）。有 `guideNote` 时，说明站内没有专讲这种付款方式的指南，要照实告诉用户，不要把 `guides` 说成这种付款方式的教程。
 - `missing`：仍缺材料的较接近路线，`gaps` 列出每项缺口、对应指南（`guide` 为空表示站内暂无），以及 `bridge`（已有材料可转换补齐的提示）。
-- `notes`：按所选材料给出的补充说明；`risks`：风险提示。
+- `notes`：注意事项，按所选材料给出，方案可用但有条件；`risks`：不推荐的做法。
 - `webUrl`：官网复现链接，用户可打开核对。
 
 ## 怎么回答用户

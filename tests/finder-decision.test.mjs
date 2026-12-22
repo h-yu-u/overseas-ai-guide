@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { matchPlans } from "../src/finder.mjs";
-import { finderDecision, riskPoints, guideReferenceParts } from "../src/finder-decision.mjs";
+import { finderDecision, resultSummary, riskPoints, guideReferenceParts, shareText } from "../src/finder-decision.mjs";
 
 test("只匹配材料不会跳过账号资格", () => {
   const ais = ["claude"], have = ["apple_id", "apple_gift", "overseas_phone"];
@@ -35,4 +35,31 @@ test("指南引用保留字面文字，复合编号逐个解析，其他数字�
   assert.equal(parts.map(x => x.text).join(""), text);
   assert.deepEqual(parts.filter(x => x.number).map(x => x.number), ["02", "25", "38", "13"]);
   assert.deepEqual(guideReferenceParts("约 20 分钟"), [{text:"约 20 分钟"}]);
+});
+
+test("汇总写出资格状态，没有的项不写成 0（issue #55）", () => {
+  const sum = (ais, have, ok = false) => resultSummary(ais, matchPlans(ais, have, ok ? ais[0] : ""), ok).text;
+  const example = ["apple_id", "apple_gift", "overseas_phone"];
+  assert.equal(sum(["claude"], example), "材料匹配 1 条 · 资格待核对 · 缺材料 1 条 · 注意 2 条");
+  assert.equal(sum(["claude"], example, true), "材料匹配 1 条 · 资格已自行核对 · 缺材料 1 条 · 注意 2 条");
+  assert.match(sum(["claude"], ["cn_phone"]), /^材料匹配 0 条 · 资格待核对 · .*不推荐 1 条$/);
+  assert.match(sum(["claude", "gpt"], example, true), /资格待核对/, "多个平台不能算已核对");
+  assert.match(sum([], ["apple_id"]), /还没选平台/);
+  for (const ais of [["claude"], ["grok"], ["muse"], ["claude", "gemini"]]) {
+    for (const have of [example, ["ucard", "apple_pay"], ["cn_card", "cn_phone"]]) assert.doesNotMatch(sum(ais, have), /(缺材料|注意|不推荐) 0/);
+  }
+});
+
+test("复制的要点不带材料组合和资格状态（issue #58）", () => {
+  const platforms = [{id: "claude", name: "Claude", official: "https://example.com/regions"}];
+  const guides = new Proxy({}, {get: (_, n) => ({title: "标题" + String(n), url: "https://useoverseas.com/x/" + String(n) + "/"})});
+  const text = (have, ok) => shareText(platforms, matchPlans(["claude"], have, ok ? "claude" : ""), guides, "https://useoverseas.com");
+  const example = ["apple_id", "apple_gift", "overseas_phone"];
+  assert.match(text(example), /付款前先核对所在地和账号资格/);
+  assert.match(text(example), /https:\/\/example\.com\/regions/);
+  assert.match(text(example), /指南 01 标题01：https:\/\/useoverseas\.com\/x\/01\//);
+  assert(text(example).endsWith("https://useoverseas.com/?ai=claude#finder"));
+  assert.equal(text(example, true), text(example), "核对过资格也不写进去");
+  for (const have of [example, ["cn_phone", "cn_card"], ["ucard", "overseas_phone"]]) assert.doesNotMatch(text(have), /have=|已匹配|还缺|只有国内|已自行核对/);
+  assert.equal(shareText([], matchPlans([], example), guides, "https://useoverseas.com"), "", "没选平台时不给");
 });

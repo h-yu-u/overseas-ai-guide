@@ -7,8 +7,8 @@ import { existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSyn
 import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { NO_GUIDE_TEXT, RULES, matchPlans, searchArticles } from "./finder.mjs";
-import { finderDecision } from "./finder-decision.mjs";
+import { NO_GUIDE_TEXT, RULES, findArticles, matchPlans } from "./finder.mjs";
+import { GROUP_LABELS, finderDecision, resultSummary } from "./finder-decision.mjs";
 
 const ORIGIN = "https://useoverseas.com";
 const RULES_FILE = "finder-rules.json", SEARCH_FILE = "search.json";
@@ -348,6 +348,7 @@ function runFilter(opts, { rules, posts, source, cacheStale }) {
   const result = {
     decision: state,
     decisionText: DECISION_TEXT[state] || "",
+    summary: resultSummary(ais, groups, opts.selfChecked).text,
     webUrl: url,
     ais,
     have,
@@ -367,7 +368,7 @@ function runFilter(opts, { rules, posts, source, cacheStale }) {
   const aiName = id => platforms(rules.plans).find(a => a.id === id)?.name || id;
   const lines = [];
   lines.push(`平台：${ais.length ? ais.map(aiName).join("、") : "全部平台"}｜材料：${have.length ? have.map(label).join("、") : "未选"}`);
-  lines.push(`结论：${result.decisionText}`);
+  lines.push(`结论：${result.decisionText}`, `汇总：${result.summary}`);
   const section = (title, items, gap) => {
     if (!items.length) return;
     lines.push("", `${title}（${items.length} 条）`);
@@ -382,9 +383,9 @@ function runFilter(opts, { rules, posts, source, cacheStale }) {
       if (!gap && item.guideNote) lines.push(`   ${item.guideNote}`);
     });
   };
-  section("材料匹配 · 资格已自行核对", confirmed);
-  section("材料匹配 · 资格待核对", pending);
-  section("仍缺材料", missing, true);
+  section(`${GROUP_LABELS.matched} · 资格已自行核对`, confirmed);
+  section(`${GROUP_LABELS.matched} · 资格待核对`, pending);
+  section(GROUP_LABELS.missing, missing, true);
   const caution = (title, items) => {
     if (!items.length) return;
     lines.push("", `${title}（${items.length} 条）`);
@@ -394,8 +395,8 @@ function runFilter(opts, { rules, posts, source, cacheStale }) {
       if (item.guides.length) lines.push(`   指南：${item.guides.map(g => `${g.number} ${g.url}`).join("；")}`);
     });
   };
-  caution("补充说明", notes);
-  caution("风险提示 · 不推荐", risks);
+  caution(GROUP_LABELS.notes, notes);
+  caution(GROUP_LABELS.risks, risks);
   lines.push("", `在官网查看：${url}`, "材料匹配只核对付款与账号条件，不含地区资格与实时风控，付款前请在官方结算页核对。");
   if (cacheStale) lines.push("注意：线上规则暂时拉取失败或处于离线模式，本次使用的是本地旧缓存。");
   console.log(lines.join("\n"));
@@ -409,7 +410,7 @@ function runSearch(opts, { posts, source, cacheStale }) {
     limit = Number(opts.limit);
     if (!Number.isInteger(limit) || limit < 1) throw new CliError(`--limit 需要正整数，收到：${opts.limit}`);
   }
-  const all = searchArticles(posts, query);
+  const {posts: all, loose} = findArticles(posts, query);
   const results = all.slice(0, limit).map(post => ({
     number: String(post.n),
     title: post.title,
@@ -417,8 +418,9 @@ function runSearch(opts, { posts, source, cacheStale }) {
     summary: summarize(post),
     url: ORIGIN + post.path
   }));
-  if (opts.json) return print({ query, total: all.length, results, source, cacheStale });
+  if (opts.json) return print({ query, total: all.length, loose, results, source, cacheStale });
   if (!results.length) return console.log(`没有找到与「${query}」相关的指南。`);
+  if (loose) console.log("没有完全对上的指南，下面是按关键词找到的相近内容：");
   console.log(results.map((r, i) => `${i + 1}. 指南 ${r.number} · ${r.title}\n   ${r.url}`).join("\n"));
 }
 

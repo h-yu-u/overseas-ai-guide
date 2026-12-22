@@ -29,7 +29,7 @@ npx skills add https://useoverseas.com
 
 ## 在网站上查
 
-- **按材料查缺口**：勾选已有的账号、支付方式和手机卡，查看每个平台还缺哪些材料、付款前要核对什么，风险提示单独列出。只勾选「有没有」，不需要填写账号信息。[比较 Claude 和 GPT →](https://useoverseas.com/?ai=claude%2Cgpt#finder)
+- **按材料查缺口**：勾选已有的账号、支付方式和手机卡，查看每个平台还缺哪些材料、付款前要核对什么，注意事项和不推荐的做法单独列出。只勾选「有没有」，不需要填写账号信息。[比较 Claude 和 GPT →](https://useoverseas.com/?ai=claude%2Cgpt#finder)
 - **搜索报错**：支持错误码和常见说法，例如 `insufficient_quota`、「验证码收不到」「Claude 付款失败」。
 - **读指南**：每篇先给结论，再写关键步骤、避坑边界和评论反馈，文末附来源与核对日期。
 

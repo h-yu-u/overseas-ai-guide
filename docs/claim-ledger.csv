@@ -20,7 +20,7 @@ U卡,Bybit 卡非 VIP 用户月消费满 $3500 进入 Tier 3（返现 4%）；�
 Gemini,Antigravity 只在官方名单内的国家和地区提供；名单含香港、澳门、台湾，不含中国大陆；未满 18 岁不能用；独立版只给个人 Google 账号,有效,2026-12-20,2026-12-20,1,,,官方 FAQ 页面未标更新日期；账号国家与网络位置哪个说了算论坛回复说法不一,https://antigravity.google/docs/faq/,Antigravity 官方 FAQ,53 56,官方说明
 Gemini,不得在官方运行环境之外的第三方软件里直接使用 Antigravity 的权益或凭据（如 OAuth token），违规会停用 Antigravity 访问并可申诉恢复,有效,2026-12-20,2026-12-20,1,,,官方称不影响整个 Google 账号；每个账号只有一次申诉恢复机会出自论坛回复,https://antigravity.google/docs/faq/,Antigravity 官方 FAQ,54,官方说明
 Muse,ip-info.com 网页代理选香港节点（卡住换日本）可完成 Muse 注册，报错时点代理页面内的返回箭头,有效,2026-12-06,2026-12-21,5,,8,返回键与节点各来源说法不一，已按掘金口径统一；与「Muse 拦机房 IP」的说法冲突，原因不明,https://juejin.cn/post/7717134246784516123,ip-info 网页代理注册法,57,社区汇总
-Muse,Grok Bot 用云端 Mac 打开 muse.ai，邮箱经安全卡片输入、验证码交给 Bot 即可完成注册,有效,2026-12-02,2026-12-21,2,1,8,反对一例因无订阅权限未走到注册；Grok 云端电脑出口多为机房 IP，成功原因不明,https://www.threads.com/@enok1015/post/DgdHUSWo0Yn,Grok Bot 云端 Mac 注册法,58,社区汇总
+Muse,有用户反馈让 Grok Bot 用云端 Mac 打开 muse.ai 完成了 Muse 注册,有效,2026-12-02,2026-12-21,2,1,8,成功反馈都把验证码交给了 Bot，本站不建议照做；自己接管填写还没有单独反馈；反对一例因无订阅权限未走到注册；Grok 云端电脑出口多为机房 IP，成功原因不明,https://www.threads.com/@enok1015/post/DgdHUSWo0Yn,Grok Bot 云端 Mac 注册法,58,社区汇总
 手机卡,Tello PAYG 启用漫游余额至少 $5、网站最低充值 $20、无套餐余额 3 个月过期后号码永久删除,有效,2026-12-21,2026-12-21,1,,,官方帮助页脚本读不了，人工打开核对；7 天宽限说法与官方口径不一致,https://tello.com/help_center/new-to-tello/how-does-pay-as-you-go-work,Tello 官方 PAYG 帮助页,25 51,官方说明
 U卡,Gate 积分结算后 1 天内到账、自授权起一般 1–5 天、广告航空类最长 30 天,有效,2026-12-21,2026-12-21,1,,,官方 FAQ 2026-12-04 更新，脚本被拦截，人工打开核对,https://www.gate.com/help/gatecard/benefits/49985,Gate 官方返现 FAQ,48,官方说明
 Claude,2026-12-20 社区仍有新封号案例且申诉成败分化,有效,2026-12-21,2026-12-21,2,,,V2EX 一手帖与评论，Linux.do 帖脚本被拦截,https://www.v2ex.com/t/1266022,V2EX 封号与申诉案例,16,社区汇总
@@ -34,3 +34,9 @@ GPT,停用或关闭账号不自动退款；未怎么使用的个人订阅可在�
 GPT,ChatGPT 的 App Store 订阅退款找 Apple；官网和 Google Play 订阅退款找 OpenAI 客服,有效,2026-12-21,2026-12-21,1,,,取消订阅仍要到原购买平台操作,https://help.openai.com/en/articles/7232927-canceling-your-chatgpt-subscription,OpenAI 官方取消订阅,62,官方说明
 GPT,一名 Pro 用户 2026-10-02 被停用，10-20 收到误封通知，10-26 收到约一半费用的退款,有效,2026-12-21,2026-12-21,1,,7,单一案例；退款前提是官方承认误封，脚本被拦截，人工打开核对,https://linux.do/t/topic/3081123,Linux.do 误封后退款记录,62,社区反馈
 GPT,一名 Pro 用户续费次日被停用，2026-11-09 发帖记录已拿到退款；同帖另一名用户 11-11 收到维持停用的复审结果,有效,2026-12-21,2026-12-21,1,,7,单一帖子内的两个案例，不代表通常结果；脚本被拦截，人工打开核对,https://linux.do/t/topic/3146427,Linux.do 停用到退款的过程,62,社区反馈
+Muse,Grok Bot 不能把密码和一次性验证码粘贴进普通聊天；受阻的步骤由本人接管云端电脑完成；连接 Gmail 或 Outlook 后 Bot 能读到邮件验证码,有效,2026-12-22,2026-12-22,1,,,,https://docs.grok.com/grok-bot/computer-and-apps,Grok Bot 官方文档,58,官方说明
+礼品卡,Apple Store 充值卡（灰、白、银、金纯色）不能在 App Store 或 iTunes Store 兑换；Apple Gift Card、App Store 充值卡只能在购买地区兑换,有效,2026-12-22,2026-12-22,1,,,,https://support.apple.com/zh-cn/108285,Apple 充值卡兑换说明,13,官方说明
+Claude,付款失败分发卡行拒绝、Stripe 拦截和无效请求；被 Stripe 拦截的付款也可能在账单上显示预授权，发卡行一般几天内释放,有效,2026-12-22,2026-12-22,1,,,Claude 没有说明自己的拦截规则,https://docs.stripe.com/declines/how-declines-work,Stripe 付款失败说明,38,官方说明
+Claude,card_velocity_exceeded 指卡的余额、信用额度或交易限额超了，应联系发卡行,有效,2026-12-22,2026-12-22,1,,,社区常说成短时间试太多次被限频，与官方释义不一致,https://docs.stripe.com/declines/codes,Stripe 拒付代码,38,官方说明
+Claude,网页付款被拒最多试 2 次；看发卡行 App 有没有失败记录来判断是 Stripe 拦截还是发卡行拒绝,有效,2026-12-11,2026-12-22,1,,,只有一篇第三方整理，没查到官方给出次数,https://claude403.com/guide/account/,Claude 付款失败归因整理,38,社区汇总
+GPT,API 余额用完或到了组织、项目、密钥的支出上限都会返回 429；具体原因看 error.code，重试不会恢复,有效,2026-12-22,2026-12-22,1,,,error.type 可能仍写 insufficient_quota,https://developers.openai.com/api/docs/guides/error-codes,OpenAI API 错误码,40,官方说明
