@@ -118,3 +118,6 @@ Claude,Message limit reached until 是正常的 5 小时限额，不是封号,�
 Claude,北京时区、中文界面和中文对话未见导致封号；同机多号会被关联,存疑,2026-12-23,2026-12-23,1,,,社区实测归纳，官方未说明,https://claudeasy.com/risk-control,Claudeasy 风控与官方赠送额度,65,社区汇总
 Claude,退出登录后浏览器本地存储和客户端凭证可能仍保留旧账号的登录痕迹,存疑,2026-12-23,2026-12-23,1,,,社区经验归纳，官方未说明,https://claudeasy.com/cleanup,Claudeasy 清理本地残留,67,社区汇总
 Claude,批量产出的现成号和临时邮箱初始风险偏高；指纹浏览器改出的特征更明显,存疑,2026-12-23,2026-12-23,1,,,社区经验归纳，官方未说明,https://claudeasy.com/,Claudeasy 稳定使用指南,66,社区汇总
+礼品卡,Pockyt 官网的美区 Apple 礼品卡各面额都显示补货中，标着仅限美国居民，不支持退换；付款可用支付宝和微信支付,有效,2026-12-23,2026-12-23,1,,,库存会变；页面没写怎么核验美国居民；脚本读不了，人工打开核对,https://shop.pockyt.io/#/pages/detail/index?brand=Apple%20Gift%20Card,Pockyt 官网商品页,35,官方说明
+礼品卡,支付宝切到旧金山等美国城市后，在「惠出境」或「大牌礼卡」里能找到 PockytShop,有效,2026-09-18,2026-12-23,2,,,活动位会换；远栈的步骤写法相同，AONIR 称 10 月有读者切换后仍找不到,https://yonnia.com/blog/pockyt-shop-us-apple-id,Yonnia 购买渠道整理,35,社区汇总
+礼品卡,PockytShop 美区卡 7 至 11 月实付汇率约 ¥6.70 到 ¥6.81 每美元，账单收款方显示 Yuansfer Inc,有效,2026-07-18,2026-12-23,1,,,单一作者实测，作者也卖自家服务,https://aonir.com/guides/chatgpt-plus-china-guide/,AONIR 实付记录,35,社区反馈
