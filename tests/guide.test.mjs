@@ -761,8 +761,8 @@ test("依据要能对上台账，更新说明要跟着核对日期走（issue #5
   const broken = (from, to) => { assert(source.includes(from), from); return () => parseContent(source.replace(from, to), ledger); };
   assert.throws(broken("<li><b>社区汇总</b>「最多试 2 次」", "<li><b>官方说明</b>「最多试 2 次」"), /指南 38 的依据「官方说明」要带一个来源链接/);
   assert.throws(broken("<li><b>本站建议</b>先查密钥", "<li><b>官方认证</b>先查密钥"), /不在约定的几种里/);
-  assert.throws(broken('data-date="2026-12-22" data-kind="内容更正">更正 API 充值', 'data-date="2026-12-21" data-kind="内容更正">更正 API 充值'), /指南 40 的更新说明还是 2026-12-21 的/);
-  const line = source.match(/<p class="digest-change"[^>]*>更正 API 充值.*?<\/p>/)[0];
+  const line = source.match(/data-post="post-40"[\s\S]*?(<p class="digest-change"[^>]*>.*?<\/p>)/)[1];
+  assert.throws(broken(line, line.replace(/data-date="[^"]+"/, 'data-date="2026-12-19"')), /指南 40 的更新说明还是 2026-12-19 的/);
   assert.throws(broken(line, ""), /指南 40 缺少更新说明/);
 
   // 首页、RSS 和文章页用同一句话。
