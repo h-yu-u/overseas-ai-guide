@@ -13,7 +13,7 @@
 <guid isPermaLink="false">https://useoverseas.com/gemini/antigravity-login-not-eligible/#2026-12-23</guid>
 <pubDate>Tue, 22 Dec 2026 16:00:00 GMT</pubDate>
 <category>Gemini 注册与订阅</category>
-<description>规则变化：Antigravity 原生移动端 12-21 发布：个人账号可登录，大陆不在支持地区 先看报错原文。not eligible、not available in your location 多半是 Google 账号关联的国家不在支持名单里，这时换网络节点没用；一直转圈多半是网络或本机回调的问题；要验证就按提示完成。官方 FAQ 目前的支持名单含香港、澳门、台湾，不含中国大陆。</description>
+<description>规则变化：新增 Antigravity 原生移动端（Android/iOS，2026-12-21 官方发布）说明 先看报错原文。not eligible、not available in your location 多半是 Google 账号关联的国家不在支持名单里，这时换网络节点没用；一直转圈多半是网络或本机回调的问题；要验证就按提示完成。官方 FAQ 目前的支持名单含香港、澳门、台湾，不含中国大陆。</description>
 </item>
 <item>
 <title>Muse 开放地区与付费档：约 50 个地区已开放，付费只买用量</title>
@@ -21,7 +21,7 @@
 <guid isPermaLink="false">https://useoverseas.com/muse/muse-supported-regions-connectors/#2026-12-23</guid>
 <pubDate>Tue, 22 Dec 2026 16:00:00 GMT</pubDate>
 <category>Muse 注册</category>
-<description>规则变化：以色列 12-17 上线、印度入口订正，Muse Network 12-21 官方发布分批推送 截至 2026-12-17，Muse 已在 50 个国家加香港开放（第三方统计，Meta 没公布总数）：香港、台湾 12-10 开放，印度 12-16 开放（iPhone 和 WhatsApp 先行），以色列 12-17 上线，大陆和澳门没有开放。付费买的是用量：每周 token 和每天的通话次数。</description>
+<description>规则变化：更新开放地区至 12-17（以色列上线、印度日期订正），新增 Muse Network 发布 截至 2026-12-17，Muse 已在 50 个国家加香港开放（第三方统计，Meta 没公布总数）：香港、台湾 12-10 开放，印度 12-16 官方发布（iOS 与 WhatsApp 先行），以色列 12-17 上线，大陆和澳门没有开放。Meta 12-21 官方发布 Muse Network 与共享 Spaces，称开放地区都会有，WhatsApp 版待定。付费买的是用量：每周 token 和每天的通话次数。</description>
 </item>
 <item>
 <title>Claude 选哪档：Pro、Max、Ultra，Claude Code 与 API 是三本账</title>
@@ -29,7 +29,7 @@
 <guid isPermaLink="false">https://useoverseas.com/claude/claude-plans-pro-max-ultra-code-api/#2026-12-23</guid>
 <pubDate>Tue, 22 Dec 2026 16:00:00 GMT</pubDate>
 <category>Claude 注册与订阅</category>
-<description>规则变化：假期活动：Pro/Max/Ultra 用量按一半计至 2027-01-04，一次限额重置 12-25 15:59 过期 只聊天写作选 Pro；每天用 Claude Code、常撞 5 小时限额选 Max；周限额也不够再上 Ultra。2026-10-30 起原 Max 20x 改名 Ultra。Max/Ultra 每月送的 API credits 只能付 API 调用，不能抵 Claude Code，还要自己领。</description>
+<description>规则变化：新增假期 2x 用量活动与一次限额重置（北京时间 12-25 15:59 过期） 只聊天写作选 Pro；每天用 Claude Code、常撞 5 小时限额选 Max；周限额也不够再上 Ultra。2026-10-30 起原 Max 20x 改名 Ultra。Max/Ultra 每月送的 API credits 只能付 API 调用，不能抵 Claude Code，还要自己领。</description>
 </item>
 <item>
 <title>ChatGPT 账号被停用：申诉、停掉续费、退款要分开办</title>
