@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light dark">
+<title>Claude 被封了怎么清理环境｜UseOverseas</title><meta name="description" content="只退出登录，本地痕迹可能还在。先备份配置，再清客户端、系统凭据和浏览器站点数据，最后确认不再带出旧邮箱。账号已停用的先申诉，见指南 16。"><link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="canonical" href="https://useoverseas.com/claude/claude-local-login-data-cleanup/"><meta property="og:title" content="Claude 被封了怎么清理环境：先申诉，4 步清掉本机残留"><meta property="og:description" content="只退出登录，本地痕迹可能还在。先备份配置，再清客户端、系统凭据和浏览器站点数据，最后确认不再带出旧邮箱。账号已停用的先申诉，见指南 16。"><meta property="og:url" content="https://useoverseas.com/claude/claude-local-login-data-cleanup/"><meta property="og:type" content="article">
+<meta property="og:image" content="https://useoverseas.com/assets/og/claude.png?v=6e23f98804">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Claude 注册与订阅 · UseOverseas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5f6">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1215">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/site.css?v=0812100081">
+<script src="/assets/site.js?v=8a93480ee4" defer></script>
+<link rel="alternate" type="application/rss+xml" title="UseOverseas 更新" href="/feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claude 被封了怎么清理环境：先申诉，4 步清掉本机残留","description":"只退出登录，本地痕迹可能还在。先备份配置，再清客户端、系统凭据和浏览器站点数据，最后确认不再带出旧邮箱。账号已停用的先申诉，见指南 16。","inLanguage":"zh-CN","mainEntityOfPage":"https://useoverseas.com/claude/claude-local-login-data-cleanup/","articleSection":"Claude 注册与订阅","image":"https://useoverseas.com/assets/og/claude.png?v=6e23f98804","author":{"@type":"Organization","name":"UseOverseas","url":"https://useoverseas.com/"},"publisher":{"@type":"Organization","name":"UseOverseas","url":"https://useoverseas.com/"},"datePublished":"2026-12-23","dateModified":"2026-12-23"}</script></head><body id="top">
+<header class="top"><div class="top-inner">
+<a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true"><path d="M15 15.5V34a15.5 15.5 0 0 0 31 0" stroke-width="9.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46" cy="16" r="6.85" stroke-width="5.7"/></svg></span>UseOverseas</a>
+<nav class="nav" aria-label="主导航">
+<a class="finder-shortcut" href="/#finder">查材料</a>
+<details class="directory"><summary>指南目录</summary>
+<div class="directory-menu"><a class="finder-shortcut" href="/#finder">查材料</a>
+<p>AI 平台</p><div><a href="/claude/" aria-current="true">Claude</a><a href="/gpt/">ChatGPT</a><a href="/gemini/">Gemini</a><a href="/grok/">Grok</a><a href="/muse/">Muse</a></div>
+<p>支付与验证</p><div><a href="/u-card/">U卡</a><a href="/gift-card/">礼品卡</a><a href="/sim-card/">手机卡</a></div>
+<a class="browse-all" href="/#boards">按主题浏览 →</a></div>
+</details>
+</nav>
+<div class="tools">
+<a class="search-link" href="/#lookup" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>搜索</span></a>
+<details class="appearance"><summary aria-label="选择外观" title="选择外观"><svg class="ico-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg><svg class="ico-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ico-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></summary><div class="theme" role="group" aria-label="外观"><button type="button" data-theme-set="system" aria-pressed="true"><svg class="ico-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>跟随系统</button><button type="button" data-theme-set="light" aria-pressed="false"><svg class="ico-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>浅色</button><button type="button" data-theme-set="dark" aria-pressed="false"><svg class="ico-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>深色</button></div></details>
+<button type="button" class="theme-cycle" data-theme-cycle aria-label="外观：跟随系统，点按切换为浅色"><svg class="ico-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg><svg class="ico-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ico-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span>跟随系统</span></button>
+</div>
+</div></header>
+<main class="read read-guide" id="main">
+<nav class="crumbs" aria-label="位置"><a href="/">首页</a><span aria-hidden="true">/</span><a href="/claude/">Claude 注册与订阅</a><span aria-hidden="true">/</span><span>指南 67</span></nav>
+<article class="post" id="claude-local-login-data-cleanup" aria-labelledby="claude-local-login-data-cleanup-title">
+<h1 id="claude-local-login-data-cleanup-title">Claude 被封了怎么清理环境：先申诉，4 步清掉本机残留</h1>
+<p class="byline"><span>指南 67</span><span><time datetime="2026-12-23">2026-12-23</time> 核对</span><span>公开资料整理，本站未下单实测</span></p>
+<p class="change"><b>2026-12-23 新文章：</b>新增本地登录残留清理 4 步：备份配置、清客户端和系统凭据、清浏览器站点数据、重新打开验收</p>
+<p class="for-whom"><b>写给：</b>退出或卸载 Claude 后，登录页仍自动带出旧邮箱，或准备重装、换电脑、转让电脑的人</p>
+<div class="verdict"><span class="verdict-label">先说结论</span>只退出登录，本地痕迹可能还在。先备份配置，再清客户端、系统凭据和浏览器站点数据，最后确认不再带出旧邮箱。账号已停用的先申诉，见指南 <a href="/claude/claude-account-ban-appeal-refund/" aria-label="指南 16 · Claude 被封怎么办：先申诉，订阅记得手动取消">16</a>。</div>
+<a href="/?ai=claude#finder" class="finder-link">按我的材料查 Claude 开通条件 →</a>
+<h2>开始前确认</h2>
+<ul><li><b>账号状态</b>：账号显示停用的，先按指南 <a href="/claude/claude-account-ban-appeal-refund/" aria-label="指南 16 · Claude 被封怎么办：先申诉，订阅记得手动取消">16</a> 导出数据、申诉，并在商店取消自动续费。清理本机不能代替申诉。</li><li><b>限额提示</b>：<code>Message limit reached</code> 只是正常的用量限额，账号没有问题，不用清理。</li><li><b>备份位置</b>：准备好桌面上的备份文件夹，放自己写的配置。</li><li><b>清理范围</b>：下面的命令会删掉登录凭证和本地设置，项目代码不要放进清理范围。</li></ul>
+<h2>步骤</h2>
+<ol><li><b>先备份自己的配置。</b>在用 Claude Code 的，把 <code>~/.claude/CLAUDE.md</code>、自定义 skills 和 MCP 配置复制到桌面。只用网页版可跳过。<span class="stuck">卡住时：不确定哪些是自己写的，就整个 <code>~/.claude</code> 先复制一份。</span></li><li><b>清理 Claude Code、桌面端和系统凭据。</b>先退出所有 Claude 进程，再按系统运行命令。<br>macOS：<code style="white-space:pre-wrap;word-break:break-all">pkill -f &quot;Claude&quot;<br>rm -rf ~/.claude ~/.claude.json ~/.config/claude-code<br>rm -rf ~/Library/Application\ Support/Claude ~/Library/Caches/com.anthropic.claudefordesktop*<br>rm -rf ~/Library/Preferences/com.anthropic.claudefordesktop.plist<br>rm -rf ~/Library/Saved\ Application\ State/com.anthropic.claudefordesktop.savedState</code>然后打开「钥匙串访问」，分别搜索 claude 和 anthropic，删掉旧条目。<br>Windows（PowerShell）：<code style="white-space:pre-wrap;word-break:break-all">Get-Process *Claude* -ErrorAction SilentlyContinue | Stop-Process -Force<br>Remove-Item -Recurse -Force &quot;$env:USERPROFILE\.claude&quot;, &quot;$env:USERPROFILE\.claude.json&quot;, &quot;$env:USERPROFILE\.config\claude-code&quot; -ErrorAction SilentlyContinue<br>Remove-Item -Recurse -Force &quot;$env:APPDATA\Claude&quot;, &quot;$env:LOCALAPPDATA\Claude&quot;, &quot;$env:LOCALAPPDATA\AnthropicClaude&quot; -ErrorAction SilentlyContinue</code>然后在凭据管理器的 Windows 凭据里，删除名称带 claude 或 anthropic 的条目。<span class="stuck">卡住时：不想手动清，可以把清理要求交给能在本机执行命令的 AI 编程助手，说明先备份自己的配置、别动项目代码，让它先列清单、你确认后再删，并请它列出要你手动清的浏览器数据和系统凭据。别用 Claude Code 来清，它自己就在清理范围里。</span></li><li><b>清理浏览器站点数据。</b>在浏览器设置的站点数据里，分别搜 claude.ai、anthropic.com 和 stripe.com，删掉 Cookie 和本地存储，再重启浏览器。也可以新建一个浏览器用户资料，和原来的登录状态分开。<span class="stuck">卡住时：重启后还自动带出旧邮箱，检查其他浏览器和其他用户资料里有没有同样的站点数据。</span></li><li><b>重新打开，确认清干净。</b>打开 claude.ai，或重开桌面端、在终端运行 <code>claude</code>，应当看到全新的登录界面。<span class="stuck">卡住时：自动带出旧邮箱或旧会话，说明还有残留，回到第 2、3 步再查。需要检查网络环境的，按指南 <a href="/claude/claude-network-check-before-registration/" aria-label="指南 63 · Claude 开号前网络体检：6 项不达标先别注册">63</a> 逐项核对。</span></li></ol>
+<h2>别做这些</h2>
+<ul><li><b>别只点退出登录</b>：LocalStorage、IndexedDB、Service Worker 和 Stripe Link 缓存都还在。</li><li><b>别只开无痕窗口</b>：设备上的客户端凭证和系统凭据不会因此消失。</li><li><b>别没备份就删</b>：<code>~/.claude</code> 里可能有自己写的 CLAUDE.md、skills 和 MCP 配置，删了要重写。</li><li><b>别删到项目代码</b>：清理范围只包括 Claude 的登录凭证、配置、缓存和浏览器站点数据。</li><li><b>别把清理当成本机以外问题的解法</b>：账号停用要先申诉，注册或付款报错要先分清原因，见指南 <a href="/claude/claude-account-ban-appeal-refund/" aria-label="指南 16 · Claude 被封怎么办：先申诉，订阅记得手动取消">16</a>、<a href="/claude/claude-registration-errors-google-login/" aria-label="指南 37 · Claude 注册报错分类：先分清是哪一类">37</a>、<a href="/claude/claude-payment-failed-stripe-declined/" aria-label="指南 38 · Claude 付款失败：Stripe 拦截还是发卡行拒绝">38</a>。</li></ul>
+<h2>评论反馈</h2>
+<p>有用户反馈，退出登录后重新打开，仍会自动带出旧邮箱或旧会话，原因是浏览器本地存储和客户端凭证没有随退出登录一起清掉。社区也提到，同一台电脑上登录过的多个号可能被关联。（社区整理，2026-12 月）</p>
+
+<section class="sources" aria-labelledby="claude-local-login-data-cleanup-sources">
+<h2 id="claude-local-login-data-cleanup-sources">来源与核对</h2>
+<p>付款前请核对平台支持地区与账号资格；用户反馈只代表对应日期与条件。</p>
+<p class="src-head"><span class="k">来源核对 · 3 个</span></p>
+<ul class="src-list"><li><a href="https://claudeasy.com/" target="_blank" rel="noopener">Claudeasy 稳定使用指南（2026-12-09 至 12-10 核对） ↗</a></li><li><a href="https://claudeasy.com/cleanup" target="_blank" rel="noopener">Claudeasy：清理本地残留 ↗</a></li><li><a href="https://github.com/Pluviobyte/claudeasy" target="_blank" rel="noopener">Pluviobyte/claudeasy 开源仓库 ↗</a></li></ul>
+<p><span class="k">来源提醒</span>来源部分页面含推广链接，本文已去除。</p>
+<details><summary>核对记录 · 1 条</summary><ul><li><b>社区汇总 · 存疑</b>　退出登录后浏览器本地存储和客户端凭证可能仍保留旧账号的登录痕迹（2026-12-23） · 社区经验归纳，官方未说明 · <a href="https://claudeasy.com/cleanup" target="_blank" rel="noopener">Claudeasy 清理本地残留 ↗</a></li></ul></details>
+</section>
+</article>
+<section class="more" aria-labelledby="claude-local-login-data-cleanup-more">
+<h2 id="claude-local-login-data-cleanup-more">接着读</h2>
+<ol class="post-rows"><li><a href="/claude/claude-network-check-before-registration/"><span class="pr-no">63</span><span><span class="pr-title">Claude 开号前网络体检：6 项不达标先别注册</span><span class="pr-verdict">先验环境，再碰账号。固定一个支持地区的家宽或移动网络出口，6 项体检全部通过后再注册。任何一项不达标，先修好再打开注册页。</span></span><span class="pr-date">2026-12-23 核对</span></a></li><li><a href="/claude/claude-registration-errors-google-login/"><span class="pr-no">37</span><span><span class="pr-title">Claude 注册失败、报错：先分清是哪一类，再动手</span><span class="pr-verdict">先备好支持地区的自持号：官方要求新账号都验证手机号，用 Google 账号登录有时不弹，但别指望。报错时先分清是人机验证、登录二次确认、证件验证（KYC），还是账号已被停用，四类处理方法完全不同，混着修只会越试越乱。</span></span><span class="pr-date">2026-12-22 核对</span></a></li><li><a href="/claude/claude-account-ban-appeal-refund/"><span class="pr-no">16</span><span><span class="pr-title">Claude 被封先申诉，别急着开新号：商店订阅记得手动取消</span><span class="pr-verdict">被封后第一件事是导出数据并申诉，第二件事是去商店取消自动续费，别先充新号。12 月 16 日 Anthropic 员工公开承认加大滥用治理误伤了部分正常账号，建议走申诉而不是开新号；12 月 20 日仍有新封号案例，申诉成败分化。条款明文写着违规封号不退款。</span></span><span class="pr-date">2026-12-22 核对</span></a></li></ol>
+</section>
+<p class="agent-hint">用 AI Agent 查：<code>npx skills add https://useoverseas.com</code>，装好后可以按你已有的材料筛选方案。<a href="/#agent">查看用法</a></p>
+</main>
+<footer class="site-footer"><div class="footer-inner">
+<span class="footer-brand"><span class="brand-mark"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true"><path d="M15 15.5V34a15.5 15.5 0 0 0 31 0" stroke-width="9.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46" cy="16" r="6.85" stroke-width="5.7"/></svg></span>© 2026 h-yu-u</span>
+<nav aria-label="页尾导航"><a class="footer-finder" href="/#finder">查材料</a><a href="/#agent">Agent Skill</a><a href="https://github.com/h-yu-u/overseas-ai-guide">GitHub</a><a href="/feed.xml">RSS 订阅</a>
+<button type="button" aria-haspopup="dialog" aria-controls="site-info" hidden>授权与隐私</button></nav>
+<a class="footer-feedback" href="https://github.com/h-yu-u/overseas-ai-guide/issues/new?template=correction.yml&amp;title=%5B%E7%BA%A0%E9%94%99%5D%20%E6%8C%87%E5%8D%97%2067%20%C2%B7%20claude-local-login-data-cleanup" rel="noreferrer">纠错反馈 <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l8-8M4 4h8v8"/></svg></a>
+</div>
+<dialog id="site-info" aria-labelledby="site-info-title">
+<form method="dialog">
+<div class="info-heading"><h2 id="site-info-title">授权与隐私</h2>
+<button aria-label="关闭" autofocus><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M4 16L16 4"/></svg></button></div>
+<dl>
+<dt>内容授权</dt>
+<dd>原创指南采用 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 许可。转载时请署名并附上原文链接。第三方材料的权利归原作者所有。</dd>
+<dt>代码许可</dt>
+<dd>网站源代码采用 <a href="https://github.com/h-yu-u/overseas-ai-guide/blob/main/LICENSE">MIT 许可</a>。</dd>
+<dt>隐私与统计</dt>
+<dd>访问统计用 Cloudflare Web Analytics，不用 cookie，不记录筛选和搜索内容。</dd>
+<dd>筛选和搜索在你的浏览器中完成。分享网址前，请留意链接中包含所选的平台和材料。</dd>
+</dl>
+</form>
+</dialog>
+<noscript><dl>
+<dt>内容授权</dt>
+<dd>原创指南采用 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 许可。转载时请署名并附上原文链接。第三方材料的权利归原作者所有。</dd>
+<dt>代码许可</dt>
+<dd>网站源代码采用 <a href="https://github.com/h-yu-u/overseas-ai-guide/blob/main/LICENSE">MIT 许可</a>。</dd>
+<dt>隐私与统计</dt>
+<dd>访问统计用 Cloudflare Web Analytics，不用 cookie，不记录筛选和搜索内容。</dd>
+<dd>筛选和搜索在你的浏览器中完成。分享网址前，请留意链接中包含所选的平台和材料。</dd>
+</dl></noscript></footer>
+</body></html>
