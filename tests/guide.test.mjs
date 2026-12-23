@@ -798,7 +798,7 @@ test("常搜的词先给对的指南，英文按整词找", () => {
     assert.equal(found(q).posts[0]?.n, first, `「${q}」`);
     assert.equal(found(q).loose, false, q);
   }
-  assert(found("claude 充值").posts.slice(0, 3).some(post => post.n === "15"));
+  assert(found("claude 充值").posts.slice(0, 4).some(post => post.n === "15")); // 指南 65「Claude 付款怎么选」排进前三，15 顺延到第 4
   // iphone、stripe 里有 ip，declined 里有 cli，都不算命中。
   for (const [q, word] of [["ip 被封", "ip"], ["gemini cli", "cli"], ["claude pro", "pro"]]) {
     const {posts} = found(q);
