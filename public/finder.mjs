@@ -244,7 +244,7 @@ export const CAUTIONS = [
  title:"用 U 卡（Bybit / Bitget 等）绑卡订阅：留意停服、停卡与余额风险",
  why:"U 卡在本站的定位是降级方案",
  cost:"开卡 / 入金 / 汇兑费用各平台不同，下单前逐项看费率表",
- risk:"Bybit：官方条款排除大陆、卡随时可能被停，官网直付才计返还，不建议预存或绑年付（指南 27）。Bitget：交易所卡停新申请，Wallet 存量卡政策变过，大陆新户暂停（指南 28）。Gate 蓝卡：条款仍列大陆受限，2026-11-20 起须冻结 50 USDT 保证金（指南 34）。其他 U 卡：野卡、OneKey、Dupay、NobePay 已停服；OKX、Binance、Plasma One、Kast、ether.fi、Avici 大陆新户均不可开，别为开卡填假居住地（指南 11 / 21）"},
+ risk:"Bybit：官方条款排除大陆、卡随时可能被停，官网直付才计返还，不建议预存或绑年付（指南 27）。Bitget：交易所卡停新申请，Wallet 卡大陆新户暂停，Fiat24 发的存量卡暂时不能充值（指南 28）。Gate 蓝卡：条款仍列大陆受限，2026-11-20 起须冻结 50 USDT 保证金（指南 34）。其他 U 卡：野卡、OneKey、Dupay、NobePay 已停服；OKX、Binance、Plasma One、Kast、ether.fi、Avici 大陆新户均不可开，别为开卡填假居住地（指南 11 / 21）"},
 {kind:"note",ais:["grok"],aiName:"Grok · App Store",board:"grok",post:"grok-x-premium-subscription-api",postLabel:"指南 32",title:"Grok 的 App Store 内购：商店里挂的是旧档，先别为它买礼品卡",trigger:{any:["apple_id","apple_gift"]},
  why:"你有海外 Apple ID 或礼品卡，但官方现在只向新用户卖 The X Subscription，付款页只列了网页付款方式",
  cost:"美区 App Store 仍列旧档 SuperGrok $30/月",
