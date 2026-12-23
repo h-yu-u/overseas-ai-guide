@@ -39,7 +39,7 @@ Muse,Grok Bot 不能把密码和一次性验证码粘贴进普通聊天；受阻
 Claude,付款失败分发卡行拒绝、Stripe 拦截和无效请求；被 Stripe 拦截的付款也可能在账单上显示预授权，发卡行一般几天内释放,有效,2026-12-22,2026-12-22,1,,,Claude 没有说明自己的拦截规则,https://docs.stripe.com/declines/how-declines-work,Stripe 付款失败说明,38,官方说明
 Claude,card_velocity_exceeded 指卡的余额、信用额度或交易限额超了，应联系发卡行,有效,2026-12-22,2026-12-22,1,,,社区常说成短时间试太多次被限频，与官方释义不一致,https://docs.stripe.com/declines/codes,Stripe 拒付代码,38,官方说明
 Claude,网页付款被拒最多试 2 次；看发卡行 App 有没有失败记录来判断是 Stripe 拦截还是发卡行拒绝,有效,2026-12-11,2026-12-22,1,,,只有一篇第三方整理，没查到官方给出次数,https://claude403.com/guide/account/,Claude 付款失败归因整理,38 64,社区汇总
-GPT,API 余额用完或到了组织、项目、密钥的支出上限都会返回 429；具体原因看 error.code，重试不会恢复,有效,2026-12-22,2026-12-22,1,,,error.type 可能仍写 insufficient_quota,https://developers.openai.com/api/docs/guides/error-codes,OpenAI API 错误码,40,官方说明
+GPT,API 余额用完、到了组织、项目、密钥的支出上限或 OpenAI 分配给组织的用量上限，都会返回 429；具体原因看 error.code，重试不会恢复,有效,2026-12-22,2026-12-23,1,,,error.type 可能仍写 insufficient_quota,https://developers.openai.com/api/docs/guides/error-codes,OpenAI API 错误码,40,官方说明
 Claude,付款优先走商店内购；无门槛虚拟卡、U卡和国内双币卡直接在网页付款列为要避开的方式,有效,2026-12-11,2026-12-22,1,,,单一第三方整理，官方没有公布付款方式的风控规则,https://claude403.com/guide/account/,Claude403 支付与订阅整理,01 15,社区汇总
 礼品卡,2026-11 月中旬有用户转述 Apple 美区客服称 Claude 不再支持用礼品卡余额付款,存疑,2026-11-16,2026-12-22,1,2,,Apple 和 Anthropic 都没有公告；12-01 和 12-10 核对的两篇教程仍写可用；Linux.do 原帖已打不开，V2EX 同题帖有人机验证没有读取,https://www.80aj.com/2026/11/16/apple-claude-gift-card-payment/,八零转述的 Apple 客服说法,01 15,社区汇总
 Claude,在不支持的地区打开 Claude 会显示 App unavailable；认为误判的可联系客服,有效,2026-12-22,2026-12-22,1,,,,https://claude.com/app-unavailable-in-region,Claude 地区不可用提示,37,官方说明
@@ -98,7 +98,7 @@ Gemini,Google AI Plus $4.99、Pro $19.99、Ultra $99.99 或 $199.99；存储 400
 Gemini,Google AI Plus 于 2026-06-08 从 $7.99 降到 $4.99；$9.99 的 2TB 是普通 Google One 存储套餐,有效,2026-12-19,2026-12-22,1,,,第三方整理,https://gemini.vi.ki/gemini-plans-and-pricing,Gemini 价格整理,31,社区汇总
 Gemini,Antigravity 免费用户和 Google AI Plus 用户的额度按周刷新，Pro、Ultra 每 5 小时刷新并有每周上限,有效,2026-12-22,2026-12-22,1,,,官方没有给具体次数,https://antigravity.google/docs/plans/,Antigravity 官方档位说明,56,官方说明
 Gemini,银河录像局 ¥49/月起的 Gemini Pro 代充是活动账号，商品页写明有封号概率、拍后不退,有效,2026-12-03,2026-12-22,1,,,单一平台的条款，来源带优惠码,https://www.bookai.top/docs/another-tutorial/gemini-pro-daichong-2026,BookAI 代充核对,06 14,社区汇总
-Muse,Muse 有网页、iPhone、安卓和 Mac App，没有 Windows App,有效,2026-12-22,2026-12-22,1,,,museatlas 也只列了 Mac App；Meta 官方下载页打不开,https://voguesly.com/guides/muse-registration-guide/,易联 Muse 客户端说明,33,社区汇总
+Muse,Muse 有网页、iPhone 和安卓 App，桌面版有 macOS 和 Windows 两种,有效,2026-12-23,2026-12-23,1,,,脚本读不了，用浏览器打开核对；museatlas 只列了 Mac App,https://ai.meta.com/muse/download/,Meta 官方下载页,33,官方说明
 Grok,The X Subscription 在哪订就在哪取消：网页在 grok.com、X 上订的在 X、Google Play 订的在 Play；取消不会恢复旧订阅,有效,2026-12-08,2026-12-22,1,,,Apple 扣款的 Grok Build 要另外在 Apple 取消,https://docs.grok.com/x-subscription/cancel,Grok 官方取消说明,32,官方说明
 Grok,grok-4.7 API 每百万 tokens 输入 $2、输出 $6；提示达到 20 万 tokens 时整个请求按双倍算,有效,2026-12-22,2026-12-22,1,,,,https://docs.grok.com/developers/pricing,Grok 官方 API 定价,32,官方说明
 礼品卡,2026-12-04 起支付宝 PockytShop、SEAGM 等第三方渠道的美区礼品卡断货,有效,2026-12-04,2026-12-22,1,,,Apple 没有公告；帆桥写的是 12 月 5 日前后；AONIR 也记录 12 月 4 日补货中,https://claudeasy.com/gift-card,Claudeasy 礼品卡渠道,03 13 35 49,社区汇总
@@ -121,3 +121,8 @@ Claude,批量产出的现成号和临时邮箱初始风险偏高；指纹浏览�
 礼品卡,Pockyt 官网的美区 Apple 礼品卡各面额都显示补货中，标着仅限美国居民，不支持退换；付款可用支付宝和微信支付,有效,2026-12-23,2026-12-23,1,,,库存会变；页面没写怎么核验美国居民；脚本读不了，人工打开核对,https://shop.pockyt.io/#/pages/detail/index?brand=Apple%20Gift%20Card,Pockyt 官网商品页,35,官方说明
 礼品卡,支付宝切到旧金山等美国城市后，在「惠出境」或「大牌礼卡」里能找到 PockytShop,有效,2026-09-18,2026-12-23,2,,,活动位会换；远栈的步骤写法相同，AONIR 称 10 月有读者切换后仍找不到,https://yonnia.com/blog/pockyt-shop-us-apple-id,Yonnia 购买渠道整理,35,社区汇总
 礼品卡,PockytShop 美区卡 7 至 11 月实付汇率约 ¥6.70 到 ¥6.81 每美元，账单收款方显示 Yuansfer Inc,有效,2026-07-18,2026-12-23,1,,,单一作者实测，作者也卖自家服务,https://aonir.com/guides/chatgpt-plus-china-guide/,AONIR 实付记录,35,社区反馈
+U卡,Gate T0 返现 1%，单笔最多 200 积分即 2 USDT、每月最多 5 USDT；T1 要 VIP5–7 或当月消费满 $500，返现仍是 1%、每月最多 50 USDT；法币付款不计积分,有效,2026-12-23,2026-12-23,1,,,两项门槛按较高的权益算，下个自然月生效；脚本读不了，用浏览器打开核对,https://www.gate.com/help/gatecard/benefits/49985,Gate 官方返现 FAQ,48,官方说明
+手机卡,申请 giffgaff 的 PAC 码时人要在英国；签发后再有效 30 天，用来把号码转到英国其他运营商,有效,2026-12-23,2026-12-23,1,,,号码已停用的由客服办理，官方没写人在境外时能不能办,https://help.giffgaff.com/en/articles/635745-getting-a-pac-or-stac-to-leave-giffgaff,giffgaff 官方 PAC 说明,52,官方说明
+Claude,Claude 付款一般不退；欧洲经济区和英国用户购买 14 天内可能按用量退一部分,有效,2026-12-23,2026-12-23,1,,,条款另有规定、法律要求或欺诈的除外,https://support.claude.com/en/articles/12386328-request-a-refund-for-a-paid-claude-plan,Claude 官方退款说明,15,官方说明
+Grok,The X Subscription 免费档含标准版 X，Grok 额度有限,有效,2026-12-23,2026-12-23,1,,,官方只写 Limited，没有给具体数字,https://docs.grok.com/x-subscription/pricing,Grok 官方价格,32,官方说明
+Grok,11 月 10 日有用户的 grok.com 结账页出现支付宝一栏，11 月 15 日账单地区越南的用户没有,有效,2026-11-18,2026-12-23,1,,,卡商客服收到的截图，没说有没有付款成功,https://www.pinkcard.cc/ai-tips/grok-supergrok-payment/,Pink Card 转述用户截图,43,社区汇总
