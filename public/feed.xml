@@ -6,7 +6,31 @@
 <atom:link href="https://useoverseas.com/feed.xml" rel="self" type="application/rss+xml"/>
 <description>海外 AI 注册、订阅与报错整理：新文章与重新核对，按核对日期排列。</description>
 <language>zh-CN</language>
-<lastBuildDate>Mon, 21 Dec 2026 16:00:00 GMT</lastBuildDate>
+<lastBuildDate>Tue, 22 Dec 2026 16:00:00 GMT</lastBuildDate>
+<item>
+<title>Antigravity 登录不上：not eligible、一直转圈、要验证，先分清是哪种</title>
+<link>https://useoverseas.com/gemini/antigravity-login-not-eligible/</link>
+<guid isPermaLink="false">https://useoverseas.com/gemini/antigravity-login-not-eligible/#2026-12-23</guid>
+<pubDate>Tue, 22 Dec 2026 16:00:00 GMT</pubDate>
+<category>Gemini 注册与订阅</category>
+<description>规则变化：新增 Antigravity 原生移动端（Android/iOS，2026-12-21 官方发布）说明 先看报错原文。not eligible、not available in your location 多半是 Google 账号关联的国家不在支持名单里，这时换网络节点没用；一直转圈多半是网络或本机回调的问题；要验证就按提示完成。官方 FAQ 目前的支持名单含香港、澳门、台湾，不含中国大陆。</description>
+</item>
+<item>
+<title>Muse 开放地区与付费档：约 50 个地区已开放，付费只买用量</title>
+<link>https://useoverseas.com/muse/muse-supported-regions-connectors/</link>
+<guid isPermaLink="false">https://useoverseas.com/muse/muse-supported-regions-connectors/#2026-12-23</guid>
+<pubDate>Tue, 22 Dec 2026 16:00:00 GMT</pubDate>
+<category>Muse 注册</category>
+<description>规则变化：更新开放地区至 12-17（以色列上线、印度日期订正），新增 Muse Network 发布 截至 2026-12-17，Muse 已在 50 个国家加香港开放（第三方统计，Meta 没公布总数）：香港、台湾 12-10 开放，印度 12-16 官方发布（iOS 与 WhatsApp 先行），以色列 12-17 上线，大陆和澳门没有开放。Meta 12-21 官方发布 Muse Network 与共享 Spaces，称开放地区都会有，WhatsApp 版待定。付费买的是用量：每周 token 和每天的通话次数。</description>
+</item>
+<item>
+<title>Claude 选哪档：Pro、Max、Ultra，Claude Code 与 API 是三本账</title>
+<link>https://useoverseas.com/claude/claude-plans-pro-max-ultra-code-api/</link>
+<guid isPermaLink="false">https://useoverseas.com/claude/claude-plans-pro-max-ultra-code-api/#2026-12-23</guid>
+<pubDate>Tue, 22 Dec 2026 16:00:00 GMT</pubDate>
+<category>Claude 注册与订阅</category>
+<description>规则变化：新增假期 2x 用量活动与一次限额重置（北京时间 12-25 15:59 过期） 只聊天写作选 Pro；每天用 Claude Code、常撞 5 小时限额选 Max；周限额也不够再上 Ultra。2026-10-30 起原 Max 20x 改名 Ultra。Max/Ultra 每月送的 API credits 只能付 API 调用，不能抵 Claude Code，还要自己领。</description>
+</item>
 <item>
 <title>ChatGPT 账号被停用：申诉、停掉续费、退款要分开办</title>
 <link>https://useoverseas.com/gpt/chatgpt-account-deactivated-appeal-refund/</link>
@@ -192,14 +216,6 @@
 <description>内容更正：更正 Gate 蓝卡：外汇费 1.7%，官方写明支持主流 AI 订阅 没有任何一张卡官方写明大陆居民可申请。社群有回报但条款受限的是 Bybit（指南 27）、Gate 蓝卡；存量可用、新户暂停的是 Bitget Wallet（指南 28）；官方排除大陆新户的是 OKX、Binance、RedotPay、Plasma One、Kast、ether.fi、Avici。</description>
 </item>
 <item>
-<title>Muse 开放地区与付费档：约 50 个地区已开放，付费只买用量</title>
-<link>https://useoverseas.com/muse/muse-supported-regions-connectors/</link>
-<guid isPermaLink="false">https://useoverseas.com/muse/muse-supported-regions-connectors/#2026-12-22</guid>
-<pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate>
-<category>Muse 注册</category>
-<description>内容更正：更正客户端：有 Mac App，没有 Windows App；补上港区 Maximum 价格 截至 2026-12-15，Muse 已在约 50 个国家和地区开放（第三方统计，Meta 没公布总数）：香港、台湾 12-10 开放，印度 12-15 开放（iPhone 先行），大陆和澳门没有开放。付费买的是用量：每周 token 和每天的通话次数。</description>
-</item>
-<item>
 <title>Grok 与 X Premium 合并成 The X Subscription：五档怎么选</title>
 <link>https://useoverseas.com/grok/grok-x-premium-subscription-api/</link>
 <guid isPermaLink="false">https://useoverseas.com/grok/grok-x-premium-subscription-api/#2026-12-22</guid>
@@ -222,14 +238,6 @@
 <pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate>
 <category>ChatGPT 注册与订阅</category>
 <description>内容更正：更正：登录 Codex 是可能要验手机，首个 API key 才一定要验；删掉 Go 额度约十倍的说法 个人档现在是 Go $8 / Plus $20 / Pro 100·200·500。写代码至少选 Plus：Go 也含 Codex，但额度低，没有云端 Codex，还可能带广告。API 平台单独计费，订阅额度不抵 API。</description>
-</item>
-<item>
-<title>Claude 选哪档：Pro、Max、Ultra，Claude Code 与 API 是三本账</title>
-<link>https://useoverseas.com/claude/claude-plans-pro-max-ultra-code-api/</link>
-<guid isPermaLink="false">https://useoverseas.com/claude/claude-plans-pro-max-ultra-code-api/#2026-12-22</guid>
-<pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate>
-<category>Claude 注册与订阅</category>
-<description>内容更正：补上 API credits 的领取条件：满 7 天、绑一个组织、周期末过期；写明价格不含税 只聊天写作选 Pro；每天用 Claude Code、常撞 5 小时限额选 Max；周限额也不够再上 Ultra。2026-10-30 起原 Max 20x 改名 Ultra。Max/Ultra 每月送的 API credits 只能付 API 调用，不能抵 Claude Code，还要自己领。</description>
 </item>
 <item>
 <title>Bitget 是两张卡别混：交易所卡已停新申请，Wallet 卡大陆新户暂停</title>
@@ -454,14 +462,6 @@
 <pubDate>Sun, 20 Dec 2026 16:00:00 GMT</pubDate>
 <category>Gemini 注册与订阅</category>
 <description>社区有 Play 余额支付失败、也有万事达卡订阅成功的案例，不能据此推断成功率，但反馈方向一致指向绑卡路线。先查实际所在地和付款资料。</description>
-</item>
-<item>
-<title>Antigravity 登录不上：not eligible、一直转圈、要验证，先分清是哪种</title>
-<link>https://useoverseas.com/gemini/antigravity-login-not-eligible/</link>
-<guid isPermaLink="false">https://useoverseas.com/gemini/antigravity-login-not-eligible/#2026-12-20</guid>
-<pubDate>Sat, 19 Dec 2026 16:00:00 GMT</pubDate>
-<category>Gemini 注册与订阅</category>
-<description>先看报错原文。not eligible、not available in your location 多半是 Google 账号关联的国家不在支持名单里，这时换网络节点没用；一直转圈多半是网络或本机回调的问题；要验证就按提示完成。官方 FAQ 目前的支持名单含香港、澳门、台湾，不含中国大陆。</description>
 </item>
 <item>
 <title>U卡新风险：开卡次日被关户，盗刷后手续费连扣到销卡</title>
