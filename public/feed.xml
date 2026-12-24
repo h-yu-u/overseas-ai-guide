@@ -64,6 +64,14 @@
 <description>内容更正：补上港卡的限制：ClubSIM 只有 eSIM、内地不能通话，hahaSIM 只有实体卡 接码侧现存主流是 HeroSMS、5sim、SMS-Man、SMSPool，SMS-Activate 已停止服务（第三方记录是 2025 年 12 月底）；自持号侧英卡 giffgaff、美卡 Tello/Ultra、港卡 ClubSIM/hahaSIM/CMHK/3HK 各有收紧点。先分清你要过哪一家的哪一步验证，再选号码形态。</description>
 </item>
 <item>
+<title>Claude 选哪档：Pro、Max、Ultra，Claude Code 与 API 是三本账</title>
+<link>https://useoverseas.com/claude/claude-plans-pro-max-ultra-code-api/</link>
+<guid isPermaLink="false">https://useoverseas.com/claude/claude-plans-pro-max-ultra-code-api/#2026-12-25</guid>
+<pubDate>Thu, 24 Dec 2026 16:00:00 GMT</pubDate>
+<category>Claude 注册与订阅</category>
+<description>内容更正：更正 API credits 的范围：自己的 API key 跑 claude -p 可以花；补上 2x 活动不含什么 只聊天写作选 Pro；每天用 Claude Code、常撞 5 小时限额选 Max；周限额也不够再上 Ultra。2026-10-30 起原 Max 20x 改名 Ultra。Max/Ultra 每月送的 API credits 要自己领，不能抵日常用的 Claude Code。</description>
+</item>
+<item>
 <title>giffgaff 不是一劳永逸：停寄大陆，两波长期漫游清退</title>
 <link>https://useoverseas.com/sim-card/giffgaff-roaming-crackdown-keep-number/</link>
 <guid isPermaLink="false">https://useoverseas.com/sim-card/giffgaff-roaming-crackdown-keep-number/#2026-12-25</guid>
@@ -254,14 +262,6 @@
 <pubDate>Tue, 22 Dec 2026 16:00:00 GMT</pubDate>
 <category>Grok 注册与订阅</category>
 <description>内容更正：免费档补上官方说明：含标准版 X，Grok 额度有限 2026-10-12 起新用户只有 The X Subscription：一个周额度池覆盖 Grok、Grok Bot、Grok Build 和 X Premium 权益。要 Grok Bot 和视频生成，至少选 Premium。旧 SuperGrok、X Premium 存量可以继续用，切换不可逆；xAI API 单独按 token 计费。</description>
-</item>
-<item>
-<title>Claude 选哪档：Pro、Max、Ultra，Claude Code 与 API 是三本账</title>
-<link>https://useoverseas.com/claude/claude-plans-pro-max-ultra-code-api/</link>
-<guid isPermaLink="false">https://useoverseas.com/claude/claude-plans-pro-max-ultra-code-api/#2026-12-23</guid>
-<pubDate>Tue, 22 Dec 2026 16:00:00 GMT</pubDate>
-<category>Claude 注册与订阅</category>
-<description>规则变化：新增假期 2x 用量活动与一次限额重置（北京时间 12-25 15:59 过期） 只聊天写作选 Pro；每天用 Claude Code、常撞 5 小时限额选 Max；周限额也不够再上 Ultra。2026-10-30 起原 Max 20x 改名 Ultra。Max/Ultra 每月送的 API credits 只能付 API 调用，不能抵 Claude Code，还要自己领。</description>
 </item>
 <item>
 <title>Claude 用礼品卡内购划算吗：Max 内购约 $125，先过验证再买卡</title>
