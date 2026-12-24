@@ -88,7 +88,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory public
 | [`scripts/`](scripts) | 生成页面、核对来源、通知搜索引擎 |
 | [`skills/`](skills/useoverseas) | AI Agent Skill |
 | [`tests/`](tests) | 单元测试和浏览器测试 |
-| [`docs/`](docs) | 核对台账、[检索与维护手册](docs/RESEARCH.md)、[写作规范](docs/writing/README.md)、[部署说明](docs/DEPLOY.md) |
+| [`docs/`](docs) | 核对台账、[检索与维护手册](docs/RESEARCH.md)、[每日核查标准](docs/QA.md)、[写作规范](docs/writing/README.md)、[部署说明](docs/DEPLOY.md) |
 
 合并到 `main` 后由 Cloudflare 自动部署。浏览器测试和来源核对的用法见[贡献指南](CONTRIBUTING.md#重新生成与检查)。
 
