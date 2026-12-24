@@ -99,7 +99,9 @@ async function load(url) {
   if (hit && !options.refresh && !hit.error && hit.status < 500 && Date.now() - hit.fetchedAt < MAX_AGE) return hit;
   let page = await download(url);
   if (page.error || page.status >= 500) { await sleep(2000); page = await download(url); }
-  writeFileSync(file, gzipSync(JSON.stringify({...page, fetchedAt: Date.now()})));
+  // 这次没抓到时不覆盖以前抓到的内容，--offline 还能用；报告照实写这次出错。
+  const failed = result => Boolean(result.error) || result.status >= 500;
+  if (!failed(page) || !hit || failed(hit)) writeFileSync(file, gzipSync(JSON.stringify({...page, fetchedAt: Date.now()})));
   return page;
 }
 
@@ -144,7 +146,7 @@ writeFileSync(".cache/source-report.json", JSON.stringify({
   date: today, scope,
   pages: Object.fromEntries([...pages].map(([url, {state, note, title}]) => [url, {state, note, title}])),
   items: results.map(({item, facts}) => ({label: item.label, path: item.path, urls: item.urls,
-    facts: facts.map(({raw, key, clause, status, url}) => ({raw, key, clause, status, url}))})),
+    facts: facts.map(({raw, key, clause, status, url, unread}) => ({raw, key, clause, status, url, unread}))})),
   stale: stale.map(({number, title, date}) => ({number, title, date})),
   staleLedger: staleLedger.map(({claim, last_verified, post_ids}) => ({claim, last_verified, post_ids})),
 }, null, 2) + "\n");

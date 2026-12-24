@@ -82,6 +82,21 @@ test("报告列出找不到出处的数字，区间只有一端找不到时注�
     pages: new Map([["https://a.example", {state: "ok", note: ""}]]), refs: new Map([["https://a.example", new Set(["指南 06"])]])});
   assert.match(report, /找不到出处 1/);
   assert.match(report, /### 指南 06 · 测试（\/gemini\/x\/）\n- \*\*¥49-138\*\* — 「代充 ¥49–138\/月」（其中 138 找不到）/);
+  assert.doesNotMatch(report, /不能当核对结论/);
+});
+
+test("还有来源没读到时，找不到的数字分开列；大半来源读不了时在开头提醒", () => {
+  const urls = ["https://a.example", "https://b.example", "https://c.example"];
+  const pages = new Map([[urls[0], page("无关内容")], [urls[1], {state: "error", note: "超时"}], [urls[2], {state: "blocked", note: "HTTP 403"}]]);
+  const item = {label: "指南 06 · 测试", clauses: ["月费 $20"], ledger: []};
+  const facts = checkItem({...item, urls}, pages);
+  assert.deepEqual(facts.map(({status, unread}) => [status, unread]), [["missing", 2]]);
+  assert.equal(checkItem({...item, urls: [urls[0]]}, pages)[0].unread, 0);
+  const report = renderReport({date: "2026-12-20", scope: "1 篇文章", staleDays: 30, stale: [], results: [{item, facts}], pages,
+    refs: new Map(urls.map(url => [url, new Set(["指南 06"])]))});
+  assert.match(report, /只读到 1\/3 个来源，结果不能当核对结论/);
+  assert.match(report, /还有来源没读到，先人工打开\n\n### 指南 06 · 测试（2 个来源没读到）/);
+  assert.doesNotMatch(report, /来源都读到了/);
 });
 
 test("现有文章都能拆出正文和来源，核对脚本可以覆盖全部文章", () => {

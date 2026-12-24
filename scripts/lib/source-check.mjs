@@ -53,11 +53,11 @@ export const decodeEntities = s => s.replace(/&(#x[\da-f]+|#\d+|[a-z]+);/gi, (wh
 });
 
 // 统一写法后再比：全角转半角、去千分位逗号、破折号和波浪号都当连接号。normalize 另外转小写。
-const fold = text => text.normalize("NFKC")
+export const foldText = text => text.normalize("NFKC")
   .replace(/(\d),(?=\d{3}(?!\d))/g, "$1")
   .replace(/[–—~]/g, "-")
   .replace(/\s+/g, " ");
-export const normalize = text => fold(text).toLowerCase();
+export const normalize = text => foldText(text).toLowerCase();
 
 // 来源网页 → 纯文本。保留 <time datetime> 和描述类 meta，去掉脚本、样式和图形。
 export function htmlToText(html) {
@@ -82,7 +82,7 @@ export const htmlToClauses = html => decodeEntities(html
 // 从一句正文里找出可核对的数字。返回 {kind, key, raw, ...}：key 相同视为同一个说法。
 // 紧跟在字母后的数字是型号或等级（GPT-5、Tier3、VIP5），不算。区间（¥134–136）拆成两个说法，range 标记它们同属一处。
 export function extractFacts(clause) {
-  const text = fold(clause);
+  const text = foldText(clause);
   const taken = [];
   const free = (start, end) => !taken.some(([a, b]) => start < b && end > a);
   const facts = [];
@@ -200,9 +200,11 @@ const host = url => new URL(url).hostname.replace(/^www\./, "");
 // 逐条核对一项内容（文章、主题要点或「帮我选」条目）。
 // item: {clauses, urls, ledger}；pages: 网址 → classifyPage 的结果；ledger 是关联台账记录的说法原文。
 // status：found 来源里找到、ledger 台账已记录、missing 来源可读但找不到、unverifiable 来源都读不了。
+// missing 另带 unread：这一项还有几个来源没读到，数字可能就在那里，报告里和真缺出处的分开列。
 export function checkItem(item, pages) {
   const readable = item.urls.filter(url => pages.get(url)?.text);
   const anyOk = item.urls.some(url => pages.get(url)?.state === "ok");
+  const unread = item.urls.filter(url => !["ok", "dead"].includes(pages.get(url)?.state)).length;
   const ledger = item.ledger.map(normalize);
   const seen = new Set(), facts = [];
   for (const clause of item.clauses) for (const fact of extractFacts(clause)) {
@@ -210,7 +212,7 @@ export function checkItem(item, pages) {
     seen.add(fact.key);
     const url = readable.find(source => findFact(fact, pages.get(source).text));
     const status = url ? "found" : ledger.some(text => findFact(fact, text)) ? "ledger" : anyOk ? "missing" : "unverifiable";
-    facts.push({...fact, clause, status, url});
+    facts.push({...fact, clause, status, url, ...(status === "missing" && {unread})});
   }
   return facts;
 }
@@ -248,12 +250,17 @@ export function renderReport({date, scope, results, pages, refs, stale, staleDay
   };
   const lines = [`# 来源核对报告`, ``, `生成于 ${date} · 范围：${scope}`, ``,
     `- 来源 ${pages.size} 个：可读 ${count("ok")}，失效 ${count("dead")}，被拦截 ${count("blocked")}，内容过少 ${count("thin")}，出错 ${count("error")}`,
-    `- 数字 ${all.length} 处：来源里找到 ${by("found").length}，台账已记录 ${by("ledger").length}，**找不到出处 ${by("missing").length}**，来源读不了 ${by("unverifiable").length}`,
+    `- 数字 ${all.length} 处：来源里找到 ${by("found").length}，台账已记录 ${by("ledger").length}，**找不到出处 ${by("missing").length}**（其中 ${by("missing").filter(fact => fact.unread).length} 处还有来源没读到），来源读不了 ${by("unverifiable").length}`,
     `- 超过 ${staleDays} 天未核对：${stale.length} 篇；台账超过 ${ledgerDays} 天未复核：${staleLedger.length} 条`, ``];
 
   const section = (title, rows) => rows.length && lines.push(`## ${title}`, ``, ...rows, ``);
-  section(`找不到出处的数字`, results.filter(({facts}) => facts.some(fact => fact.status === "missing")).flatMap(result => [
+  const readable = count("ok");
+  if (pages.size && readable < pages.size / 2) lines.push(`> **这次只读到 ${readable}/${pages.size} 个来源，结果不能当核对结论。** 先检查网络，或换一台能打开这些网站的机器重跑。`, ``);
+  const missingIn = test => results.filter(({facts}) => facts.some(fact => fact.status === "missing" && test(fact)));
+  section(`找不到出处的数字：来源都读到了`, missingIn(fact => !fact.unread).flatMap(result => [
     `### ${label(result)}`, ...grouped(result.facts, "missing").map(fact => `- ${quote(fact)}${fact.partial ? `（其中 ${fact.value} 找不到）` : ""}`), ``]));
+  section(`找不到出处的数字：还有来源没读到，先人工打开`, missingIn(fact => fact.unread).flatMap(result => [
+    `### ${label(result)}（${result.facts.find(fact => fact.unread).unread} 个来源没读到）`, ...grouped(result.facts, "missing").map(fact => `- ${quote(fact)}${fact.partial ? `（其中 ${fact.value} 找不到）` : ""}`), ``]));
   const bad = [...pages].filter(([, page]) => page.state !== "ok");
   section(`读不了的来源（需人工打开核对）`, bad.sort(([, a], [, b]) => a.state.localeCompare(b.state)).map(([url, page]) =>
     `- ${STATE_LABEL[page.state]}：${url}（${page.note}）— 引用：${[...refs.get(url)].join("、")}`));
