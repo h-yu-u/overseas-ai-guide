@@ -6,14 +6,94 @@
 <atom:link href="https://useoverseas.com/feed.xml" rel="self" type="application/rss+xml"/>
 <description>海外 AI 注册、订阅与报错整理：新文章与重新核对，按核对日期排列。</description>
 <language>zh-CN</language>
-<lastBuildDate>Wed, 23 Dec 2026 16:00:00 GMT</lastBuildDate>
+<lastBuildDate>Thu, 24 Dec 2026 16:00:00 GMT</lastBuildDate>
 <item>
 <title>Claude 被封了怎么清理环境：先申诉，4 步清掉本机残留</title>
 <link>https://useoverseas.com/claude/claude-local-login-data-cleanup/</link>
-<guid isPermaLink="false">https://useoverseas.com/claude/claude-local-login-data-cleanup/#2026-12-24</guid>
-<pubDate>Wed, 23 Dec 2026 16:00:00 GMT</pubDate>
+<guid isPermaLink="false">https://useoverseas.com/claude/claude-local-login-data-cleanup/#2026-12-25</guid>
+<pubDate>Thu, 24 Dec 2026 16:00:00 GMT</pubDate>
 <category>Claude 注册与订阅</category>
-<description>内容更正：补上备份漏项：MCP 配置存在 ~/.claude.json；清理还会删掉本机会话记录 只退出登录，本地痕迹可能还在。先备份配置，再清客户端、系统凭据和浏览器站点数据，最后确认不再带出旧邮箱。账号已停用的先申诉，见指南 16。</description>
+<description>内容更正：更正 Windows 登录凭证的位置：在 .claude 文件夹里；补上编辑器插件会重建这个文件夹 只退出登录，本地痕迹可能还在。先备份配置，再清客户端、系统凭据和浏览器站点数据，最后确认不再带出旧邮箱。账号已停用的先申诉，见指南 16。</description>
+</item>
+<item>
+<title>Muse 注册：用 Grok Bot 的云端电脑，验证码自己填</title>
+<link>https://useoverseas.com/muse/muse-grok-bot-cloud-mac-signup/</link>
+<guid isPermaLink="false">https://useoverseas.com/muse/muse-grok-bot-cloud-mac-signup/#2026-12-25</guid>
+<pubDate>Thu, 24 Dec 2026 16:00:00 GMT</pubDate>
+<category>Muse 注册</category>
+<description>内容更正：写明成功反馈只有两例：一例来自港台用户，另一例没写所在地 Muse 要求人在开放地区，绕行注册的号可能被限制。仍要试的，让 Grok Bot 用云端电脑打开官网，到验证码这步自己接管电脑填写，别发给 Bot。目前只有两例成功反馈，一例来自港台用户，一例没写所在地，都没有截图。</description>
+</item>
+<item>
+<title>Grok 绑卡被拒先查余额：标价不含税，按结账页合计留钱</title>
+<link>https://useoverseas.com/grok/grok-card-declined-insufficient-balance-tax/</link>
+<guid isPermaLink="false">https://useoverseas.com/grok/grok-card-declined-insufficient-balance-tax/#2026-12-25</guid>
+<pubDate>Thu, 24 Dec 2026 16:00:00 GMT</pubDate>
+<category>Grok 注册与订阅</category>
+<description>内容更正：去掉原页面已经没有的「91% 是余额不够」和固定留钱数，改成按结账页合计多留一成 先看卡里够不够这一笔。标价不含税，实际扣的是结账页的含税合计，按合计再多留一成左右。余额够还被拒，再查外卡开关、3DS 和账单地址。</description>
+</item>
+<item>
+<title>Gemini 家庭组车位算账：比自订便宜，但 Flow 额度全组抢</title>
+<link>https://useoverseas.com/gemini/gemini-family-group-ultra-cost/</link>
+<guid isPermaLink="false">https://useoverseas.com/gemini/gemini-family-group-ultra-cost/#2026-12-25</guid>
+<pubDate>Thu, 24 Dec 2026 16:00:00 GMT</pubDate>
+<category>Gemini 注册与订阅</category>
+<description>内容更正：车位价格更新到 12-24，不再写进标题；要交登录凭证的车位从 17% 升到 32% 家庭组车位是把自己的 Gmail 拉进别人的 Google One 家庭组，对话和云盘互相隔离，价格比自订 Ultra 低。代价是 Antigravity 和 Flow 额度全组抢，官方条款还禁止拼池和转卖，随时可能被清退。</description>
+</item>
+<item>
+<title>Gemini 低价会员成批被收回：学生、运营商、赠送渠道都在掉档</title>
+<link>https://useoverseas.com/gemini/gemini-cheap-membership-crackdown/</link>
+<guid isPermaLink="false">https://useoverseas.com/gemini/gemini-cheap-membership-crackdown/#2026-12-25</guid>
+<pubDate>Thu, 24 Dec 2026 16:00:00 GMT</pubDate>
+<category>Gemini 注册与订阅</category>
+<description>内容更正：补上 12 月 22–23 日的清退：黑五半价、土区年付和一批学生 Pro 被取消；价格更新到 12-24 2026-10 月下旬起，经印度运营商、学生优惠、0 元 12 个月活动、Pixel/小米赠送和低价漏洞开的 Pro/Ultra 持续被成批取消或强制退款，12 月 22–23 日又扩大。明显低于官价的成品号和代充，默认按「随时清退」来看待。</description>
+</item>
+<item>
+<title>Codex 手机验证报错：无法发短信、不支持 VoIP、请求次数过多</title>
+<link>https://useoverseas.com/gpt/codex-phone-verification-errors/</link>
+<guid isPermaLink="false">https://useoverseas.com/gpt/codex-phone-verification-errors/#2026-12-25</guid>
+<pubDate>Thu, 24 Dec 2026 16:00:00 GMT</pubDate>
+<category>ChatGPT 注册与订阅</category>
+<description>内容更正：去掉「走第三方实卡验证」这一步，它和「别绑接码号」矛盾；改成只用自己长期持有的号码 12 月最常见的情况：老账号在浏览器里用 ChatGPT 一直正常，一启用 Codex 就要求绑手机号。三种报错在同一批虚拟号里继续试，只会拉长账号冷却；要换未被标记为 VoIP 的海外实体卡号段。</description>
+</item>
+<item>
+<title>接码平台与港卡全表：现存平台、港卡保号，五家 AI 验证要什么号</title>
+<link>https://useoverseas.com/sim-card/sms-platforms-and-overseas-sim-comparison/</link>
+<guid isPermaLink="false">https://useoverseas.com/sim-card/sms-platforms-and-overseas-sim-comparison/#2026-12-25</guid>
+<pubDate>Thu, 24 Dec 2026 16:00:00 GMT</pubDate>
+<category>手机卡</category>
+<description>内容更正：补上港卡的限制：ClubSIM 只有 eSIM、内地不能通话，hahaSIM 只有实体卡 接码侧现存主流是 HeroSMS、5sim、SMS-Man、SMSPool，SMS-Activate 已停止服务（第三方记录是 2025 年 12 月底）；自持号侧英卡 giffgaff、美卡 Tello/Ultra、港卡 ClubSIM/hahaSIM/CMHK/3HK 各有收紧点。先分清你要过哪一家的哪一步验证，再选号码形态。</description>
+</item>
+<item>
+<title>giffgaff 不是一劳永逸：停寄大陆，两波长期漫游清退</title>
+<link>https://useoverseas.com/sim-card/giffgaff-roaming-crackdown-keep-number/</link>
+<guid isPermaLink="false">https://useoverseas.com/sim-card/giffgaff-roaming-crackdown-keep-number/#2026-12-25</guid>
+<pubDate>Thu, 24 Dec 2026 16:00:00 GMT</pubDate>
+<category>手机卡</category>
+<description>内容更正：更正条款范围：短期出行限制只写了欧盟等地，不含中国；国内停号来自用户反馈 giffgaff「£10 用十几年」的说法只算了保号规则，没算停号风险：2026 年 1 月和 7 月都有长期漫游用户被集中停号，号码保不住、余额退款要拉锯。能用，但重要账号别只绑它一个。</description>
+</item>
+<item>
+<title>ChatGPT 长期订阅：安卓 Play 绑卡、iPhone 礼品卡，代充当心暗改区</title>
+<link>https://useoverseas.com/gpt/chatgpt-plus-google-play-china-mastercard/</link>
+<guid isPermaLink="false">https://useoverseas.com/gpt/chatgpt-plus-google-play-china-mastercard/#2026-12-25</guid>
+<pubDate>Thu, 24 Dec 2026 16:00:00 GMT</pubDate>
+<category>ChatGPT 注册与订阅</category>
+<description>内容更正：更正虚拟卡退款的说法：原帖里是两人找 OpenAI 客服退款成功；写明土耳其涨价的是 App Store Linux.do 近两个月的讨论里，部分用户提到国内 Visa/万事达卡绑 Google Play 内购自动续费；iPhone 维持美区礼品卡内购。代充最大的新坑是按美区价收费、实际充低价区。</description>
+</item>
+<item>
+<title>ChatGPT 合租代充价格拆解：共享号、拼车、镜像、代充是四件事</title>
+<link>https://useoverseas.com/gpt/chatgpt-shared-account-price-breakdown/</link>
+<guid isPermaLink="false">https://useoverseas.com/gpt/chatgpt-shared-account-price-breakdown/#2026-12-25</guid>
+<pubDate>Thu, 24 Dec 2026 16:00:00 GMT</pubDate>
+<category>ChatGPT 注册与订阅</category>
+<description>内容更正：去掉找不到出处的退款案例；App Store 里 $200 的 Plus 没写周期，付款前先看清 共享号 ¥29/月起、拼车 ¥69.88、镜像 ¥28.88、代充 ¥189–218.88/月是四件不同的事，价格差来自交付形式，不是商家良心。比价前先对齐：充到自己号还是共享号、有没有质保、标注日期。</description>
+</item>
+<item>
+<title>ChatGPT Plus 用美区 Apple 礼品卡：先查地区和订阅条件</title>
+<link>https://useoverseas.com/gpt/chatgpt-plus-apple-gift-card-top-up/</link>
+<guid isPermaLink="false">https://useoverseas.com/gpt/chatgpt-plus-apple-gift-card-top-up/#2026-12-25</guid>
+<pubDate>Thu, 24 Dec 2026 16:00:00 GMT</pubDate>
+<category>ChatGPT 注册与订阅</category>
+<description>内容更正：写明 $20 礼品卡够付的前提：账单地址所在州不加销售税，要收税的得多备一点 先核对 OpenAI 支持地区和 App 内的订阅条件：商店能兑换，不代表账号有使用资格。路线是美区 Apple ID + 美区礼品卡余额，在 iOS 版 ChatGPT 里订阅 Plus。下方价格来自第三方教程，本站未下单。</description>
 </item>
 <item>
 <title>Claude 新号头 48 小时避坑：别踩这 5 条日常红线</title>
@@ -40,14 +120,6 @@
 <description>内容更正：补上地区规则：欧盟、英国、土耳其用户购买 14 天内取消，可按比例退款 11 月初起，有多名付费用户反馈账号突然停用，OpenAI 没公布统一原因。停用不会自动退款，商店订阅要自己取消。酌情退款要在扣款后 7 天内申请。</description>
 </item>
 <item>
-<title>Gemini 低价会员成批被收回：学生、运营商、赠送渠道都在掉档</title>
-<link>https://useoverseas.com/gemini/gemini-cheap-membership-crackdown/</link>
-<guid isPermaLink="false">https://useoverseas.com/gemini/gemini-cheap-membership-crackdown/#2026-12-24</guid>
-<pubDate>Wed, 23 Dec 2026 16:00:00 GMT</pubDate>
-<category>Gemini 注册与订阅</category>
-<description>内容更正：更正接近官价的代充算「相对正常」的说法：85%–89% 的月卡写明封号不保 2026-10 月下旬起，经印度运营商、学生优惠、0 元 12 个月活动、Pixel/小米赠送和低价漏洞开的 Pro/Ultra 持续被成批取消或强制退款，11 月 24–28 日和 12 月初清退仍未停。明显低于官价的成品号和代充，默认按「随时清退」来看待。</description>
-</item>
-<item>
 <title>U卡核心卡全表：大陆新户能开哪张，Gate 蓝卡可开、OKX 等不可开</title>
 <link>https://useoverseas.com/u-card/u-card-comparison-gate-okx-binance-redotpay/</link>
 <guid isPermaLink="false">https://useoverseas.com/u-card/u-card-comparison-gate-okx-binance-redotpay/#2026-12-24</guid>
@@ -72,14 +144,6 @@
 <description>内容更正：补上官方通知：Fiat24 发的存量卡 7 月 15 日起暂时不能充值，只能花余额 交易所版 Bitget Card 自 2026-08-01 起停止新申请，已有的卡到期不续。Bitget Wallet Card 暂停大陆新户；已有的卡还能消费，但 Fiat24 发的 2026-07-15 起暂时不能充值，只能花余额。11 月大陆入口有人下卡、有人被拒，别当稳定通道。</description>
 </item>
 <item>
-<title>giffgaff 不是一劳永逸：停寄大陆，两波长期漫游清退</title>
-<link>https://useoverseas.com/sim-card/giffgaff-roaming-crackdown-keep-number/</link>
-<guid isPermaLink="false">https://useoverseas.com/sim-card/giffgaff-roaming-crackdown-keep-number/#2026-12-24</guid>
-<pubDate>Wed, 23 Dec 2026 16:00:00 GMT</pubDate>
-<category>手机卡</category>
-<description>内容更正：补上官方说明：申请 PAC 码时人要在英国，号码只能转到英国其他运营商 giffgaff「£10 用十几年」的说法只算了保号规则，没算条款：境外仅限短期出行，2026 年 1 月和 7 月两波集中清退长期漫游号码，号码保不住、余额退款要拉锯。能用，但重要账号别只绑它一个。</description>
-</item>
-<item>
 <title>虚拟卡绑卡订阅还能用吗：WildCard 已下线，新发卡商和费用要自己核对</title>
 <link>https://useoverseas.com/u-card/new-virtual-card-usdt-top-up-risks/</link>
 <guid isPermaLink="false">https://useoverseas.com/u-card/new-virtual-card-usdt-top-up-risks/#2026-12-24</guid>
@@ -102,14 +166,6 @@
 <pubDate>Wed, 23 Dec 2026 16:00:00 GMT</pubDate>
 <category>Gemini 注册与订阅</category>
 <description>内容更正：¥198.88 的商品没写档位，不能当成按官方价充值的报价，也不能和 ¥49 直接比 ¥49/月起的是活动账号，平台自己写明有封号概率。另一家 ¥198.88/月的商品没写是哪一档，两个价格不能直接比贵不贵。下单前先问清档位、开通方式和封号怎么处理，答不清就换一家。</description>
-</item>
-<item>
-<title>ChatGPT 合租代充价格拆解：共享号、拼车、镜像、代充是四件事</title>
-<link>https://useoverseas.com/gpt/chatgpt-shared-account-price-breakdown/</link>
-<guid isPermaLink="false">https://useoverseas.com/gpt/chatgpt-shared-account-price-breakdown/#2026-12-24</guid>
-<pubDate>Wed, 23 Dec 2026 16:00:00 GMT</pubDate>
-<category>ChatGPT 注册与订阅</category>
-<description>内容更正：补上年付的两种说法：官方帮助页写不支持，App Store 清单里有 $200 的 Plus 共享号 ¥29/月起、拼车 ¥69.88、镜像 ¥28.88、代充 ¥189–218.88/月是四件不同的事，价格差来自交付形式，不是商家良心。比价前先对齐：充到自己号还是共享号、有没有质保、标注日期。</description>
 </item>
 <item>
 <title>ChatGPT 充值四种方法：礼品卡、代充、共享号、虚拟卡，先分清再选</title>
@@ -224,14 +280,6 @@
 <description>内容更正：补上 Apple 官方条款：美区礼品卡不能转售、退款或换货 不用退国区主号，也不用改 Apple ID 地区。只把 Apple Store App（购物袋图标）的商店地区切到 United States，选 Email 电子卡，用绑了国内卡的 Apple Pay 付款，兑换码发到邮箱，再到美区 ID 的 App Store 兑换。不是每张国内卡都过，首单先小额试。</description>
 </item>
 <item>
-<title>Muse 注册：用 Grok Bot 的云端电脑，验证码自己填</title>
-<link>https://useoverseas.com/muse/muse-grok-bot-cloud-mac-signup/</link>
-<guid isPermaLink="false">https://useoverseas.com/muse/muse-grok-bot-cloud-mac-signup/#2026-12-22</guid>
-<pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate>
-<category>Muse 注册</category>
-<description>内容更正：验证码自己填，别交给 Bot；更正：Bot 用的是 Linux 云端电脑，不是 Mac Muse 要求人在开放地区，绕行注册的号可能被限制。仍要试的，让 Grok Bot 用云端电脑打开官网，到验证码这步自己接管电脑填写，别发给 Bot。截至 12-21 有用户反馈注册成功，未见截图。</description>
-</item>
-<item>
 <title>Antigravity 额度怎么算：免费按周刷新，AI Pro、Ultra 每 5 小时刷新</title>
 <link>https://useoverseas.com/gemini/antigravity-quota-plans/</link>
 <guid isPermaLink="false">https://useoverseas.com/gemini/antigravity-quota-plans/#2026-12-22</guid>
@@ -288,30 +336,6 @@
 <description>内容更正：补上安卓版本的第三方说法，标明 himiao 是非官方站 港台 2026-12-10 开放后，可以直接在 App Store、Google Play 或 muse.ai 注册，不需要邀请码资格。报错先分三类：地区不符、邀请码窗口问题、订阅未开放，处理方式完全不同。</description>
 </item>
 <item>
-<title>Grok 绑卡被拒，最常见是余额不够：标价不含税，按含税价留钱</title>
-<link>https://useoverseas.com/grok/grok-card-declined-insufficient-balance-tax/</link>
-<guid isPermaLink="false">https://useoverseas.com/grok/grok-card-declined-insufficient-balance-tax/#2026-12-22</guid>
-<pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate>
-<category>Grok 注册与订阅</category>
-<description>内容更正：换成 Grok 官方的换卡步骤和宽限期规则，更新被拒统计 据一家虚拟卡商的交易数据（2026-09-12 至 12-12），Grok 结账被拒91% 是卡里余额或额度不够付这一笔。Plus $8 至少留 $9；Premium $30，有人首月付到半价 $15，官方没写，以结账页为准；之后按 $30 + 税 + $1 留钱。</description>
-</item>
-<item>
-<title>Gemini 家庭组车位算账：Ultra 20x 车位约 ¥737，但 Flow 额度全组抢</title>
-<link>https://useoverseas.com/gemini/gemini-family-group-ultra-cost/</link>
-<guid isPermaLink="false">https://useoverseas.com/gemini/gemini-family-group-ultra-cost/#2026-12-22</guid>
-<pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate>
-<category>Gemini 注册与订阅</category>
-<description>内容更正：更正 YouTube 权益：Ultra 是全组共享的家庭版；补上禁止转卖的官方条款 家庭组车位是把自己的 Gmail 拉进别人的 Google One 家庭组，对话和云盘互相隔离。12 月中旬 Ultra 20x 中位约 ¥737、5x 约 ¥187，低于官价（约 ¥1,339、¥669）。代价是 Antigravity 和 Flow 额度全组抢，官方条款还禁止拼池和转卖，随时可能被清退。</description>
-</item>
-<item>
-<title>Codex 手机验证报错：无法发短信、不支持 VoIP、请求次数过多</title>
-<link>https://useoverseas.com/gpt/codex-phone-verification-errors/</link>
-<guid isPermaLink="false">https://useoverseas.com/gpt/codex-phone-verification-errors/#2026-12-22</guid>
-<pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate>
-<category>ChatGPT 注册与订阅</category>
-<description>内容更正：补上 OpenAI 官方手机验证说明，分清官方规则和第三方说法 12 月最常见的情况：老账号在浏览器里用 ChatGPT 一直正常，一启用 Codex 就要求绑手机号。三种报错在同一批虚拟号里继续试，只会拉长账号冷却；要换未被标记为 VoIP 的海外实体卡号段。</description>
-</item>
-<item>
 <title>Claude 付款失败、卡被拒：先看银行 App 有没有记录</title>
 <link>https://useoverseas.com/claude/claude-payment-failed-stripe-declined/</link>
 <guid isPermaLink="false">https://useoverseas.com/claude/claude-payment-failed-stripe-declined/#2026-12-22</guid>
@@ -326,14 +350,6 @@
 <pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate>
 <category>Claude 注册与订阅</category>
 <description>内容更正：补上地区报错 App unavailable；写明官方要求新账号都验证手机号，不再说可以不备号码 先备好支持地区的自持号：官方要求新账号都验证手机号，用 Google 账号登录有时不弹，但别指望。报错时先分清是人机验证、登录二次确认、证件验证（KYC），还是账号已被停用，四类处理方法完全不同，混着修只会越试越乱。</description>
-</item>
-<item>
-<title>接码平台与港卡全表：现存平台、港卡保号，五家 AI 验证要什么号</title>
-<link>https://useoverseas.com/sim-card/sms-platforms-and-overseas-sim-comparison/</link>
-<guid isPermaLink="false">https://useoverseas.com/sim-card/sms-platforms-and-overseas-sim-comparison/#2026-12-22</guid>
-<pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate>
-<category>手机卡</category>
-<description>内容更正：补上港卡须在港激活的起始日期，更正 5sim 覆盖数和停服说法 接码侧现存主流是 HeroSMS、5sim、SMS-Man、SMSPool，SMS-Activate 已停止服务（第三方记录是 2025 年 12 月底）；自持号侧英卡 giffgaff、美卡 Tello/Ultra、港卡 ClubSIM/hahaSIM/CMHK/3HK 各有收紧点。先分清你要过哪一家的哪一步验证，再选号码形态。</description>
 </item>
 <item>
 <title>Gemini 选哪档：Plus、Pro、Ultra 其实是 Google One 会员</title>
@@ -440,14 +456,6 @@
 <description>内容更正：五档价格没变；官方价格页改到 grok.com/pricing；补上换订阅后商店里的旧订阅怎么处理 2026-10-12 起，新用户只能订 The X Subscription：含免费档共五档，付费四档 Plus $8 / Premium $30 / Super $100 / Ultra $200。价格不含税。先看官方价，再看任何代充报价。</description>
 </item>
 <item>
-<title>ChatGPT Plus 用美区 Apple 礼品卡：先查地区和订阅条件</title>
-<link>https://useoverseas.com/gpt/chatgpt-plus-apple-gift-card-top-up/</link>
-<guid isPermaLink="false">https://useoverseas.com/gpt/chatgpt-plus-apple-gift-card-top-up/#2026-12-22</guid>
-<pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate>
-<category>ChatGPT 注册与订阅</category>
-<description>内容更正：12 月 4 日起支付宝渠道的美区卡缺货；没货时可用国内 Visa/万事达在 Apple 原价买 先核对 OpenAI 支持地区和 App 内的订阅条件：商店能兑换，不代表账号有使用资格。路线是美区 Apple ID + 美区礼品卡余额，在 iOS 版 ChatGPT 里订阅 Plus。下方价格来自第三方教程，本站未下单。</description>
-</item>
-<item>
 <title>Claude 手机号验证：绑定后不能换号，长期用一开始就用自持号</title>
 <link>https://useoverseas.com/claude/claude-phone-verification-sms-vs-overseas-sim/</link>
 <guid isPermaLink="false">https://useoverseas.com/claude/claude-phone-verification-sms-vs-overseas-sim/#2026-12-22</guid>
@@ -526,14 +534,6 @@
 <pubDate>Sat, 19 Dec 2026 16:00:00 GMT</pubDate>
 <category>U卡</category>
 <description>12 月社区反馈把 U卡风险从「平台跑路」扩展到日常使用：用大陆身份开卡后被关户，卡被盗刷后手续费连扣，余额提不出来。这些是 2026-11 至 12 月的个别用户帖，没有平台公告。入金前先想清余额怎么退出。</description>
-</item>
-<item>
-<title>ChatGPT 长期订阅：安卓 Play 绑卡、iPhone 礼品卡，代充当心暗改区</title>
-<link>https://useoverseas.com/gpt/chatgpt-plus-google-play-china-mastercard/</link>
-<guid isPermaLink="false">https://useoverseas.com/gpt/chatgpt-plus-google-play-china-mastercard/#2026-12-20</guid>
-<pubDate>Sat, 19 Dec 2026 16:00:00 GMT</pubDate>
-<category>ChatGPT 注册与订阅</category>
-<description>Linux.do 近两个月的讨论里，部分用户提到国内 Visa/万事达卡绑 Google Play 内购自动续费；iPhone 维持美区礼品卡内购。代充最大的新坑是按美区价收费、实际充低价区。</description>
 </item>
 <item>
 <title>Gemini 开通先查 Play 区：礼品卡自充还是代充，怎么选</title>
