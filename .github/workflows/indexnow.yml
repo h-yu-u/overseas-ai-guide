@@ -15,9 +15,8 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: indexnow
-  cancel-in-progress: false
+# 不设 concurrency：同组只保留一个排队任务，连续合并时中间那次会被取消，它改的页面就漏推了。
+# 每次只推自己那次合并改的地址，同时运行互不影响。
 
 jobs:
   indexnow:

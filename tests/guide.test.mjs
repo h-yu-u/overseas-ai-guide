@@ -794,11 +794,14 @@ test("常搜的词先给对的指南，英文按整词找", () => {
   const found = q => findArticles(index, q);
   // 每行：查询、应该排第一的指南。
   for (const [q, first] of [["claude 充值", "01"], ["Claude怎么充值", "01"], ["chatgpt 被封", "62"], ["gpt 封号", "62"], ["ChatGPT 付款失败", "61"], ["chatgpt 充值", "04"],
-    ["unsupported_country_region_territory", "40"], ["unsupported country", "40"], ["App unavailable", "37"]]) {
+    ["unsupported_country_region_territory", "40"], ["unsupported country", "40"], ["App unavailable", "37"],
+    // 换个叫法也要找到专文：手机号验证 = 手机验证，野卡 = WildCard，身份验证 = KYC。
+    ["codex 手机号验证", "39"], ["野卡", "11"], ["wildcard", "12"], ["身份验证", "01"]]) {
     assert.equal(found(q).posts[0]?.n, first, `「${q}」`);
     assert.equal(found(q).loose, false, q);
   }
   assert(found("claude 充值").posts.slice(0, 4).some(post => post.n === "15")); // 指南 64「Claude 付款怎么选」排进前三，15 顺延到第 4
+  for (const n of ["13", "22", "59"]) assert(found("苹果礼品卡").posts.some(post => post.n === n), `苹果礼品卡要找到指南 ${n}`);
   // iphone、stripe 里有 ip，declined 里有 cli，都不算命中。
   for (const [q, word] of [["ip 被封", "ip"], ["gemini cli", "cli"], ["claude pro", "pro"]]) {
     const {posts} = found(q);

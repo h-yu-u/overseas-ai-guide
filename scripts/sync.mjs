@@ -1,7 +1,7 @@
 // 正文来源是 src/index.html（首页）和 src/guides/（主题要点、文章）。首页（只放摘要）、主题页、文章页、404、站点地图和搜索索引都由它生成。
 // 发布到网站的文件都写进 public/，Skill 用的匹配代码写进 skills/。
 // 先检查结构再写入；--check 只比对不写入，CI 用它发现忘记同步的改动。
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -468,6 +468,17 @@ for (const [path, content] of outputs) {
   } else {
     mkdirSync(dirname(path), {recursive:true});
     writeFileSync(path, content);
+  }
+}
+// 文章删除、改名或换主题后，旧网页不会自己消失，会一直留在线上。public/ 里的 index.html 都由这里生成，多出来的就是旧网页。
+for (const file of readdirSync("public", {recursive:true}).map(path => path.replaceAll("\\", "/"))) {
+  if (!/(^|\/)index\.html$/.test(file) || pages.has(file)) continue;
+  if (check) {
+    console.error(`多余的旧网页 public/${file}`);
+    process.exitCode = 1;
+  } else {
+    rmSync(`public/${file}`);
+    console.log(`已删除旧网页 public/${file}`);
   }
 }
 console.log(`${boards.length} 个主题，${posts.size} 篇文章，${claims.length} 条核对记录`);
