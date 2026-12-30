@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light dark">
-<title>Grok 绑卡被拒先停手：重复尝试的风险｜UseOverseas</title><meta name="description" content="付款被 Stripe 拒绝是 Grok 社区最常见的问题，主因是出口 IP、卡的发卡国、账单地址三者不一致；连续换卡重试会触发账号级锁定。官方付款方式清单里有支付宝，但要看所在国家，见指南 43。"><link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="canonical" href="https://useoverseas.com/grok/grok-card-declined-cooldown-alipay/"><meta property="og:title" content="Grok 绑卡被拒：先停手冷却，再查 IP、发卡国和账单地址"><meta property="og:description" content="付款被 Stripe 拒绝是 Grok 社区最常见的问题，主因是出口 IP、卡的发卡国、账单地址三者不一致；连续换卡重试会触发账号级锁定。官方付款方式清单里有支付宝，但要看所在国家，见指南 43。"><meta property="og:url" content="https://useoverseas.com/grok/grok-card-declined-cooldown-alipay/"><meta property="og:type" content="article">
+<title>Grok 绑卡被拒先停手：重复尝试的风险｜UseOverseas</title><meta name="description" content="Grok 付款被拒，先停手，别连续换卡。一篇卖家帖认为，多半是出口 IP、发卡国、账单地址不一致，官方没有说明。官方付款方式清单里有支付宝，但要看所在国家，见指南 43。"><link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="canonical" href="https://useoverseas.com/grok/grok-card-declined-cooldown-alipay/"><meta property="og:title" content="Grok 绑卡被拒：先停手冷却，再查 IP、发卡国和账单地址"><meta property="og:description" content="Grok 付款被拒，先停手，别连续换卡。一篇卖家帖认为，多半是出口 IP、发卡国、账单地址不一致，官方没有说明。官方付款方式清单里有支付宝，但要看所在国家，见指南 43。"><meta property="og:url" content="https://useoverseas.com/grok/grok-card-declined-cooldown-alipay/"><meta property="og:type" content="article">
 <meta property="og:image" content="https://useoverseas.com/assets/og/grok.png?v=2ecd28e71b">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Grok 注册与订阅 · UseOverseas">
 <meta name="twitter:card" content="summary_large_image">
@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=0812100081">
 <script src="/assets/site.js?v=8a93480ee4" defer></script>
 <link rel="alternate" type="application/rss+xml" title="UseOverseas 更新" href="/feed.xml">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Grok 绑卡被拒：先停手冷却，再查 IP、发卡国和账单地址","description":"付款被 Stripe 拒绝是 Grok 社区最常见的问题，主因是出口 IP、卡的发卡国、账单地址三者不一致；连续换卡重试会触发账号级锁定。官方付款方式清单里有支付宝，但要看所在国家，见指南 43。","inLanguage":"zh-CN","mainEntityOfPage":"https://useoverseas.com/grok/grok-card-declined-cooldown-alipay/","articleSection":"Grok 注册与订阅","image":"https://useoverseas.com/assets/og/grok.png?v=2ecd28e71b","author":{"@type":"Organization","name":"UseOverseas","url":"https://useoverseas.com/"},"publisher":{"@type":"Organization","name":"UseOverseas","url":"https://useoverseas.com/"},"datePublished":"2026-12-20","dateModified":"2026-12-22"}</script></head><body id="top">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Grok 绑卡被拒：先停手冷却，再查 IP、发卡国和账单地址","description":"Grok 付款被拒，先停手，别连续换卡。一篇卖家帖认为，多半是出口 IP、发卡国、账单地址不一致，官方没有说明。官方付款方式清单里有支付宝，但要看所在国家，见指南 43。","inLanguage":"zh-CN","mainEntityOfPage":"https://useoverseas.com/grok/grok-card-declined-cooldown-alipay/","articleSection":"Grok 注册与订阅","image":"https://useoverseas.com/assets/og/grok.png?v=2ecd28e71b","author":{"@type":"Organization","name":"UseOverseas","url":"https://useoverseas.com/"},"publisher":{"@type":"Organization","name":"UseOverseas","url":"https://useoverseas.com/"},"datePublished":"2026-12-20","dateModified":"2026-12-30"}</script></head><body id="top">
 <header class="top"><div class="top-inner">
 <a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true"><path d="M15 15.5V34a15.5 15.5 0 0 0 31 0" stroke-width="9.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46" cy="16" r="6.85" stroke-width="5.7"/></svg></span>UseOverseas</a>
 <nav class="nav" aria-label="主导航">
@@ -33,22 +33,22 @@
 <nav class="crumbs" aria-label="位置"><a href="/">首页</a><span aria-hidden="true">/</span><a href="/grok/">Grok 注册与订阅</a><span aria-hidden="true">/</span><span>指南 19</span></nav>
 <article class="post" id="grok-card-declined-cooldown-alipay" aria-labelledby="grok-card-declined-cooldown-alipay-title">
 <h1 id="grok-card-declined-cooldown-alipay-title">Grok 绑卡被拒：先停手冷却，再查 IP、发卡国和账单地址</h1>
-<p class="byline"><span>指南 19</span><span><time datetime="2026-12-22">2026-12-22</time> 核对 · 社区反馈截至 11-27</span><span>公开资料整理，本站未下单实测</span></p>
-<p class="change"><b>2026-12-22 内容更正：</b>支付宝已在 Grok 官方付款方式清单里，更正「缺少官方依据」</p>
+<p class="byline"><span>指南 19</span><span><time datetime="2026-12-30">2026-12-30</time> 核对 · 社区反馈截至 11-27</span><span>公开资料整理，本站未下单实测</span></p>
+<p class="change"><b>2026-12-30 内容更正：</b>去掉查不到出处的报错码、成功个例和印区涨价；写明原因分析来自卖家帖</p>
 <p class="for-whom"><b>写给：</b>Grok 绑卡被拒，或在等支付宝通道的人</p>
-<div class="verdict"><span class="verdict-label">先说结论</span>付款被 Stripe 拒绝是 Grok 社区最常见的问题，主因是出口 IP、卡的发卡国、账单地址三者不一致；连续换卡重试会触发账号级锁定。官方付款方式清单里有支付宝，但要看所在国家，见指南 <a href="/grok/grok-alipay-payment-availability/" aria-label="指南 43 · Grok 网页结账有支付宝吗：官方清单已列">43</a>。
+<div class="verdict"><span class="verdict-label">先说结论</span>Grok 付款被拒，先停手，别连续换卡。一篇卖家帖认为，多半是出口 IP、发卡国、账单地址不一致，官方没有说明。官方付款方式清单里有支付宝，但要看所在国家，见指南 <a href="/grok/grok-alipay-payment-availability/" aria-label="指南 43 · Grok 网页结账有支付宝吗：官方清单已列">43</a>。
 <ul class="basis" aria-label="结论的依据"><li><b>官方说明</b><span>网页结账可用银行卡、Apple Pay、Google Pay、Link 和支付宝，部分方式限特定国家。<a href="https://docs.grok.com/x-subscription/payment-methods" target="_blank" rel="noopener">Grok 付款方式 ↗</a></span></li></ul></div>
 <a href="#next-step" class="finder-link">跳到排查步骤 ↓</a>
 <h2>先看是哪种失败</h2>
-<div class="tbl"><table><thead><tr><th>你看到的</th><th>多半是</th><th>怎么做</th></tr></thead><tbody><tr><td data-label="你看到的">一付款就被拒</td><td data-label="多半是">出口 IP 地区、卡的发卡国、账单地址地区不一致</td><td data-label="怎么做">三者尽量对齐后再试</td></tr><tr><td data-label="你看到的">连续换卡后，真卡也付不过</td><td data-label="多半是">触发了反欺诈锁定：5 分钟内连续换卡尝试超过 3 次就可能触发</td><td data-label="怎么做">停手，冷却 24 小时再试（卖家帖给的经验值）</td></tr><tr><td data-label="你看到的">用免 KYC 虚拟卡被拒</td><td data-label="多半是">这类卡的 BIN 段多已被拉黑</td><td data-label="怎么做">换卡，别在这类卡上反复试</td></tr><tr><td data-label="你看到的">国内卡套 Google Play 订阅报 OR-FGEMF-86 等错误</td><td data-label="多半是">结果因账号而异：有成功个例（农行 Visa），也有报错个例</td><td data-label="怎么做">别反复试，换别的付款方式</td></tr><tr><td data-label="你看到的">结账页看不到支付宝</td><td data-label="多半是">当前账号或地区不在开放范围</td><td data-label="怎么做">刷新、换浏览器不一定有用；支付宝只在 grok.com 网页订阅时出现</td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th>你看到的</th><th>多半是</th><th>怎么做</th></tr></thead><tbody><tr><td data-label="你看到的">一付款就被拒</td><td data-label="多半是">出口 IP 地区、卡的发卡国、账单地址地区不一致</td><td data-label="怎么做">三者尽量对齐后再试</td></tr><tr><td data-label="你看到的">连续换卡后，真卡也付不过</td><td data-label="多半是">触发了风控：卖家帖称 5 分钟内别连续换卡超过 3 次</td><td data-label="怎么做">停手，冷却 24 小时再试（卖家帖给的经验值）</td></tr><tr><td data-label="你看到的">用免 KYC 虚拟卡被拒</td><td data-label="多半是">这类卡的 BIN 段多已被拉黑</td><td data-label="怎么做">换卡，别在这类卡上反复试</td></tr><tr><td data-label="你看到的">结账页看不到支付宝</td><td data-label="多半是">当前账号或地区不在开放范围</td><td data-label="怎么做">刷新、换浏览器不一定有用；支付宝只在 grok.com 网页订阅时出现</td></tr></tbody></table></div>
 <h2 id="next-step">按顺序排查</h2>
 <ol><li>被拒后先停手，不要马上换卡重试。</li><li>自查三项是否一致：出口 IP 地区、卡的发卡国、账单地址地区。</li><li>冷却 24 小时后再试一次。<span class="stuck">这是卖家帖给的经验值，不是官方规则。</span></li><li>想用支付宝，只在 grok.com 网页结账时找。<span class="stuck">App 内购和 API 充值都不走支付宝。</span></li></ol>
 <h2>别做这些</h2>
-<ul><li><b>别连续换卡重试</b>：会触发账号级锁定，之后真卡也付不过。</li><li><b>别按旧帖的低价区价格做预算</b>：印区等低价区价格已上调，旧帖里的印区低价多是存量续费价。</li><li><b>别轻易交登录凭据</b>：新版联合订阅代办可能要交 SSO 登录凭据，和旧版只交 userId 不是一回事，按交密码同级的风险看待。</li><li><b>别信卖家帖里的「地区价格洼地」</b>：这类结论带自家代充利益，只参考它的排查思路。</li></ul>
+<ul><li><b>别连续换卡重试</b>：卖家帖称会加重风控，之后真卡也可能付不过。</li><li><b>别轻易交登录凭据</b>：新版联合订阅代办可能要交 SSO 登录凭据，和旧版只交 userId 不是一回事，按交密码同级的风险看待。</li><li><b>别信卖家帖里的「地区价格洼地」</b>：这类结论带自家代充利益，只参考它的排查思路。</li></ul>
 <h2>还是不行</h2>
-<ul><li><b>换付款方式</b>：国内卡套 Google Play 订阅有成功个例，但结果因账号而异。</li><li><b>看能不能用支付宝</b>：官方清单里有，但部分方式只在特定国家可用，见指南 <a href="/grok/grok-alipay-payment-availability/" aria-label="指南 43 · Grok 网页结账有支付宝吗：官方清单已列">43</a>。</li></ul>
+<ul><li><b>换付款方式</b>：安卓可以看 Google Play 内购，国内卡能不能付，本站没找到能核实的 Grok 记录。</li><li><b>看能不能用支付宝</b>：官方清单里有，但部分方式只在特定国家可用，见指南 <a href="/grok/grok-alipay-payment-availability/" aria-label="指南 43 · Grok 网页结账有支付宝吗：官方清单已列">43</a>。</li></ul>
 <h2>评论反馈</h2>
-<p>Grok 的风控普遍被认为比 Claude 松，争议主要在支付通道，而不是封号；试用优惠（7 天 / 3 个月）的触发条件因设备和账号而异。（Linux.do / V2EX，2026-10 至 11 月）</p>
+<p>讨论集中在支付通道：有人的结账页能看到支付宝，有人看不到。（Linux.do，2026-11 月）</p>
 <a href="/?ai=grok#finder" class="finder-link">按我的材料查 Grok 开通条件 →</a>
 <section class="sources" aria-labelledby="grok-card-declined-cooldown-alipay-sources">
 <h2 id="grok-card-declined-cooldown-alipay-sources">来源与核对</h2>
@@ -60,7 +60,7 @@
 </article>
 <section class="more" aria-labelledby="grok-card-declined-cooldown-alipay-more">
 <h2 id="grok-card-declined-cooldown-alipay-more">接着读</h2>
-<ol class="post-rows"><li><a href="/grok/grok-card-declined-insufficient-balance-tax/"><span class="pr-no">44</span><span><span class="pr-title">Grok 绑卡被拒先查余额：标价不含税，按结账页合计留钱</span><span class="pr-verdict">先看卡里够不够这一笔。标价不含税，实际扣的是结账页的含税合计，按合计再多留一成左右。余额够还被拒，再查外卡开关、3DS 和账单地址。</span></span><span class="pr-date">2026-12-25 核对</span></a></li><li><a href="/grok/grok-x-premium-subscription-api/"><span class="pr-no">32</span><span><span class="pr-title">Grok 与 X Premium 合并成 The X Subscription：五档怎么选</span><span class="pr-verdict">新用户只能订合并后的 The X Subscription。要 Grok Bot 和视频生成，至少选 Premium。旧订阅能继续用，换过来就退不回去。</span></span><span class="pr-date">2026-12-23 核对</span></a></li></ol>
+<ol class="post-rows"><li><a href="/grok/grok-card-declined-insufficient-balance-tax/"><span class="pr-no">44</span><span><span class="pr-title">Grok 绑卡被拒先查余额：标价不含税，按结账页合计留钱</span><span class="pr-verdict">先看卡里够不够这一笔。标价不含税，实际扣的是结账页的含税合计，按合计再多留一成左右。余额够还被拒，再查外卡开关、3DS 和账单地址。</span></span><span class="pr-date">2026-12-30 核对</span></a></li><li><a href="/grok/grok-x-premium-subscription-api/"><span class="pr-no">32</span><span><span class="pr-title">Grok 与 X Premium 合并成 The X Subscription：五档怎么选</span><span class="pr-verdict">新用户只能订合并后的 The X Subscription。要 Grok Bot 和视频生成，至少选 Premium。旧订阅能继续用，换过来就退不回去。</span></span><span class="pr-date">2026-12-30 核对</span></a></li></ol>
 </section>
 <p class="agent-hint">用 AI Agent 查：<code>npx skills add https://useoverseas.com</code>，装好后可以按你已有的材料筛选方案。<a href="/#agent">查看用法</a></p>
 </main>
