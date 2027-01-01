@@ -14,7 +14,7 @@ Gemini,Google AI Plus 美国标价 $4.99/月、Google AI Pro $19.99/月,有效,2
 Gemini,免费 Google AI Pro 学生优惠面向美国 18 岁以上大学生,有效,2026-12-20,2026-12-20,1,,,大陆与香港在读不在适用范围,https://gemini.google/students/,Google AI 学生优惠,06,官方说明
 Gemini,订阅了 Google 付费服务的成员每 12 个月只能更换一次家人群组,有效,2026-12-20,2026-12-20,1,,,加入时还须与管理员同一国家或地区,https://support.google.com/families/answer/6317858?hl=zh-Hans,Google 家人群组规则,06 42,官方说明
 Gemini,管理员取消 Google One 后家庭成员失去共享的额外存储与会员福利,有效,2026-12-20,2026-12-20,1,,,成员保留各自 15 GB 免费空间,https://support.google.com/googleone/answer/9056360?hl=zh-Hans,取消 Google One,06 42,官方说明
-U卡,Bybit 卡非 VIP 用户月消费满 $3500 进入 Tier 3（返现 4%）；积分交易后 4 天转为可用,有效,2026-12-20,2026-12-20,1,,,帮助页靠脚本加载，需用浏览器打开核对,https://www.bybit.com/en/help-center/article/Introduction-to-Bybit-Card-Rewards,Bybit 卡返现档位,27,官方说明
+U卡,Bybit 卡非 VIP 用户返现 2%、月上限约 $5；月消费满 $500 进 Tier 2，仍是 2%、上限 $50；满 $3500 进 Tier 3，返现 4%、上限 $150；积分交易后 4 天转为可用,有效,2026-12-20,2027-01-01,1,,,帮助页靠脚本加载，需用浏览器打开核对,https://www.bybit.com/en/help-center/article/Introduction-to-Bybit-Card-Rewards,Bybit 卡返现档位,27,官方说明
 礼品卡,社区提到 Claude 被封后 Apple 账户解绑可能需等 180 天,存疑,2026-12-20,2026-12-20,,,,未确认有统一期限，退款与取消订阅说明不能证明解绑时长,https://claudeasy.com/gift-card,礼品卡退款与解绑案例,50,社区汇总
 手机卡,giffgaff 停用后 30 天内可申请 PAC 且签发后有效 30 天；剩余 credit 90 天内经客服申请可退，超期作废，不允许使用被停用者不退,有效,2026-12-20,2026-12-20,1,,,退款需账户有付款卡,https://help.giffgaff.com/en/articles/242797-understanding-why-your-number-has-been-deactivated,giffgaff 官方停用与退款说明,26 52,官方说明
 Gemini,Antigravity 只在官方名单内的国家和地区提供；名单含香港、澳门、台湾，不含中国大陆；未满 18 岁不能用；独立版只给个人 Google 账号,有效,2026-12-20,2026-12-20,1,,,官方 FAQ 页面未标更新日期；账号国家与网络位置哪个说了算论坛回复说法不一,https://antigravity.google/docs/faq/,Antigravity 官方 FAQ,53 56,官方说明
@@ -128,7 +128,7 @@ Grok,The X Subscription 免费档含标准版 X，Grok 额度有限,有效,2026-
 U卡,Fiat24 发的 Bitget Wallet 卡自 2026-07-15 起暂时不能充值，卡内余额仍可消费；其他发卡方的卡不受影响,有效,2026-12-24,2026-12-24,1,,,官方通知 2026-07-20 更新，12-24 查看时还在；有教程和横评仍写老用户可正常充值,https://web3.bitget.com/zh/helpCenter/881,Bitget Wallet 官方充值通知,28 34,官方说明
 Claude,删除 Claude Code 的配置文件会清掉设置、允许的工具、MCP 服务器配置和会话记录,有效,2026-12-24,2026-12-24,1,,,官方卸载说明里的提醒,https://code.claude.com/docs/en/setup,Claude Code 官方卸载说明,67,官方说明
 Claude,Claude Code 个人范围和本机范围的 MCP 配置存在 ~/.claude.json，不在 ~/.claude 文件夹里,有效,2026-12-24,2026-12-24,1,,,项目共用的配置在项目目录的 .mcp.json,https://code.claude.com/docs/en/mcp,Claude Code 官方 MCP 文档,67,官方说明
-Gemini,银河录像局 ¥49/月起的 Gemini Pro 代充是活动账号；环球巴士 ¥198.88/月的 Gemini 商品没写档位，不能直接比价,有效,2026-12-24,2026-12-24,1,,,价格核实于 2026-12-03；页面带平台推广链接,https://www.bookai.top/docs/another-tutorial/gemini-pro-daichong-2026,BookAI Gemini 代充核对,07,社区汇总
+Gemini,银河录像局 ¥49/月起的 Gemini Pro 代充是活动账号；环球巴士 ¥228.88/月的 Gemini 商品没写档位，不能直接比价,有效,2026-12-24,2027-01-01,1,,,价格核实于 2027-01-01；页面带平台推广链接,https://www.bookai.top/docs/another-tutorial/gemini-pro-daichong-2026,BookAI Gemini 代充核对,07,社区汇总
 Claude,有第三方整理把付款顺序排成 iPhone 走美区 App Store 内购、安卓走 Google Play 内购、境外实体卡走网页直付,有效,2026-12-24,2026-12-24,1,,,Claudeasy 不优先推荐 Google Play，理由是 Play 礼品卡锁区严,https://claude403.com/guide/account/,claude403 账号与付款指南,64,社区汇总
 GPT,美区 App Store 的 ChatGPT 内购清单有 $19.99 和 $200 两个 Plus 价格；英区、日区也有约十倍的第二档,有效,2026-12-24,2026-12-24,1,,,清单没写周期，年付是按价格推断；OpenAI 帮助页写明不支持年付,https://apps.apple.com/us/app/chatgpt/id6448311069,美区 App Store ChatGPT 页面,05 30,官方说明
 U卡,PokePay 官方服务限制公告列了中国；身份证认证 2026-11-26 有被拒 2 次的例子，12-03 有通过的例子,有效,2026-12-24,2026-12-24,1,,,都是个例；来源带邀请链接,https://kkinvesting.io/zh/posts/best-crypto-cards-china/,KK 大陆 U卡横评,34,社区汇总
