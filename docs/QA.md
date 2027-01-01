@@ -45,6 +45,14 @@
 | 指南 61 的银行记录和 3D Secure | OpenAI 帮助页有写 | [#72] |
 | 指南 30「Go 不含云端 Codex」 | OpenAI 帮助页有写：Free 和 Go 都不含，Plus 起才有 | [#77] |
 | 指南 09「Gate AI 卡支持 Grok」 | Gate 官方表格有写。「只支持 Google Pay」说的是手机钱包，不是不支持 Grok | [#77] |
+| 指南 34、47 的 Gate 50 USDT 保证金 | Gate 官方保证金规则页有写 | [#89] |
+| 指南 34、47 的「大陆受限」 | Gate 用户协议 2.5 条有写 | [#89] |
+| 指南 17「U卡用了半年」 | Linux.do 3190220 第 36 楼有写 | [#89] |
+| 指南 23、36 的 SMSPool 支持银联 | SMSPool 官网列有银联 | [#89] |
+| 指南 63 的检测分数 100、99 | claudeasy.com/ip 有写 | [#89] |
+| 指南 58 的云端电脑是 Linux | 第三方测到的是 Debian；云端 Mac 说的是 Grok Build。两例成功都把验证码交给 Bot，正文已写明 | [#89] |
+| 指南 42 的美区官价折合，和来源差几元 | 汇率口径不同，不改 | [#89] |
+| 指南 03、13 披露的 AONIR 售价 | 差价不到 20%，不影响结论，不改 | [#89] |
 
 维护者每次关闭核查 issue 时，把新的「不改」和「不成立」补进这张表。
 
@@ -97,3 +105,4 @@
 [#64]: https://github.com/h-yu-u/overseas-ai-guide/issues/64
 [#72]: https://github.com/h-yu-u/overseas-ai-guide/issues/72
 [#77]: https://github.com/h-yu-u/overseas-ai-guide/issues/77
+[#89]: https://github.com/h-yu-u/overseas-ai-guide/issues/89
