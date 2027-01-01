@@ -6,7 +6,7 @@
       "type": "archive",
       "description": "Use when the user asks how to sign up, pay for, or subscribe to overseas AI services (Claude, ChatGPT, Gemini, Grok, Muse) from mainland China, given the accounts, wallets, cards, phone numbers, or passport they already have, or asks for UseOverseas (useoverseas.com) guides. 用户询问在中国大陆如何注册、付款、订阅 Claude、ChatGPT、Gemini、Grok、Muse，或按已有材料找开通方案时使用。",
       "url": "/.well-known/agent-skills/useoverseas.zip",
-      "digest": "sha256:674a47d71150fd3c8d69a4fcfe068bc035b4558bbb125a0ea3e0887fdc024068"
+      "digest": "sha256:5c97836b7dd6a8e8e1e59e75976950fb1684a9e3308c2892d88fc304df67fdff"
     }
   ]
 }

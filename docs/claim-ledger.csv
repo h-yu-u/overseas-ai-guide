@@ -140,3 +140,9 @@ Claude,VS Code 扩展、JetBrains 插件和桌面端也写 ~/.claude，没卸载
 GPT,Codex 含在 ChatGPT 各档里，但云端 Codex 不含在 Free 和 Go 里，Plus 起才有,有效,2026-12-25,2026-12-25,1,,,官方写视开放进度和工作区设置而定,https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan,OpenAI 官方 Codex 套餐说明,30,官方说明
 GPT,OpenAI 使用条款禁止绕过平台的防护措施或安全限制,有效,2026-12-25,2026-12-25,1,,,条款没有点名租号收码；SSD Nodes 认为租号属于这种情况,https://openai.com/policies/terms-of-use/,OpenAI 使用条款,39,官方说明
 GPT,在官网用虚拟卡付款后，有两位用户称找 OpenAI 客服退款成功,有效,2026-12-25,2026-12-25,1,,,个例；同帖一人称付款第二天降智，另一帖有人用 U卡半年没事,https://linux.do/t/topic/3086081,Linux.do 礼品卡封号概率讨论,17,社区反馈
+U卡,ether.fi Cash 可开名单没有中国大陆，没列出的地区虚拟卡和实体卡都不能开,有效,2027-01-01,2027-01-01,1,,,名单含香港、台湾、日本、新加坡,https://help.ether.fi/en/articles/758780-in-which-countries-is-the-ether-fi-card-available,ether.fi 可开地区,68,官方说明
+U卡,中国护照可从香港以外的可开地区申请 ether.fi Cash，须附 3 个月内地址证明，居住国、证明和 IP 要一致,有效,2027-01-01,2027-01-01,1,,,住香港的用香港身份证；官方没逐一列出地区,https://help.ether.fi/en/articles/865620-applying-with-a-chinese-passport,ether.fi 中国护照申请,68,官方说明
+U卡,Infini 平台受限名单没有中国大陆，没列出不代表所有服务都可用,有效,2027-01-01,2027-01-01,1,,,多个第三方站点称大陆用户要护照加海外地址证明，也有称只用护照通过一级认证,https://help.infini.money/en/articles/17731209-restricted-countries-and-regions-for-the-infini-platform-and-its-products,Infini 受限地区,69,官方说明
+U卡,Infini 只有 Lite 支持 ChatGPT 和 Claude 官网付款,有效,2027-01-01,2027-01-01,1,,,商家自己的说明，没有独立实测；Lite 跨境费价目页写 0%，帮助中心写 3%,https://www.infini.money/en/products/cards/ai-subscriptions,Infini AI 订阅说明,69,官方说明
+U卡,Plasma One 在中国大陆不可用；中国证件须附可开地区的地址证明,有效,2027-01-01,2027-01-01,1,,,官方页标注 2026-12-31 核对,https://www.plasma.org/legal/availability,Plasma One 可用地区,70,官方说明
+U卡,Plasma One 的 AI 订阅返还只给 Premium 每年 $200 和 Platinum 每年 $500，Standard 没有,有效,2027-01-01,2027-01-01,1,,,按月发放，当月没用完不结转,https://www.plasma.org/help/en/articles/15506781-how-does-the-ai-spend-credit-work,Plasma One AI 返还规则,70,官方说明
