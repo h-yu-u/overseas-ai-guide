@@ -234,7 +234,7 @@ export const CAUTIONS = [
  cost:"—",risk:"官方支付方式清单未列 PayPal，以你结账页为准；结账页没有就别在 PayPal 上耗时间，更不要为此预付第三方"},
 {kind:"risk",ais:["grok"],aiName:"Grok",board:"grok",post:"grok-card-declined-cooldown-alipay",postLabel:"指南 19",title:"想用国内卡走 Google Play 订 Grok：结果不稳定",trigger:{any:["cn_card"]},
  why:"你勾选了国内卡；这条只针对安卓手机的 Google Play 内购，不走这条路可以忽略",
- cost:"按 Play 内显示档位价",risk:"只有成功个例（农行 Visa），也有 OR-FGEMF-86 等报错个例，结果因账号而异；被拒后冷却 24 小时再试，别连环重试"},
+ cost:"按 Play 内显示档位价",risk:"没找到能核实的 Grok 成功记录，能不能付看账号和卡；被拒先停手，别连环重试"},
 {kind:"risk",ais:["claude"],aiName:"Claude · U卡",board:"claude",post:"claude-register-phone-kyc-before-payment",postLabel:"指南 01 / 27",trigger:{any:["ucard"]},
  title:"用 U 卡付 Claude 官网订阅：有人成功，但不建议",
  why:"你勾选了 U 卡，它不计入 Claude 官网可用的付款方式",
