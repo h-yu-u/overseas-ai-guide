@@ -150,7 +150,7 @@ evidence_score, conflict_note, source_urls, source_label, post_ids, source_type`
 - Gemini：Google AI Plus/Pro/Ultra、Google One、Play 区/礼品卡区、Workspace、NotebookLM、Veo/Flow、家庭组。
 - Grok：X Premium、The X Subscription 各档、旧 SuperGrok、API、Apple/Google 内购、支付宝信号。
 - Muse：开放地区（含港台）、年龄验证、邀请码 48 小时、用量/订阅、连接器差异。
-- U卡：Bybit、Bitget Wallet、Bitget 交易所卡、Gate、OKX、Binance、RedotPay、PokePay、Plasma One、Kast、ether.fi、Avici，及 WildCard/OneKey/DuPay/NobePay 等已停服卡；发卡行 Fiat24/DCS/Rain。
+- U卡：Bybit、Bitget Wallet、Bitget 交易所卡、Gate、OKX、Binance、RedotPay、PokePay、Plasma One、Kast、ether.fi、Avici、Infini，及 WildCard/OneKey/DuPay/NobePay 等已停服卡；发卡行 Fiat24/DCS/Rain。
 - 礼品卡：Apple 美/港/日区、Google Play 各区、官方与支付宝第三方渠道、黑卡封号、区服与税。
 - 手机卡：SMS-Activate/5sim/SMS-Man/Hero-SMS 等接码平台；giffgaff/Tello/Ultra/ClubSIM/hahaSIM/港卡/Google Voice。
 
